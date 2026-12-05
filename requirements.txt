@@ -5,7 +5,12 @@
 #  pathlib, fractions, itertools, collections, math, functools).
 # Nothing is imported from numpy/scipy/sympy.
 #
-# External toolchain: a C compiler is needed for folder 06 (checker.c)
-# and folder 07 (lattice2.c, lower_sums.c). Both verifiers invoke `gcc`
-# themselves and build into a temporary directory.
-#   Debian/Ubuntu: sudo apt-get install build-essential
+# External toolchain:
+#   gcc  - folders 06 (checker.c) and 07 (lattice2.c, lower_sums.c).
+#          Both verifiers invoke `gcc` themselves and build into a
+#          temporary directory.
+#   g++  - folder 11 (fl_engine.cpp, C++17 with <thread>). The verifier
+#          invokes `g++ -O3 -std=c++17 -pthread` into a temporary
+#          directory and removes the binary on exit.
+#
+#   Debian/Ubuntu: sudo apt-get install g++ build-essential
