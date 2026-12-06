@@ -1,0 +1,490 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\DeclareMathOperator{\SNF}{SNF}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\lcm}{lcm}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+
+\title[Infinite-Family Refutations of Stanley's Jucys--Murphy SNF Conjectures]{Infinite-Family Refutations of Stanley's\\Jucys--Murphy Smith Normal Form Conjectures}
+\author{Alexander LaVerdi}
+\date{December 6, 2026}
+
+\begin{document}
+
+\begin{abstract}
+In Section~7 of his 2016 survey \emph{Smith Normal Form in Combinatorics} (\texttt{arXiv:1602.00166}), Richard~P.~Stanley conjectured a closed formula (Conjecture~7.4) for the Smith normal form of the Jucys--Murphy element $X_k = \sum_{i<k}(i\,k)$ acting on the integral Specht module $S^\lambda_\Z$, and added the weaker remark that every invariant factor of $W_{\lambda,k}$ appears to be a signed product of its eigenvalues. Based on computations of Darij Grinberg, both statements remained open in general (MathOverflow~\#484782).
+
+We refute both Conjecture~7.4 and the eigenvalue-product remark across several explicit infinite families at $k = n = |\lambda|$:
+\begin{enumerate}
+    \item For the two-row partition $\lambda = (n-2,2)$ (and conjugate $(2,2,1^{n-4})$) at every $n \ge 6$, we determine $\SNF(W_{\lambda,n})$ completely and prove \textbf{unconditional lattice independence} for all $n \ge 7$: on \emph{every} full-rank $\Z[S_n]$-invariant lattice $\Lambda \subset S^{(n-2,2)}_\Q$, the $n$-odd invariant factors are $(1^{n-3},\,2,\,(n-3)^{(n^2-7n+8)/2},\,0^{n-2})$, refuting both Conjecture~7.4 and the remark regardless of integral basis.
+    \item For every hook $\lambda = (n-k,1^k)$ on the standard-polytabloid lattice, we obtain an exact closed-form Smith normal form, showing that Conjecture~7.4 holds iff $\gcd(n-1,k)=1$ and the remark holds iff $\gcd(n-1,k) \in \{1,k,n-k-1\}$. This yields infinite families breaking the remark at arbitrary odd primes $p$ (e.g.\ $(16,6)$ at $p=3$).
+    \item For every partition $\lambda$ with exactly two removable corners of contents $a > b$, an elementary two-eigenvalue reduction plus James's branching theorem and Specht-module head uniqueness establishes both an infinite \emph{all-lattice positive} family whenever $\gcd(a,b)=1$ and broad counterexample regions (two-row shapes $(m+d,m)$ with $m \ge d(d+1)/2$, $\gcd(d+1,m-2)>1$, and three-row shapes such as $(7,3,3)$) that violate both Conjecture~7.4 and the remark at primes other than $2$.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Preliminaries}
+
+Let $\lambda \vdash n$ be a partition of $n$, let $f^\lambda$ be the number of standard Young tableaux (SYT) of shape $\lambda$, and let $S^\lambda_\Z$ denote the integral Specht module for the symmetric group $S_n$ with its standard-polytabloid $\Z$-basis. For $1 \le k \le n$, the $k$-th \emph{Jucys--Murphy element} in $\Z[S_n]$ is
+\[
+X_1 = 0, \qquad X_k = \sum_{1 \le i < k} (i\,k) \qquad (2 \le k \le n).
+\]
+Let $W_{\lambda,k} \in M_{f^\lambda}(\Z)$ denote the matrix of $X_k$ acting on $S^\lambda_\Z$ in the standard-polytabloid basis (following the reading of Stanley~\cite[\S 7]{Stanley2016} clarified by Grinberg~\cite{GrinbergMO}). By classical Jucys--Murphy theory, $W_{\lambda,k}$ is diagonalisable over $\Q$, and its eigenvalues are the contents $c(i,j) = j - i$ of the cells occupied by $k$ in SYT of shape $\lambda$.
+
+For each $1 \le r \le f^\lambda$, let $S_r$ be the set of cells $(i,j)$ in the Young diagram of $\lambda$ occupied by $k$ in at least $r$ standard Young tableaux of shape $\lambda$. Writing $\SNF(W_{\lambda,k}) = (\alpha_1 \mid \alpha_2 \mid \cdots \mid \alpha_{f^\lambda})$ with $0$ placed last (i.e.\ $\alpha_i \in \Z_{\ge 0}$ and $\alpha_1 \mid \alpha_2 \mid \cdots \mid \alpha_{f^\lambda}$), Stanley~\cite[\S 7]{Stanley2016} formulated the following two statements:
+
+\begin{conjecture}[Stanley {\cite[Conjecture~7.4]{Stanley2016}}]\label{conj:74}
+For every $\lambda \vdash n$, $1 \le k \le n$, and $1 \le r \le f^\lambda$,
+\[
+\alpha_{f^\lambda - r + 1} = \pm \prod_{(i,j) \in S_r} (j-i).
+\]
+\end{conjecture}
+
+\begin{remark}[Stanley's eigenvalue-product remark {\cite[\S 7]{Stanley2016}}]\label{rem:eig}
+Even when Conjecture~\ref{conj:74} might fail, every diagonal entry $\alpha_i$ of $\SNF(W_{\lambda,k})$ appears to be $\pm$ a product of some of the eigenvalues of $W_{\lambda,k}$ (counting $1$ as the empty product).
+\end{remark}
+
+Both Conjecture~\ref{conj:74} and Remark~\ref{rem:eig} hold on all partitions tested by Grinberg through $n \le 4$ (and on small shapes at $n=5$ for many choices of $k$); see~\cite{Stanley2016,GrinbergMO}.
+
+\subsection*{Summary of results}
+We restrict attention primarily to $k = n$ (besides recording the minimal $n=5, k=3$ counterexample), where $W_{\lambda,n}$ satisfies a quadratic minimal polynomial whenever $\lambda$ has two removable corners.
+\begin{itemize}
+    \item In Section~\ref{sec:tworow-n-2}, we compute $\SNF(W_{(n-2,2),n})$ exactly for every $n \ge 6$ (Theorem~\ref{thm:A}) and give a self-contained proof that the result holds on \emph{every} full-rank $\Z[S_n]$-invariant lattice $\Lambda \subset S^{(n-2,2)}_\Q$ for $n \ge 7$ (Theorem~\ref{thm:Bstar}). In particular, both Conjecture~\ref{conj:74} and Remark~\ref{rem:eig} fail for all odd $n \ge 7$ independently of any choice of integral basis.
+    \item In Section~\ref{sec:hooks}, we determine $\SNF(W_{(n-k,1^k),n})$ in closed form for every hook (Theorem~\ref{thm:H}), obtaining exact if-and-only-if criteria for Conjecture~\ref{conj:74} and Remark~\ref{rem:eig}. This gives infinite families violating the remark at every odd prime $p$.
+    \item In Section~\ref{sec:twocorner}, we prove a two-eigenvalue matrix reduction valid on every invariant lattice (Lemma~\ref{lem:two-eig} and Theorem~\ref{thm:C}), yielding an infinite all-lattice positive family whenever corner contents are coprime (Corollary~\ref{cor:P}), and combine it with James's branching theorem and uniqueness of Specht heads to obtain broad two-row and three-row counterexample families (Theorem~\ref{thm:F} and Corollary~\ref{cor:T}).
+    \item In Section~\ref{sec:verification}, we record minimal counterexamples ($n=5$ at $k=3$, $n=7$ at $k=7$), priority attributions, and reproducible exact integer checks.
+\end{itemize}
+
+\section{The Two-Row Family \texorpdfstring{$\lambda = (n-2,2)$}{lambda = (n-2,2)} on Every Invariant Lattice}\label{sec:tworow-n-2}
+
+Throughout this section, let $n \ge 6$ and $\lambda = (n-2,2)$. Write
+\[
+m := n-3, \qquad f := f^\lambda = \frac{n(n-3)}{2}, \qquad a := f^{(n-3,2)} = \frac{(n-1)(n-4)}{2},
+\]
+\[
+b := f^{(n-2,1)} = n-2, \qquad c := a - b = \frac{n^2 - 7n + 8}{2}, \qquad E := E(K_n).
+\]
+
+\begin{theorem}[Closed-form SNF for $\lambda = (n-2,2)$]\label{thm:A}
+Let $n \ge 6$. On the standard Specht lattice $L = S^{(n-2,2)}_\Z$ (and likewise on the conjugate lattice $S^{(2,2,1^{n-4})}_\Z$), $W = W_{\lambda,n}$ satisfies $W^2 = mW$ and
+\[
+\SNF(W) =
+\begin{cases}
+\bigl(1^{\,n-3},\; 2,\; (n-3)^{\,c},\; 0^{\,n-2}\bigr) & \text{if } n \text{ is odd},\\[4pt]
+\bigl(1^{\,n-2},\; (n-3)^{\,c},\; 0^{\,n-2}\bigr) & \text{if } n \text{ is even}.
+\end{cases}
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:A}
+For every odd $n \ge 7$, both Conjecture~\ref{conj:74} and Remark~\ref{rem:eig} fail for $(\lambda,k) = ((n-2,2),n)$ and $((2,2,1^{n-4}),n)$: Conjecture~\ref{conj:74} predicts $(1^{n-2}, m^c, 0^{n-2})$, while the eigenvalues of $W$ are $\{0, n-3\}$ (or $\{0, -(n-3)\}$ for the conjugate), so $2$ is not a signed product of eigenvalues when $n-3 \ge 4$. For even $n \ge 6$, Conjecture~\ref{conj:74} holds in this family.
+\end{corollary}
+
+\begin{theorem}[Unconditional lattice independence]\label{thm:Bstar}
+Let $n \ge 7$ and let $\Lambda \subset S^{(n-2,2)}_\Q$ be \emph{any} full-rank $\Z[S_n]$-invariant lattice. Then the Smith normal form of $X_n$ on $\Lambda$ equals the formula of Theorem~\ref{thm:A}. Consequently, for every odd $n \ge 7$, Conjecture~\ref{conj:74} and Remark~\ref{rem:eig} fail for every choice of integral basis; for every even $n \ge 6$, both hold on every invariant lattice. The same statements hold for the conjugate representation $S^{(2,2,1^{n-4})}_\Q$.
+\end{theorem}
+
+\subsection{Proof of Theorem~\ref{thm:A} and Corollary~\ref{cor:A}}
+
+\textbf{Step 0 (Edge-flow model).}
+Identify the permutation module $M^{(n-2,2)}_\Z$ with $\Z^{E(K_n)}$ by sending a tabloid to its second-row $2$-element subset, viewed as an edge of the complete graph $K_n$ on $[n] = \{1,\dots,n\}$. Let $t$ be a standard tableau with first row beginning $p,q$ and second row $\{x,y\}$. Its polytabloid is the alternating $4$-cycle
+\[
+e_t = \delta_{xy} - \delta_{py} - \delta_{xq} + \delta_{pq}.
+\]
+Each $e_t$ lies in the kernel of the unsigned vertex-sum map $\partial \colon \Z^E \to \Z^n$, $(\partial x)_v = \sum_{w \neq v} x_{vw}$. Because the matrix of standard polytabloids against standard tabloids is unitriangular~\cite[Lemma~8.11]{JamesLNM682}, $S^{(n-2,2)}_\Z$ is a pure sublattice of $\Z^E$ of rank $f = |E| - n = \dim_\Q \ker \partial$. Hence
+\[
+L := S^{(n-2,2)}_\Z = \{ x \in \Z^E : \partial x = 0 \}.
+\]
+
+\textbf{Step 1 (Eigenspaces of $X_n$).}
+Define
+\[
+V_m := \{ x \in S_\Q : x_{jn} = 0 \ \forall j < n \} \qquad (\dim V_m = a).
+\]
+For $u \in \Q^{n-1}$ with $\sum_{j=1}^{n-1} u_j = 0$, let $x(u) \in \Q^E$ have coordinates $x(u)_{jk} = u_j + u_k$ ($1 \le j < k < n$) and $x(u)_{jn} = -(n-3)u_j$ ($j < n$). Then $\partial x(u) = 0$, and $V_0 := \{ x(u) : \sum u_j = 0 \}$ has dimension $n-2$.
+
+For $x \in V_m$ and $j < k < n$, each of the $n-3$ transpositions $(i\,n)$ with $i \notin \{j,k,n\}$ fixes the edge $jk$, while $(j\,n)$ and $(k\,n)$ send it to edges adjacent to $n$ where $x$ vanishes; thus $(X_n x)_{jk} = (n-3)x_{jk}$, and $(X_n x)_{jn} = \sum_{i \neq j,n} x_{ij} = (\partial x)_j = 0$. Hence $X_n|_{V_m} = m I$.
+
+For $x = x(u) \in V_0$, since $(j\,n)e_{jk} = e_{kn}$ and $(k\,n)e_{jk} = e_{jn}$,
+\begin{align*}
+(X_n x(u))_{jk} &= (n-3)(u_j + u_k) - (n-3)u_k - (n-3)u_j = 0,\\
+(X_n x(u))_{jn} &= \sum_{i \neq j,\, i < n} (u_i + u_j) - (n-3)u_j = \sum_{i=1}^{n-1} u_i = 0,
+\end{align*}
+so $X_n|_{V_0} = 0$. Since $m \neq 0$, $V_m \cap V_0 = \{0\}$, and $a + (n-2) = f$. Thus $S_\Q = V_m \oplus V_0$ and $W^2 = mW$.
+
+\textbf{Step 2 (General quadratic SNF lemma).}
+Suppose $W$ is any endomorphism of a free $\Z$-lattice $\Lambda$ satisfying $W^2 = mW$ with integer $m \neq 0$. Put $\Lambda_m = \Lambda \cap V_m$, $\Lambda_0 = \Lambda \cap V_0$, projections $P_m = W/m$ and $P_0 = I - W/m$, and finite abelian group $G = \Lambda / (\Lambda_m \oplus \Lambda_0)$. If $G$ has invariant factors $g_1 \mid \cdots \mid g_s$ padded with $1$'s to length $a = \rk \Lambda_m$, then
+\begin{equation}\label{eq:quad-snf}
+\SNF(W) = \{ |m|/g_i \}_{1 \le i \le a} \cup \{ 0 \}^{\rk \Lambda_0}.
+\end{equation}
+Indeed, $mx = Wx + (m-W)x \in \Lambda_m \oplus \Lambda_0$ shows $mG = 0$. Moreover $W(\Lambda) = m P_m(\Lambda) \subseteq \Lambda_m \subseteq P_m(\Lambda)$, and $x \mapsto P_m x$ induces an isomorphism $P_m(\Lambda)/\Lambda_m \cong G$. Choosing a basis $(f_i)$ of $P_m(\Lambda)$ adapted to $\Lambda_m = \bigoplus_{i=1}^a g_i \Z f_i$ gives $\Lambda_m / W(\Lambda) \cong \bigoplus_{i=1}^a \Z/(|m|/g_i)\Z$. As $\Lambda_m$ is pure in $\Lambda$, $\Lambda/\Lambda_m$ is free of rank $\rk \Lambda_0$ and $\coker W \cong \Lambda_m/W(\Lambda) \oplus (\Lambda/\Lambda_m)$, proving~\eqref{eq:quad-snf}.
+
+\textbf{Step 3 (Computation of $G$ for $L$).}
+Via $x \mapsto P_0 x$, we have $G \cong P_0(L)/L_0$. For $x \in L$, writing $y_j = x_{jn}$ ($1 \le j < n$), we have $x - x(-y/m) \in V_m$ because its star at $n$ vanishes; thus $P_0 x = x(-y/m)$. As $x$ varies over $L$, $-y$ ranges over all vertex-sum vectors of integer edge weights on $K_{n-1}$. For $n-1 \ge 5$, $K_{n-1}$ is connected and non-bipartite, and $2\delta_a = (\delta_a+\delta_b)+(\delta_a+\delta_c)-(\delta_b+\delta_c)$ shows that the unsigned incidence image of $\Z^{E(K_{n-1})}$ consists of all vectors of even coordinate sum; intersected with $\sum y_j = 0$ (forced by $(\partial x)_n = 0$), the possible $y$ are precisely $A := \{ y \in \Z^{n-1} : \sum y_j = 0 \}$.
+
+In $u$-coordinates, $L_0$ corresponds to
+\[
+B := \bigl\{ u \in \Q^{n-1} : u_j + u_k \in \Z \ (\forall j < k < n),\quad mu_j \in \Z,\quad \textstyle\sum u_j = 0 \bigr\}.
+\]
+Writing $u_j + u_k, u_j + u_\ell, u_k + u_\ell \in \Z$ gives $2u_j \in \Z$ with all $u_j \equiv u_1 \pmod{\Z}$. A sum of $n-1$ half-odd integers is an integer iff $n-1$ is even, i.e.\ $n$ is odd. Thus $B = A$ when $n$ is even, while when $n$ is odd we have $B = A \cup (A + h)$ with $h = \frac{1}{2}(1,\dots,1,2-n)$. Therefore $G \cong (\tfrac{1}{m} A)/B \cong A/(mB)$:
+\begin{itemize}
+    \item If $n$ is even, $G \cong A/(mA) \cong (\Z/m\Z)^{n-2}$.
+    \item If $n$ is odd, $mB = mA + \Z\frac{m}{2} v$, where $v = (1,\dots,1,2-n) = \sum_{i=1}^{n-2}(e_i - e_{n-1})$ is primitive in $A$; hence $G \cong (\Z/m\Z)^{n-3} \oplus \Z/(m/2)\Z$.
+\end{itemize}
+
+\textbf{Step 4 (Completion of Theorem~\ref{thm:A} and Corollary~\ref{cor:A}).}
+For $n \ge 6$ we have $a \ge n-2$. Applying~\eqref{eq:quad-snf}, the $n-3$ copies of $g_i = m$ yield $1$, the $c = a - (n-2)$ padding $1$'s yield $m$, and the $(n-2)$-nd factor $g_{n-2}$ yields $1$ when $n$ is even ($g_{n-2}=m$) and $2$ when $n$ is odd ($g_{n-2}=m/2$), with $n-2$ zeros.
+
+For the conjugate shape $\lambda' = (2,2,1^{n-4})$, $S^{\lambda'}_\Z \cong (S^\lambda_\Z)^* \otimes \sgn$~\cite[Theorem~8.15]{JamesLNM682}, on which $X_n$ acts by $-W^T$, having identical SNF.
+
+Finally, in any SYT of shape $(n-2,2)$, the entry $n$ sits either at $(1,n-2)$ (content $m$, occurring in $a$ tableaux) or at $(2,2)$ (content $0$, occurring in $b = n-2$ tableaux). Hence $S_r \ni (2,2)$ for $r \le b$ ($\alpha = 0$), $S_r = \{(1,n-2)\}$ for $b < r \le a$ ($\alpha = m$), and $S_r = \varnothing$ for $r > a$ ($\alpha = 1$). Conjecture~\ref{conj:74} therefore predicts $(1^{n-2}, m^c, 0^{n-2})$, proving Corollary~\ref{cor:A}.\qed
+
+\subsection{Proof of Theorem~\ref{thm:Bstar} (Self-Contained All-Lattice Proof)}
+
+Let $\Lambda \subset S^{(n-2,2)}_\Q$ be any full-rank $\Z[S_n]$-invariant lattice, with $n \ge 7$. Since $\SNF_\Z$ is determined by its $p$-local Smith normal forms across all primes $p$, and~\eqref{eq:quad-snf} applies to $\Lambda$ (giving $n-2$ zeros and every nonzero entry dividing $m = n-3$), only primes $p \mid m$ can contribute nontrivial $p$-parts. Localise at $p$ and scale $\Lambda$ so that $\Lambda \subseteq L$ and $\Lambda \not\subseteq pL$.
+
+\begin{lemma}[$p$ odd, $p \nmid (n-1)(n-2)$; in particular every odd $p \mid n-3$]\label{lem:odd-irred}
+$L/pL$ is an irreducible $\F_p[S_n]$-module.
+\end{lemma}
+\begin{proof}
+Since $L$ is pure in $\Z^E$, $L/pL$ embeds in $\ker\bar\partial \subseteq \F_p^E$. For odd $p$, the unsigned incidence matrix of the non-bipartite connected graph $K_n$ has rank $n$ over $\F_p$, so $\dim \ker\bar\partial = |E| - n = f = \dim(L/pL)$ and $L/pL = \ker\bar\partial$. Let $U \subseteq L/pL$ be a nonzero submodule and pick $0 \neq x \in U$.
+\begin{enumerate}
+    \item For distinct $a,b$, set $y = x - (ab)x = \sum_{c \neq a,b} d_c (e_{ac} - e_{bc})$ where $d_c = x_{ac} - x_{bc}$. Because $(\bar\partial x)_a = (\bar\partial x)_b = 0$, we have $\sum_{c \neq a,b} d_c = -x_{ab} + x_{ab} = 0$. If $d = 0$ for every pair $a,b$, then $x = \kappa \mathbf{1}_E$ is constant, whence $\bar\partial x = (n-1)\kappa\mathbf{1}_V = 0$ forces $\kappa = 0$ (as $p \nmid n-1$). Thus $d \neq 0$ for some pair $a,b$.
+    \item If all $d_c$ were equal, $(n-2)d_c = 0$ would force $d = 0$ (as $p \nmid n-2$). Hence there exist $c,e \notin \{a,b\}$ with $d_c \neq d_e$.
+    \item Then $y - (ce)y = (d_c - d_e)(e_{ac} - e_{bc} - e_{ae} + e_{be}) \in U$ is a nonzero multiple of a polytabloid. Since the polytabloids form one $S_n$-orbit up to sign and span $L/pL$, we get $U = L/pL$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}[$p = 2$, $n$ odd]\label{lem:even-submod}
+For odd $n \ge 7$, $L/2L$ equals $C^+ := \{ \text{even subgraphs of } K_n \text{ with an even number of edges} \}$. Every $\F_2[S_n]$-submodule $U \not\subseteq \langle \mathbf{1}_E \rangle$ equals $C^+$. Consequently:
+\begin{itemize}
+    \item if $n \equiv 3 \pmod 4$, then $|E| = n(n-1)/2$ is odd, $\mathbf{1}_E \notin C^+$, and $C^+$ is irreducible;
+    \item if $n \equiv 1 \pmod 4$, then $T := \langle \mathbf{1}_E \rangle$ is the unique proper nonzero submodule of $C^+$, and $D := C^+/T$ is simple of dimension $f-1$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+For $x \in L$, $\sum_{e \in E} x_e = \frac{1}{2}\sum_v (\partial x)_v = 0$, so $L/2L \subseteq C^+$. A triangle lies in $\ker\bar\partial \setminus C^+$, so $\dim C^+ = |E| - n = f = \dim(L/2L)$ and $L/2L = C^+$. Let $U \subseteq C^+$ be a submodule containing $x \notin \{0, \mathbf{1}_E\}$.
+\begin{enumerate}
+    \item $x$ is not invariant under all transpositions, so $y = x + (ab)x = \sum_{c \in S}(e_{ac} + e_{bc}) \neq 0$ for some $a \neq b$, where $S = \{c \neq a,b : x_{ac} \neq x_{bc}\}$. Since $y \in C^+$, $|S| = \deg_a y$ is nonzero and even.
+    \item Since $n - 2$ is odd and $|S|$ is even, there exists a vertex $e \notin S \cup \{a,b\}$.
+    \item Picking $c \in S$, $y + (ce)y = e_{ac} + e_{bc} + e_{ae} + e_{be} \in U$ is a $4$-cycle (a polytabloid modulo $2$), so $U = C^+$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}[Rank on $D$ when $n \equiv 1 \pmod 4$]\label{lem:rank-D}
+Let $n \equiv 1 \pmod 4$, $n \ge 9$, and let $\bar X_n$ be the action of $X_n$ on $C^+ = L/2L$. Then $\bar X_n T = 0$, $\bar X_n(C^+) \not\ni \mathbf{1}_E$, and $\rank_{\F_2} \bar X_n|_D = n-3$.
+\end{lemma}
+\begin{proof}
+On $T = \langle \mathbf{1}_E \rangle$, $X_n$ acts by $n-1 \equiv 0 \pmod 2$, so $\bar X_n T = 0$. For any $x \in C^+$ and $j < n$, $(\bar X_n x)_{jn} = x_{jn} + \sum_{i \neq j,n} x_{ij} = \deg_j x \equiv 0 \pmod 2$. Hence $\bar X_n(C^+)$ vanishes on the star of $n$ and cannot contain $\mathbf{1}_E$. By Theorem~\ref{thm:A} mod~$2$, $\rank_{\F_2} \bar X_n|_{C^+} = n-3$; since $\bar X_n$ kills $T$ and avoids $\mathbf{1}_E$ in its image, $\rank_{\F_2} \bar X_n|_D = n-3$.
+\end{proof}
+
+\begin{lemma}[$2$-local classification when $n \equiv 1 \pmod 4$]\label{lem:lat-class}
+For $n \equiv 1 \pmod 4$, $n \ge 9$, any full-rank $\Z_{(2)}[S_n]$-lattice $\Lambda$ satisfies one of three isomorphism types for $\Lambda/2\Lambda$:
+\begin{enumerate}
+    \item[(b)] uniserial with socle $T$, in which case $\Lambda$ is homothetic to $L$;
+    \item[(c)] uniserial with socle $\cong D$, in which case $\Lambda$ is homothetic to the dual lattice $L^\# = \{ y \in S_\Q : y \cdot L \subseteq \Z \}$;
+    \item[(s)] semisimple $T \oplus D$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Since $T \not\cong D$ ($f-1 \ge 26 > 1$), Brauer--Nesbitt~\cite[16.16]{CurtisReiner} ensures that $\Lambda/2\Lambda$ has composition factors $\{T,D\}$, hence falls into (b), (c), or (s).
+
+Suppose $\Lambda$ has type (b), scaled so that $\Lambda \subseteq L$ and $\Lambda \not\subseteq 2L$. Define $L_0 = L$, and inductively let $L_{j+1}$ be the preimage in $L_j$ of the unique $T$-submodule of $L_j/2L_j$ whenever it exists. For $j \ge 1$, $L_j/2L_j$ contains $2L_{j-1}/2L_j \cong L_{j-1}/L_j \cong D$, so $L_j/2L_j$ is either of type (s) or (c) (if it were uniserial with socle $T$, no $D$-submodule could exist). Suppose $\Lambda \subseteq L_j$. Then $(\Lambda + 2L_j)/2L_j \neq 0$ (as $2L_j \subseteq 2L$). There are three possibilities:
+\begin{enumerate}
+    \item $(\Lambda + 2L_j)/2L_j = L_j/2L_j$: Nakayama's lemma gives $\Lambda = L_j$. Since $\Lambda$ is of type (b) and $j \ge 1$ gives type (s) or (c), this forces $j = 0$ and $\Lambda = L$.
+    \item $(\Lambda + 2L_j)/2L_j = 2L_{j-1}/2L_j \cong D$: this gives $\Lambda \subseteq 2L_{j-1} \subseteq 2L$, impossible.
+    \item $(\Lambda + 2L_j)/2L_j = T$: then $\Lambda \subseteq L_{j+1}$.
+\end{enumerate}
+Since $[L:L_j] \ge 2^j$ and $[L:\Lambda]$ is finite, case~3 must terminate, leaving $\Lambda = L$.
+
+For type (c), duality $\Lambda \mapsto \Lambda^\#$ swaps socle and head via $\Lambda^\#/2\Lambda^\# \cong (\Lambda/2\Lambda)^*$, reducing to type (b) and giving $\Lambda^\# \sim L$, i.e.\ $\Lambda \sim L^\#$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:Bstar}]
+For any odd $p \mid m$ (all $n \ge 7$), or $p = 2$ with $n \equiv 3 \pmod 4$, Lemmas~\ref{lem:odd-irred}--\ref{lem:even-submod} show $L/pL$ is irreducible. Scaling $\Lambda_{(p)} \subseteq L_{(p)}$ with $\Lambda_{(p)} \not\subseteq pL_{(p)}$ forces $(\Lambda_{(p)} + pL_{(p)})/pL_{(p)} = L/pL$, so $\Lambda_{(p)} = L_{(p)}$ by Nakayama's lemma. (When $n$ is even, $m$ is odd, so $p=2$ does not divide $m$.)
+
+When $n \equiv 1 \pmod 4$ and $p = 2$, we have $v_2(m) = 1$, so by~\eqref{eq:quad-snf} the $2$-local SNF on $\Lambda$ is $(1^\rho,\, 2^{f-n+2-\rho},\, 0^{n-2})$ where $\rho = \rank_{\F_2} \bar X_n|_{\Lambda/2\Lambda}$. By Lemma~\ref{lem:lat-class}: in type (b), $\Lambda_{(2)} = L_{(2)}$ gives $\rho = n-3$; in type (c), $X_n$ is self-adjoint for the $S_n$-invariant dot product, so its matrix on $L^\#$ is $W^T$, giving $\rho = n-3$; in type (s), $\Lambda/2\Lambda = T \oplus D$ decomposes into $\bar X_n$-stable submodules, so Lemma~\ref{lem:rank-D} gives $\rho = 0 + (n-3) = n-3$. Thus the $2$-local SNF always equals that of Theorem~\ref{thm:A}. The conjugate representation $S^{\lambda'}_\Q \cong S^\lambda_\Q \otimes \sgn$ has identical invariant lattices with $X_n$ acting as $-X_n$, completing the proof.
+\end{proof}
+
+\section{Exact Classification of All Hooks \texorpdfstring{$\lambda = (n-k, 1^k)$}{lambda = (n-k, 1^k)}}\label{sec:hooks}
+
+Let $n \ge 4$, $1 \le k \le n-2$, and $\lambda = (n-k, 1^k)$. The two corners available to $n$ have contents $\alpha := n - k - 1$ and $\beta := -k$. Put
+\[
+r := \binom{n-3}{k-1}, \qquad s := \binom{n-3}{k}, \qquad t := \binom{n-3}{k-2},
+\]
+\[
+g := \gcd(\alpha, k) = \gcd(n-1, k), \qquad \ell := \lcm(\alpha, k), \qquad \mu := \min(s,t), \qquad \nu := |s-t|,
+\]
+and set $h := \alpha$ if $s > t$, else $h := k$.
+
+\begin{theorem}[Closed-form SNF for all hooks]\label{thm:H}
+On the standard-polytabloid lattice $S^{(n-k,1^k)}_\Z$ at $k = n$, for $n \ge 4$ and $1 \le k \le n-2$:
+\begin{enumerate}
+    \item $W_{(n-k,1^k),n}$ is equivalent over $\Z$ to $\diag(1^r,\, (\alpha k)^r,\, \alpha^s,\, k^t)$, and satisfies $(W-\alpha)(W+k)=0$.
+    \item For $2 \le k \le n-3$:
+    \[
+    \SNF\bigl(W_{(n-k,1^k),n}\bigr) = \bigl(1^r,\; g^\mu,\; h^\nu,\; \ell^\mu,\; (\alpha k)^r\bigr).
+    \]
+    \item Conjecture~\ref{conj:74} holds for $((n-k,1^k),n)$ \textbf{iff} $\gcd(n-1,k) = 1$ (and always holds when $k \in \{1, n-2\}$).
+    \item Remark~\ref{rem:eig} holds \textbf{iff} $\gcd(n-1,k) \in \{1,\, k,\, n-k-1\}$. Whenever it fails, the invariant factors $g$ and $\ell$ are not signed products of the eigenvalues $\{\alpha, -k\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a) Exterior-power model.}
+Let $A = \{v \in \Z^n : \sum_{i=1}^n v_i = 0\}$. Sending each $(n-k,1^k)$-tabloid $\{t\}$ with first-column entries $\{t_{2,1}, \dots, t_{k+1,1}\}$ to $\delta_{t_{2,1}} \wedge \cdots \wedge \delta_{t_{k+1,1}} \in \Lambda^k \Z^n$ gives an $S_n$-equivariant map sending a polytabloid with first column $(a, x_1, \dots, x_k)$ to $\pm k! \, \bigwedge_{i=1}^k (\delta_{x_i} - \delta_a)$ (since alternating sums over $\{a, x_1,\dots,x_k\}$ cancel terms lacking a basis difference). Standard polytabloids ($a=1$, $x_1 < \cdots < x_k \in \{2,\dots,n\}$) map to $k!$ times the standard $\Z$-basis of $\Lambda^k A$, yielding an isomorphism $S^{(n-k,1^k)}_\Z \cong \Lambda^k A$ of $\Z[S_n]$-lattices.
+
+\textbf{(b) Block form of $X_n$.}
+Let $e_i = \delta_i - \delta_n$ ($1 \le i < n$) be the basis of $A$, and set $A' = \{v \in A : v_n = 0\} = \{v \in \Z^n : v_n = 0,\, \sum_{i=1}^{n-1} v_i = 0\}$, a free $\Z$-module of rank $n-2$. Every $v = \sum_{i=1}^{n-1} c_i e_i \in A$ writes uniquely as $(\sum_{i=1}^{n-1} c_i) e_1 + \sum_{i=2}^{n-1} c_i (e_i - e_1)$ with $e_i - e_1 = \delta_i - \delta_1 \in A'$, so $A = A' \oplus \Z e_1$ and
+\[
+\Lambda^k A = \Lambda^k A' \oplus (\Lambda^{k-1} A') \wedge e_1.
+\]
+For $v \in A'$, $(i\,n)v = v - v_i e_i$ ($1 \le i < n$) and $\sum_{i=1}^{n-1} v_i e_i = v$. Since $e_i \wedge e_i = 0$, evaluating $X_n = \sum_{i=1}^{n-1} (i\,n)$ on $\omega = w_1 \wedge \cdots \wedge w_k \in \Lambda^k A'$ yields
+\[
+X_n \omega = \sum_{i=1}^{n-1} (w_1 - (w_1)_i e_i) \wedge \cdots \wedge (w_k - (w_k)_i e_i) = (n-1)\omega - k\omega = \alpha \omega.
+\]
+Next, $(1\,n)e_1 = -e_1$ and $(i\,n)e_1 = \delta_1 - \delta_i = e_1 - e_i$ for $2 \le i \le n-1$. Put $b := \sum_{i=2}^{n-1}(\delta_i - \delta_1) \in A'$, so $\sum_{i=2}^{n-1} e_i = (n-2)e_1 + b$. For $z = w_1 \wedge \cdots \wedge w_{k-1} \in \Lambda^{k-1} A'$, using $(i\,n)z \wedge e_i = z \wedge e_i$ (as $e_i \wedge e_i = 0$) and $\sum_{i=2}^{n-1} (w_j)_i e_i = w_j - (w_j)_1 e_1$ (with $e_1 \wedge e_1 = 0$), we compute
+\begin{align*}
+X_n(z \wedge e_1) &= (1\,n)z \wedge (-e_1) + \sum_{i=2}^{n-1} (i\,n)z \wedge e_1 - \sum_{i=2}^{n-1} z \wedge e_i \\
+&= -z \wedge e_1 + \bigl((n-2) - (k-1)\bigr) z \wedge e_1 - z \wedge \bigl((n-2)e_1 + b\bigr) \\
+&= -k\, z \wedge e_1 - z \wedge b = \beta\, z \wedge e_1 - z \wedge b.
+\end{align*}
+Hence in this decomposition of $\Lambda^k A$ (with $\rk \Lambda^k A' = \binom{n-2}{k} = r+s =: d_1$ and $\rk \Lambda^{k-1} A' = \binom{n-2}{k-1} = r+t =: d_2$),
+\[
+W \sim \begin{pmatrix} \alpha I_{d_1} & -B \\ 0 & \beta I_{d_2} \end{pmatrix}, \qquad B(z) = z \wedge b.
+\]
+
+\textbf{(c) Reduction to $2 \times 2$ blocks.}
+Since $b = \sum_{i=2}^{n-1} (\delta_i - \delta_1)$ is primitive in $A'$ (its $\delta_2$-coefficient is $1$), extend $b = g_1, g_2, \dots, g_{n-2}$ to a $\Z$-basis of $A'$. In the resulting wedge bases of $\Lambda^k A'$ and $\Lambda^{k-1} A'$, $B$ sends $g_J \mapsto \pm g_{J \cup \{1\}}$ when $1 \notin J$ ($\binom{n-3}{k-1} = r$ such indices) and $g_J \mapsto 0$ when $1 \in J$ ($\binom{n-3}{k-2} = t$ such indices), leaving $s = \binom{n-3}{k}$ top basis vectors $g_I$ ($1 \notin I$) unhit. Permuting rows and columns and flipping signs decomposes $W$ over $\Z$ into a direct sum of $r$ blocks $\begin{psmallmatrix}\alpha & \mp 1 \\ 0 & -k\end{psmallmatrix} \sim_\Z \diag(1,\alpha k)$, $s$ copies of $(\alpha)$, and $t$ copies of $(-k) \sim_\Z (k)$, proving (1).
+
+\textbf{(d)--(f) Closed form and criteria.}
+For (2), sort $p$-adic valuations prime by prime for $2 \le k \le n-3$: writing $u = v_p(\alpha)$ and $w = v_p(k)$, the $r + s + t + r$ diagonal valuations are $0^r,\ \min(u,w)^\mu,\ \max\text{-side}^\nu,\ \max(u,w)^\mu,\ (u+w)^r$ (since $v_p(\ell) = \max(u,w)$ and $v_p(h) = \max(u,w)$ or $\min(u,w)$ matching the excess side of cardinality $\nu = |s-t|$), whose sorted sequence yields $(1^r, g^\mu, h^\nu, \ell^\mu, (\alpha k)^r)$.
+
+In an SYT of shape $(n-k,1^k)$, $n$ has content $\alpha$ in $d_1 = r+s$ tableaux and content $\beta = -k$ in $d_2 = r+t$ tableaux. Conjecture~\ref{conj:74} predicts $(1^{r+\mu}, h^\nu, (\alpha k)^{r+\mu})$. Since $\mu \ge 1$ for $2 \le k \le n-3$, this matches (2) iff $g = 1$, proving (3).
+
+Finally, since $g \mid \alpha$ and $g \mid k$, $g$ can equal $\pm \alpha^i (-k)^j$ iff $g \in \{1, \alpha, k\}$ (as any product with $i \ge 1$ and $j \ge 1$ has magnitude $\ge \max(\alpha, k) > g$ unless $\alpha = k$, in which case $g = \alpha = k$). If $g \notin \{1,\alpha,k\}$ then $1 < g < \min(\alpha,k)$ and $\alpha k / g = \ell < \alpha k$ cannot be a product of eigenvalues either; conversely, if $g \in \{1,\alpha,k\}$, all five entries are products of eigenvalues, proving (4).
+\end{proof}
+
+\begin{corollary}[Infinite families from hooks]\label{cor:hook-families}
+\leavevmode
+\begin{itemize}
+    \item \emph{$k=2$, $n$ odd}: Conjecture~\ref{conj:74} fails with $g = 2$, while Remark~\ref{rem:eig} holds.
+    \item \emph{$k=3$, $n \equiv 1 \pmod 3$}: Conjecture~\ref{conj:74} fails at $p = 3$; e.g.\ $n = 13$ gives $\SNF = (1^{45}, 3^{10}, 9^{120}, 27^{45})$.
+    \item \emph{Remark failures at arbitrary odd primes $p$}: Set $k = p^2$ and $n = p^2 + 1 + pu$ with $u \ge 2$ and $p \nmid u$. Then $\alpha = pu$, $g = p \notin \{1, p^2, pu\}$, and $p$ appears in $\SNF$ despite eigenvalues $\{pu, -p^2\}$. The smallest odd-prime instance is $p=3$, $(n,k) = (16,9)$ (or conjugate $(16,6)$), with eigenvalues $\{6,-9\}$ and $\SNF = (1^{1287}, 3^{715}, 9^{1001}, 18^{715}, 54^{1287})$.
+\end{itemize}
+\end{corollary}
+
+\section{General Two-Corner Classification at \texorpdfstring{$k = n$}{k = n}}\label{sec:twocorner}
+
+Suppose now that $\lambda \vdash n$ has \emph{exactly two removable corners}: an upper corner at row $r_1$ of content $a$, and a lower corner at row $r_2 > r_1$ of content $b$, so $a > b$. Define $\mu_a = \lambda \setminus (\text{upper corner})$ and $\mu_b = \lambda \setminus (\text{lower corner})$, with $f_a = f^{\mu_a}$, $f_b = f^{\mu_b}$, $f = f_a + f_b$, $q = \min(f_a, f_b)$, and $g = \gcd(a,b)$. Because $X_n$ acts on $S^\lambda_\Q$ with eigenvalues $a$ (multiplicity $f_a$) and $b$ (multiplicity $f_b$), we have $(W - a)(W - b) = 0$.
+
+Here $S_r$ consists of both corners for $r \le q$, the more frequent corner for $q < r \le \max(f_a,f_b)$, and $\varnothing$ for $r > \max(f_a,f_b)$, so Conjecture~\ref{conj:74} predicts
+\[
+\SNF_{\mathrm{conj}}(W_{\lambda,n}) = \bigl(1^q,\; h^{|f_a - f_b|},\; |ab|^q\bigr), \qquad h = \begin{cases}|a| & f_a > f_b,\\ |b| & f_b \ge f_a.\end{cases}
+\]
+
+\subsection{Two-eigenvalue reduction and an all-lattice positive family}
+
+\begin{lemma}[Two-eigenvalue matrix reduction]\label{lem:two-eig}
+Let $W \in M_f(\Z)$ satisfy $(W-a)(W-b) = 0$ with integers $a \neq b$ and eigenvalue multiplicities $f_a, f_b$. Set $q = \min(f_a, f_b)$ and $g = \gcd(a,b)$. Then:
+\begin{enumerate}
+    \item There exist integers $d_1, \dots, d_q \ge 0$ such that
+    \[
+    W \overset{\Z\text{-sim}}{\sim} \bigoplus_{i=1}^q \begin{pmatrix} a & d_i \\ 0 & b \end{pmatrix} \oplus a I_{f_a - q} \oplus b I_{f_b - q}.
+    \]
+    \item Putting $e_i = \gcd(a,b,d_i)$, $\SNF(W)$ equals the Smith form of the diagonal multiset $\{ e_i,\ |ab|/e_i \}_{1 \le i \le q} \cup \{ |a|^{f_a - q},\ |b|^{f_b - q} \}$ (obtained by sorting $p$-adic valuations prime by prime).
+    \item For every prime $p \mid g$, $\rank_{\F_p}(W) = \#\{i : p \nmid d_i\} = \#\{i : p \nmid e_i\} \le q$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$K := \ker(W - a) \cap \Z^f$ is a pure sublattice of rank $f_a$. Extending a $\Z$-basis of $K$ to $\Z^f$, $W$ acts on $K$ by $a$, while $(W - b)\Z^f \subseteq K$ forces $W$ to induce $b$ on $\Z^f/K$, giving $W = \begin{psmallmatrix} aI_{f_a} & B \\ 0 & bI_{f_b} \end{psmallmatrix}$. Conjugating by $\diag(U,V) \in GL_f(\Z)$ puts $B$ into Smith form $\diag(d_i)$, and permuting coordinates yields~(1). Each $2 \times 2$ block $\begin{psmallmatrix} a & d_i \\ 0 & b \end{psmallmatrix}$ has gcd of entries $e_i = \gcd(a,b,d_i)$ and determinant $ab$, hence SNF $(e_i, |ab|/e_i)$ (also when $ab = 0$), yielding~(2). Reducing modulo $p \mid g$ kills $a$ and $b$, giving~(3).
+\end{proof}
+
+Because Lemma~\ref{lem:two-eig} uses no basis-specific assumption, it holds for $X_n$ on \emph{every} full-rank $\Z[S_n]$-invariant lattice $\Lambda \subset S^\lambda_\Q$.
+
+\begin{theorem}[Coprime criterion and rank equivalence]\label{thm:C}
+Let $\lambda \vdash n$ have two removable corners of contents $a > b$, and let $W$ be the matrix of $X_n$ on any full-rank $\Z[S_n]$-invariant lattice $\Lambda \subset S^\lambda_\Q$.
+\begin{enumerate}
+    \item If $g = \gcd(a,b) = 1$, then $\SNF(W) = (1^q,\, h^{|f_a - f_b|},\, |ab|^q)$; hence Conjecture~\ref{conj:74} and Remark~\ref{rem:eig} both hold on \textbf{every} invariant lattice.
+    \item In general, Conjecture~\ref{conj:74} holds on $\Lambda$ \textbf{iff} $\rank_{\F_p}(W) = q$ for every prime $p \mid g$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Every $e_i = 1$, so Lemma~\ref{lem:two-eig}(2) immediately gives the stated SNF. (2) If $\rank_{\F_p}(W) = q$ for all $p \mid g$, then $p \nmid e_i$ for all $p \mid g$, so $e_i = 1$. Conversely, if $g > 1$ (so either $|a|,|b| \ge 2$ or one is $0$ and the other has magnitude $\ge 2$), Conjecture~\ref{conj:74} predicts exactly $q$ unit entries, whereas $\rank_{\F_p}(W) < q$ gives some $e_i > 1$ and strictly fewer than $q$ units (since $|ab|/e_i \ge \lcm(a,b) \ge 2$ or $=0$).
+\end{proof}
+
+\begin{corollary}[Infinite all-lattice positive family]\label{cor:P}
+Conjecture~\ref{conj:74} and Remark~\ref{rem:eig} hold on every full-rank $\Z[S_n]$-invariant lattice whenever $\lambda$ has two corners with coprime contents, including:
+\begin{itemize}
+    \item every three-row shape $(n-3,3)$ ($n \ge 6$, where $b = 1$);
+    \item every two-row shape $(m+d, m)$ with $\gcd(d+1, m-2) = 1$;
+    \item every two-rectangle shape $(c_1^{r_1}, c_2^{r_2})$ with $\gcd(c_1 - r_1,\ c_2 - r_1 - r_2) = 1$.
+\end{itemize}
+\end{corollary}
+
+\begin{lemma}[Remark failure criterion]\label{lem:rem-fail}
+If $ab \neq 0$, neither of $a,b$ divides the other, and Conjecture~\ref{conj:74} fails on $\Lambda$, then Remark~\ref{rem:eig} fails on $\Lambda$ as well.
+\end{lemma}
+\begin{proof}
+Pick $p \mid g$ with $\rho := \rank_{\F_p}(W) < q$. In Lemma~\ref{lem:two-eig}(2), all $q$ values $v_\ell(e_i)$ satisfy $v_\ell(e_i) \le v_\ell(g)$ for every prime $\ell$, so $\alpha_{\rho+1} \mid g$, while $p \mid \alpha_{\rho+1}$. Because neither $a$ nor $b$ divides the other, $1 < \alpha_{\rho+1} \le g < \min(|a|, |b|)$. Every nonempty signed product of eigenvalues has magnitude at least $\min(|a|,|b|)$, so $\alpha_{\rho+1}$ cannot be a product of eigenvalues.
+\end{proof}
+
+\subsection{Specht-module head obstruction and families of failures}
+
+\begin{lemma}[Branching identification]\label{lem:branching}
+On the standard-polytabloid lattice $L = S^\lambda_\Z$, let $V_1 \subseteq L$ be the $\Z$-span of the standard polytabloids $e_t$ having $n$ in row $r_1$. Then $V_1 = K = \ker(W - a) \cap L$, and for every prime $p$ there are $\F_p[S_{n-1}]$-module isomorphisms
+\[
+V_1/pV_1 \cong S^{\mu_a}_{\F_p}, \qquad L/(V_1 + pL) \cong S^{\mu_b}_{\F_p}.
+\]
+\end{lemma}
+\begin{proof}
+By James's branching theorem~\cite[Theorem~9.3]{JamesLNM682}, over any field $F$, $V_1 \otimes F$ sits at the bottom of the Specht filtration of $S^\lambda_F\!\downarrow_{S_{n-1}}$ with $V_1 \otimes F \cong S^{\mu_a}_F$ and quotient $S^{\mu_b}_F$. Over $\Q$, the central sum $C_m$ of transpositions acts on $S^\nu_\Q$ by its content sum $c(\nu)$, so $X_n = C_n - C_{n-1}$ acts on $V_1 \otimes \Q$ by $c(\lambda) - c(\mu_a) = a$. Since $V_1$ is spanned by part of a $\Z$-basis of $L$, $V_1$ is pure of rank $f_a = \rk K$, forcing $V_1 = K$. Taking $F = \F_p$ gives the two module isomorphisms.
+\end{proof}
+
+\begin{proposition}\label{prop:psi}
+For any prime $p \mid g = \gcd(a,b)$, reducing $X_n$ modulo $p$ kills $\bar K = V_1/pV_1$ and maps $L/pL$ into $\bar K$, inducing an $\F_p[S_{n-1}]$-homomorphism
+\[
+\psi_p \colon S^{\mu_b}_{\F_p} \longrightarrow S^{\mu_a}_{\F_p} \qquad \text{with } \rank_{\F_p}(W) = \rank(\psi_p).
+\]
+\end{proposition}
+\begin{proof}
+Since $a \equiv b \equiv 0 \pmod p$, $\bar X_n \bar K = 0$ and $(W - b)L \subseteq K$ yields $\bar X_n(L/pL) \subseteq \bar K$. Because $X_n$ commutes with $S_{n-1}$, the induced map $\psi_p$ is $\F_p[S_{n-1}]$-equivariant.
+\end{proof}
+
+\begin{theorem}[Specht-head obstruction]\label{thm:F}
+Let $\lambda \vdash n$ have two removable corners of contents $a > b$, and let $p \mid \gcd(a,b)$ be prime. Suppose either
+\begin{enumerate}
+    \item[(i)] $f_a \le f_b$ and $\mu_a, \mu_b$ are both $p$-regular, or
+    \item[(ii)] $f_b \le f_a$ and $\mu_a', \mu_b'$ are both $p$-regular.
+\end{enumerate}
+Then $\rank_{\F_p}(W_{\lambda,n}) < q$, so \textbf{Conjecture~\ref{conj:74} fails} for $(\lambda,n)$ on $S^\lambda_\Z$. If in addition $ab \neq 0$ and neither of $a,b$ divides the other, then \textbf{Remark~\ref{rem:eig} fails} as well.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:C}(2) and Proposition~\ref{prop:psi}, it suffices to show that $\psi_p$ cannot have rank $q = \min(f_a,f_b)$.
+
+In case~(i), $q = f_a = \dim S^{\mu_a}_{\F_p}$, so full rank would make $\psi_p \colon S^{\mu_b}_{\F_p} \to S^{\mu_a}_{\F_p}$ surjective. Since $\mu_a$ is $p$-regular, James's Submodule Theorem~\cite[4.8, 4.9, 10.4, 11.5]{JamesLNM682} gives $S^{\mu_a}_{\F_p}$ a unique simple quotient $D^{\mu_a} \neq 0$; hence $D^{\mu_a}$ would also be a quotient of $S^{\mu_b}_{\F_p}$, forcing $D^{\mu_a} \cong D^{\mu_b}$. Distinct $p$-regular partitions give non-isomorphic simple modules~\cite[Theorem~11.5]{JamesLNM682}, contradicting $\mu_a \neq \mu_b$.
+
+In case~(ii), full rank would make $\psi_p$ injective. Dualising yields a surjection $(S^{\mu_a}_{\F_p})^* \twoheadrightarrow (S^{\mu_b}_{\F_p})^*$. Tensoring with $\sgn$ via $(S^\mu)^* \cong S^{\mu'} \otimes \sgn$~\cite[Theorem~8.15]{JamesLNM682} yields a surjection $S^{\mu_a'}_{\F_p} \twoheadrightarrow S^{\mu_b'}_{\F_p}$, impossible by~(i) since $\mu_a' \neq \mu_b'$ are $p$-regular. The remark statement follows from Lemma~\ref{lem:rem-fail}.
+\end{proof}
+
+\begin{corollary}[Two-row failure families]\label{cor:T}
+Let $\lambda = (m+d, m)$ with $d \ge 2$ and $m \ge 3$. Here $a = m+d-1$, $b = m-2$, and $g = \gcd(d+1, m-2)$. If $g > 1$ and $m \ge d(d+1)/2$, then Conjecture~\ref{conj:74} fails for $((m+d,m), n)$ and for its conjugate $((2^m,1^d), n)$. If moreover $(m-2) \nmid (d+1)$, then Remark~\ref{rem:eig} fails as well.
+\end{corollary}
+\begin{proof}
+With $N = 2m+d-1$, the hook-length formula gives $f_a/f_b = f^{(N-m,m)}/f^{(N-m+1,m-1)} = d(m+d+1)/(m(d+2))$, so $f_a \le f_b \iff m \ge d(d+1)/2$. When $d \ge 2$, $\mu_a = (m+d-1,m)$ and $\mu_b = (m+d,m-1)$ have distinct part sizes, hence are $p$-regular for every prime $p$. Applying Theorem~\ref{thm:F}(i) to $(m+d,m)$ and Theorem~\ref{thm:F}(ii) to its conjugate $\lambda' = (2^m,1^d)$ yields the result (the remark criterion $a \nmid b, b \nmid a$ holds because $m+d-1 > m-2 > 0$ and $\gcd(m+d-1,m-2)=g$, so $b \mid a \iff b \mid d+1$).
+\end{proof}
+
+Explicit instances from Corollary~\ref{cor:T} include:
+\begin{itemize}
+    \item \textbf{Family (T1)} ($d=2$, $m \equiv 2 \pmod 3$, $m \ge 5$): $\lambda = (m+2,m)$, eigenvalues $\{m+1, m-2\}$, $g = 3$. Conjecture~\ref{conj:74} fails at $p=3$ for all $m \ge 5$, and for $m \ge 8$ Remark~\ref{rem:eig} fails via the invariant factor $3$.
+    \item \textbf{Family (T2)} ($d=3$, $m$ even, $m \ge 6$): $\lambda = (m+3,m)$, eigenvalues $\{m+2, m-2\}$. Conjecture~\ref{conj:74} fails for all even $m \ge 6$, and Remark~\ref{rem:eig} fails for $m \ge 8$ by Corollary~\ref{cor:T} and also at $m=6$ ($\lambda=(9,6)$) by direct computation (Table~\ref{tab:two-corner}).
+\end{itemize}
+
+\begin{conjecture}[Two-row classification at $k=n$]
+For $\lambda = (m+d, m)$, Conjecture~\ref{conj:74} fails on $S^\lambda_\Z$ iff some prime $p \mid \gcd(d+1, m-2)$ satisfies either ($m \ge 3$ and $d \ge 2$) or ($m = 2$ and $p = 2$). (Verified computationally for all two-row shapes with $n \le 17$; $m=2$ is Theorem~\ref{thm:A}, and $m \ge d(d+1)/2$ is Corollary~\ref{cor:T}.)
+\end{conjecture}
+
+\section{Minimal Counterexamples, Tables, and Verification}\label{sec:verification}
+
+\begin{table}[ht]
+\centering
+\caption{Exact Smith normal forms for $\lambda = (n-2,2)$, $k = n$ ($n = 6,\dots,15$).}
+\label{tab:thmA}
+\begin{tabular}{@{}rrccl@{}}
+\toprule
+$n$ & $f^\lambda$ & $\SNF(W_{(n-2,2),n})$ & Conjecture~\ref{conj:74} & Remark~\ref{rem:eig} \\
+\midrule
+6 & 9 & $(1^4,\, 3,\, 0^4)$ & holds & holds \\
+7 & 14 & $(1^4,\, 2,\, 4^4,\, 0^5)$ & fails & \textbf{fails} ($2$) \\
+8 & 20 & $(1^6,\, 5^8,\, 0^6)$ & holds & holds \\
+9 & 27 & $(1^6,\, 2,\, 6^{13},\, 0^7)$ & fails & \textbf{fails} ($2$) \\
+10 & 35 & $(1^8,\, 7^{19},\, 0^8)$ & holds & holds \\
+11 & 44 & $(1^8,\, 2,\, 8^{26},\, 0^9)$ & fails & \textbf{fails} ($2$) \\
+12 & 54 & $(1^{10},\, 9^{34},\, 0^{10})$ & holds & holds \\
+13 & 65 & $(1^{10},\, 2,\, 10^{43},\, 0^{11})$ & fails & \textbf{fails} ($2$) \\
+14 & 77 & $(1^{12},\, 11^{53},\, 0^{12})$ & holds & holds \\
+15 & 90 & $(1^{12},\, 2,\, 12^{64},\, 0^{13})$ & fails & \textbf{fails} ($2$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Selected two-corner and three-row failures of Theorem~\ref{thm:F} and Corollary~\ref{cor:T}.}
+\label{tab:two-corner}
+\begin{tabular}{@{}lrccll@{}}
+\toprule
+$\lambda$ & $n$ & eig & $\SNF(W_{\lambda,n})$ & Conj.~\ref{conj:74} & Remark~\ref{rem:eig} \\
+\midrule
+$(7,5)$ & 12 & $6,3$ & $(1^{131},\, 3^{34},\, 6^1,\, 18^{131})$ & fails & holds \\
+$(7,3,3)$ & 13 & $6,0$ & $(1^{1188},\, 2^{122},\, 6^{340},\, 0^{1925})$ & fails & \textbf{fails} ($2$) \\
+$(9,6)$ & 15 & $8,4$ & $(1^{572},\, 2^{365},\, 4^{64},\, 8^{64},\, 16^{365},\, 32^{572})$ & fails & \textbf{fails} ($2$) \\
+$(10,8)$ & 18 & $9,6$ & $(1^{4861},\, 3^1,\, 6^{2210},\, 18^1,\, 54^{4861})$ & fails & \textbf{fails} ($3, 18$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Minimal counterexamples}
+Exact computation across all partitions and indices for $n \le 5$ yields the minimal counterexample to Conjecture~\ref{conj:74} at $n = 5$, $\lambda = (3,1,1)$, $k = 3$: on all $3$ $\Z_{(2)}[S_5]$-invariant lattice classes in $S^{(3,1,1)}_\Q$, $\SNF(W_{(3,1,1),3}) = (1,1,1,1,2,2) \neq (1,1,1,1,1,4)$ (all other $n=5$ pairs satisfy Conjecture~\ref{conj:74}, though Remark~\ref{rem:eig} fails at $k=3$ only if $2$ is not a product of eigenvalues $\{2, -2, 0\}$ — hence Conjecture~\ref{conj:74} fails at $n=5, k=3$ while the remark first fails unconditionally at $n=7, \lambda=(5,2), k=7$, where $S^{(5,2)}_{\F_2}$ is irreducible as verified both by Lemma~\ref{lem:even-submod} and exhaustively over all $2^{14}-1$ nonzero vectors).
+
+\subsection*{Computational verification and priority}
+Standalone Python standard-library verifiers (including exact edge-flow SNF for $n=6 \dots 12$, polytabloid checks for hooks $n \le 11$, full $\Z_{(2)}[S_n]$-lattice graph enumeration showing $v_2(n-1) = 3, 2, 4, 2$ classes for $n = 9, 13, 17, 21$ respectively, direct $p=2$ SNF of $(9,6)$, and negative controls) are archived in:
+\begin{center}
+\url{https://github.com/alexanderlvdi/baku-verified-results/tree/main/15-stanley-jucys-murphy-snf}
+\end{center}
+A non-peer-reviewed repository (\texttt{github.com/6/clank-lab}, PR~\#138, November~2026) previously noted counterexamples to Conjecture~\ref{conj:74} at $k=3$ and observed the standard-lattice failure at $(5,2), k=7$. Relative to that note, the general two-row all-lattice proof (Theorems~\ref{thm:A}--\ref{thm:Bstar}), the complete hook classification with odd-prime remark failures (Theorem~\ref{thm:H}), and the general two-corner classification (Theorems~\ref{thm:C}, \ref{thm:F} and Corollaries~\ref{cor:P}, \ref{cor:T}) are new. Proofs, searches, and verification code were developed with AI assistance and independently verified and reviewed by the author.
+
+\begin{thebibliography}{9}
+
+\bibitem{Stanley2016}
+R.~P.~Stanley,
+\emph{Smith normal form in combinatorics},
+J.~Combin.\ Theory Ser.~A \textbf{144} (2016), 476--495;
+\texttt{arXiv:1602.00166}.
+
+\bibitem{GrinbergMO}
+D.~Grinberg et~al.,
+\emph{Conjectures on Smith Normal Form for Jucys--Murphy elements (Stanley, Grinberg) --- status and generalisations?},
+MathOverflow Question~\#484782,
+\url{https://mathoverflow.net/questions/484782}.
+
+\bibitem{JamesLNM682}
+G.~D.~James,
+\emph{The Representation Theory of the Symmetric Groups},
+Lecture Notes in Mathematics \textbf{682}, Springer-Verlag, Berlin, 1978.
+
+\bibitem{CurtisReiner}
+C.~W.~Curtis and I.~Reiner,
+\emph{Methods of Representation Theory, Vol.~I},
+Wiley-Interscience, New York, 1981.
+
+\end{thebibliography}
+
+\end{document}
