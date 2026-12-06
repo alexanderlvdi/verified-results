@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Standalone pure-stdlib dual-engine verifier for 20-erdos-discrepancy-c3 (a(3) >= 165,750)."""
+"""Standalone pure-stdlib dual-engine verifier for 20-erdos-discrepancy-c3 (a(3) >= 168,250)."""
 import hashlib
-import sys
 import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-EXPECTED_SHA256 = "403617632d1b467ef28b29b0ffb637ee963f5efde711799cebe177e857b0c63a"
+EXPECTED_SHA256 = "dea8c229ffc5843c91cae582a5a32d82e779a79a79825428f14f71013637ad9c"
 
 
 def read_signs(path: Path):
@@ -79,19 +78,19 @@ def run_negative_controls(xs, C=3):
 
 def main():
     t0 = time.time()
-    seq_path = HERE / "sequence_n165750.txt"
+    seq_path = HERE / "sequence_n168250.txt"
     sha = hashlib.sha256(seq_path.read_bytes()).hexdigest()
     assert sha == EXPECTED_SHA256, f"SHA256 mismatch: {sha}"
 
     xs = read_signs(seq_path)
-    assert len(xs) == 165750
+    assert len(xs) == 168250
     ok1, md1, worst = check_discrepancy_loop(xs, C=3)
     assert ok1 and md1 <= 3
     ok2, md2, _ = check_discrepancy_slice(xs, C=3)
     assert ok2 and md2 == md1
     print(f"[PASS] Dual-engine check N={len(xs)} max_abs={md1} worst={worst} sha256={sha[:12]}")
     run_negative_controls(xs, C=3)
-    print(f"VERDICT: PASS (a(3) >= 165750) in {time.time() - t0:.2f}s")
+    print(f"VERDICT: PASS (a(3) >= 168250) in {time.time() - t0:.2f}s")
 
 
 if __name__ == "__main__":

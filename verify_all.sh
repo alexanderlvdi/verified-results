@@ -34,6 +34,12 @@ NAMES=(
   "19-shannon-capacity-c7"
   "20-erdos-discrepancy-c3"
   "21-lonely-runner-p37-m703"
+  "22-stanley-snf-theorem-r-and-grinberg-gt"
+  "23-romanoff-constant-c45"
+  "24-sign-uncertainty-c93"
+  "25-brun-constant-c81"
+  "26-zhang-zagier-c82"
+  "27-smyth-trace-c86"
 )
 
 TIMES=()

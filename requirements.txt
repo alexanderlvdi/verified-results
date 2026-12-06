@@ -1,17 +1,10 @@
-# No third-party Python packages are required.
+# Core structural, integer, and Fraction verifiers across all 27 folders use only
+# Python 3.8+ standard library (except 22-stanley-snf-theorem-r-and-grinberg-gt
+# Theorem N/G/R rank checks which use `numpy`).
 #
-# Every verifier imports only the Python standard library
-# (hashlib, os, sys, re, json, runpy, subprocess, tempfile, time,
-#  pathlib, fractions, itertools, collections, math, functools).
-# Nothing is imported from numpy/scipy/sympy.
+# Optional packages for full Arb / histogram replay on folders 22-27:
+#   numpy         - Theorem N/G/R rank replay (22), Romanoff histogram merge (23), Zhang-Zagier (26)
+#   python-flint  - Full Arb ball-arithmetic replay (22 GT mod-p minors, 24, 25, 26, 27)
 #
-# External toolchain:
-#   gcc  - folders 06 (checker.c), 07 (lattice2.c, lower_sums.c),
-#          16 (replay24.c with -fopenmp), and 18 (verify_c97_ld.c).
-#          Each verifier invokes `gcc` itself into a temporary directory
-#          and removes the binary on exit.
-#   g++  - folder 11 (fl_engine.cpp, C++17 with <thread>). The verifier
-#          invokes `g++ -O3 -std=c++17 -pthread` into a temporary
-#          directory and removes the binary on exit.
-#
-#   Debian/Ubuntu: sudo apt-get install g++ build-essential
+# External toolchain (for folders 06, 07, 11, 16, 18):
+#   gcc / g++  - build-essential on Debian/Ubuntu

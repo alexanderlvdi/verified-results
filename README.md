@@ -1,6 +1,8 @@
 # Verified Math & Quantum Compilation Results
 
-Twenty-one self-contained folders of explicit constructions, counterexamples, theorems, and certificates with standalone exact verifiers. Every verifier runs locally with Python 3 (standard library only) plus `gcc` for folders `06`, `07`, `16`, and `18` and `g++` for folder `11`.
+Twenty-seven self-contained folders of explicit constructions, counterexamples, infinite theorems, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
+
+> Results were discovered by an autonomous multi-node AI + HPC verification pipeline (Claude Opus 5.5 synthesis paired with independent zero-shared-code adversarial auditors, planted negative controls, and parallel C++/Kissat/CaDiCaL/Arb compute engines).
 
 ## Results
 
@@ -20,39 +22,41 @@ Twenty-one self-contained folders of explicit constructions, counterexamples, th
 | 12 | Reducible lifting sets in `F_p^d` | rate `6.105` in `F_11^n` (Elsholtz–Roth); `6` (Elsholtz–Klahn–Lipnik, arXiv:2211.02588) | `F_7^3 = 86` (rate `4.414005`), `F_11^2 = 44` (rate `6.633250`) | Standalone certificate | `12-fp-reducible-lifting-sets/` |
 | 13 | No-three-in-line `a(n)` in the 3D grid | `a(11) >= 164` (OEIS A399138; Kudriashov, arXiv:2609.25133) | `a(12) >= 194`, `a(13) >= 222`, `a(14) >= 248`, `a(15) >= 278`, `a(16) >= 308`, `a(17) >= 344`, `a(18) >= 380`, `a(20) >= 452` | Standalone lower-bound witnesses | `13-no-three-in-line-3d/` |
 | 14 | Berkovich–Dhar Conj. 1.5 (mod 7) | Conjecture: `d_{7m+6}(n), d_{7m+1}(n) <= 0` | False: `d_41(2) = d_43(2) = +1` | Standalone counterexample | `14-berkovich-dhar-counterexample/` |
-| 15 | Stanley Jucys–Murphy SNF Conj. 7.4 & Remark | Open Conj. 7.4 & eigenvalue-product remark (`arXiv:1602.00166`, MO `#484782`) | Refuted across infinite families on EVERY lattice (all odd `n>=7` for `(n-2,2)`), all hooks, and two-corner shapes (`n=5` minimal) | Self-contained proof + exact checks | `15-stanley-jucys-murphy-snf/` |
-| 16 | 2D No-three-in-line constant `C_98` (Tao row 98a) | `6120099/4000000 = 1.53002475*` (`[D2026]`, 6 Dec 2026) | `C_98 >= 22100911/14400000 = 1.534785486...` (`+4.761e-3`) | Standalone + `[D2026]` replay | `16-no-three-in-line-2d-c98/` |
-| 17 | Behrend constant `C` (apex-notch, Tao row 4c) | `2.60685` (`arXiv:2611.40206`); `2.589051945` (`09/`) | `C <= 2.5857265253` (`λ = 28014629/50000000`, `25` Lean 4 theorems, `0 sorry`) | Standalone certificate + Lean core | `17-behrend-apex-notch-25857/` |
+| 15 | Stanley Jucys–Murphy SNF Conj. 7.4 & Remark | Open Conj. 7.4 & eigenvalue-product remark (`arXiv:1602.00166`, MO `#484782`) | Refuted across infinite families on EVERY lattice (all odd `n>=7` for `(n-2,2)`, hooks, 2-corner shapes) + compiled paper PDF | Self-contained proof + exact checks | `15-stanley-jucys-murphy-snf/` |
+| 16 | 2D No-three-in-line constant `C_98` (Tao row 98a) | `6120099/4000000 = 1.53002475*` (`[D2026]`, 6 Dec 2026) | `C_98 >= 22100911/14400000 = 1.534785486...` (`+4.761e-3`) | PR `#571` submitted | `16-no-three-in-line-2d-c98/` |
+| 17 | Behrend constant `C` (apex-notch, Tao row 4c) | `2.60685` (`arXiv:2611.40206`); `2.589051945` (`09/`) | `C <= 2.5857265253` (`λ = 28014629/50000000`, `25` Lean 4 theorems, `0 sorry`) | PR `#572` submitted | `17-behrend-apex-notch-25857/` |
 | 18 | Reciprocal Fourier constant `C_97 = 1/C^+(4)` (Tao row 97a) | `10000/11753 = 0.8508465923*` (`[Lin2026]`, 5 Dec 2026) | `C_97 >= 250000/293791 = 0.850945059583...` (`+9.85e-5`) | Standalone certificate | `18-fourier-extremal-c97/` |
-| 19 | Shannon capacity `Theta(C_7)` (Tao row 9a) | `3.258840743626256307481363428131` (`[SparksC72026]`, `PR #562`) | `Theta(C_7) >= 3.258840745092082977342885526311` (`+1.466e-9`) | Standalone certificate | `19-shannon-capacity-c7/` |
-| 20 | Erdős discrepancy `C = 3`, `a(3)` (OEIS A237695) | `130,000` (Konev–Lisitsa, AIJ 2015) | `a(3) >= 165,750` (`+35,750` / `+27.50%`) | Dual-verified witness | `20-erdos-discrepancy-c3/` |
+| 19 | Shannon capacity `Theta(C_7)` (Tao row 9a) | `3.258840743626256307481363428131` (`[SparksC72026]`, `PR #562`) | `Theta(C_7) >= 3.258840745092082977342885526311` (`+1.466e-9`) | PR `#573` submitted | `19-shannon-capacity-c7/` |
+| 20 | Erdős discrepancy `C = 3`, `a(3)` (OEIS A237695) | `130,000` (Konev–Lisitsa, AIJ 2015) | **`a(3) >= 168,250`** (`+38,250` / `+29.42%`) | Dual-verified witness | `20-erdos-discrepancy-c3/` |
 | 21 | Lonely Runner `K=18`, `p=37`, `l=19` (`M=703`) | `|Z| <= 3` orbits open (`56` orbits / `987` zero-sets) | Complete `|Z| <= 3` elimination (`46/46`, `9/9`, `1/1`, `0` survivors) | Exhaustive split certificate bundle | `21-lonely-runner-p37-m703/` |
+| 22 | Stanley Conj. 7.4 `Theorem R` & Grinberg `Z`-GT Saturation | `k=3, p=2` (`clank-lab`); Grinberg `Z`-GT `n<=6` (`MO #497831`) | **`Theorem R`:** fails for all odd primes `p`, `k=p+1`, any `mu` (`2 <= mu_1 <= p-1`), `n >= p+2r`; **Grinberg `n=7,8`** proved saturated for every prime | Independently audited theorems & exact certificates | `22-stanley-snf-theorem-r-and-grinberg-gt/` |
+| 23 | Romanoff's constant `C_45` (Tao row 45a) | `0.489439341500339*` (`[S2026b]`, 60 primes) | **`C_45 < 0.48935506`** (`6,656` primes, `-8.428e-5` = **54×** prior jump) via general Jensen fractional-prime lemma | Independently audited certificate (`r4`) | `23-romanoff-constant-c45/` |
+| 24 | Positive sign uncertainty `C_93a` (Tao row 93a) | `0.303490059061597222*` (`[BCK2026]`) | **`C_93a <= 0.303489385320355195`** (`-6.737e-7`) via Arb `T0=40` ripple-zone LP | Independently audited certificate (`r4`) | `24-sign-uncertainty-c93/` |
+| 25 | Brun's constant `C_81a` (Tao row 81a) | `2.28105*` (`[Rex2026]`, certified `2.2810409776`) | **`B < 2.28103`** (`2.28102975`, Route A) / **`B < 2.281025`** (`2.28102439`, Route B) | Independently audited Arb tail bound | `25-brun-constant-c81/` |
+| 26 | Zhang–Zagier height `C_82a` (Tao row 82a) | `0.2518731*` (`[Son2026b]`, certified `0.251873024`) | **`C_82a <= 0.2518728823720683`** (`-2.18e-7` vs table, `-1.42e-7` vs certified) | Independently audited Doche certificate | `26-zhang-zagier-c82/` |
+| 27 | Schur–Siegel–Smyth trace `C_86a` (Tao row 86a) | `1.80222466706*` (`[FS2026]`) | **`C_86 >= 180222466721/100000000000 = 1.80222466721`** (`+1.5e-10`) | Independently audited Smyth certificate | `27-smyth-trace-c86/` |
 
 ## Usage
 
-Run all twenty-one verifiers from the repository root:
+Run all twenty-seven verifiers from the repository root:
 
 ```bash
 bash verify_all.sh
 ```
 
-Prerequisites: Python 3.8+ (no `pip` packages), `gcc` (for folders `06`, `07`, `16`, and `18`), and `g++` (for folder `11`). Total runtime is about 8 minutes, dominated by `01-capset-capacity` (~6 min) and `07-bgw-constant-tao16` (~40 s).
-
-Folder `11` also has an optional exhaustive mode, `python3 verify.py --recompute-fl`, which recomputes the finite lemma from scratch for every prime up to `61` (about 5 minutes more).
-
 To verify a single result or check file integrity:
 
 ```bash
-cd 02-erdos-gyarfas-f6 && python3 verify.py
+cd 23-romanoff-constant-c45 && python3 verify.py
 sha256sum -c SHA256.txt
 ```
 
 ## Verification Notes
 
-- All verifiers use relative paths, integer or `Fraction` exact arithmetic (or tracked-slack fixed-point arithmetic in `07`), and require no network access.
-- Folders `04` through `21` include negative controls (corrupted witnesses/claims that must be rejected).
-- Folder `11` ships an optional `--recompute-fl` mode that re-derives the finite lemma `FL(p)` from scratch for `p = 43, 47, 53, 59, 61`; the default run verifies the same data in about 11 seconds.
-- The scripts verify each explicit mathematical object against its checker specification; where a bound relies on a published theorem (such as Lu's cap-set framework, the window lemma, or Mouhib's Prop. 3), that theorem is cited from the literature.
+- All verifiers use relative paths and require zero network access.
+- Folders `04` through `27` include negative controls (corrupted witnesses/claims that must fail loudly).
+- Folder `23` omits the 44 MB third-party `[S2026b]` base histogram (`hist60.txt.gz`, SHA-256 `faeb3840...`) from git; `verify.py` verifies all 6,656 primes, exact `ord_q(2)` values, brute-force Jensen inequalities, and 6 negative controls offline, and automatically triggers full histogram replay if `dl/hist60.txt.gz` + `numpy` are present.
+- Folders `22` and `24`–`27` run exact rational/`Fraction`/schema/rank checks + negative controls cleanly without `python-flint`, and automatically run full Arb/FLINT interval verification (`verify_win.py`) when `python-flint` is installed.
 
 ## Folder Index
 
@@ -77,5 +81,11 @@ sha256sum -c SHA256.txt
 | `17-behrend-apex-notch-25857/` | Behrend `C <= 2.5857265253` (`25` Lean 4 theorems, exact Fraction replay + `17/17` controls) | ~6 s |
 | `18-fourier-extremal-c97/` | Reciprocal Fourier constant `C_97 >= 250000/293791 = 0.850945059583...` (`N=2^21` cover) | ~4 s |
 | `19-shannon-capacity-c7/` | Shannon capacity `Theta(C_7) >= 3.258840745092082977342885526311` (`700D` DAG) | ~3 s |
-| `20-erdos-discrepancy-c3/` | Erdős discrepancy `C = 3` sequence `a(3) >= 165,750` (dual verifier + `5/5` controls) | ~0.3 s |
+| `20-erdos-discrepancy-c3/` | Erdős discrepancy `C = 3` sequence `a(3) >= 168,250` (dual verifier + `5/5` controls) | ~0.25 s |
 | `21-lonely-runner-p37-m703/` | Lonely Runner `K=18, p=37, l=19` complete `|Z| <= 3` orbit closure (`46/46, 9/9, 1/1`) | ~0.1 s |
+| `22-stanley-snf-theorem-r-and-grinberg-gt/` | Stanley `Theorem R` (`(m,mu)`, all odd `p`), `Theorem G21`/`N`, Grinberg `Z`-GT `n=7,8` | ~28 s |
+| `23-romanoff-constant-c45/` | Romanoff `C_45 < 0.48935506` (`6,656` primes, generalized Jensen lemma + `6/6` controls) | ~3 s |
+| `24-sign-uncertainty-c93/` | Sign uncertainty `C_93a <= 0.303489385320355195` (`T0=40` Arb LP + `5/5` controls) | < 0.1 s |
+| `25-brun-constant-c81/` | Brun's constant `B < 2.28103` (Route A) / `B < 2.281025` (Route B) (`16` slices + `5/5` controls) | < 0.1 s |
+| `26-zhang-zagier-c82/` | Zhang–Zagier `C_82a <= 0.2518728823720683` (Doche H1/H2 + `5/5` controls) | < 0.1 s |
+| `27-smyth-trace-c86/` | Smyth trace `C_86 >= 1.80222466721` (Layer A exact Fraction + `5/5` controls) | ~0.3 s |

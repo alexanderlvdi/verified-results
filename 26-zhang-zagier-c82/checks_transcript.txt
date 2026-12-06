@@ -1,0 +1,11 @@
+MAIN {"D": 1000000064, "degA_over_D": 0.9129611801663793, "mahler_ub": 0.2518665528532374, "integral_ub": 6.329518830897621e-06, "B_ub": 0.2518728823720683, "stats": {"zero": 7636, "pos": 51190, "panels": 113556, "max_level": 24}, "target": "2518731/10000000", "B_lt_target": true}
+MAIN also below Son2026b certified value 0.25187302438384557: True
+CONTROL 1 non-monic denominator -> REJECTED (H1 fail: denominator SP_d112_e85_q55_s101_a52b49_p_d0 not monic)
+CONTROL 2 numerator exponents x1.1 (deg A >= D) -> REJECTED (H2 fail: deg A >= D)
+CONTROL 3 numerator sharing factor with R_1 -> REJECTED (H3 fail: gcd(R1copy,SP_d112_e85_q55_s101_a52b49_p_d0) nontrivial)
+CONTROL 4 zero exponent -> REJECTED (q must be >0)
+CONTROL 5 wrong D -> REJECTED (D mismatch 1000000064 vs 1000000176)
+CONTROL 6 sub-true target 0.2518728 (reuses main enclosure) -> REJECTED (certified B_ub=0.251872882372 is not < 314841/1250000)
+CONTROL 7 drop the 2 new (pat_) numerators, target 0.2518729 -> REJECTED (cannot certify: partial integral upper bound 2.516881e-05 already >= budget target-mahler 6.347147e-06)
+controls rejected: 7/7
+TOTAL TIME 83.4s
