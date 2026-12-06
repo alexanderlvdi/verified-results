@@ -1,0 +1,3 @@
+|Z|=3: orbits=46 certified=46
+|Z|=2: orbits=9 certified=9 lines=144
+|Z|=1: orbits=1 certified=1 lines=64

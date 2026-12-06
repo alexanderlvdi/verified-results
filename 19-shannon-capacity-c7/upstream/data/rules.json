@@ -1,0 +1,158 @@
+{
+  "_notice": {
+    "copyright": "Copyright (c) 2026 Pjotr Buys, Sven Polak, Jeroen Zuiddam",
+    "license": "Apache-2.0",
+    "sources": [
+      "https://github.com/spectra-research/shannon-capacity-lean/blob/aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65/ShannonBounds/Substitutions.lean",
+      "https://github.com/spectra-research/shannon-capacity-lean/blob/aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65/ShannonBounds/TerminalCodes.lean"
+    ],
+    "modifications": "LVfa converted the binary and ternary rules and the terminal code to JSON letter strings and reordered the terminal list."
+  },
+  "S2a": {
+    "B": [
+      "BB",
+      "HD",
+      "VA",
+      "DV",
+      "AH"
+    ],
+    "N": [
+      "NN",
+      "AA",
+      "AD",
+      "DA",
+      "DD"
+    ],
+    "A": [
+      "AN",
+      "ND"
+    ],
+    "D": [
+      "DN",
+      "NA"
+    ],
+    "O": [
+      "ON",
+      "NO"
+    ],
+    "H": [
+      "HN",
+      "NV"
+    ],
+    "V": [
+      "VN",
+      "NH"
+    ]
+  },
+  "S3b": {
+    "B": [
+      "BBB",
+      "BHA",
+      "NAV",
+      "NDH",
+      "NVD",
+      "ABH",
+      "AHN",
+      "AHD",
+      "DBV",
+      "DVN",
+      "DVD",
+      "HND",
+      "HDN",
+      "HDD",
+      "VNA",
+      "VAB",
+      "VDA"
+    ],
+    "N": [
+      "BVD",
+      "NNN",
+      "NVA",
+      "ANH",
+      "ADH",
+      "AHN",
+      "DNV",
+      "DDH",
+      "DHN",
+      "HVD"
+    ],
+    "A": [
+      "NBA",
+      "NAN",
+      "ABB",
+      "AAV",
+      "AHA"
+    ],
+    "D": [
+      "NBD",
+      "NDN",
+      "DBB",
+      "DAV",
+      "DHA"
+    ],
+    "O": [],
+    "H": [
+      "NNH",
+      "NHN",
+      "HNN",
+      "HVV"
+    ],
+    "V": [
+      "NNV",
+      "NVN",
+      "VNN",
+      "VVV"
+    ]
+  },
+  "K4a": [
+    "BBBB",
+    "BNVB",
+    "BAHB",
+    "BDVB",
+    "BHNB",
+    "BHDB",
+    "BVAB",
+    "NBBV",
+    "NNVH",
+    "NAVH",
+    "NDHH",
+    "NHNH",
+    "NHAH",
+    "NVDV",
+    "ABBV",
+    "ANHH",
+    "AAVH",
+    "ADHH",
+    "AHAH",
+    "AVNH",
+    "AVDH",
+    "DBBH",
+    "DNVV",
+    "DAVV",
+    "DDHV",
+    "DHNV",
+    "DHAV",
+    "DVDV",
+    "HAHD",
+    "HBBA",
+    "HNVD",
+    "HDVD",
+    "HAVN",
+    "HDHN",
+    "HHAN",
+    "HHNN",
+    "HHND",
+    "HHDD",
+    "HVDN",
+    "HVAD",
+    "VNVN",
+    "VBBN",
+    "VBBD",
+    "VDVA",
+    "VNVA",
+    "VAHA",
+    "VVAA",
+    "VHDA",
+    "VVNA"
+  ]
+}

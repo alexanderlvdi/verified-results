@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Run all fourteen standalone verifiers, one per folder, and print a PASS table.
+# Run all twenty-one standalone verifiers, one per folder, and print a PASS table.
 #
 #   bash verify_all.sh
 #
-# Exit 0 iff all fourteen pass. Requires python3, plus gcc for folders 06 and 07
-# and g++ for folder 11.
+# Exit 0 iff all twenty-one pass. Requires python3, plus gcc for folders 06, 07,
+# 16, and 18, and g++ for folder 11.
 set -euo pipefail
 
 export PYTHONDONTWRITEBYTECODE=1
@@ -27,6 +27,13 @@ NAMES=(
   "12-fp-reducible-lifting-sets"
   "13-no-three-in-line-3d"
   "14-berkovich-dhar-counterexample"
+  "15-stanley-jucys-murphy-snf"
+  "16-no-three-in-line-2d-c98"
+  "17-behrend-apex-notch-25857"
+  "18-fourier-extremal-c97"
+  "19-shannon-capacity-c7"
+  "20-erdos-discrepancy-c3"
+  "21-lonely-runner-p37-m703"
 )
 
 TIMES=()
@@ -70,4 +77,4 @@ for d in "${NAMES[@]}"; do
 done
 printf '%-4s %-28s %10s\n' "--" "------" "-------"
 printf '%-4s %-28s %10s\n' "" "TOTAL" "$TOTAL"
-echo "result: 14/14 PASS"
+echo "result: ${#NAMES[@]}/${#NAMES[@]} PASS"

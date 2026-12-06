@@ -1,0 +1,14 @@
+16c16
+<     SIDE = 20, CELL = 1 << 24, UNIT = SIDE * CELL,
+---
+>     SIDE = 24, CELL = 1 << 24, UNIT = SIDE * CELL,
+371,374c371,374
+<     if (higher(mass, (Ratio){6120099, 4000000}) ||
+<         higher((Ratio){6120099, 4000000}, mass) ||
+<         higher(load, (Ratio){3966091, 2000000}) ||
+<         higher((Ratio){3966091, 2000000}, load)) {
+---
+>     if (higher(mass, (Ratio){22100911, 14400000}) ||
+>         higher((Ratio){22100911, 14400000}, mass) ||
+>         higher(load, (Ratio){953483, 480000}) ||
+>         higher((Ratio){953483, 480000}, load)) {

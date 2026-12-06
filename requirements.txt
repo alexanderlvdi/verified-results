@@ -6,9 +6,10 @@
 # Nothing is imported from numpy/scipy/sympy.
 #
 # External toolchain:
-#   gcc  - folders 06 (checker.c) and 07 (lattice2.c, lower_sums.c).
-#          Both verifiers invoke `gcc` themselves and build into a
-#          temporary directory.
+#   gcc  - folders 06 (checker.c), 07 (lattice2.c, lower_sums.c),
+#          16 (replay24.c with -fopenmp), and 18 (verify_c97_ld.c).
+#          Each verifier invokes `gcc` itself into a temporary directory
+#          and removes the binary on exit.
 #   g++  - folder 11 (fl_engine.cpp, C++17 with <thread>). The verifier
 #          invokes `g++ -O3 -std=c++17 -pthread` into a temporary
 #          directory and removes the binary on exit.

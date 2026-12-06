@@ -1,6 +1,6 @@
 # Verified Math & Quantum Compilation Results
 
-Fourteen self-contained folders of explicit constructions, counterexamples, and certificates with standalone exact verifiers. Every verifier runs locally with Python 3 (standard library only) plus `gcc` for folders `06` and `07` and `g++` for folder `11`.
+Twenty-one self-contained folders of explicit constructions, counterexamples, theorems, and certificates with standalone exact verifiers. Every verifier runs locally with Python 3 (standard library only) plus `gcc` for folders `06`, `07`, `16`, and `18` and `g++` for folder `11`.
 
 ## Results
 
@@ -20,16 +20,23 @@ Fourteen self-contained folders of explicit constructions, counterexamples, and 
 | 12 | Reducible lifting sets in `F_p^d` | rate `6.105` in `F_11^n` (Elsholtz–Roth); `6` (Elsholtz–Klahn–Lipnik, arXiv:2211.02588) | `F_7^3 = 86` (rate `4.414005`), `F_11^2 = 44` (rate `6.633250`) | Standalone certificate | `12-fp-reducible-lifting-sets/` |
 | 13 | No-three-in-line `a(n)` in the 3D grid | `a(11) >= 164` (OEIS A399138; Kudriashov, arXiv:2609.25133) | `a(12) >= 194`, `a(13) >= 222`, `a(14) >= 248`, `a(15) >= 278`, `a(16) >= 308`, `a(17) >= 344`, `a(18) >= 380`, `a(20) >= 452` | Standalone lower-bound witnesses | `13-no-three-in-line-3d/` |
 | 14 | Berkovich–Dhar Conj. 1.5 (mod 7) | Conjecture: `d_{7m+6}(n), d_{7m+1}(n) <= 0` | False: `d_41(2) = d_43(2) = +1` | Standalone counterexample | `14-berkovich-dhar-counterexample/` |
+| 15 | Stanley Jucys–Murphy SNF Conj. 7.4 & Remark | Open Conj. 7.4 & eigenvalue-product remark (`arXiv:1602.00166`, MO `#484782`) | Refuted across infinite families on EVERY lattice (all odd `n>=7` for `(n-2,2)`), all hooks, and two-corner shapes (`n=5` minimal) | Self-contained proof + exact checks | `15-stanley-jucys-murphy-snf/` |
+| 16 | 2D No-three-in-line constant `C_98` (Tao row 98a) | `6120099/4000000 = 1.53002475*` (`[D2026]`, 6 Dec 2026) | `C_98 >= 22100911/14400000 = 1.534785486...` (`+4.761e-3`) | Standalone + `[D2026]` replay | `16-no-three-in-line-2d-c98/` |
+| 17 | Behrend constant `C` (apex-notch, Tao row 4c) | `2.60685` (`arXiv:2611.40206`); `2.589051945` (`09/`) | `C <= 2.5857265253` (`λ = 28014629/50000000`, `25` Lean 4 theorems, `0 sorry`) | Standalone certificate + Lean core | `17-behrend-apex-notch-25857/` |
+| 18 | Reciprocal Fourier constant `C_97 = 1/C^+(4)` (Tao row 97a) | `10000/11753 = 0.8508465923*` (`[Lin2026]`, 5 Dec 2026) | `C_97 >= 250000/293791 = 0.850945059583...` (`+9.85e-5`) | Standalone certificate | `18-fourier-extremal-c97/` |
+| 19 | Shannon capacity `Theta(C_7)` (Tao row 9a) | `3.258840743626256307481363428131` (`[SparksC72026]`, `PR #562`) | `Theta(C_7) >= 3.258840745092082977342885526311` (`+1.466e-9`) | Standalone certificate | `19-shannon-capacity-c7/` |
+| 20 | Erdős discrepancy `C = 3`, `a(3)` (OEIS A237695) | `130,000` (Konev–Lisitsa, AIJ 2015) | `a(3) >= 165,750` (`+35,750` / `+27.50%`) | Dual-verified witness | `20-erdos-discrepancy-c3/` |
+| 21 | Lonely Runner `K=18`, `p=37`, `l=19` (`M=703`) | `|Z| <= 3` orbits open (`56` orbits / `987` zero-sets) | Complete `|Z| <= 3` elimination (`46/46`, `9/9`, `1/1`, `0` survivors) | Exhaustive split certificate bundle | `21-lonely-runner-p37-m703/` |
 
 ## Usage
 
-Run all fourteen verifiers from the repository root:
+Run all twenty-one verifiers from the repository root:
 
 ```bash
 bash verify_all.sh
 ```
 
-Prerequisites: Python 3.8+ (no `pip` packages), `gcc` (for folders `06` and `07`), and `g++` (for folder `11`). Total runtime is about 7 minutes, dominated by `01-capset-capacity` (~6 min) and `07-bgw-constant-tao16` (~40 s).
+Prerequisites: Python 3.8+ (no `pip` packages), `gcc` (for folders `06`, `07`, `16`, and `18`), and `g++` (for folder `11`). Total runtime is about 8 minutes, dominated by `01-capset-capacity` (~6 min) and `07-bgw-constant-tao16` (~40 s).
 
 Folder `11` also has an optional exhaustive mode, `python3 verify.py --recompute-fl`, which recomputes the finite lemma from scratch for every prime up to `61` (about 5 minutes more).
 
@@ -43,7 +50,7 @@ sha256sum -c SHA256.txt
 ## Verification Notes
 
 - All verifiers use relative paths, integer or `Fraction` exact arithmetic (or tracked-slack fixed-point arithmetic in `07`), and require no network access.
-- Folders `04` through `14` include negative controls (corrupted witnesses that must be rejected).
+- Folders `04` through `21` include negative controls (corrupted witnesses/claims that must be rejected).
 - Folder `11` ships an optional `--recompute-fl` mode that re-derives the finite lemma `FL(p)` from scratch for `p = 43, 47, 53, 59, 61`; the default run verifies the same data in about 11 seconds.
 - The scripts verify each explicit mathematical object against its checker specification; where a bound relies on a published theorem (such as Lu's cap-set framework, the window lemma, or Mouhib's Prop. 3), that theorem is cited from the literature.
 
@@ -65,3 +72,10 @@ sha256sum -c SHA256.txt
 | `12-fp-reducible-lifting-sets/` | Reducible sets `F_7^3 = 86` (rate `4.414005`), `F_11^2 = 44` (rate `6.633250`) | ~0.25 s |
 | `13-no-three-in-line-3d/` | No-three-in-line witnesses for `n = 12..18, 20` (up to `452` points) | ~0.2 s |
 | `14-berkovich-dhar-counterexample/` | `d_41(2) = d_43(2) = +1`, refuting Conjecture 1.5 as printed | ~0.03 s |
+| `15-stanley-jucys-murphy-snf/` | All-lattice odd-`n` `(n-2,2)`, hook, and 2-corner SNF refutations (`arXiv:1602.00166`) | ~7 s |
+| `16-no-three-in-line-2d-c98/` | 2D no-three-in-line `C_98 >= 22100911/14400000 = 1.534785486...` (`24x24` `int128` cover) | ~40 s |
+| `17-behrend-apex-notch-25857/` | Behrend `C <= 2.5857265253` (`25` Lean 4 theorems, exact Fraction replay + `17/17` controls) | ~6 s |
+| `18-fourier-extremal-c97/` | Reciprocal Fourier constant `C_97 >= 250000/293791 = 0.850945059583...` (`N=2^21` cover) | ~4 s |
+| `19-shannon-capacity-c7/` | Shannon capacity `Theta(C_7) >= 3.258840745092082977342885526311` (`700D` DAG) | ~3 s |
+| `20-erdos-discrepancy-c3/` | Erdős discrepancy `C = 3` sequence `a(3) >= 165,750` (dual verifier + `5/5` controls) | ~0.3 s |
+| `21-lonely-runner-p37-m703/` | Lonely Runner `K=18, p=37, l=19` complete `|Z| <= 3` orbit closure (`46/46, 9/9, 1/1`) | ~0.1 s |
