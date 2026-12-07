@@ -490,7 +490,16 @@ dd304de99e85346e6d472909015d9556efe46ce1a785016686c2725ef5bece13  ./45-prefixgpt
 a01773ba3f72eb1ec1703bea9a9cf772b0ecd67fababbf2ce42f665b812fa9c4  ./45-prefixgpt-exact-sat-refutation/SHA256SUMS
 b1e750d8d6215565bd2afdb054058797ade4250f5df4129be4aabfb0408cf7e6  ./45-prefixgpt-exact-sat-refutation/verify.py
 05c2676d597cc0e07e4f35cf7f4e70b30591bbad44de3e55399c914cc68332ad  ./45-prefixgpt-exact-sat-refutation/VERIFY_TRANSCRIPT.txt
+ac30e28a7b7e10aae17f70566bb9c1b0746afcd19ebd9663a4fd5fdd9a3e7d62  ./46-magic-distill-224-32-4/cert_int8_k29_d4.json
+f780e76909563a2346c74de230a1fd141e3e2d9c6d7825f8cd4817527e79c8d9  ./46-magic-distill-224-32-4/cert_int8_k32_d4.json
+2eedb0b92f4f3cf47d34062823295d8dcabf1c6c2d357ce39c20eae8ad52fb2e  ./46-magic-distill-224-32-4/cert_tri8_d4.json
+4a1ccbfffd837faaa19edbc493b6a9795daa3e3a767c7782365695849113733f  ./46-magic-distill-224-32-4/paper.pdf
+ea518babeca626447a4ef098e3e55365b02198d8e0c3573e0380942dbc3bcfbc  ./46-magic-distill-224-32-4/paper.tex
+e1b2cdb0a80464be25c1b31ebebd7286f3bc9e96617f502ede07612bf399cdbb  ./46-magic-distill-224-32-4/README.md
+980170394bc5135e92a4a313d810a616e1bd284ea5c3d5749f38fba79eb37ab1  ./46-magic-distill-224-32-4/SHA256SUMS
+f68736cc4caad5f302737c2095d82b4a894e05561ce5a21d85a0788e1213029c  ./46-magic-distill-224-32-4/verify.py
+6bf27d1339db7c749fef387a5d6012b3be811f5bd4cd19e0ed34a8c229d25afb  ./46-magic-distill-224-32-4/VERIFY_TRANSCRIPT.txt
 e0a227f71f02b6d830dc60424e31d641ba7f07ecfe25919a09270e0be676c583  ./.gitignore
-ec54caa0e966970a018ba477cd179c187f05f020e31ff9648c5e8d4365b75e4f  ./README.md
+2beaae63f2056c15743cd091cd22a603a82ce5dd2b23e23a7b61106bf67be49d  ./README.md
 8cbda80601f91e3d8da7e8bc94b83ea509ecc5c928066f30d956bed09de4a0ab  ./requirements.txt
 c8872030355e18c8db0acd9c0b4ae3182a41e0fda3d7baa3b439dcdc7da919f5  ./verify_all.sh

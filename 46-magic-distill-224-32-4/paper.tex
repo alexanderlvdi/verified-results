@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+
+\title{\textbf{A $[[224, 32, 4]]$ Triorthogonal Magic-State Distillation Code with Overhead Exponent $\gamma = 1.4037$}}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+
+\begin{abstract}
+We construct an explicit $[[224, 32, 4]]$ triorthogonal CSS code for pure-$T^{\otimes k}$ magic-state distillation with overhead exponent $\gamma = \log_2(n/k)/\log_2(d) = 1.4037$, together with companion constructions $[[227, 29, 4]]$ ($\gamma = 1.4843$) and $[[231, 25, 4]]$ ($\gamma = 1.6039$). Every code is built by puncturing a length-$256$ subcode of degree-$\le 3$ Boolean monomials in $8$ variables whose cubic supports pairwise overlap, guaranteeing exact triorthogonality by construction while driving transversal $T^{\otimes n}$ to logical $(T^\dagger)^{\otimes k}$ up to diagonal Clifford gates. Against the prior best pure-$T^{\otimes k}$ distance-$4$ code below $n = 407$ qubits in Jain, Wills, and Singh~(\texttt{arXiv:2610.06535v1}, Table~V)---namely $[[116, 12, 4]]$ ($\gamma = 1.6365$, two copies $[[232, 24, 4]]$)---our $[[224, 32, 4]]$ code uses $8$ fewer physical qubits and distills $8$ more logical $T$ states, lowering $\gamma$ by $14.2\%$. Exact triorthogonality, CSS commutation, transversal-$T$ phase identity, and exact $Z$-distance $d_Z = 4$ (both exhaustive over all $\binom{224}{\le 3} = 1{,}872{,}417$ subsets and via \texttt{CaDiCaL} SAT UNSAT at weight $\le 3$) are certified by a standalone verifier.
+\end{abstract}
+
+\noindent\textit{Disclosure:} Prepared with AI assistance and independently verified.
+
+\section{Main Construction and Literature Comparison}
+In fault-tolerant magic-state distillation of pure $T^{\otimes k}$ states via a triorthogonal $[[n, k, d_Z]]$ CSS code, physical overhead is governed by the distillation exponent $\gamma = \log_2(n/k)/\log_2(d_Z)$. Following the notation of Jain, Wills, and Singh~\cite{jain2026} (Table~V, pure-$T^{\otimes k}$ factories; Table~VI factories output entangled non-$T^{\otimes k}$ states), the best previously tabulated pure-$T^{\otimes k}$ code at $d_Z = 4$ with blocklength $n < 407$ is $[[116, 12, 4]]$ ($\gamma = 1.6365$), whose direct sum gives $[[232, 24, 4]]$ (the only other entries between $119$ and $406$ are $[[141, 2, 4]]$ and $[[165, 1, 4]]$). Table~\ref{tab:codes} summarizes our three punctured monomial constructions, all strictly improving upon $[[232, 24, 4]]$.
+
+\begin{table}[h]
+\centering
+\caption{New pure-$T^{\otimes k}$ triorthogonal codes ($d_Z = 4$) compared with prior best below $n = 407$.}
+\label{tab:codes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccrl@{}}
+\toprule
+Code $[[n, k, d_Z]]$ & $\dim G_0$ & $\dim G_1 = k$ & $d_Z$ & $\gamma = \log_2(n/k)/\log_2(4)$ & $\Delta\gamma$ vs $1.6365$ & Certificate \\
+\midrule
+Prior best ($2\times [[116,12,4]]$~\cite{jain2026}) & --- & $24$ & $4$ & $1.6365$ & --- & \cite{jain2026} Table~V \\
+$[[231, 25, 4]]$ & $28$ & $25$ & $4$ & $1.6039$ & $-2.0\%$ & \texttt{cert\_tri8\_d4.json} \\
+$[[227, 29, 4]]$ & $22$ & $29$ & $4$ & $1.4843$ & $-9.3\%$ & \texttt{cert\_int8\_k29\_d4.json} \\
+\textbf{$[[224, 32, 4]]$} & \textbf{19} & \textbf{32} & \textbf{4} & \textbf{1.4037} & \textbf{$-14.2\%$} & \texttt{cert\_int8\_k32\_d4.json} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Triorthogonal Monomial Puncturing}
+Over $\mathbb{F}_2^8$, any family of Boolean evaluation vectors comprising all monomials of degree $\le 2$ together with degree-$3$ monomials whose variable supports intersect pairwise satisfies the triorthogonality identities
+\begin{gather*}
+|g_i| \equiv 0 \pmod 2 \quad (g_i \in G_0), \qquad |g_i \cap g_j| \equiv 0 \pmod 2 \quad (i < j), \\
+|g_i \cap g_j \cap g_\ell| \equiv 0 \pmod 2 \quad (i < j < \ell),
+\end{gather*}
+on the unpunctured length-$256$ hypercube, because pairwise-intersecting degree-$3$ triples occupy at most $5$ variables across any triple of rows. Puncturing $32$ chosen coordinates while maintaining even weights on $G_0$ ($\dim G_0 = 19$) and $|g_i| \equiv 7 \pmod 8$ on $G_1$ ($\dim G_1 = 32$) preserves all pairwise and triple overlaps modulo $2$ and induces the exact Hamming-weight expansion
+\[
+\left|\bigoplus_{i} c_i g_i\right| \equiv \sum_i c_i |g_i| - 2\sum_{i<j} c_i c_j |g_i \cap g_j| \pmod 8
+\]
+with vanishing cubic term, so transversal $T^{\otimes 224}$ applies logical $(T^\dagger)^{\otimes 32}$ up to diagonal Clifford gates. As standard in magic-state distillation, $d_Z = 4$ is the $Z$-logical minimum weight; $d_X$ is not computed.
+
+\section{Exact Verification}
+The standalone verifier (\texttt{verify.py}) validates \texttt{SHA256SUMS} and checks all three certificates:
+\begin{enumerate}
+  \item Exhaustive verification of all $51$ row parities, $\binom{51}{2} = 1{,}275$ pairs, and $\binom{51}{3} = 20{,}825$ triples for $[[224, 32, 4]]$ (and analogously for $[[227, 29, 4]]$ and $[[231, 25, 4]]$), plus CSS orthogonality $H_X H_Z^\top \equiv 0 \pmod 2$, $\mathbb{F}_2$-rank $k = n - \mathrm{rk}(H_X) - \mathrm{rk}(H_Z)$, and mod-$8$ transversal-$T$ phase identity;
+  \item Dual proof of exact $Z$-distance $d_Z = 4$: exhaustive search over all $\binom{224}{\le 3} = 1{,}872{,}417$ subsets confirming zero weight-$\le 3$ logical-$Z$ operators, cross-checked by a \texttt{Cadical153} SAT UNSAT proof and explicit weight-$4$ logical witness $[0, 3, 32, 39]$;
+  \item Rejection of direct-sum dominated benchmarks via the knapsack SOTA gate and $11/11$ planted negative controls (broken triorthogonality, non-commuting CSS stabilizer, rank shift, invalid $d+1$ claim, fake witness, planted weight-$2$ logical, direct-sum ties, and triple-only overlap breaks).
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{jain2026}
+S.~P.~Jain, A.~Wills, and S.~Singh,
+``Symmetry and AI-assisted discovery of magic-state factories,''
+\href{https://arxiv.org/abs/2610.06535}{arXiv:2610.06535v1} (2026).
+\end{thebibliography}
+
+\end{document}

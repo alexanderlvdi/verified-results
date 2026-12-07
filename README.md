@@ -1,6 +1,6 @@
 # Verified Math & Quantum Compilation Results
 
-Forty-five self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`, `41`, `42`, `43`; `python-sat` for `32`, `35`, `37`, `40`, `42`, `45`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`, `42`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
+Forty-six self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`, `41`, `42`, `43`; `python-sat` for `32`, `35`, `37`, `40`, `42`, `45`, `46`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`, `42`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
 
 ## Results
 
@@ -51,6 +51,7 @@ Forty-five self-contained folders of explicit constructions, counterexamples, in
 | 43 | Integer ($\mathbb{Z}$) rank records for `<4,11,16>`, `<4,11,13>`, & `SYRK` | `480` & `401` (`arXiv:2606.02480`, `2606.13408`); `57, 110, 52` block bounds (`arXiv:2511.10786v1`) | **`<4,11,16> = 477`**, **`<4,11,13> = 400`**, **`SYRK(6,3)=54`**, **`SYRK(6,6)=108`**, **`SYRK(5,4)=51`** (all exact $\mathbb{Z}$) | 2-page PDF preprint, exact `int64` tensor checks & `6/6` controls | `43-matmul-syrk-integer-rank/` |
 | 44 | `AlphaTensor-Quantum` 60-circuit suite & $`\mathrm{GF}(2^{10})`$ T-count records | `157` (`VarTODD`, `arXiv:2603.29894v2`); `97` & `102` (`arXiv:2612.03497v1`); `196, 100, 104` (`ATQ`) | **`gf_2pow10_mult_comp1 = 153`** (`-4`), **`hamming_15_high_block8 = 95`** (`-2`), **`qcla_mod_7_block2 = 100`** (`-2`) | 3-page PDF preprint, OpenQASM 2.0 circuits & `7/7` controls | `44-quantum-atq-suite-gf210/` |
 | 45 | SAT refutation of `PrefixGPT` Table 1 `(48,7)` & overlapping-DAG optimality | `PrefixGPT` Table 1 claims `94` (`Ko.`) & `98` (`Br.`) (`arXiv:2511.19472v2`); `cell_map` only (`ArithTree`) | **`cell_map(48,7) >= 102`** (UNSAT `<= 101`, **refutes `94/98`**); **`overlap_dag` `(16,5)=31`, `(24,6)=45`** | 2-page PDF preprint, `Cadical195`/`Kissat404` proofs & `6/6` controls | `45-prefixgpt-exact-sat-refutation/` |
+| 46 | Triorthogonal magic-state distillation code `[[224, 32, 4]]` ($`\gamma = 1.4037`$) | `[[116, 12, 4]]` / `[[232, 24, 4]]` ($`\gamma = 1.6365`$, `arXiv:2610.06535v1` Table V pure-$`T^{\otimes k}`$, $n < 407$) | **`[[224, 32, 4]]`** ($`\gamma = 1.4037`$, **`-8q, +8k, -14.2%` $`\gamma`$**), `[[227, 29, 4]]`, `[[231, 25, 4]]` | 2-page PDF preprint, $`\binom{224}{\le 3}`$ + `Cadical153` $`d_Z=4`$ proof & `11/11` controls | `46-magic-distill-224-32-4/` |
 
 ## Usage
 

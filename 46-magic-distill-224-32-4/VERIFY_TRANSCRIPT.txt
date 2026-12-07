@@ -1,0 +1,21 @@
+SHA256SUMS OK (7 files)
+MAIN cert_int8_k32_d4 [[224,32,4]] exact_checks_pass= True {'triorthogonal': True, 'css_commute': True, 'k': 32, 'phase_identity_exact': True, 'phase_identity_checked': 4000, 'logical_T_powers': [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], 'enum_no_weight<=d-1': True, 'z3_weight<=d-1': 'unsat', 'witness_ok': True}
+SOTA_GATE strict_improvement= True | non-dominated and gamma=1.4037 < best known gamma 1.6365 among d=4, n'<=224
+MAIN cert_int8_k29_d4 [[227,29,4]] exact_checks_pass= True {'triorthogonal': True, 'css_commute': True, 'k': 29, 'phase_identity_exact': True, 'phase_identity_checked': 4000, 'logical_T_powers': [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], 'enum_no_weight<=d-1': True, 'z3_weight<=d-1': 'unsat', 'witness_ok': True}
+SOTA_GATE strict_improvement= True | non-dominated and gamma=1.4843 < best known gamma 1.6365 among d=4, n'<=227
+MAIN tri8_P25 [[231,25,4]] exact_checks_pass= True {'triorthogonal': True, 'css_commute': True, 'k': 25, 'phase_identity_exact': True, 'phase_identity_checked': 4000, 'logical_T_powers': [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], 'enum_no_weight<=d-1': True, 'z3_weight<=d-1': 'unsat', 'witness_ok': True}
+SOTA_GATE strict_improvement= True | non-dominated and gamma=1.6039 < best known gamma 1.6365 among d=4, n'<=231
+NEG 1 broken triple/pair overlap (2-bit flip in G1 row): verify_ok=False -> control PASS | triorthogonality: pair 3,19
+NEG 2 CSS non-commuting X stabilizer added: verify_ok=False -> control PASS | H_X H_Z^T != 0
+NEG 3 rank/logical-count shift (k+1 claim): verify_ok=False -> control PASS | k mismatch computed 32 claimed 33
+NEG 4 unproved d+1 distance claim: verify_ok=False -> control PASS | weight-4 logical [0, 3, 32, 39]
+NEG 5 planted fake weight-d witness: verify_ok=False -> control PASS | bad weight-d witness
+NEG 6 [[14,2,2]] planted weight-2 logical, claimed d=3: verify_ok=False -> control PASS | weight-2 logical [0, 1]
+POS-CONTROL [[14,2,2]] d=2 exact verify: True 
+NEG 7 sub-SOTA tie [[14,2,2]] rejected by SOTA gate: PASS | dominated/tied by known [[14,2,2]]
+NEG 8 tie [[15,1,3]] rejected: PASS | dominated/tied by known [[15,1,3]]
+NEG 9 triple-only overlap break (pairs/weights intact): verify_ok=False -> control PASS | triorthogonality: triple 0,1,2
+NEG 10 direct-sum [[126,22,3]]=2x[[63,11,3]] rejected: PASS | dominated by direct sum of known codes (k=22 at length<=126, d>=3)
+NEG 11 direct-sum [[232,24,4]]=2x[[116,12,4]] rejected: PASS | dominated by direct sum of known codes (k=24 at length<=232, d>=4)
+NEG_CONTROLS passed 11/11
+ALL_PASS TOTAL_RUNTIME_S 16.27
