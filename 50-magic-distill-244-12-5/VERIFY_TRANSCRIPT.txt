@@ -1,0 +1,19 @@
+SHA256SUMS OK (5 files)
+MAIN m8int_d5_k12 [[244,12,5]] exact_checks_pass= True {'triorthogonal': True, 'css_commute': True, 'k': 12, 'phase_identity_exact': True, 'phase_identity_checked': 4000, 'logical_T_powers': [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], 'witness_ok': True, 'enum_no_weight<=d-1': True, 'z3_weight<=d-1': 'unsat'}
+SOTA_GATE strict_improvement= True | non-dominated and gamma=1.8716 < best known gamma 2.0099 among d=5, n'<=244
+NEG 1 broken triple/pair overlap (2-bit flip in G1 row): verify_ok=False -> control PASS | triorthogonality: pair 1,35
+NEG 2 CSS non-commuting X stabilizer added: verify_ok=False -> control PASS | H_X H_Z^T != 0
+NEG 3 rank/logical-count shift (k+1 claim): verify_ok=False -> control PASS | k mismatch computed 12 claimed 13
+NEG 4 unproved d+1 distance claim (witness check skipped; distance search must reject): verify_ok=False -> control PASS | weight-5 logical [0, 2, 108, 133, 238]
+NEG 5 planted fake weight-d witness: verify_ok=False -> control PASS | bad weight-d witness
+NEG 6 [[14,2,2]] planted weight-2 logical, claimed d=3 (witness check skipped): verify_ok=False -> control PASS | weight-2 logical [0, 1]
+POS-CONTROL [[14,2,2]] d=2 exact verify: True 
+NEG 7 sub-SOTA tie [[14,2,2]] rejected by SOTA gate: PASS | dominated/tied by known [[14,2,2]]
+NEG 8 tie [[15,1,3]] rejected: PASS | dominated/tied by known [[15,1,3]]
+NEG 9 triple-only overlap break (pairs/weights intact): verify_ok=False -> control PASS | triorthogonality: triple 0,1,2
+NEG 10 direct-sum [[126,22,3]]=2x[[63,11,3]] rejected: PASS | dominated by direct sum of known codes (k=22 at length<=126, d>=3)
+NEG 11 direct-sum [[232,24,4]]=2x[[116,12,4]] rejected: PASS | dominated/tied by known [[224,32,4]]
+NEG 12 direct-sum [[254,10,5]]=2x[[127,5,5]] rejected: PASS | dominated by direct sum of known codes (k=10 at length<=254, d>=5)
+NEG 13 tie with round-5 record [[224,32,4]] rejected: PASS | dominated/tied by known [[224,32,4]]
+NEG_CONTROLS passed 13/13
+ALL_PASS TOTAL_RUNTIME_S 19.77

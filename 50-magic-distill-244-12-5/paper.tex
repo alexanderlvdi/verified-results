@@ -1,0 +1,63 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.78in}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{A $[[244, 12, 5]]$ Triorthogonal Magic-State Distillation Code with Overhead Exponent $\gamma = 1.8716 < 2$}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+
+\begin{abstract}
+We construct an explicit pure-$T^{\otimes 12}$ generalized triorthogonal magic-state distillation (MSD) code $[[244, 12, 5]]$ ($\dim G_0 = 35$, $\dim G_1 = 12$, logical footprint $N = 47$, $Z$-distance $d_Z = 5$) with distillation overhead exponent $\gamma = \log(244/12)/\log 5 = 1.8716 < 2$. Against all $d = 5$ pure-$T^{\otimes k}$ factories with $n \le 511$ in Jain, Wills, and Singh~(\texttt{arXiv:2610.06535v1}, Table~V)---specifically $\#94$ $[[127, 5, 5]]$ ($\gamma = 2.0099$, rounded $2.011$), $\#124$ $[[255, 9, 5]]$ ($\gamma = 2.078$), and $\#163$ $[[511, 17, 5]]$ ($\gamma = 2.115$)---our construction achieves a strictly lower overhead exponent and strictly dominates both $[[255, 9, 5]]$ ($-11\,T$, $+3\,k$) and $2 \times [[127, 5, 5]] = [[254, 10, 5]]$ ($-10\,T$, $+2\,k$). Exact triorthogonality, transversal-$T$ phase action, and dual $d_Z = 5$ proofs (meet-in-the-middle enumeration and SAT UNSAT at weight $\le 4$) are certified in standalone verification.
+\end{abstract}
+
+\noindent\textit{Disclosure:} Prepared with AI assistance and independently verified.
+
+\section{Main Result and Literature Comparison}
+Following standard MSD convention~\cite{jain2026,wills2026}, $d_Z = \min\{\mathrm{wt}(v) : G_0 v = 0,\; G_1 v \neq 0\}$ certifies phase-error suppression under transversal $T^{\otimes n}$ distillation ($d_X$ is not claimed). Table~\ref{tab:d5} compares $[[244, 12, 5]]$ against all leading pure-$T^{\otimes k}$ $d_Z = 5$ protocols up to $n = 511$ in~\cite{jain2026} (Table~V) and $[[110, 4, 5]]$.
+
+\begin{table}[h]
+\centering
+\caption{Comparison of pure-$T^{\otimes k}$ distance-$5$ MSD protocols for $n \le 511$.}
+\label{tab:d5}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccl@{}}
+\toprule
+Code $[[n, k, d_Z]]$ & $k$ & $d_Z$ & $\gamma = \frac{\log(n/k)}{\log 5}$ & Comparison vs.\ $[[244, 12, 5]]$ & Reference \\
+\midrule
+$[[127, 5, 5]]$ & $5$ & $5$ & $2.0099$ & Higher $\gamma$ ($2.0099 > 1.8716$) & \cite{jain2026} Table~V $\#94$ \\
+$2\times[[127, 5, 5]] = [[254, 10, 5]]$ & $10$ & $5$ & $2.0099$ & Strictly dominated ($+10\,T$, $-2\,k$) & Direct sum of \cite{jain2026} $\#94$ \\
+$[[255, 9, 5]]$ & $9$ & $5$ & $2.078$ & Strictly dominated ($+11\,T$, $-3\,k$) & \cite{jain2026} Table~V $\#124$ \\
+$[[511, 17, 5]]$ & $17$ & $5$ & $2.115$ & Higher $\gamma$ ($2.115 > 1.8716$) & \cite{jain2026} Table~V $\#163$ \\
+$[[110, 4, 5]]$ & $4$ & $5$ & $2.0598$ & Higher $\gamma$ ($2.0598 > 1.8716$) & Companion code \\
+\textbf{$[[244, 12, 5]]$} & \textbf{12} & \textbf{5} & \textbf{1.8716} & \textbf{First $d_Z=5$ code below $\gamma = 2$ for $n \le 511$} & \texttt{cert\_m8\_d5\_k12.json} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Non-Covering Cubic Monomial Puncturing}
+Puncturing the quadratic Reed--Muller code $\mathrm{RM}(2, 8)$ at $d_Z = 5$ is fundamentally constrained to $k \le 3$ because its dual minimum-weight codewords of weight $8$ are $3$-dimensional affine subspaces ($3$-flats), and every quadruple of points in $\F_2^8$ spans a $3$-flat. Augmenting all degree-$\le 2$ monomials on $\F_2^8$ with an intersecting, $3$-wise non-covering family $T$ of $10$ cubic monomials ($47$ monomials total in $F$) preserves exact triorthogonality on $\F_2^8$ while eliminating every dual $3$-flat whose direction matrix has a nonzero $3 \times 3$ minor on the variable support of any $A \in T$. Puncturing $12$ coordinates $P = [0, 114, 76, 137, 54, 213, 195, 230, 248, 146, 237, 43]$ leaves a length-$244$ triorthogonal matrix with $\dim G_0 = 35$ even rows, $\dim G_1 = 12$ odd rows ($\mathrm{wt}(g) \equiv 7 \pmod 8$), and zero non-trivial logical-$Z$ operators of weight $\le 4$.
+
+\section{Independent Verification}
+The standalone verifier (\texttt{verify.py}) verifies \texttt{SHA256SUMS}, exact triorthogonality across all $47$ rows, $\binom{47}{2} = 1{,}081$ pairs, and $\binom{47}{3} = 16{,}215$ triples, CSS orthogonality $H_X H_Z^\top \equiv 0 \pmod 2$, $\F_2$-rank $k = 12$, and the exact mod-$8$ transversal-$T$ phase identity. Distance $d_Z = 5$ is certified both by exhaustive meet-in-the-middle search over weights $\le 4$ and independently by a \texttt{Cadical153} SAT UNSAT proof, together with explicit weight-$5$ witness $[0, 2, 108, 133, 238]$. The knapsack SOTA gate confirms strict improvement over all direct sums of known codes, and all $13$ planted negative controls are rejected.
+
+\begin{thebibliography}{9}
+\bibitem{jain2026} S.~P.~Jain, A.~Wills, and S.~Singh, ``Symmetry and AI-assisted discovery of magic-state factories,'' \href{https://arxiv.org/abs/2610.06535}{arXiv:2610.06535v1} (2026), Table~V.
+\bibitem{wills2026} A.~Wills, S.~P.~Jain, and S.~Singh, ``Classification of Generalised Triorthogonal Codes through Length 54,'' \href{https://arxiv.org/abs/2609.30860}{arXiv:2609.30860v1} (2026).
+\end{thebibliography}
+
+\end{document}
