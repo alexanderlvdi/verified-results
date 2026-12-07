@@ -1,0 +1,18 @@
+[PASS] SHA256SUMS verified
+   bfs: level 0 spans=1 next=155 | level 1 spans=155 next=66185 | level 2 spans=66185 next=0 | level 3 spans=0 next=0 | level 4 spans=0 next=0 | level 5 spans=0 next=0 | level 6 spans=0 next=0 | INFEASIBLE K=7 total_spans=66341
+[PASS] MAIN MC(PRIMATEs^-1)=8 (circuit + BFS lower bound K=7): ACCEPT -> {'ANDs': 8, 'XORs': 79, 'NOTs': 7, 'AND_depth': 6, 'MC_exact': 8}
+[PASS] PAAR primateinv_8AND_paar.json (8 AND, 40 XOR): ACCEPT -> {'ANDs': 8, 'XORs': 40, 'NOTs': 7, 'AND_depth': 6}
+[PASS] FWD_CTL primate_7AND_ctl.json (forward PRIMATEs, 7 AND): ACCEPT -> {'ANDs': 7, 'XORs': 43, 'NOTs': 10, 'AND_depth': 1}
+[PASS] NEG1 AND->XOR: REJECT -> wrong function at input 1
+[PASS] NEG2 XOR->AND: REJECT -> wrong function at input 3
+[PASS] NEG3 spec bitflip on 1 of 32 inputs: REJECT -> wrong function at input 13
+[PASS] NEG4 cycle/forward edge: REJECT -> undefined/forward wire g93 at g5 (cycle or dangling)
+[PASS] NEG5 hidden extra AND (count 9 vs claim 8): REJECT -> AND count 9 != claimed 8
+[PASS] NEG6 understated AND claim (7): REJECT -> AND count 8 != claimed 7
+[PASS] NEG7 unknown op: REJECT -> unknown op OR
+[PASS] NEG8 circuit vs forward PRIMATEs spec: REJECT -> wrong function at input 2
+   bfs: level 0 spans=1 next=10 | level 1 spans=10 next=35 | level 2 spans=35 next=50 | level 3 spans=50 next=21 | FEASIBLE K=5 level=5
+[PASS] NEG9 BFS sanity: Keccak chi K=5 must be FEASIBLE: REJECT -> feasible (correct: engine finds known 5-AND chi circuit)
+   bfs: level 0 spans=1 next=155 | level 1 spans=155 next=0 | level 2 spans=0 next=0 | level 3 spans=0 next=0 | level 4 spans=0 next=0 | level 5 spans=0 next=0 | INFEASIBLE K=6 total_spans=156
+[PASS] NEG10 sub-SOTA lower bound (MC>=7 only): REJECT -> not an improvement over published [7,8]
+ALL_PASS checks=13 time=44.2s

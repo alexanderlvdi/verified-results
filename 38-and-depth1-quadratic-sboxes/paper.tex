@@ -1,0 +1,79 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.78in}
+
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{definition}
+\newtheorem{remark}[proposition]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+
+\title{Improved $\mathrm{AND}$-Depth-$1$ Multiplicative Complexity Upper Bounds for $8$-Bit and $9$-Bit Quadratic Power-Map S-Boxes}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish new $\mathrm{AND}$-depth-$1$ multiplicative complexity upper bounds for eight quadratic vectorial Boolean functions in dimensions $n = 8$ ($\F_{2^8}$, primitive polynomial $x^8+x^4+x^3+x^2+1$, \texttt{0x11d}) and $n = 9$ ($\F_{2^9}$, $x^9+x^4+1$, \texttt{0x211}), improving upon Tables~XI and~XII of Bolzer, Duval, and Minier~(arXiv:2601.08368v1 / IACR ePrint~2025/1505). Over $\F_{2^8}$, we reduce $x^3$, $x^9$, and $x^{129}$ from $14$ $\mathrm{AND}$s down to $\mathbf{13}$ $\mathrm{AND}$s (with $x^{33}=(x^9)^{32}$ following immediately at $13$ $\mathrm{AND}$s by linear Frobenius equivalence). Over $\F_{2^9}$, Frobenius-orbit subspace search over alternating bilinear forms reduces $x^3$ ($19 \to \mathbf{18}$), $x^5$ ($20 \to \mathbf{18}$), and all three quadratic sums $x^3 \oplus x^5$, $x^3 \oplus x^9$, and $x^3 \oplus x^5 \oplus x^{17}$ ($18 \to \mathbf{17}$). All eight straight-line circuits are verified exhaustively across all $2^n$ inputs ($256$ and $512$ inputs). Because no post-synthesis $\mathrm{XOR}$ compression is applied, our $\mathrm{XOR}$ counts ($135$--$241$) exceed those of Bolzer--Duval--Minier ($75$--$109$); the improvements are strictly upper bounds on minimum $\#\mathrm{AND}$ at $\mathrm{AND}$-depth~$1$.
+\end{abstract}
+
+\section{Introduction and Summary of Bounds}
+Quadratic vectorial Boolean functions $F:\F_2^n \to \F_2^n$ of algebraic degree $2$ admit implementations of multiplicative depth ($\mathrm{AND}$-depth) $1$, making them fundamental building blocks for masked hardware implementations, multi-party computation, and S-box synthesis. Bolzer, Duval, and Minier~\cite{bolzer2026} (companion tool \texttt{seduval/implem-quad-sbox}) proved exact depth-$1$ $\mathrm{AND}$-count optima up to $n=7$ and reported non-exhaustive best upper bounds for $n=8$ (Table~XI) and $n=9$ (Table~XII).
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\caption{New $\mathrm{AND}$-depth-$1$ quadratic S-box upper bounds vs.\ Bolzer--Duval--Minier~\cite{bolzer2026} (Tables~XI and~XII).}
+\label{tab:sota}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Field (Poly) & Map $F(x)$ & SOTA (\cite{bolzer2026} $\mathrm{AND}$ / $\mathrm{XOR}$) & Ours ($\mathrm{AND}$ / $\mathrm{XOR}$ / $\mathrm{NOT}$) & $\Delta\mathrm{AND}$ & Artifact \\
+\midrule
+$\F_{2^8}$ (\texttt{0x11d}) & $x^3$ & $14$ / $77$ (Table~XI) & $\mathbf{13}$ / $153$ / $0$ & $-1$ & \texttt{x3\_gf256\_13AND.json} \\
+$\F_{2^8}$ (\texttt{0x11d}) & $x^9$ & $14$ / $75$ (Table~XI) & $\mathbf{13}$ / $145$ / $0$ & $-1$ & \texttt{x9\_gf256\_13AND.json} \\
+$\F_{2^8}$ (\texttt{0x11d}) & $x^{129}$ & $14$ / $81$ (Table~XI) & $\mathbf{13}$ / $135$ / $0$ & $-1$ & \texttt{x129\_gf256\_13AND.json} \\
+\midrule
+$\F_{2^9}$ (\texttt{0x211}) & $x^3$ & $19$ / $94$ (Table~XII) & $\mathbf{18}$ / $184$ / $0$ & $-1$ & \texttt{x3\_gf512\_18AND.json} \\
+$\F_{2^9}$ (\texttt{0x211}) & $x^5$ & $20$ / $109$ (Table~XII) & $\mathbf{18}$ / $241$ / $0$ & $-2$ & \texttt{x5\_gf512\_18AND.json} \\
+$\F_{2^9}$ (\texttt{0x211}) & $x^3 \oplus x^5$ & $18$ / $100$ (Table~XII) & $\mathbf{17}$ / $197$ / $0$ & $-1$ & \texttt{x3p5\_gf512\_17AND.json} \\
+$\F_{2^9}$ (\texttt{0x211}) & $x^3 \oplus x^9$ & $18$ / $93$ (Table~XII) & $\mathbf{17}$ / $211$ / $0$ & $-1$ & \texttt{x3p9\_gf512\_17AND.json} \\
+$\F_{2^9}$ (\texttt{0x211}) & $x^3 \oplus x^5 \oplus x^{17}$ & $18$ / $96$ (Table~XII) & $\mathbf{17}$ / $188$ / $0$ & $-1$ & \texttt{x3p5p17\_gf512\_17AND.json} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Upper Bounds Only \& Linear Gate Tradeoff]
+All eight circuits in Table~\ref{tab:sota} are constructive \emph{upper bounds} on $\#\mathrm{AND}$ at $\mathrm{AND}$-depth $1$; no lower bounds are claimed here. In addition, because the outputs are realized via unoptimized linear $\mathrm{XOR}$ chains, our $\mathrm{XOR}$ counts ($135$--$241$) are larger than the $(\mathrm{AND},\mathrm{XOR})$ pairs reported in~\cite{bolzer2026} ($75$--$109$). Furthermore, since $x^{33} = (x^9)^{32}$ over $\F_{2^8}$ is a linear Frobenius composition of $x^9$, $x^{33}$ also admits a $13$-$\mathrm{AND}$ depth-$1$ implementation (vs.\ $14$/$76$ in Table~XI).
+\end{remark}
+
+\section{Alternating-Form Subspace Criterion and Frobenius Search}
+Every homogeneous quadratic Boolean function $q(x) = \sum_{i<j} c_{ij} x_i x_j$ corresponds uniquely to an alternating bilinear form $B_q \in \Lambda^2(\F_2^n)^*$ (a skew-symmetric binary matrix with zero diagonal). An $\mathrm{AND}$ gate $(u\cdot x)(v\cdot x)$ contributes the rank-$2$ alternating form $u \wedge v = u v^\top + v u^\top \pmod{2}$.
+
+\begin{proposition}[Depth-$1$ Alternating-Form Criterion]
+Let $Q \subseteq \Lambda^2(\F_2^n)^*$ be the $\F_2$-subspace spanned by the quadratic parts of the coordinate functions $F_0, \dots, F_{n-1}$. Then $F$ admits an $\mathrm{AND}$-depth-$1$ Boolean circuit with $k$ $\mathrm{AND}$ gates if and only if there exists a $k$-dimensional subspace $W \supseteq Q$ that is spanned by $k$ rank-$2$ elements $\{u_1\wedge v_1, \dots, u_k\wedge v_k\} \subseteq W$.
+\end{proposition}
+\begin{proof}
+At $\mathrm{AND}$-depth $1$, each $\mathrm{AND}$ gate takes linear combinations $(u_t\cdot x + c_t)$ and $(v_t\cdot x + d_t)$ of inputs, contributing quadratic part $u_t\wedge v_t$, and each output $F_j$ is an affine combination of inputs and $\mathrm{AND}$ outputs, so $Q \subseteq \operatorname{span}\{u_t\wedge v_t : 1\le t\le k\}$. Conversely, if $Q \subseteq W = \operatorname{span}\{u_t\wedge v_t\}$, every $F_j$ decomposes as a linear combination of the $k$ products $(u_t\cdot x)(v_t\cdot x)$ plus a linear term in $x$.
+\end{proof}
+
+For $n=8$, local subspace search starting from $W = Q + \operatorname{span}(E)$ (where $E$ consists of $k - \dim Q$ rank-$2$ forms) and scoring by $\dim\operatorname{span}\{w \in W : \mathrm{rank}(w) = 2\}$ via Gray-code enumeration over $2^k$ elements yields $13$-$\mathrm{AND}$ circuits for $x^3$, $x^9$, and $x^{129}$. For $n=9$, exploiting the Frobenius invariance $Q^{\mathrm{Frob}} = Q$ of power maps and sums of power maps restricts $W$ to $Q + \operatorname{span}(\mathrm{Orb}_{\mathrm{Frob}}(u\wedge v))$, enabling exhaustive enumeration across all $4{,}833$ Frobenius plane orbits and immediately uncovering the $18$- and $17$-$\mathrm{AND}$ circuits in Table~\ref{tab:sota}.
+
+\section{Exhaustive Verification}
+The standalone verifier \texttt{verify.py} (zero shared search code, runtime $< 2\,\mathrm{s}$) validates \texttt{SHA256SUMS}, parses all eight JSON gate DAGs, asserts exact $\mathrm{AND}$-depth $1$ and strict $\mathrm{AND} < \mathrm{SOTA}$, exhaustively evaluates every circuit on all $2^8 = 256$ or $2^9 = 512$ inputs against schoolbook $\F_2[x]$ arithmetic modulo \texttt{0x11d} / \texttt{0x211}, and rejects all $10$ planted negative controls ($\mathrm{AND}\to\mathrm{XOR}$, $\mathrm{XOR}\to\mathrm{AND}$, wrong exponent, cycle/forward edge, hidden extra $\mathrm{AND}$ tying SOTA, understated depth $0$, unknown op, dangling output, single-input bitflip, and non-improving SOTA tie).
+
+\noindent\emph{Prepared with AI assistance and independently verified.}
+
+\begin{thebibliography}{9}
+\bibitem{bolzer2026} M.~Bolzer, S.~Duval, and M.~Minier, ``A New Tool to Find Lightweight (And, Xor) Implementations of Quadratic Vectorial Boolean Functions up to Dimension 9,'' arXiv:2601.08368v1 / IACR ePrint 2025/1505 (2026), Tables~XI \& XII.
+\end{thebibliography}
+
+\end{document}

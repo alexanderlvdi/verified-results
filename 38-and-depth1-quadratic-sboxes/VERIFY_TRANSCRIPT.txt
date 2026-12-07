@@ -1,0 +1,20 @@
+[PASS] SHA256SUMS verified
+[PASS] x3_gf256_13AND.json (n=8, exps=(3,), SOTA=14): {'ANDs': 13, 'XORs': 153, 'NOTs': 0, 'AND_depth': 1}
+[PASS] x9_gf256_13AND.json (n=8, exps=(9,), SOTA=14): {'ANDs': 13, 'XORs': 145, 'NOTs': 0, 'AND_depth': 1}
+[PASS] x129_gf256_13AND.json (n=8, exps=(129,), SOTA=14): {'ANDs': 13, 'XORs': 135, 'NOTs': 0, 'AND_depth': 1}
+[PASS] x3_gf512_18AND.json (n=9, exps=(3,), SOTA=19): {'ANDs': 18, 'XORs': 184, 'NOTs': 0, 'AND_depth': 1}
+[PASS] x5_gf512_18AND.json (n=9, exps=(5,), SOTA=20): {'ANDs': 18, 'XORs': 241, 'NOTs': 0, 'AND_depth': 1}
+[PASS] x3p5_gf512_17AND.json (n=9, exps=(3, 5), SOTA=18): {'ANDs': 17, 'XORs': 197, 'NOTs': 0, 'AND_depth': 1}
+[PASS] x3p9_gf512_17AND.json (n=9, exps=(3, 9), SOTA=18): {'ANDs': 17, 'XORs': 211, 'NOTs': 0, 'AND_depth': 1}
+[PASS] x3p5p17_gf512_17AND.json (n=9, exps=(3, 5, 17), SOTA=18): {'ANDs': 17, 'XORs': 188, 'NOTs': 0, 'AND_depth': 1}
+[NEG PASS 1/10] NC1_AND_to_XOR -> REJECTED (mismatch at x=1 bit 3)
+[NEG PASS 2/10] NC2_XOR_to_AND -> REJECTED (claimed depth 1 != 2)
+[NEG PASS 3/10] NC3_wrong_exponent -> REJECTED (mismatch at x=2 bit 3)
+[NEG PASS 4/10] NC4_cycle_forward_edge -> REJECTED (undefined/forward wire g165 at g6 (cycle or dangling))
+[NEG PASS 5/10] NC5_hidden_extra_AND_ties_SOTA -> REJECTED (AND count 14 >= SOTA 14)
+[NEG PASS 6/10] NC6_understated_depth_0 -> REJECTED (claimed depth 0 != 1)
+[NEG PASS 7/10] NC7_unknown_op -> REJECTED (unknown op OR3)
+[NEG PASS 8/10] NC8_dangling_output -> REJECTED (dangling output g99999)
+[NEG PASS 9/10] NC9_single_input_bitflip_9bit -> REJECTED (mismatch at x=77 bit 0)
+[NEG PASS 10/10] NC10_non_improving_SOTA_tie -> REJECTED (AND count 17 >= SOTA 17)
+ALL_PASS elapsed=0.04s

@@ -1,0 +1,82 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.78in}
+
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+
+\title{Exact Multiplicative Complexity of the Inverse PRIMATEs $5$-Bit S-Box: $\mathrm{MC}(\mathrm{PRIMATEs}^{-1}) = 8$}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We settle the exact multiplicative complexity (minimum number of $\mathrm{AND}$ gates over $\{\mathrm{AND}, \mathrm{XOR}, \mathrm{NOT}\}$) of the inverse $5$-bit PRIMATEs S-box $\mathrm{PRIMATEs}^{-1} : \F_2^5 \to \F_2^5$, proving $\mathrm{MC}(\mathrm{PRIMATEs}^{-1}) = \mathbf{8}$. Previously, Stoffelen~(FSE~2016 / IACR ePrint~2016/198) bounded $\mathrm{MC}(\mathrm{PRIMATEs}^{-1}) \in [6, 10]$, which Zhang and Huang~(IACR ePrint~2023/1721, Table~9) narrowed to $[7, 8]$ by exhibiting an $8$-$\mathrm{AND}$ circuit. By an exhaustive breadth-first search over all $\F_2$-linear Boolean function spans reachable in $K = 7$ $\mathrm{AND}$ gates ($66{,}341$ distinct spans across levels $0$--$6$), we prove that no $7$-$\mathrm{AND}$ circuit exists for $\mathrm{PRIMATEs}^{-1}$, matching the $8$-$\mathrm{AND}$ upper bound and closing the open interval $[7,8]$ at~$8$. We emphasize transparently that only the lower bound $\mathrm{MC}(\mathrm{PRIMATEs}^{-1}) \ge 8$ is new, as an $8$-$\mathrm{AND}$ construction was already known~\cite{zhang2023}.
+\end{abstract}
+
+\section{Introduction and Specification}
+The PRIMATEs family of authenticated encryption primitives uses a $5$-bit bijective S-box $S : \F_2^5 \to \F_2^5$ specified in Table~3 of the PRIMATEs~v1.02 submission as the $32$-entry lookup table
+\[
+S = \begin{aligned}[t]
+[&1, 0, 25, 26, 17, 29, 21, 27, 20, 5, 4, 23, 14, 18, 2, 28,\\
+ &15, 8, 6, 3, 13, 7, 24, 16, 30, 9, 31, 10, 22, 12, 11, 19],
+\end{aligned}
+\]
+with inverse $S^{-1}(S(x)) = x$ for all $x \in \{0,\dots,31\}$. In masked hardware, MPC, and FHE circuits over $\{\mathrm{AND}, \mathrm{XOR}, \mathrm{NOT}\}$, the multiplicative complexity $\mathrm{MC}(F)$ is the minimum number of $2$-input $\mathrm{AND}$ gates needed to compute all $5$ coordinate functions of $F$ simultaneously.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Reference & Lower Bound & Upper Bound & Open Interval & Method \\
+\midrule
+Stoffelen~\cite{stoffelen2016} (FSE 2016) & $6$ & $10$ & $[6, 10]$ & SAT-based circuit synthesis \\
+Zhang--Huang~\cite{zhang2023} (Table~9) & $7$ & $8$ & $[7, 8]$ & SAT-based MC synthesis ($8$-$\mathrm{AND}$ upper bound) \\
+\textbf{This work} & $\mathbf{8}$ & $8$ & $\mathbf{8}$ (exact) & Exhaustive linear-span BFS ($K=7$ infeasible) \\
+\bottomrule
+\end{tabular}
+\caption{Multiplicative complexity bounds for $\mathrm{PRIMATEs}^{-1}$.}
+\label{tab:mc}
+\end{table}
+
+\begin{remark}[Scope of Novelty]
+Zhang and Huang~\cite{zhang2023} (Table~9) already constructed an $8$-$\mathrm{AND}$ circuit for $\mathrm{PRIMATEs}^{-1}$. Accordingly, the new contribution of this note is exclusively the exhaustive infeasibility proof at $K = 7$ ($\mathrm{MC}(\mathrm{PRIMATEs}^{-1}) \ge 8$), closing the open range $[7,8]$ at $8$, accompanied by two independently verified $8$-$\mathrm{AND}$ realizations (\texttt{primateinv\_8AND.json}: $8$ $\mathrm{AND}$, $79$ $\mathrm{XOR}$, $7$ $\mathrm{NOT}$; Paar-compressed \texttt{primateinv\_8AND\_paar.json}: $8$ $\mathrm{AND}$, $40$ $\mathrm{XOR}$, $7$ $\mathrm{NOT}$).
+\end{remark}
+
+\section{Exhaustive Linear-Span BFS Lower Bound ($K = 7$)}
+A $5$-variable Boolean function $f : \F_2^5 \to \F_2$ corresponds to a $32$-bit truth-table vector in $\F_2^{32}$. Any circuit of $K$ $\mathrm{AND}$ gates constructs a chain of $\F_2$-linear subspaces
+\[
+V_0 \subset V_1 \subset \dots \subset V_K \subseteq \F_2^{32}, \qquad V_0 = \operatorname{span}_{\F_2}\{1, x_0, x_1, x_2, x_3, x_4\} \;\; (\dim V_0 = 6),
+\]
+where each step $t \in \{1,\dots,K\}$ selects two vectors $a, b \in V_{t-1}$ and sets $V_t = V_{t-1} + \operatorname{span}_{\F_2}\{a \land b\}$. A $K$-$\mathrm{AND}$ circuit for $S^{-1}$ exists if and only if there is a sequence of $K$ steps ending in a subspace $V_K$ containing all $5$ target coordinate vectors $O_0, \dots, O_4 \in \F_2^{32}$ of $S^{-1}$.
+
+To decide feasibility at $K = 7$ exhaustively without solver heuristics:
+\begin{enumerate}
+\item Every subspace $V_t$ is canonicalized by its reduced row-echelon basis in $\F_2^{32}$, deduplicating identical linear spans regardless of basis choice or gate ordering.
+\item At level $s \in \{0,\dots,K-1\}$, let $r(V_s) = \dim(V_s + \operatorname{span}\{O_0,\dots,O_4\}) - \dim(V_s)$ be the residual coordinate rank still missing from $V_s$. Since each $\mathrm{AND}$ gate increases $\dim(V_s)$ by at most $1$, any span with $r(V_s) > K - s$ is soundly pruned; whenever $r(V_s) = K - s$, the new product $a \land b$ must reduce $r$ by $1$ and therefore lie inside $V_s + \operatorname{span}\{O_0,\dots,O_4\}$.
+\end{enumerate}
+Executing this exact BFS at $K = 7$ enumerates $66{,}341$ distinct reduced subspaces across levels $0$--$6$ and terminates with zero surviving states covering $\{O_0,\dots,O_4\}$, proving $\mathrm{MC}(\mathrm{PRIMATEs}^{-1}) \ge 8$.
+
+\section{Independent Verification}
+The standalone verifier \texttt{verify.py} (compiled C++ span-BFS written from scratch, total runtime $< 40\,\mathrm{s}$) checks \texttt{SHA256SUMS}, exhaustively evaluates all $32$ inputs of \texttt{primateinv\_8AND.json}, \texttt{primateinv\_8AND\_paar.json}, and the forward $7$-$\mathrm{AND}$ control \texttt{primate\_7AND\_ctl.json}, re-runs the full $K=7$ BFS lower-bound proof, and rejects all $10$ planted negative controls (including $\mathrm{AND}\leftrightarrow\mathrm{XOR}$ swaps, $1$-of-$32$ spec bitflip, cycle injection, hidden $9$-th $\mathrm{AND}$, understated $7$-$\mathrm{AND}$ claim, unknown op, forward-vs-inverse spec mismatch, a Keccak-$\chi$ $K=5$ feasibility sanity check verifying the BFS engine finds the known $5$-$\mathrm{AND}$ circuit, and a $K=6$ non-improving lower-bound check).
+
+\noindent\emph{Prepared with AI assistance and independently verified.}
+
+\begin{thebibliography}{9}
+\bibitem{stoffelen2016} K.~Stoffelen, ``Optimizing S-box Implementations for Several Criteria using SAT Solvers,'' \emph{FSE 2016}, IACR ePrint 2016/198.
+\bibitem{zhang2023} F.~Zhang and Z.~Huang, ``Optimizing S-box Implementations Using SAT Solvers: Revisited,'' IACR ePrint 2023/1721 (2023), Table~9.
+\end{thebibliography}
+
+\end{document}
