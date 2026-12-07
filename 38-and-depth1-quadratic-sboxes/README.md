@@ -1,19 +1,51 @@
-# AND-Depth-1 Quadratic 7-Bit, 8-Bit & 9-Bit S-Box Records (All 30 Strictly Pareto-Dominating)
+# AND-Depth-1 Quadratic 5/6/7/8/9-Bit S-Box Records (All 56 Strictly Pareto-Dominating)
 
-We construct **thirty** exact **AND-depth 1** Boolean straight-line circuits over `{AND, XOR, NOT}` that **all strictly Pareto-dominate** Tables X, XI, and XII of Bolzer, Duval, and Minier (*arXiv:2601.08368v1* / IACR ePrint 2025/1505 / IEEE TCSI):
+> **Preprint:** [paper.tex](paper.tex), [paper.pdf](paper.pdf)
+
+**Author:** Alexander LaVerdi
+
+We construct **fifty-six** exact **AND-depth 1** Boolean straight-line circuits over `{AND, XOR, NOT}` that **all strictly Pareto-dominate** Tables VII, IX, X, XI, and XII of Bolzer, Duval, and Minier (*arXiv:2601.08368v1* / IACR ePrint 2025/1505 / *IEEE TCAS-I* 73(1)), plus the authors' corrected 8-AND `BL_ECCZ_1` point (Busnello audit v3):
 - **12 circuits strictly improve both `#AND` and `#XOR`** (across 8-bit and 9-bit, including 9-bit $`x^3 \oplus x^9`$ at **`17 / 87 / 0`** vs `18 / 93`),
 - **2 circuits strictly improve `#AND` while tying `#XOR`** ($`S_{81}`$: `13 / 70`, 9-bit $`x^5`$: `18 / 109`),
-- **16 circuits strictly improve `#XOR` at published minimum `#AND`** (11 at 7-bit Table X — all 5 improved LUTs plus all 6 $`\mathbb{F}_{2^7}`$ power maps beating Table X by `5` to `15` XORs — and 5 at 8-bit Table XI, with zero regressions; on $`S_{73}`$, `XOR=46, NOT=3` gives `XOR+NOT = 49 < 50`).
+- **42 circuits strictly improve `(XOR + NOT)` at published optimal `#AND`** (`8` at 5-bit Table VII, `16` at 6-bit Table IX + `BL_ECCZ_1`, `13` at 7-bit Table X — covering every Table X entry except $`\chi_7`$ — and `5` at 8-bit Table XI, using the paper's footnote-4 convention that `NOT` counts as `1` `XOR`).
+
+> **Field Polynomials:** 5-bit power maps use $`\mathbb{F}_{2^5}`$ with `0x25` ($x^5+x^2+1$); 6-bit power maps use $`\mathbb{F}_{2^6}`$ with **`0x5B`** ($x^6+x^4+x^3+x+1$, matching the `seduval/implem-quad-sbox` erratum); 7-bit power maps use $`\mathbb{F}_{2^7}`$ with `0x83` ($x^7+x+1$); 8-bit power maps use $`\mathbb{F}_{2^8}`$ with `0x11D`; and 9-bit power maps use $`\mathbb{F}_{2^9}`$ with `0x211`.
 
 ## Summary & SOTA Comparison
 
-| Dimension | Map / S-Box | Published SOTA (`arXiv:2601.08368v1` AND / XOR) | Ours (AND / XOR / NOT, depth) | Margin | File |
+| Dimension | Map / S-Box | Published SOTA (`arXiv:2601.08368v1` AND / XOR) | Ours (AND / XOR / NOT, depth) | Margin (`AND`, `XOR+NOT`) | File |
 | :---: | :--- | :---: | :---: | :---: | :--- |
+| 5-bit LUT | $`S_{51}`$ | 5 / 20 (Table VII) | **5 / 16** / 0, depth 1 | **0 AND, -4 XOR** | [S51_dom.json](circuits/S51_dom.json) |
+| 5-bit LUT | $`S_{52}`$ | 5 / 24 (Table VII) | **5 / 16** / 0, depth 1 | **0 AND, -8 XOR** | [S52_dom.json](circuits/S52_dom.json) |
+| 5-bit LUT | $`S_{53}`$ | 5 / 24 (Table VII) | **5 / 18** / 0, depth 1 | **0 AND, -6 XOR** | [S53_dom.json](circuits/S53_dom.json) |
+| 5-bit LUT | $`S_{54}`$ | 6 / 20 (Table VII) | **6 / 17** / 0, depth 1 | **0 AND, -3 XOR** | [S54_dom.json](circuits/S54_dom.json) |
+| 5-bit ($`\mathbb{F}_{2^5}`$, `0x25`) | $`x^3`$ | 7 / 19 (Table VII) | **7 / 18** / 0, depth 1 | **0 AND, -1 XOR** | [X3_gf32_dom.json](circuits/X3_gf32_dom.json) |
+| 5-bit ($`\mathbb{F}_{2^5}`$, `0x25`) | $`x^5`$ | 7 / 21 (Table VII) | **7 / 17** / 0, depth 1 | **0 AND, -4 XOR** | [X5_gf32_dom.json](circuits/X5_gf32_dom.json) |
+| 5-bit LUT | `FIDES` | 7 / 20 (Table VII) | **7 / 18** / 1, depth 1 | **0 AND, -1 tot.** (`18+1=19`) | [FIDES_dom.json](circuits/FIDES_dom.json) |
+| 5-bit LUT | `ASCON` | 5 / 15 (Table VII) | **5 / 13** / 1, depth 1 | **0 AND, -1 tot.** (`13+1=14`) | [ASCON_dom.json](circuits/ASCON_dom.json) |
+| 6-bit LUT | `Q2256` | 8 / 26 (Table IX) | **8 / 24** / 0, depth 1 | **0 AND, -2 XOR** | [Q2256_dom.json](circuits/Q2256_dom.json) |
+| 6-bit LUT | `Q2257` | 8 / 27 (Table IX) | **8 / 23** / 0, depth 1 | **0 AND, -4 XOR** | [Q2257_dom.json](circuits/Q2257_dom.json) |
+| 6-bit LUT | `Q2258` | 8 / 25 (Table IX) | **8 / 24** / 0, depth 1 | **0 AND, -1 XOR** | [Q2258_dom.json](circuits/Q2258_dom.json) |
+| 6-bit LUT | `Q2259` | 8 / 28 (Table IX) | **8 / 26** / 0, depth 1 | **0 AND, -2 XOR** | [Q2259_dom.json](circuits/Q2259_dom.json) |
+| 6-bit LUT | `Q2260` | 8 / 29 (Table IX) | **8 / 25** / 0, depth 1 | **0 AND, -4 XOR** | [Q2260_dom.json](circuits/Q2260_dom.json) |
+| 6-bit LUT | `Q2261` | 8 / 26 (Table IX) | **8 / 25** / 0, depth 1 | **0 AND, -1 XOR** | [Q2261_dom.json](circuits/Q2261_dom.json) |
+| 6-bit LUT | `Q2262` | 8 / 27 (Table IX) | **8 / 24** / 0, depth 1 | **0 AND, -3 XOR** | [Q2262_dom.json](circuits/Q2262_dom.json) |
+| 6-bit LUT | `Q2263` | 8 / 30 (Table IX) | **8 / 27** / 0, depth 1 | **0 AND, -3 XOR** | [Q2263_dom.json](circuits/Q2263_dom.json) |
+| 6-bit ($`\mathbb{F}_{2^6}`$, `0x5B`) | $`x^3`$ | 8 / 37 (Table IX) | **8 / 28** / 0, depth 1 | **0 AND, -9 XOR** | [X3_gf64_dom.json](circuits/X3_gf64_dom.json) |
+| 6-bit ($`\mathbb{F}_{2^6}`$, `0x5B`) | $`x^9`$ | 6 / 28 (Table IX) | **6 / 21** / 0, depth 1 | **0 AND, -7 XOR** | [X9_gf64_dom.json](circuits/X9_gf64_dom.json) |
+| 6-bit LUT | $`\text{BL\_ECCZ\_1}`$ (`9`-AND cell) | 9 / 23 (Table IX) | **9 / 22** / 0, depth 1 | **0 AND, -1 XOR** | [BL_ECCZ_1_9AND_dom.json](circuits/BL_ECCZ_1_9AND_dom.json) |
+| 6-bit LUT | $`\text{BL\_ECCZ\_1}`$ (`8`-AND erratum) | 8 / 35 (authors/Busnello v3) | **8 / 28** / 0, depth 1 | **0 AND, -7 XOR** | [BL_ECCZ_1_dom.json](circuits/BL_ECCZ_1_dom.json) |
+| 6-bit LUT | $`\text{BL\_ECCZ\_8}`$ | 8 / 34 (Table IX) | **8 / 28** / 0, depth 1 | **0 AND, -6 XOR** | [BL_ECCZ_8_dom.json](circuits/BL_ECCZ_8_dom.json) |
+| 6-bit LUT | $`\text{BL\_ECCZ\_11}`$ | 8 / 29 (Table IX) | **8 / 27** / 0, depth 1 | **0 AND, -2 XOR** | [BL_ECCZ_11_dom.json](circuits/BL_ECCZ_11_dom.json) |
+| 6-bit LUT | $`S_{61}`$ | 6 / 17 (Table IX) | **6 / 16** / 0, depth 1 | **0 AND, -1 XOR** | [S61_dom.json](circuits/S61_dom.json) |
+| 6-bit LUT | $`S_{62}`$ | 7 / 24 (Table IX) | **7 / 22** / 0, depth 1 | **0 AND, -2 XOR** | [S62_dom.json](circuits/S62_dom.json) |
 | 7-bit LUT | $`S_{71}`$ | 10 / 51 (Table X) | **10 / 45** / 0, depth 1 | **0 AND, -6 XOR** | [S71_dom.json](circuits/S71_dom.json) |
 | 7-bit LUT | $`S_{72}`$ | 10 / 48 (Table X) | **10 / 43** / 0, depth 1 | **0 AND, -5 XOR** | [S72_dom.json](circuits/S72_dom.json) |
-| 7-bit LUT | $`S_{73}`$ | 11 / 50 (Table X) | **11 / 46** / 3, depth 1 | **0 AND, -4 XOR** (`-1` XOR+NOT) | [S73_dom.json](circuits/S73_dom.json) |
+| 7-bit LUT | $`S_{73}`$ | 11 / 50 (Table X) | **11 / 46** / 3, depth 1 | **0 AND, -1 tot.** (`46+3=49`) | [S73_dom.json](circuits/S73_dom.json) |
 | 7-bit LUT | $`S_{74}`$ | 7 / 30 (Table X) | **7 / 29** / 0, depth 1 | **0 AND, -1 XOR** | [S74_dom.json](circuits/S74_dom.json) |
+| 7-bit LUT | $`S_{75}`$ | 8 / 31 (Table X) | **8 / 30** / 0, depth 1 | **0 AND, -1 XOR** | [S75_dom.json](circuits/S75_dom.json) |
 | 7-bit LUT | $`S_{76}`$ | 10 / 43 (Table X) | **10 / 34** / 0, depth 1 | **0 AND, -9 XOR** | [S76_dom.json](circuits/S76_dom.json) |
+| 7-bit ($`\mathbb{F}_{2^7}`$, `0x83`) | $`x^3`$ | 11 / 45 (Table X) | **11 / 43** / 0, depth 1 | **0 AND, -2 XOR** | [x3_gf128_dom.json](circuits/x3_gf128_dom.json) |
 | 7-bit ($`\mathbb{F}_{2^7}`$, `0x83`) | $`x^5`$ | 11 / 56 (Table X) | **11 / 46** / 0, depth 1 | **0 AND, -10 XOR** | [x5_gf128_dom.json](circuits/x5_gf128_dom.json) |
 | 7-bit ($`\mathbb{F}_{2^7}`$, `0x83`) | $`x^9`$ | 11 / 53 (Table X) | **11 / 47** / 0, depth 1 | **0 AND, -6 XOR** | [x9_gf128_dom.json](circuits/x9_gf128_dom.json) |
 | 7-bit ($`\mathbb{F}_{2^7}`$, `0x83`) | $`x^{17}`$ | 11 / 54 (Table X) | **11 / 46** / 0, depth 1 | **0 AND, -8 XOR** | [x17_gf128_dom.json](circuits/x17_gf128_dom.json) |
@@ -41,13 +73,13 @@ We construct **thirty** exact **AND-depth 1** Boolean straight-line circuits ove
 | 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^3 \oplus x^5 \oplus x^{17}`$ | 18 / 96 (Table XII) | **16 / 90** / 0, depth 1 | **-2 AND, -6 XOR** | [x3p5p17_gf512_dom.json](circuits/x3p5p17_gf512_dom.json) |
 
 ## Algebraic Reformulation & Linear XOR Compression
-Let $Q$ be the $`\mathbb{F}_2`$-linear subspace of alternating bilinear forms representing the quadratic parts of the coordinate functions of $`F : \mathbb{F}_2^n \to \mathbb{F}_2^n`$. Quotient-space bucket search (`qs2`) and Frobenius-orbit enumeration yield minimal `#AND` decompositions $W = Q + \mathrm{lift}(U)$ spanned by $k$ rank-2 forms $`u_i \wedge v_i`$. Subsequent Boyar–Peralta / Paar-guided linear SLP compression on the input linear forms and quadratic-to-output projection compresses `#XOR` to strictly Pareto-dominate all 30 entries across Tables X, XI, and XII simultaneously.
+Let $Q$ be the $`\mathbb{F}_2`$-linear subspace of alternating bilinear forms representing the quadratic parts of the coordinate functions of $`F : \mathbb{F}_2^n \to \mathbb{F}_2^n`$. Quotient-space bucket search (`qs2`), Frobenius-orbit enumeration, and linear-layer re-optimization of the published AND-plane bases yield minimal `#AND` decompositions $W = Q + \mathrm{lift}(U)$ spanned by $k$ rank-2 forms $`u_i \wedge v_i`$. Subsequent Boyar–Peralta / Paar-guided linear SLP compression on the input linear forms and quadratic-to-output projection compresses `(XOR + NOT)` to strictly Pareto-dominate all 56 entries across Tables VII, IX, X, XI, and XII simultaneously.
 
 ## Paper & Verification
 - Writeup: [paper.tex](paper.tex), [paper.pdf](paper.pdf)
 - Standalone zero-shared-code verifier (`< 1s`):
 ```bash
-python3 verify.py
+python3 -u verify.py
 sha256sum -c SHA256SUMS --quiet
 ```
-Verifies `SHA256SUMS`, differential uniformity sanity checks on [spec_S81_lut.txt](spec_S81_lut.txt) ($`\delta=8`$) and $`X^3\text{ truncated}`$ ($`\delta=4`$), exhaustively evaluates all $`2^7 = 128`$ ($n=7$), $`2^8 = 256`$ ($n=8$), and $`2^9 = 512`$ ($n=9$) inputs across all 30 circuits, confirms exact `AND_depth = 1` and strict `(AND, XOR)` Pareto dominance, and rejects `12/12` planted negative controls.
+Verifies `SHA256SUMS`, differential uniformity sanity checks on [spec_S81_lut.txt](spec_S81_lut.txt) ($`\delta=8`$) and $`X^3\text{ truncated}`$ ($`\delta=4`$), exhaustively evaluates all $`2^5 = 32`$ ($n=5$), $`2^6 = 64`$ ($n=6$), $`2^7 = 128`$ ($n=7$), $`2^8 = 256`$ ($n=8$), and $`2^9 = 512`$ ($n=9$) inputs across all 56 circuits, confirms exact `AND_depth = 1` and strict `(AND, XOR+NOT)` Pareto dominance, and rejects `13/13` planted negative controls.

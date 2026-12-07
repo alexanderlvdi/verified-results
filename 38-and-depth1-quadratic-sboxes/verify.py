@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone zero-shared-code verifier for AND-depth-1 7-bit, 8-bit, and 9-bit quadratic S-boxes."""
+"""Standalone zero-shared-code verifier for AND-depth-1 5-bit, 6-bit, 7-bit, 8-bit, and 9-bit quadratic S-boxes."""
 import copy
 import hashlib
 import json
@@ -110,14 +110,15 @@ def check_circuit(circ, spec, n, sota, claimed_depth=1, tamper_x=None, pub_xor=N
             if ((val[o] >> x) & 1) != ((y >> j) & 1):
                 return False, f"mismatch at x={x} bit {j}"
     stats = {"ANDs": cnt["AND"], "XORs": cnt["XOR"], "NOTs": cnt["NOT"], "AND_depth": depth}
+    tot_xor = cnt["XOR"] + cnt["NOT"]
     if depth > 1:
         return False, f"depth {depth} > 1 {stats}"
     if cnt["AND"] > sota:
         return False, f"AND count {cnt['AND']} > SOTA {sota}"
-    if pub_xor is not None and cnt["XOR"] > pub_xor:
-        return False, f"XOR count {cnt['XOR']} > published XOR {pub_xor}"
-    if cnt["AND"] == sota and (pub_xor is None or cnt["XOR"] >= pub_xor):
-        return False, f"non-dominating tie ({cnt['AND']}, {cnt['XOR']}) vs SOTA ({sota}, {pub_xor})"
+    if pub_xor is not None and tot_xor > pub_xor:
+        return False, f"XOR+NOT count {tot_xor} > published XOR {pub_xor}"
+    if cnt["AND"] == sota and (pub_xor is None or tot_xor >= pub_xor):
+        return False, f"non-dominating tie ({cnt['AND']}, {tot_xor}) vs SOTA ({sota}, {pub_xor})"
     return True, stats
 
 
@@ -141,12 +142,40 @@ def main():
     print("[PASS] LUT & spec differential sanity: delta(S_81)=8, delta(X3trunc)=4")
 
     specs = [
-        # 7-bit Table X (11 strict XOR improvements at published min-AND: 5 LUTs + 6 GF(2^7) 0x83 power maps)
+        # 5-bit Table VII (8 strict XOR+NOT improvements at published min-AND)
+        ("circuits/S51_dom.json", 5, spec_lut("luts/n5_S51.lut", 5), 5, 20),
+        ("circuits/S52_dom.json", 5, spec_lut("luts/n5_S52.lut", 5), 5, 24),
+        ("circuits/S53_dom.json", 5, spec_lut("luts/n5_S53.lut", 5), 5, 24),
+        ("circuits/S54_dom.json", 5, spec_lut("luts/n5_S54.lut", 5), 6, 20),
+        ("circuits/X3_gf32_dom.json", 5, spec_power((3,), 5, 0x25, 5, 0x1F), 7, 19),
+        ("circuits/X5_gf32_dom.json", 5, spec_power((5,), 5, 0x25, 5, 0x1F), 7, 21),
+        ("circuits/FIDES_dom.json", 5, spec_lut("luts/n5_FIDES.lut", 5), 7, 20),
+        ("circuits/ASCON_dom.json", 5, spec_lut("luts/n5_ASCON.lut", 5), 5, 15),
+        # 6-bit Table IX + BL_ECCZ_1 8-AND (16 strict XOR improvements at optimal MC_1)
+        ("circuits/Q2256_dom.json", 6, spec_lut("luts/n6_S2256.lut", 6), 8, 26),
+        ("circuits/Q2257_dom.json", 6, spec_lut("luts/n6_S2257.lut", 6), 8, 27),
+        ("circuits/Q2258_dom.json", 6, spec_lut("luts/n6_S2258.lut", 6), 8, 25),
+        ("circuits/Q2259_dom.json", 6, spec_lut("luts/n6_S2259.lut", 6), 8, 28),
+        ("circuits/Q2260_dom.json", 6, spec_lut("luts/n6_S2260.lut", 6), 8, 29),
+        ("circuits/Q2261_dom.json", 6, spec_lut("luts/n6_S2261.lut", 6), 8, 26),
+        ("circuits/Q2262_dom.json", 6, spec_lut("luts/n6_S2262.lut", 6), 8, 27),
+        ("circuits/Q2263_dom.json", 6, spec_lut("luts/n6_S2263.lut", 6), 8, 30),
+        ("circuits/X3_gf64_dom.json", 6, spec_power((3,), 6, 0x5B, 6, 0x3F), 8, 37),
+        ("circuits/X9_gf64_dom.json", 6, spec_power((9,), 6, 0x5B, 6, 0x3F), 6, 28),
+        ("circuits/BL_ECCZ_1_9AND_dom.json", 6, spec_lut("luts/n6_BLECCZ1.lut", 6), 9, 23),
+        ("circuits/BL_ECCZ_1_dom.json", 6, spec_lut("luts/n6_BLECCZ1.lut", 6), 8, 35),
+        ("circuits/BL_ECCZ_8_dom.json", 6, spec_lut("luts/n6_BLECCZ8.lut", 6), 8, 34),
+        ("circuits/BL_ECCZ_11_dom.json", 6, spec_lut("luts/n6_BLECCZ11.lut", 6), 8, 29),
+        ("circuits/S61_dom.json", 6, spec_lut("luts/n6_S61.lut", 6), 6, 17),
+        ("circuits/S62_dom.json", 6, spec_lut("luts/n6_S62.lut", 6), 7, 24),
+        # 7-bit Table X (13 strict XOR improvements at published min-AND: 6 LUTs + 7 GF(2^7) 0x83 power maps)
         ("circuits/S71_dom.json", 7, spec_lut("luts/S71.lut", 7), 10, 51),
         ("circuits/S72_dom.json", 7, spec_lut("luts/S72.lut", 7), 10, 48),
         ("circuits/S73_dom.json", 7, spec_lut("luts/S73.lut", 7), 11, 50),
         ("circuits/S74_dom.json", 7, spec_lut("luts/S74.lut", 7), 7, 30),
+        ("circuits/S75_dom.json", 7, spec_lut("luts/S75.lut", 7), 8, 31),
         ("circuits/S76_dom.json", 7, spec_lut("luts/S76.lut", 7), 10, 43),
+        ("circuits/x3_gf128_dom.json", 7, spec_power((3,), 7, 0x83, 7, 0x7F), 11, 45),
         ("circuits/x5_gf128_dom.json", 7, spec_power((5,), 7, 0x83, 7, 0x7F), 11, 56),
         ("circuits/x9_gf128_dom.json", 7, spec_power((9,), 7, 0x83, 7, 0x7F), 11, 53),
         ("circuits/x17_gf128_dom.json", 7, spec_power((17,), 7, 0x83, 7, 0x7F), 11, 54),
@@ -226,6 +255,9 @@ def main():
 
     _, C7, n7, _, sota7, px7, _ = by_name["x5_gf128_dom.json"]
     neg_cases.append(("NC12_wrong_gf128_poly_0x89", copy.deepcopy(C7), spec_power((5,), 7, 0x89, 7, 0x7F), n7, sota7, 1, None, px7))
+
+    _, C6, n6, _, sota6, px6, _ = by_name["X3_gf64_dom.json"]
+    neg_cases.append(("NC13_wrong_gf64_poly_0x43", copy.deepcopy(C6), spec_power((3,), 6, 0x43, 6, 0x3F), n6, sota6, 1, None, px6))
 
     for idx, (label, circ, sp, n, sota, cd, tx, px) in enumerate(neg_cases, 1):
         ok, inf = check_circuit(circ, sp, n, sota, claimed_depth=cd, tamper_x=tx, pub_xor=px)
