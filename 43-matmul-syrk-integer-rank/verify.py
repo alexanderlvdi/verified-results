@@ -103,11 +103,15 @@ def main():
         print(f"PASS MATMUL {rel}: dims={dims} Z_rank={r} (beats SOTA {sota_r}) max_coeff={mc}", flush=True)
 
     gt_specs = [
+        ("schemes/Z_gt5_4_r51.txt", 5, 4, 51),
         ("schemes/Z_gt6_2_r36.txt", 6, 2, 36),
         ("schemes/Z_gt6_3_r54.txt", 6, 3, 54),
+        ("schemes/Z_gt6_4_r71.txt", 6, 4, 71),
         ("schemes/Z_gt6_5_r90.txt", 6, 5, 90),
-        ("schemes/Z_gt6_6_r108.txt", 6, 6, 108),
-        ("schemes/Z_gt5_4_r51.txt", 5, 4, 51),
+        ("schemes/Z_gt6_6_r107.txt", 6, 6, 107),
+        ("schemes/Z_gt6_7_r125.txt", 6, 7, 125),
+        ("schemes/Z_gt6_8_r142.txt", 6, 8, 142),
+        ("schemes/Z_gt7_3_r71.txt", 7, 3, 71),
     ]
     loaded_gt = {}
     for rel, n, kk, exp_r in gt_specs:
