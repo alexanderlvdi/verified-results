@@ -1,6 +1,6 @@
 # Verified Math & Quantum Compilation Results
 
-Thirty-six self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`; `python-sat` for `32`, `35`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
+Thirty-seven self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`; `python-sat` for `32`, `35`, `37`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
 
 ## Results
 
@@ -42,6 +42,7 @@ Thirty-six self-contained folders of explicit constructions, counterexamples, in
 | 34 | Measurement-assisted AES S-box (`26q/128T` & `30q/131T`) | `137q/136T/34M` (Jaques et al., EUROCRYPT 2020); `41q/164T/41M`; `45q/192T` (`arXiv:2503.06097v2`); `123q/128T` uncleaned (`arXiv:2611.41529v1`) | **`26q = 128` T (`36` meas, 0 leakage)** & **`30q = 131` T (`14` meas)** | 3-page PDF preprint, OpenQASM circuits, $`\mathbb{Z}[\omega_8]`$ proofs & `8/8` controls | `34-measurement-assisted-aes-sbox/` |
 | 35 | Weight-6 CSS qLDPC codes beyond 2BGA (`w = 6`, col wt `3`) | Lee `arXiv:2610.13880v1` (`[[120,8,12]]`); Liang et al. *PRX Quantum* 2025 (`[[124,10,10]]`, `[[90,8,10]]`); ATB `arXiv:2606.17268v1` (`w=7`); Gross `[[144,12,12]]` | **`[[124, 10, 12]]`** (`11.61`, Pareto-undominated $`n \le 143`$), **3× non-2BGA `[[144, 12, 12]]`** (ties Gross), **`[[96, 8, 10]]`** (`LP-22`) | 3-page PDF preprint, exact SAT distance proofs & `7/7` controls | `35-qldpc-weight6-beyond-2bga/` |
 | 36 | NIST B-233 & B-283 ancilla-free multipliers | `6,323` Tof (`>= 25,292` T, Jang et al. ePrint 2025/017) & `6,204` Tof (`24,816+` T, `arXiv:2511.20618v3`) on B-233; `8,712` Tof (`34,848+` T) on B-283 | **`GF(2^233) = 6,342` T** (`699q`, `-74.9%..-85.7%`) & **`GF(2^283) = 7,956` T** (`849q`, `-77.2%..-87.0%`, below SOTA Toffoli count) | 2-page PDF preprint, OpenQASM circuits, full cubic tensor checks & `8/8` controls | `36-quantum-nist-b233-b283-tcount/` |
+| 37 | SHA-256 Boolean circuits (`#AND` & `AND-depth`) & 32b prefix adder | `22,272` AND (Goldfeder); `22,572/73` AND (Bristol); `1,519` depth @ `450k` AND (`arXiv:2006.03845`); `size=57` (`PrefixGPT`) | **`22,226` AND** (512b), **`22,520` AND** (768b, `1,607`d), **`AND-depth = 490`** (`47,128/47,896` AND), **`32b d=7` size `56`** | 2-page PDF preprint, `.slp.gz` circuits, `CaDiCaL` SAT miters & `7/7` controls | `37-sha256-boolean-mc-and-depth/` |
 
 ## Usage
 

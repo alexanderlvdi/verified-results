@@ -1,0 +1,90 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.78in}
+
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+
+\title{Pareto-Optimal SHA-256 Boolean Circuits and SAT-Synthesized $32$-Bit Parallel Prefix Adders}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present five verified Straight-Line Program (SLP) Boolean circuits over $\{\mathrm{AND}, \mathrm{XOR}, \mathrm{XNOR}, \mathrm{NOT}\}$ for the full $64$-round SHA-256 compression function, advancing both the minimum multiplicative complexity ($\#\mathrm{AND}$) and minimum multiplicative depth ($\mathrm{AND}$-depth) Pareto frontiers for fixed-IV ($512$-bit input) and arbitrary-IV ($768$-bit input) specifications.
+For fixed-IV SHA-256, \texttt{sha256\_input512\_min\_and} achieves $\mathbf{22{,}226}$ $\mathrm{AND}$ gates ($\mathrm{AND}$-depth $1{,}605$), improving by $-46$ $\mathrm{AND}$s over Goldfeder's \texttt{sha256Final.txt} ($22{,}272$) and $-159$ $\mathrm{AND}$s over NIST's \texttt{sha256-input512.slp} ($22{,}385$, depth $1{,}604$).
+For arbitrary-IV SHA-256,\\ \texttt{sha256\_iv256\_input512\_min\_and} achieves $\mathbf{22{,}520}$ $\mathrm{AND}$ gates at $\mathrm{AND}$-depth $\mathbf{1{,}607}$, strictly dominating both Bristol Fashion \texttt{sha256.txt} ($22{,}572$ file / $22{,}573$ table $\mathrm{AND}$s, depth $1{,}607$) and NIST \texttt{sha256-iv256+input512.slp} ($22{,}632$ $\mathrm{AND}$s, depth $1{,}607$).
+On the low-depth frontier, embedding two SAT-synthesized $32$-bit parallel prefix adders---\texttt{sol\_32\_7\_56} (size $56$, depth $7$, beating PrefixGPT~\cite{ding2025} Table~1 and PrefixRL at $57$) and \texttt{sol\_32\_6\_74} (size $74$, depth $6$)---together with critical-path carry-save scheduling reduces full-round $\mathrm{AND}$-depth to $\mathbf{490}$ ($47{,}128$ $\mathrm{AND}$s fixed-IV; $47{,}896$ $\mathrm{AND}$s arbitrary-IV), improving upon NIST/Bristol ($1{,}604$--$1{,}607$) by $3.27\times$--$3.28\times$ and upon H\"aner--Soeken (arXiv:2006.03845, Table~1: depth $1{,}519$ at $450{,}447$ $\mathrm{AND}$s) by $3.10\times$ in depth and $9.40\times$ in $\mathrm{AND}$ count.
+\end{abstract}
+
+\section{Introduction and Summary of Pareto Bounds}
+Boolean circuits for the $64$-round SHA-256 compression function over $\{\mathrm{AND}, \mathrm{XOR}, \mathrm{XNOR}, \mathrm{NOT}\}$ underpin multi-party computation (MPC), fully homomorphic encryption (FHE), and zero-knowledge (ZK) proof systems, where non-linear $\mathrm{AND}$ gates and multiplicative $\mathrm{AND}$-depth dominate latency and ciphertext/preprocessing cost while linear gates ($\mathrm{XOR}, \mathrm{XNOR}, \mathrm{NOT}$) are comparatively inexpensive. Table~\ref{tab:sota} compares our five verified SLP circuits against the standard NIST Circuit Complexity~\cite{nistcircuits}, Bristol Fashion~\cite{bristol}, Goldfeder~\cite{goldfeder}, and H\"aner--Soeken~\cite{haner2020} baselines.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\caption{Full $64$-round SHA-256 Boolean circuits vs.\ published baselines. Both $\mathrm{AND}$ and linear gate counts are reported.}
+\label{tab:sota}
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+Circuit / Baseline & In & $\#\mathrm{AND}$ & $\#\mathrm{XOR}\!+\!\#\mathrm{XNOR}$ & $\#\mathrm{NOT}$ & Total & $\mathrm{AND}$-d. & Comparison \\
+\midrule
+NIST \texttt{sha256-input512.slp} & $512$ & $22{,}385$ & $93{,}142$ & $355$ & $115{,}882$ & $1{,}604$ & Fixed-IV baseline \\
+Goldfeder \texttt{sha256Final.txt} & $512$ & $22{,}272$ & $91{,}780$ & $2{,}194$ & $116{,}246$ & --- & Prior fixed-IV $\mathrm{AND}$ SOTA \\
+\textbf{Ours (\texttt{input512\_min\_and})} & $512$ & $\mathbf{22{,}226}$ & $104{,}644$ & $17{,}217$ & $144{,}087$ & $1{,}605$ & $-46$ $\mathrm{AND}$ vs Goldfeder ($-159$ vs NIST) \\
+\textbf{Ours (\texttt{input512\_balanced\_551})} & $512$ & $\mathbf{37{,}894}$ & $127{,}066$ & $24{,}450$ & $189{,}410$ & $\mathbf{551}$ & $2.91\times$ shallower vs NIST \\
+\textbf{Ours (\texttt{input512\_low\_depth\_490})} & $512$ & $\mathbf{47{,}128}$ & $126{,}917$ & $25{,}687$ & $199{,}732$ & $\mathbf{490}$ & $3.27\times$ shallower vs NIST \\
+\midrule
+NIST \texttt{sha256-iv256+input512} & $768$ & $22{,}632$ & $95{,}642$ & $13$ & $118{,}287$ & $1{,}607$ & Arbitrary-IV baseline \\
+Bristol \texttt{sha256.txt} (file/table) & $768$ & $22{,}572/73$ & $110{,}644$ & $1{,}856$ & $135{,}072/73$ & $1{,}607$ & Prior arbitrary-IV SOTA \\
+H\"aner--Soeken~\cite{haner2020} (Table~1) & $768$ & $450{,}447$ & --- & --- & --- & $1{,}519$ & Prior depth SOTA \\
+\textbf{Ours (\texttt{iv256\_min\_and})} & $768$ & $\mathbf{22{,}520}$ & $107{,}576$ & $17{,}282$ & $147{,}378$ & $\mathbf{1{,}607}$ & Dominates Bristol ($-52/-53$) \& NIST \\
+\textbf{Ours (\texttt{iv256\_low\_depth\_490})} & $768$ & $\mathbf{47{,}896}$ & $129{,}936$ & $26{,}000$ & $203{,}832$ & $\mathbf{490}$ & $3.10\times$ depth, $9.40\times$ fewer $\mathrm{AND}$ vs~\cite{haner2020} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Linear-Gate Tradeoff]
+Because these circuits target multiplicative complexity and $\mathrm{AND}$-depth in MPC/FHE/ZK settings, no post-synthesis linear resubstitution pass was applied to collapse uncancelled $\mathrm{NOT}$ or $\mathrm{XOR}$ gates. Consequently, our minimum-$\mathrm{AND}$ circuits carry higher $\mathrm{XOR}+\mathrm{XNOR}$ and $\mathrm{NOT}$ counts than NIST/Goldfeder/Bristol ($144{,}087$ and $147{,}378$ total gates vs.\ $115{,}882$--$135{,}073$), which we report transparently in Table~\ref{tab:sota}.
+\end{remark}
+
+\section{Algebraic Reductions and SAT-Synthesized \texorpdfstring{$32$}{32}-Bit Prefix Adders}
+Each SHA-256 round updates $(a,b,c,d,e,f,g,h)$ via $T_1 = h + \Sigma_1(e) + \mathrm{Ch}(e,f,g) + K_t + W_t$, $T_2 = \Sigma_0(a) + \mathrm{Maj}(a,b,c)$, $e_{\mathrm{new}} = d + T_1$, and $a_{\mathrm{new}} = T_1 + T_2$:
+\begin{enumerate}
+\item \textbf{Fixed-IV Round-$0$ $T_1$ elimination \& shared carry-save (\texttt{min\_and}):} When the FIPS~180-4 initial state $H_0$ is fixed, $h_0, d_0, \Sigma_1(e_0), \mathrm{Ch}(e_0,f_0,g_0), \Sigma_0(a_0), \mathrm{Maj}(a_0,b_0,c_0)$ are constants, collapsing the explicit Round-$0$ $T_1$ ripple adder ($-30$ $\mathrm{AND}$s). In rounds $t \ge 1$, replacing the two $32$-bit adders $T_2 = \Sigma_0(a)+\mathrm{Maj}$ and $a_{\mathrm{new}} = T_1 + T_2$ ($31+31=62$ $\mathrm{AND}$s) with a $3$-to-$2$ carry-save adder $\mathrm{CSA}(T_1, \Sigma_0(a), \mathrm{Maj})$ ($31$ $\mathrm{AND}$s) followed by a $31$-bit final ripple adder ($30$ $\mathrm{AND}$s) saves $1$ $\mathrm{AND}$ per round ($-63$ $\mathrm{AND}$s), paired with $1$-$\mathrm{AND}$ templates $\mathrm{Ch}(e,f,g) = (e \land (f \oplus g)) \oplus g$ and $\mathrm{Maj}(a,b,c) = ((a \oplus c) \land (b \oplus c)) \oplus c$.
+\item \textbf{Critical-path CSA scheduling \& SAT prefix adders (\texttt{balanced\_551}, \texttt{low\_depth\_490}):} Because $e_t$ trails $a_t$ by roughly $14$ $\mathrm{AND}$-levels and $h_t + K_t + W_t$ is independent of $(a_t, e_t)$, pre-compressing $(d_t, h_t, K_t, W_t)$ via $3$-to-$2$ carry-save stages and evaluating the critical-path additions ($e_{\mathrm{new}}, a_{\mathrm{new}}$) with SAT-synthesized $32$-bit parallel prefix trees lowers full-compression $\mathrm{AND}$-depth from $1{,}604$--$1{,}607$ down to $551$ and $490$, while off-critical message-schedule additions $W_t$ remain $30$-$\mathrm{AND}$ ripple-carry adders.
+\item \textbf{SAT-synthesized $32$-bit prefix adders:} In \texttt{adders/sol\_32\_7\_56.json}, our $32$-bit prefix graph achieves $\mathbf{56}$ prefix merge nodes at depth $\mathbf{7}$ (zero deficiency, strictly beating PrefixGPT~\cite{ding2025} Table~1 and PrefixRL at size $57$), while \texttt{adders/sol\_32\_6\_74.json} achieves $\mathbf{74}$ prefix merge nodes at depth $\mathbf{6}$.
+\end{enumerate}
+
+\section{Independent Verification and SAT Miters}
+The standalone verifier \texttt{verify.py} (zero shared code with \texttt{generate\_and\_export.py}, runtime $< 20\,\mathrm{s}$) checks \texttt{SHA256SUMS} integrity and verifies every circuit from scratch:
+\begin{itemize}
+\item \textbf{Acyclic DAG \& exact gate counts:} Parses each compressed \texttt{.slp.gz} netlist, rejects undefined/cyclic/duplicate wires, and computes exact $\{\mathrm{AND}, \mathrm{XOR}, \mathrm{XNOR}, \mathrm{NOT}\}$ counts and longest-path $\mathrm{AND}$-depth / gate-depth.
+\item \textbf{60-vector functional equivalence:} Evaluates all $5$ circuits via bit-sliced evaluation on $60$ inputs (NIST CAVP empty string, \texttt{"abc"}, $55$-byte block, all-zeros, all-ones, plus $55$ deterministic random $512$-/$768$-bit inputs) against \texttt{hashlib.sha256} and a pure-Python FIPS~180-4 compression reference.
+\item \textbf{Exact \texttt{CaDiCaL} SAT miters over $2^{64}$ inputs:} Proves UNSAT equivalence between \texttt{sol\_32\_6\_74.json}, \texttt{sol\_32\_7\_56.json}, and a reference $32$-bit ripple-carry adder across all $2^{64}$ input pairs, and SAT-proves the $1$-$\mathrm{AND}$ $\mathrm{Ch}/\mathrm{Maj}$ identities (independently cross-checked by \texttt{Kissat404}).
+\item \textbf{Planted negative controls:} All $7$ negative controls (\texttt{NC1}--\texttt{NC7}: $\mathrm{AND}\to\mathrm{XOR}$ mutation, flipped output bit $y_1$, cyclic/undefined wire, unachievable SOTA threshold, swapped $y_1 \leftrightarrow y_2$, dropped $y_{256}$, and unknown gate op) are rejected.
+\end{itemize}
+
+\noindent\emph{Prepared with AI assistance and independently verified.}
+
+\begin{thebibliography}{9}
+\bibitem{nistcircuits} NIST Circuit Complexity Project, \texttt{usnistgov/Circuits}, \texttt{data/slp/sha/} (\texttt{sha256-input512.slp}, \texttt{sha256-iv256+input512.slp}, 2020).
+\bibitem{bristol} N.~Smart et al., ``Bristol Fashion'' MPC Circuits, \url{https://nigelsmart.github.io/MPC-Circuits/} (\texttt{sha256.txt}).
+\bibitem{goldfeder} S.~Goldfeder, ``SHA-256 Boolean circuit (\texttt{sha256Final.txt}),'' \url{https://stevengoldfeder.com}.
+\bibitem{haner2020} T.~H\"aner and M.~Soeken, ``Lowering the $T$-depth of Quantum Circuits By Reducing the Multiplicative Depth Of Logic Networks,'' arXiv:2006.03845 (2020), Table~1.
+\bibitem{ding2025} R.~Ding, X.~Ning, U.~Schlichtmann, and W.~Qian, ``PrefixGPT: Prefix Adder Optimization by a Generative Pre-trained Transformer,'' arXiv:2511.19472v2 (2025), Table~1.
+\end{thebibliography}
+
+\end{document}

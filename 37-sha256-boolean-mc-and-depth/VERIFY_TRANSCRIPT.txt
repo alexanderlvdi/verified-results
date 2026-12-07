@@ -1,0 +1,17 @@
+SHA256SUMS: OK
+PASS sha256_input512_min_and.slp.gz: AND=22226 XOR=104535 XNOR=109 NOT=17217 AND_depth=1605 Gate_depth=6546
+PASS sha256_input512_low_depth_490.slp.gz: AND=47128 XOR=126780 XNOR=137 NOT=25687 AND_depth=490 Gate_depth=1624
+PASS sha256_input512_balanced_551.slp.gz: AND=37894 XOR=126929 XNOR=137 NOT=24450 AND_depth=551 Gate_depth=1615
+PASS sha256_iv256_input512_min_and.slp.gz: AND=22520 XOR=107450 XNOR=126 NOT=17282 AND_depth=1607 Gate_depth=6529
+PASS sha256_iv256_input512_low_depth_490.slp.gz: AND=47896 XOR=129801 XNOR=135 NOT=26000 AND_depth=490 Gate_depth=1628
+PASS NEGATIVE NC1_and_to_xor: rejected (Functional mismatch at vector 2: e4fe3459b7087a93f1df45618eb8fb9ff98d5)
+PASS NEGATIVE NC2_flip_y1: rejected (Functional mismatch at vector 0: 63b0c44298fc1c149afbf4c8996fb92427ae4)
+PASS NEGATIVE NC3_cyclic_wire: rejected (Undefined/cyclic wire t999999 in gate: XOR t1 t999999 x1)
+PASS NEGATIVE NC4_sota_gate_reject: rejected (SOTA check failed: counts={'AND': 22226, 'XOR': 104535, 'XNOR': 109, ')
+PASS NEGATIVE NC5_swap_outputs: rejected (Functional mismatch at vector 1: 7a7816bf8f01cfea414140de5dae2223b0036)
+PASS NEGATIVE NC6_drop_y256: rejected (Missing output y256)
+PASS NEGATIVE NC7_unknown_op: rejected (Unknown gate op: NAND)
+PASS SAT_MITER sol_32_6_74.json (size=74, depth=6): UNSAT over 2^64 inputs
+PASS SAT_MITER sol_32_7_56.json (size=56, depth=7): UNSAT over 2^64 inputs
+PASS SAT_MITER 1-AND Ch & Maj identities: UNSAT
+ALL_PASS elapsed=3.68s
