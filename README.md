@@ -1,6 +1,6 @@
 # Verified Math & Quantum Compilation Results
 
-Forty-one self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`, `41`; `python-sat` for `32`, `35`, `37`, `40`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
+Forty-two self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`, `41`, `42`; `python-sat` for `32`, `35`, `37`, `40`, `42`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`, `42`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
 
 ## Results
 
@@ -47,6 +47,7 @@ Forty-one self-contained folders of explicit constructions, counterexamples, inf
 | 39 | Exact MC of inverse PRIMATEs 5-bit S-box | `MC in [7, 8]` (Zhang & Huang, ePrint 2023/1721 Table 9); `[6, 10]` (Stoffelen, FSE 2016) | **Exact `MC(PRIMATEs^{-1}) = 8`** (new exhaustive `K=7` span-BFS LB `>= 8` across `66,341` spans) | 2-page PDF preprint, 8-AND circuits (`40` XOR Paar) & `10/10` controls | `39-primates-inv-exact-mc8/` |
 | 40 | IBM-beating weight-6 CSS qLDPC codes (`w = 6`, col wt `3`) | IBM `[[288,12,18]]` (`13.50`, *Nature* 2024); Lee `[[288,16,16]]` (`14.22`); Liang `[[254,14,16]]` (`14.11`); ATB `[[224,12,16]]` (`13.71`) | **`[[252, 12, 18]]`** (`15.43`), **`[[270, 12, 18]]`** (`14.40`), **`[[280, 12, 18]]`** (`13.89`), **`[[288, 16, 16]]`** (`LP-33`) | 2-page PDF preprint, cluster-SAT exact proofs & `7/7` controls | `40-qldpc-ibm-beating-weight6/` |
 | 41 | Ancilla-free `GF(2^6)` quantum multiplier (`T = 71`) | `77` T (AlphaTensor-Quantum & VarTodd+GigaEvo, `arXiv:2603.29894v2` Table 1 K col.); `81` T (FastTODD) | **`T = 71`** (`18` qubits, `P=0x43`, `-6` T / `-7.8%`) | 2-page PDF preprint, $`2^{18}`$-state phase proof & `8/8` controls | `41-quantum-gf26-t71/` |
+| 42 | Global weight-6 CSS qLDPC record `[[280, 12, 20]]` | IBM `[[288,12,18]]` (`13.50`, *Nature* 2024); Lee `[[288,16,16]]` (`14.22`); ATB `[[280,12,16]]` (`10.97`) | **`[[280, 12, 20]]`** (`17.14`, beats IBM in all 3 params: `-8q`, `k=12`, `+2d`, `+27.0%` $`kd^2/n`$) | 2-page PDF preprint, `32,906`-leaf SAT UNSAT proof & `7/7` controls | `42-qldpc-weight6-280-12-20/` |
 
 ## Usage
 

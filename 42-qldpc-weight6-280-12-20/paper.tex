@@ -1,0 +1,83 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.78in}
+
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rk}{\operatorname{rank}}
+
+\title{A New Weight-$6$ CSS Quantum LDPC Record: Exact-Proved $[[280, 12, 20]]$ ($kd^2/n = 17.14$)}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct and exactly prove a $(3,6)$-regular weight-$6$ CSS quantum low-density parity-check (qLDPC) code with parameters $\mathbf{[[280, 12, 20]]}$ ($kd^2/n = \mathbf{17.14}$) realized as a Lifted Product ($\mathrm{LP}\text{-}22$) over the order-$70$ group \texttt{SmallGroup(70, 4)}. This code strictly dominates IBM's flagship two-Gross code $[[288, 12, 18]]$ ($kd^2/n = 13.50$, Bravyi et al., \emph{Nature}~2024, Table~1) simultaneously in all three code parameters ($280 < 288$ physical qubits, equal logical dimension $k = 12$, and $+2$ distance $20 > 18$, a $+27.0\%$ improvement in $kd^2/n$). It also surpasses every $w \le 6$ code in Lee's \texttt{bicycle-race} census~(arXiv:2610.13880v1, $n \le 320$, max $kd^2/n = 14.22$ at $[[288, 16, 16]]$, and $[[294, 10, 20]]$ at $13.61$), Liang et al.~(\emph{PRX Quantum}~6, 020357, 2025, Tables~3 and~6--7: $[[270, 8, 20]]$ at $11.85$, $[[288, 12, 18]]$ at $13.50$), Aydin--Tamo--Barg~(arXiv:2606.17268v1, Table~4: $[[280, 12, 16]]$ at $10.97$), and our earlier $[[252, 12, 18]]$ ($15.43$) record. Exact distances $d_X = d_Z = 20$ are proved by exhibiting weight-$20$ logical witnesses together with exhaustive connected-cluster orbit branching ($15{,}801$ $Z$-leaves and $17{,}105$ $X$-leaves) solved to \texttt{UNSAT} by \texttt{Cadical195}.
+\end{abstract}
+
+\section{Introduction and Live SOTA Comparison}
+In fault-tolerant quantum memory architectures based on $(3,6)$-regular CSS LDPC codes (uniform check weight $w = 6$, uniform qubit degree $3+3=6$), the benchmark distance-$18$ code of Bravyi et al.~\cite{bravyi2024} (Table~1) is the two-Gross code $[[288, 12, 18]]$ with $kd^2/n = 13.50$. Table~\ref{tab:sota} compares our new $\mathrm{LP}\text{-}22$ code $[[280, 12, 20]]$ against the best published $w \le 6$ CSS qLDPC codes up to $n \le 320$.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\caption{Comparison of $[[280, 12, 20]]$ against published $(3,6)$-regular weight-$6$ CSS qLDPC benchmarks.}
+\label{tab:sota}
+\begin{tabular}{@{}lllrrl@{}}
+\toprule
+Code & Source / Construction & $[[n, k, d]]$ & $kd^2/n$ & $w$ & Comparison vs.\ Ours \\
+\midrule
+IBM Two-Gross & Bravyi et al.~\cite{bravyi2024} (Table~1) & $[[288, 12, 18]]$ & $13.50$ & $6$ & Dominated in $n$ ($-8$q) and $d$ ($+2d$) \\
+Lee 2BGA & Lee~\cite{lee2026} (Abstract, Sec.~3.3, Table~4) & $[[288, 16, 16]]$ & $14.22$ & $6$ & $+20.5\%$ higher $kd^2/n$ \\
+Twisted-torus / GB & Liang et al.~\cite{liang2025} (Tables~6--7) & $[[270, 8, 20]]$ & $11.85$ & $6$ & $+4$ logicals at $d=20$ \\
+Twisted-torus / GB & Liang et al.~\cite{liang2025} (\texttt{bicycle-race}) & $[[294, 10, 20]]$ & $13.61$ & $6$ & $-14$ qubits \& $+2$ logicals at $d=20$ \\
+Coset-2BGA & Aydin--Tamo--Barg~\cite{aydin2026} (Table~4) & $[[280, 12, 16]]$ & $10.97$ & $6$ & $+4$ distance at identical $(n,k)$ \\
+\midrule
+\textbf{Ours (\texttt{LP22\_70\_C70\_280\_12\_20})} & LP-22 over \texttt{SmallGroup(70, 4)} & $\mathbf{[[280, 12, 20]]}$ & $\mathbf{17.14}$ & $6$ & \textbf{Global $w\le 6$ record ($n \le 320$)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Bounded Check Weight vs.\ Dense Stabilizer Tables]
+All SOTA claims in Table~\ref{tab:sota} apply strictly within sparse $(3,6)$-regular CSS qLDPC codes of check weight $w = 6$. Unconstrained dense stabilizer codes cataloged in Grassl's \texttt{codetables.de}~\cite{grassl} do not enforce low check weight and achieve larger distances at the same $(n,k)$.
+\end{remark}
+
+\section{Construction and Exact Logical Witnesses}
+The code \texttt{LP22\_70\_C70\_280\_12\_20} (\texttt{codes/code\_280\_12\_20\_lp22.json}) is a $2\times 2$ Lifted Product ($\mathrm{LP}\text{-}22$) over the order-$70$ group $G = \texttt{SmallGroup(70, 4)}$ with generator specification $A = [0+37, 0;\, 0, 32+67]$ and $b = [0, 14, 15]$:
+\begin{itemize}
+\item \textbf{Dimensions \& regularity:} $n = 280$ physical qubits partitioned into $4$ group orbits of size $70$ ($|\mathrm{Aut}| = 70$ verified directly on $H_X, H_Z$); $140$ $X$-checks and $140$ $Z$-checks each of uniform weight $w = 6$; uniform column weight $3$; connected Tanner graph; $H_X H_Z^\top \equiv 0 \pmod{2}$; $\rk_{\F_2}(H_X) = \rk_{\F_2}(H_Z) = 134$, yielding $k = 280 - 268 = 12$.
+\item \textbf{Explicit weight-$20$ logical operators:}
+\begin{align*}
+w_X &= \{5, 6, 11, 22, 29, 32, 42, 92, 102, 122, 165, 185, 209, 216, 223, 232, 251, 261, 262, 275\}, \\
+w_Z &= \{0, 2, 3, 6, 7, 8, 12, 13, 14, 20, 21, 22, 24, 30, 31, 33, 40, 42, 51, 58\},
+\end{align*}
+satisfying $H_X w_X = 0$, $w_X \notin \operatorname{rowspace}(H_Z)$, $H_Z w_Z = 0$, and $w_Z \notin \operatorname{rowspace}(H_X)$.
+\end{itemize}
+
+\section{Connected-Cluster Exact SAT Verification}
+The standalone verifier \texttt{verify.py} (compiling \texttt{cluster\_split.cpp}, zero shared search code, runtime $< 75\,\mathrm{s}$) checks \texttt{SHA256SUMS}, all matrix regularity/rank/automorphism/witness properties, and runs the sound connected-cluster automorphism-orbit partition down to remaining weight budget $\texttt{stop\_rem} = 2$. Every resulting leaf constraint ($15{,}801$ $Z$-sector leaves and $17{,}105$ $X$-sector leaves) is proved \texttt{UNSAT} at weight $\le 19$ by \texttt{Cadical195} (independently confirmed via a zero-shared-code \texttt{indep\_cluster} re-implementation across all $32{,}906$ leaves), proving $d_X = d_Z = 20$ exactly. All $7$ planted negative controls (weight-preserving non-commuting column swap, row weight $>6$, disconnected Tanner graph, wrong dimension $k$, trivial stabilizer as witness, a fake-$d=20$ mutant caught by \texttt{Cadical195} SAT finding a weight-$18$ logical, and fake automorphism generator) are rejected cleanly.
+
+\noindent\emph{Prepared with AI assistance and independently verified.}
+
+\begin{thebibliography}{9}
+\bibitem{aydin2026} A.~Aydin, I.~Tamo, and A.~Barg, ``Breaking the bicycle frame: Coset-based quantum LDPC codes,'' arXiv:2606.17268v1 (2026), Tables~2 \& 4.
+\bibitem{bravyi2024} S.~Bravyi, A.~W.~Cross, J.~M.~Gambetta, D.~Maslov, P.~Rall, and T.~J.~Yoder, ``High-threshold and low-overhead fault-tolerant quantum memory,'' \emph{Nature} \textbf{627}, 778--782 (2024), arXiv:2308.07915, Table~1.
+\bibitem{grassl} M.~Grassl, ``Bounds on the minimum distance of linear codes and quantum codes,'' \url{https://codetables.de}.
+\bibitem{lee2026} G.~Lee, ``Bicycle Race: small two-block codes on the Pareto frontier,'' arXiv:2610.13880v1 (2026), Abstract, Sec.~3.3, Tables~4 \& 10.
+\bibitem{liang2025} Z.~Liang, K.~Liu, H.~Song, and Y.-A.~Chen, ``Generalized toric codes on twisted tori for quantum error correction,'' \emph{PRX Quantum} \textbf{6}, 020357 (2025), arXiv:2503.03827, Table~3 \& Tables~6--7.
+\end{thebibliography}
+
+\end{document}

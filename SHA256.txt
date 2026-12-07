@@ -440,7 +440,15 @@ ad3f7483ed08c355ed0e94ffcd0de55b125da3d80473e13869042dbdb1b2bfdb  ./41-quantum-g
 db21fee376d4ee70af4d38bfb489ff3770363ccef77f2acf5fc5cbaa41f72b2a  ./41-quantum-gf26-t71/SHA256SUMS
 f9802abdbd912f0c24dfe2acfd4dcca35448e80c68d8d9a3f4a273aa394720b9  ./41-quantum-gf26-t71/verify.py
 a4180d34a79e81f1aad899e9ad423ff55a974930efea94eb1c7ff94aa08f56c2  ./41-quantum-gf26-t71/VERIFY_TRANSCRIPT.txt
+912637bc560c2eae0d714b3a37041996df8c4273943652dae35644afbd398df9  ./42-qldpc-weight6-280-12-20/cluster_split.cpp
+e6150fb36b5ece25ac37916381c14319fd724ffce81752050dc8ef2538125f63  ./42-qldpc-weight6-280-12-20/codes/code_280_12_20_lp22.json
+dba3454d614f9480cf1d2e71b2bd04bd826a2da0bd1bb51d4035b7b70680d459  ./42-qldpc-weight6-280-12-20/paper.pdf
+13de3a7b0d63bf92ac153ba6430fdb1cb0b87cfaa9149f2d64c4fb6ca3ad9824  ./42-qldpc-weight6-280-12-20/paper.tex
+afb50cfd78ed35ead8c05f494063014f093f621762a2d85a692551494ed6d503  ./42-qldpc-weight6-280-12-20/README.md
+496f6f877b8e328e4bef35d81e7b970a61164a9ab59c731a71bfe93010d4e072  ./42-qldpc-weight6-280-12-20/SHA256SUMS
+9ce08f5ea9a9f79db5be09ff1a68afe64f0633395299e18e6feb5dc1da5b3c6b  ./42-qldpc-weight6-280-12-20/verify.py
+ffdfb3c6ce3bed5f4d1c6e2d6fa373b3d7063ccd1b54bcae0cd7967d51353255  ./42-qldpc-weight6-280-12-20/VERIFY_TRANSCRIPT.txt
 e0a227f71f02b6d830dc60424e31d641ba7f07ecfe25919a09270e0be676c583  ./.gitignore
-23cca319ed1e4c145dad67786e70b5d9803f78b33a664f1abe3fe2ba5f4fcae8  ./README.md
+b33698d1732585616196dc6cfce171f79e53d108253388f3ff2c431f7cc4b752  ./README.md
 8cbda80601f91e3d8da7e8bc94b83ea509ecc5c928066f30d956bed09de4a0ab  ./requirements.txt
 c8872030355e18c8db0acd9c0b4ae3182a41e0fda3d7baa3b439dcdc7da919f5  ./verify_all.sh
