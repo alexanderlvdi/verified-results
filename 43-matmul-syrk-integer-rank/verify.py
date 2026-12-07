@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Standalone exact verification suite for pkg_matmul_syrk_z."""
-import hashlib, json, os, random, time
+import hashlib, json, os, random, tempfile, time
 import numpy as np
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -103,7 +103,9 @@ def main():
         print(f"PASS MATMUL {rel}: dims={dims} Z_rank={r} (beats SOTA {sota_r}) max_coeff={mc}", flush=True)
 
     gt_specs = [
+        ("schemes/Z_gt6_2_r36.txt", 6, 2, 36),
         ("schemes/Z_gt6_3_r54.txt", 6, 3, 54),
+        ("schemes/Z_gt6_5_r90.txt", 6, 5, 90),
         ("schemes/Z_gt6_6_r108.txt", 6, 6, 108),
         ("schemes/Z_gt5_4_r51.txt", 5, 4, 51),
     ]
@@ -148,9 +150,22 @@ def main():
     def nc6():
         Wgb = Wg63.copy(); Wgb[0, 0] ^= 1
         verify_gt(n63, k63, Ug63, Vg63, Wgb)
+    def nc7():
+        raw = open(os.path.join(ROOT, "schemes/Z_gt6_2_r36.txt")).read().splitlines()
+        toks = raw[1].split()
+        toks[0] = "1/2"
+        bad_txt = "\n".join([raw[0], " ".join(toks)] + raw[2:]) + "\n"
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as tf:
+            tf.write(bad_txt)
+            tmp = tf.name
+        try:
+            load_gt_txt(tmp, 6, 2)
+        finally:
+            os.remove(tmp)
 
     for nm, f in [("NC1_perturb_entry", nc1), ("NC2_float_coeff", nc2), ("NC3_drop_term", nc3),
-                  ("NC4_wrong_C_layout", nc4), ("NC5_overclaim_rank", nc5), ("NC6_corrupt_syrk", nc6)]:
+                  ("NC4_wrong_C_layout", nc4), ("NC5_overclaim_rank", nc5), ("NC6_corrupt_syrk", nc6),
+                  ("NC7_non_integer_syrk", nc7)]:
         expect_fail(nm, f)
 
     print(f"ALL_PASS elapsed={time.time()-t0:.2f}s", flush=True)
