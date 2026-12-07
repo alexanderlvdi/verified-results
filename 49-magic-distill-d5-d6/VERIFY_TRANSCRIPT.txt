@@ -10,4 +10,4 @@
 [NEG PASS] NC5_puncture_col_breaks_triorth -> REJECTED (AssertionError: stabilizer 1 odd weight)
 [NEG PASS] NC6_claim_fake_higher_d6 -> REJECTED (AssertionError: MITM distance proof failed rc=-5 (found logical weight < 6))
 [NEG PASS] NC7_qasm_tamper_t_tdg -> REJECTED (AssertionError: Exhaustive 2^18 Z8 check failed at x=2)
-ALL_VERIFICATIONS_PASSED in 2.67s
+ALL_VERIFICATIONS_PASSED in 2.70s

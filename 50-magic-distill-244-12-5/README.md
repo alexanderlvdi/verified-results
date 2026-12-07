@@ -1,6 +1,7 @@
 # `[[244, 12, 5]]` Generalized Triorthogonal Magic-State Distillation Code ($`\gamma = 1.8716 < 2`$)
 
 > **Preprint:** [paper.tex](paper.tex), [paper.pdf](paper.pdf)
+> **Update:** Strictly Pareto-dominated at $`d_Z=5`$ by `[[229, 17, 5]]` ($`\gamma = 1.6158`$, `-15 T, +5 k, -7` qubits) in [`53-magic-distill-high-yield-d5-d6`](../53-magic-distill-high-yield-d5-d6/) (keep `50` intact for the `[[244, 12, 5]]` certificate).
 
 We present an explicit pure-$T^{\otimes 12}$ generalized triorthogonal magic-state distillation code **`[[244, 12, 5]]`** (`cert_m8_d5_k12.json`, logical footprint $N = k + r = 47$, $`\dim G_0 = 35`$, $`\dim G_1 = 12`$, exact $Z$-distance $`d_Z = 5`$), achieving overhead exponent $`\gamma = \log(244/12) / \log(5) = 1.8716 < 2`$ at distance $`d_Z = 5`$.
 

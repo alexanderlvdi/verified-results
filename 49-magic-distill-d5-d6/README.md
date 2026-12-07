@@ -1,6 +1,7 @@
 # Generalized Triorthogonal Magic-State Distillation Codes at $`d_Z \in \{5, 6\}`$ (`[[66, 2, 5]]`, `[[97, 3, 5]]`, `[[110, 4, 5]]`, `[[134, 2, 6]]`)
 
 > **Preprint:** [paper.tex](paper.tex), [paper.pdf](paper.pdf)
+> **Note:** For higher-$k$ $`d_Z \in \{5,6\}`$ factories (including `[[229, 17, 5]]`, which strictly Pareto-dominates `[[244, 12, 5]]` in folder `50`), see [`53-magic-distill-high-yield-d5-d6`](../53-magic-distill-high-yield-d5-d6/).
 
 We present four new pure-$T^{\otimes k}$ generalized triorthogonal magic-state distillation (MSD) codes (`n > 54`) with exact $Z$-distances $`d_Z \in \{5, 6\}`$, explicit minimal-footprint stabilizer/logical parity matrices ($N = k + r$), exact minimum-weight logical-$Z$ witnesses, and standalone executable OpenQASM 2.0 Clifford+T distillation circuits (`{cx, cz, s, sdg, z, t}`):
 

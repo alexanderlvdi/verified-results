@@ -1,6 +1,6 @@
 # Verified Math & Quantum Compilation Results
 
-Fifty-two self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`, `41`, `42`, `43`, `47`, `51`, `52`; `python-sat` for `32`, `35`, `37`, `40`, `42`, `45`, `46`, `47`, `49`, `50`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`, `42`, `47`, `48`, `49`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
+Fifty-three self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`, `41`, `42`, `43`, `47`, `51`, `52`; `python-sat` for `32`, `35`, `37`, `40`, `42`, `45`, `46`, `47`, `49`, `50`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`, `42`, `47`, `48`, `49`, `53`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
 
 ## Results
 
@@ -58,6 +58,7 @@ Fifty-two self-contained folders of explicit constructions, counterexamples, inf
 | 50 | Triorthogonal MSD code `[[244, 12, 5]]` ($`\gamma = 1.8716 < 2`$) | `[[127,5,5]]` (`2.0099`), `[[255,9,5]]` (`2.078`), `[[511,17,5]]` (`2.115`) (`arXiv:2610.06535v1` Table V) | **`[[244, 12, 5]]`** ($`\gamma = 1.8716`$, **`-11T, +3k` vs `[[255,9,5]]`**, **`-10T, +2k` vs `2x[[127,5,5]]`**) | 2-page PDF preprint, MITM+`Cadical153` $`d_Z=5`$ proof & `13/13` controls | `50-magic-distill-244-12-5/` |
 | 51 | Ancilla-free $`\mathrm{GF}(2^8)`$ multiplier (`T = 107`) | `123` T (`VarTODD+GigaEvo` & `FastTODD`, `arXiv:2603.29894v2` Table 1); `113` T (folder `30`) | **`T = 107`** (`0x11b`, `-16` T vs pub., `-6` T vs `30`), plus symmetric `T = 108` | 2-page PDF preprint, $`2^{24}`$-state mod-8 proof & `8/8` controls | `51-quantum-gf28-t107/` |
 | 52 | Binary constant-weight code $`A(27, 10, 10) \ge 169`$ | `162` (`Nu` lower bound on Brouwer `Andw.html`; upper bound `555`) | **`A(27, 10, 10) >= 169`** (**`+7` codewords**, order-39 $`\mathbb{Z}_{13} \rtimes \mathbb{Z}_3`$ orbits) | 2-page PDF preprint, dual `14,196`-pair exact check & `6/6` controls | `52-constant-weight-a27-10-10/` |
+| 53 | High-yield $`d_Z \in \{5, 6\}`$ triorthogonal MSD factories | `[[176,6,5]]`, `[[255,9,5]]`, `[[244,12,5]]` / `[[511,17,5]]`, `[[496,16,6]]` (`arXiv:2610.06535v1` Table V) | **`[[162,6,5]]`** (`-14T`), **`[[209,9,5]]`** (`-46T`), **`[[229,17,5]]`** ($`\gamma=1.6158`$), **`[[488,24,6]]`** ($`\gamma=1.6812`$) | 2-page PDF preprint, OpenQASM 2.0, MITM UNSAT & `7/7` controls | `53-magic-distill-high-yield-d5-d6/` |
 
 ## Usage
 

@@ -16,4 +16,4 @@ NEG 11 direct-sum [[232,24,4]]=2x[[116,12,4]] rejected: PASS | dominated/tied by
 NEG 12 direct-sum [[254,10,5]]=2x[[127,5,5]] rejected: PASS | dominated by direct sum of known codes (k=10 at length<=254, d>=5)
 NEG 13 tie with round-5 record [[224,32,4]] rejected: PASS | dominated/tied by known [[224,32,4]]
 NEG_CONTROLS passed 13/13
-ALL_PASS TOTAL_RUNTIME_S 19.77
+ALL_PASS TOTAL_RUNTIME_S 19.94

@@ -1,0 +1,64 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.78in}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{High-Yield $d_Z \in \{5, 6\}$ Generalized Triorthogonal Magic-State Distillation Factories}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+
+\begin{abstract}
+We construct four pure-$T^{\otimes k}$ generalized triorthogonal magic-state distillation (MSD) codes at CSS $Z$-distance $d_Z \in \{5, 6\}$ that strictly advance the $n \le 511$ pure-$T^{\otimes k}$ Pareto frontier: $[[162, 6, 5]]$ ($N = 26$, $\gamma = 2.0478$, beating $[[127, 5, 5]] + [[49, 1, 5]] = [[176, 6, 5]]$ by $-14\,T$ and $-5$ qubits), $[[209, 9, 5]]$ ($N = 30$, $\gamma = 1.9542$, beating $[[255, 9, 5]]$ by $-46\,T$), $[[229, 17, 5]]$ ($N = 40$, $\gamma = 1.6158$, strictly dominating our prior $[[244, 12, 5]]$ by $-15\,T$, $+5\,k$, $-7$ qubits and cutting $[[511, 17, 5]]$ by $-282\,T$), and $[[488, 24, 6]]$ ($N = 60$, $\gamma = 1.6812$, strictly dominating $[[496, 16, 6]]$ by $-8\,T$, $+8\,k$, $-18$ qubits). Every code is delivered with an exact parity-matrix certificate, minimum-weight witness, and ancilla-free OpenQASM~2.0 Clifford$+T$ circuit, certified by a standalone C meet-in-the-middle distance checker and symbolic $\Z_8$ phase verification in $< 6\,\mathrm{s}$.
+\end{abstract}
+
+\noindent\textit{Disclosure:} Prepared with AI assistance and independently verified.
+
+\section{Main Results and Literature Comparison}
+Following standard MSD convention~\cite{jain2026,wills2026}, $d_Z = \min\{\mathrm{wt}(v) : G_0 v = 0,\; G_1 v \neq 0\}$ certifies phase-error suppression under transversal $T^{\otimes n}$ distillation ($d_X$ is not claimed), with overhead exponent $\gamma = \log(n/k)/\log d_Z$. Table~\ref{tab:highyield} compares all four new codes against the $n \le 511$ pure-$T^{\otimes k}$ entries in~\cite{jain2026} (Table~V) and our companion $[[244, 12, 5]]$ code.
+
+\begin{table}[h]
+\centering
+\caption{High-yield $d_Z \in \{5, 6\}$ generalized triorthogonal MSD codes vs.\ prior SOTA.}
+\label{tab:highyield}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccrl@{}}
+\toprule
+Code $[[n, k, d_Z]]$ & $N = k+r$ & $\gamma$ & Witness & Prior SOTA Baseline & Strict Improvement \\
+\midrule
+$[[162, 6, 5]]$ & $26$ ($r=20$) & $2.0478$ & wt $5$ & $[[127,5,5]]+[[49,1,5]]$ (\cite{jain2026} $\#94+\#26$, $N=31$) & $-14\,T$, $-5$ qubits \\
+$[[209, 9, 5]]$ & $30$ ($r=21$) & $1.9542$ & wt $5$ & $[[255,9,5]]$ (\cite{jain2026} $\#124$, $\gamma=2.0781$) & $-46\,T$ at $k=9, d_Z=5$ \\
+\textbf{$[[229, 17, 5]]$} & $40$ ($r=23$) & \textbf{1.6158} & wt $5$ & $[[244,12,5]]$ ($\gamma=1.8716$); $[[511,17,5]]$ ($\#163$, $\gamma=2.1154$) & Dominates $[[244,12,5]]$ ($-15\,T, +5\,k, -7$q); $-282\,T$ vs $\#163$ \\
+\textbf{$[[488, 24, 6]]$} & $60$ ($r=36$) & \textbf{1.6812} & wt $6$ & $[[496,16,6]]$ ($\#159$, $N=78$, $\gamma=1.9163$); $[[248,8,6]]$ ($\#122$) & Dominates $[[496,16,6]]$ ($-8\,T, +8\,k, -18$q); $-0.2351\,\gamma$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Constructions and Verification}
+Two complementary pipelines yield the four protocols:
+\begin{enumerate}
+  \item \textbf{Direct-sum TODD + distance-guarded LNS ($[[162, 6, 5]]$, $[[209, 9, 5]]$):} Seeding from direct sums of generalized triorthogonal blocks ($[[127,5,5]]+[[49,1,5]]$ and $[[127,5,5]]+[[110,4,5]]$) and running distance-guarded TODD/LNS ($d_Z \ge 5$ enforced at every move) with $\F_2$ stabilizer compression lowers both $n$ and $N$.
+  \item \textbf{Triorthogonal cubic Reed--Muller subcode puncturing ($[[229, 17, 5]]$, $[[488, 24, 6]]$):} Extending $\mathrm{RM}(2, m)$ over $\F_2^8$ ($256$ coordinates) and $\F_2^9$ ($512$ coordinates) by a maximal mutually triorthogonal subspace of cubic polynomials inside $\mathrm{RM}(3, m)$ ($N = 45$ for $m=8$, $N = 60$ for $m=9$), puncturing $k$ independent coordinates while preserving $d_Z \ge 5$ or $6$, and running distance-guarded TODD/LNS produces $[[229, 17, 5]]$ ($N=40$) and $[[488, 24, 6]]$ ($N=60$).
+\end{enumerate}
+
+All four JSON certificates compile to explicit OpenQASM~2.0 Clifford$+T$ circuits over $\{\texttt{cx}, \texttt{cz}, \texttt{s}, \texttt{sdg}, \texttt{z}, \texttt{t}\}$ in \texttt{circuits/*.qasm}. The standalone verifier (\texttt{verify.py}, $< 6\,\mathrm{s}$) checks \texttt{SHA256SUMS}, $\F_2$ ranks ($\mathrm{rk}(G_1)=k$, $\mathrm{rk}(G_0)=r$, $\mathrm{rk}([G_1; G_0])=N$), exact generalized triorthogonality, minimum-weight logical-$Z$ witnesses (\texttt{[0,1,2,41,47]}, \texttt{[0,1,30,128,158]}, \texttt{[0,1,91,158,169]}, \texttt{[0,5,30,120,122,153]}), an exact compiled C meet-in-the-middle \texttt{UNSAT} proof for weight $\le d_Z - 1$, symbolic $\Z_8$ equivalence across all $2^N$ basis states for all four `.qasm` circuits, and rejects $7/7$ planted negative controls.
+
+\begin{thebibliography}{9}
+\bibitem{jain2026} S.~P.~Jain, A.~Wills, and S.~Singh, ``Symmetry and AI-assisted discovery of magic-state factories,'' \href{https://arxiv.org/abs/2610.06535}{arXiv:2610.06535v1} (2026), Table~V.
+\bibitem{wills2026} A.~Wills, S.~P.~Jain, and S.~Singh, ``Classification of Generalised Triorthogonal Codes through Length 54,'' \href{https://arxiv.org/abs/2609.30860}{arXiv:2609.30860v1} (2026).
+\end{thebibliography}
+
+\end{document}
