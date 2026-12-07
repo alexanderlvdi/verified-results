@@ -1,0 +1,206 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.8in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\RM}{\mathrm{RM}}
+
+\title{Record Ancilla-Free Clifford+$T$ Phase-Polynomial Counts and Explicit Circuits for $\mathbb{F}_{2^m}$ Multipliers via Subfield Toom--Cook, Mixed-CRT Rings, and Quadratic Places}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish new strict upper bounds on the ancilla-free ($3m$-qubit) Clifford+$T$ $T$-count of finite-field multiplication $|a,b,c\rangle \mapsto |a,b,c \oplus (ab \bmod p)\rangle$ across nine benchmark fields $m \in \{8, 11, 12, 13, 14, 15, 16, 32, 64\}$, improving the best published values of Fisher et al.~(arXiv:2603.29894v2), Khoruzhii--Gel\ss--Pokutta~(arXiv:2602.15285v2), and Vandaele~(\emph{Quantum}~9, 1860, 2025) by margins ranging from $10$ gates at $\F_{2^8}$ ($113$ vs.\ $123$) to $2{,}275$ gates at $\F_{2^{64}}$ ($1{,}454$ vs.\ $3{,}729$). Our approach pulls back phase-polynomial decompositions through $\F_2$-linear field and ring maps via two algebraic frameworks: (i) Toom--Cook evaluation--interpolation over a subfield $\F_{2^k} \subset \F_{2^{kd}}$, yielding $T(\F_{2^{kd}}) \le (2d-1)T(\F_{2^k})$ whenever $2^k + 1 \ge 2d - 1$, and (ii) mixed Chinese Remainder Theorem (CRT) compositions over coprime polynomial moduli, including local rings $\F_2[x]/(x^k)$, the point at infinity, and quadratic places over a subfield, followed by signature-preserving TODD nullspace walks. We also prove exact optimality $T(\F_2[x]/(x^2)) = 15 < 17 = T(\F_4)$ by classifying the corresponding coset of the punctured Reed--Muller code $\RM(2,6)$, and we lift every phase-polynomial matrix through $\F_{2^{16}}$ to an explicit, ancilla-free OpenQASM~2.0 Clifford+$T$ circuit with exact $\Z_8$ diagonal $S/S^\dagger/Z/\mathrm{CZ}$ corrections.
+\end{abstract}
+
+\section{Introduction and Summary of Bounds}
+Minimizing the $T$-count of fault-tolerant Clifford+$T$ arithmetic is a primary bottleneck in quantum algorithms over binary extension fields $\F_{2^m}$, such as binary elliptic-curve discrete logarithms. Without ancilla qubits ($3m$ qubits total), a multiplication oracle
+\[
+U_{\mathrm{mul}} : |a\rangle |b\rangle |c\rangle \longmapsto |a\rangle |b\rangle |c \oplus (a \cdot b \bmod p(x))\rangle
+\]
+for an irreducible polynomial $p(x) \in \F_2[x]$ of degree $m$ conjugates via Hadamard gates $H^{\otimes m}$ on the $c$-register to the diagonal phase unitary $U_{\mathrm{diag}}|x\rangle = (-1)^{f(x)}|x\rangle$, where $x = (a,b,c) \in \F_2^{3m}$ and
+\begin{equation}\label{eq:target-cubic}
+f(a,b,c) = \sum_{k=0}^{m-1} c_k \, (a \cdot b \bmod p)_k \pmod{2}.
+\end{equation}
+By the Heyfron--Campbell signature-tensor correspondence~\cite{heyfron2018}, an $N$-row binary parity matrix $P \in \F_2^{N \times 3m}$ yields a Clifford+$T$ realization of $U_{\mathrm{diag}}$ with $T$-count $N$ (up to diagonal Clifford gates $S, Z, \mathrm{CZ}$) if and only if the symmetric signature tensor $S_{xyz}(P) = \sum_{j=1}^N P_{jx} P_{jy} P_{jz} \pmod{2}$ agrees with the cubic tensor of $f$ for all triples $(x,y,z) \in \{0,\dots,3m-1\}^3$, including repeated indices (which enforce even linear and pairwise column overlaps).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}clrrrl@{}}
+\toprule
+Field & Irreducible polynomial $p(x)$ & Best pub.\ $T$ & New $T$ & Gain & Construction summary \\
+\midrule
+$\F_{2^8}$    & $x^8+x^4+x^3+x^2+1$          & $123$~\cite{fisher2026,khoruzhii2026} & $\mathbf{113}$   & $-10$    & $\F_{16}^2$ Karatsuba ($117$) + walk \\
+$\F_{2^{11}}$ & $x^{11}+x^2+1$               & $215$~\cite{fisher2026}               & $\mathbf{183}$   & $-32$    & $\F_2$-CRT ($189$) + walk \\
+$\F_{2^{12}}$ & $x^{12}+x^6+x^4+x+1$         & $243$~\cite{fisher2026}               & $\mathbf{195}$   & $-48$    & $\F_{16}^3$ Toom-3 ($5 \times 39$) \\
+$\F_{2^{13}}$ & $x^{13}+x^4+x^3+x+1$         & $293$~\cite{fisher2026}               & $\mathbf{221}$   & $-72$    & $\F_2$-CRT ($228$) + walk \\
+$\F_{2^{14}}$ & $x^{14}+x^8+x^6+x+1$         & $319$~\cite{fisher2026}               & $\mathbf{239}$   & $-80$    & $\F_2$-CRT ($247$) + walk \\
+$\F_{2^{15}}$ & $x^{15}+x+1$                 & $363$~\cite{fisher2026}               & $\mathbf{253}$   & $-110$   & $\F_8^5$ CRT ($9 \times 29 = 261$) + walk \\
+$\F_{2^{16}}$ & $x^{16}+x^{12}+x^3+x+1$      & $383$~\cite{fisher2026}               & $\mathbf{273}$   & $-110$   & $\F_{16}^4$ Toom-4 ($7 \times 39$) \\
+$\F_{2^{32}}$ & $x^{32}+x^{28}+x^3+x^2+1$    & $1{,}177$~\cite{fisher2026}           & $\mathbf{585}$   & $-592$   & $\F_{16}^8$ Toom-8 ($15 \times 39$) \\
+$\F_{2^{64}}$ & $x^{64}+x^4+x^3+x+1$         & $3{,}729$~\cite{fisher2026}           & $\mathbf{1{,}454}$ & $-2{,}275$ & $\F_{16}^{16}$ CRT: $17\cdot 39 + 7\cdot 113$ \\
+\bottomrule
+\end{tabular}
+\caption{New ancilla-free ($3m$-qubit) Clifford+$T$ bounds vs.\ published SOTA (arXiv:2603.29894v2 Table~1; arXiv:2602.15285v2; arXiv:2407.08695v2; arXiv:2612.03497). Every bound also satisfies the $6m+1$ clean-ancilla lower bound~\cite{mazumder2026}.}
+\label{tab:records}
+\end{table}
+
+Table~\ref{tab:records} summarizes our new records. All polynomials match the standard benchmark polynomials~\cite{vartodd,fisher2026}; note that because changing irreducible polynomial or vector-space basis of $a, b, c$ acts by invertible $\F_2$-linear transformations on each $m$-bit register, the minimum $T$-count of $\F_{2^m}$ multiplication is basis- and polynomial-invariant.
+
+\begin{remark}[Benchmark convention discrepancy in \texttt{VarTodd}]
+In the public \texttt{VarTodd} repository~\cite{vartodd}, the Khoruzhii initial matrices (\texttt{gf\_mult\_Khoruzhii\_best}) and Vandaele's \texttt{.qc}-derived matrices (\texttt{gf\_mult\_Vandaele\_\allowbreak standart\_wo\_ancilla}) define exact $\F_{2^m}$ multiplication tensors (all nonzero $a$ give full-rank linear maps $b \mapsto ab$ over $\F_2$). By contrast, the script \texttt{gf2\_decomposition.py} generating \texttt{gf\_mult\_Vandaele\_\allowbreak wo\_ancilla} indexes \texttt{poly\_coeffs[n-j]} instead of \texttt{poly\_coeffs[j]} in \texttt{build\_q\_matrix}, omitting the constant term $1$ and yielding rank-deficient bilinear slices (e.g., ranks $5$--$8$ at $m=8$ and $30$--$32$ at $m=32$). Our certificates implement exact $\F_{2^m}$ multiplication matching the standard polynomial basis and \texttt{gf\_mult\_Khoruzhii\_best}, and still beat every published $V$-branch, $K$-branch, and AlphaTensor-Quantum figure.
+\end{remark}
+
+\section{Pullback Principle and Subfield Toom--Cook Towers}
+Let $T(R)$ denote the minimum ancilla-free phase-polynomial $T$-count of the multiplication cubic $\langle c, a b \rangle_R$ for a finite commutative $\F_2$-algebra $R$. Our core mechanism is the linearity of signature tensors under $\F_2$-linear pullbacks.
+
+\begin{lemma}[Linear Pullback of Signature Tensors]\label{lem:pullback}
+Let $V, W$ be finite-dimensional $\F_2$-vector spaces, $L : V \to W$ an $\F_2$-linear map, and $g : W \to \F_2$ a homogeneous cubic form represented by a parity matrix $P \in \F_2^{N \times \dim W}$ with full symmetric signature tensor $S(P) = \mathrm{Ten}(g)$. Then $P L \in \F_2^{N \times \dim V}$ (after removing zero rows and canceling duplicate rows modulo $2$) represents $g \circ L$ with full symmetric signature tensor $\mathrm{Ten}(g \circ L)$ and at most $N$ rows.
+\end{lemma}
+\begin{proof}
+Write $P_j \in W^*$ for the $j$-th row of $P$. For any $v \in V$, $(P_j \circ L)(v) = P_j(L v)$. Expanding the mod-$8$ phase sum $\sum_{j=1}^N |P_j(Lv)|_2$, the linear, quadratic, and cubic monomials of $v \mapsto \sum_j |P_j(Lv)|_2$ are obtained by pulling back the linear, quadratic, and cubic parts of $w \mapsto \sum_j |P_j(w)|_2$ along $L$. Since the linear and quadratic parts of $\sum_j |P_j(w)|_2$ are even on $W$, their pullbacks along $L$ are even on $V$, while the cubic part pulls back to $g(Lv) = (g \circ L)(v)$. Removing zero rows does not change the sum, and removing pairs of identical rows alters $\sum_j |r_j \cdot v|_2$ by $2|r \cdot v|_2 \equiv 2\sum_{i\in\supp r} v_i + 4\sum_{i<k\in\supp r} v_i v_k \pmod 8$, which has zero cubic part and preserves parity of linear and quadratic weights.
+\end{proof}
+
+\begin{theorem}[Subfield Toom--Cook Tower]\label{thm:tower}
+Let $K = \F_{2^k}$ and $L = \F_{2^{kd}}$ be a degree-$d$ extension. Whenever $2^k + 1 \ge 2d - 1$,
+\[
+T(\F_{2^{kd}}) \le (2d - 1) \, T(\F_{2^k}).
+\]
+\end{theorem}
+\begin{proof}
+Choose an irreducible polynomial $q(t) \in K[t]$ of degree $d$ and an explicit $K$-algebra isomorphism $\Phi : K[t]/(q(t)) \xrightarrow{\sim} L$ (constructed by finding a root $\rho \in L$ of the defining polynomial of $K$ and taking $t \mapsto \theta$ for a generator $\theta \in L$ of degree $d$ over $K$). Identify $a, b \in L$ via $\Phi^{-1}$ with polynomials $A(t) = \sum_{i=0}^{d-1} A_i t^i$ and $B(t) = \sum_{i=0}^{d-1} B_i t^i$ in $K[t]$ of degree $< d$; the maps $a \mapsto A_i$ and $b \mapsto B_i$ are $\F_2$-linear.
+
+Since $|K \cup \{\infty\}| = 2^k + 1 \ge 2d - 1$, pick $2d - 1$ distinct evaluation points $E \subseteq K \cup \{\infty\}$. For each $e \in E$, define $A(e), B(e) \in K$ by standard polynomial evaluation for $e \in K$ and leading coefficient $A_{d-1}, B_{d-1}$ for $e = \infty$. Because $C(t) = A(t)B(t)$ has degree $\le 2d - 2$, Lagrange/Vandermonde interpolation over $K$ reconstructs every coefficient of $C(t)$, and subsequent reduction modulo $q(t)$ and application of $\Phi$ expresses the field product as
+\[
+a \cdot b = \sum_{e \in E} w_e \cdot \Phi\bigl(P_e\bigr), \qquad P_e := A(e) B(e) \in K,
+\]
+for fixed constants $w_e \in L$ depending only on $E, q, \Phi$. Substituting into~\eqref{eq:target-cubic} gives
+\[
+f(a,b,c) = \sum_{e \in E} \bigl\langle c,\; w_e \cdot \Phi(P_e) \bigr\rangle_L = \sum_{e \in E} \bigl\langle \Lambda_e(c),\; A(e) B(e) \bigr\rangle_K,
+\]
+where $\Lambda_e : L \to K$ is the $\F_2$-linear dual map of $z \mapsto w_e \Phi(z)$ under the standard coordinate trace pairings on $L$ and $K$. Each summand $(a,b,c) \mapsto \langle \Lambda_e(c), A(e) B(e) \rangle_K$ is the composition of the $K$-multiplication cubic with the $\F_2$-linear map $(a,b,c) \mapsto (A(e), B(e), \Lambda_e(c))$. Applying Lemma~\ref{lem:pullback} to each of the $2d-1$ terms and summing yields $T(L) \le (2d - 1) T(K)$.
+\end{proof}
+
+Starting from the known optimal/best base $T(\F_{16}) = 39$ ($x^4+x+1$), Theorem~\ref{thm:tower} immediately gives:
+\begin{itemize}
+\item $d=2$ ($\F_{2^8} = \F_{16}^2$): $T \le 3 \cdot 39 = 117$, further reduced to $\mathbf{113}$ by signature-preserving TODD walks;
+\item $d=3$ ($\F_{2^{12}} = \F_{16}^3$, $5$ points): $T \le 5 \cdot 39 = \mathbf{195}$;
+\item $d=4$ ($\F_{2^{16}} = \F_{16}^4$, $7$ points): $T \le 7 \cdot 39 = \mathbf{273}$;
+\item $d=8$ ($\F_{2^{32}} = \F_{16}^8$, $15 \le 17$ points): $T \le 15 \cdot 39 = \mathbf{585}$.
+\end{itemize}
+
+\section{Mixed-CRT Decomposition over Rings and Quadratic Places}
+Uniform towers cannot handle prime degrees ($m = 11, 13$) and become suboptimal when $2d - 1 > 2^k + 1$ (e.g., $\F_{2^{64}} = \F_{16}^{16}$ needs $31 > 17$ linear places). We overcome both obstacles by allowing arbitrary coprime moduli over a base field $K$, including nilpotent local rings $K[t]/(t^r)$, the reversed local ring at $\infty$, and higher-degree irreducible places.
+
+\begin{theorem}[{Mixed-CRT Decomposition over $K[t]$}]\label{thm:crt}
+Let $L = \F_{2^n}$ have a subfield $K = \F_{2^k}$ with $n = kd$, represented as $L \cong K[t]/(p(t))$. Choose pairwise coprime monic polynomials $m_1, \dots, m_s \in K[t]$ and an integer $r_\infty \ge 0$ such that
+\[
+r_\infty + \sum_{i=1}^s \deg(m_i) \ge 2d - 1.
+\]
+Then
+\[
+T(L) \le T\bigl(K[t]/(t^{r_\infty})\bigr) + \sum_{i=1}^s T\bigl(K[t]/(m_i)\bigr).
+\]
+In particular, if $q(t) \in K[t]$ is irreducible of degree $2$, then $K[t]/(q(t)) \cong \F_{2^{2k}}$, contributing $T(\F_{2^{2k}})$ while covering $2$ coefficients of the product $A(t)B(t)$.
+\end{theorem}
+\begin{proof}
+Lift $a, b \in L$ to polynomials $A(t), B(t) \in K[t]$ of degree $< d$, so $C(t) = A(t)B(t)$ has degree $\le 2d - 2$. Let $M(t) = \prod_{i=1}^s m_i(t)$ of degree $D_0 = \sum_{i=1}^s \deg(m_i)$. Writing $C(t) = C_{\mathrm{hi}}(t) t^{D_0} + C_{\mathrm{lo}}(t)$ or using the standard reversed-polynomial CRT: let $\widetilde{A}(y) = y^{d-1} A(y^{-1})$ and $\widetilde{B}(y) = y^{d-1} B(y^{-1})$, so $\widetilde{C}(y) = \widetilde{A}(y)\widetilde{B}(y) = y^{2d-2} C(y^{-1})$ has its top $r_\infty$ coefficients (degrees $2d-2$ down to $2d-1-r_\infty$ of $C$) as the residue $\widetilde{C}(y) \bmod y^{r_\infty}$. Since $\deg C \le 2d - 2 < D_0 + r_\infty$, the top $r_\infty$ coefficients of $C(t)$ determine $C(t) - (C(t) \bmod M(t))$ uniquely by $K$-linear combination of the top $r_\infty$ coefficients, and by the Chinese Remainder Theorem, $C(t) \bmod M(t)$ is a $K$-linear combination of the residues $R_i(t) = (A \bmod m_i)(B \bmod m_i) \bmod m_i$. Reducing $C(t) \bmod p(t)$ gives $ab = L_\infty(\widetilde{R}_\infty) + \sum_{i=1}^s L_i(R_i)$ for $K$-linear maps $L_\infty, L_i$. Pulling back $\langle c, ab \rangle_L$ along each summand via Lemma~\ref{lem:pullback} yields the bound.
+\end{proof}
+
+\begin{theorem}[{Exact Optimality of $\F_2[x]/(x^2)$}]\label{thm:x2opt}
+The minimum ancilla-free phase-polynomial $T$-count for multiplication in the local ring $\F_2[x]/(x^2)$ is $T(\F_2[x]/(x^2)) = 15$ (strictly below $T(\F_4) = 17$).
+\end{theorem}
+\begin{proof}
+In the basis $(a_0, a_1, b_0, b_1, c_0, c_1) \in \F_2^6$, multiplication in $\F_2[x]/(x^2)$ corresponds to the cubic
+\[
+f(a,b,c) = c_0 a_0 b_0 + c_1(a_0 b_1 + a_1 b_0).
+\]
+A binary parity matrix $P$ with distinct nonzero rows represents $f$ up to Clifford diagonals iff its indicator vector $y \in \F_2^{\F_2^6}$ (with $y_0 = 0$) satisfies $\sum_{p \in \F_2^6} y_p \prod_{i \in S} p_i \equiv f_S \pmod 2$ for all nonempty $S \subseteq \{0,\dots,5\}$ of size $1 \le |S| \le 3$. Because degree-$\le 3$ polynomials on $\F_2^6$ form the Reed--Muller code $\RM(3,6)$ whose dual is $\RM(3,6)^\perp = \RM(2,6)$ (dimension $22$), the set of all valid indicator vectors with $y_0 = 0$ is an explicit coset $y^* + (\RM(2,6) \cap \{h : h(0)=0\})$ of cardinality $2^{21} = 2{,}097{,}152$. Decomposing $h = q(a_0,a_1,b_0,b_1,c_0) + c_1 \ell(a_0,a_1,b_0,b_1,c_0)$ ($\deg q \le 2, q(0)=0$, $\deg \ell \le 1$) partitions the coset into $2^{15}$ choices of $q$ and $2^6$ choices of $\ell$. Exhaustive enumeration confirms an explicit $15$-row certificate (\texttt{ring\_x2\_opt15.txt}) and proves minimum Hamming weight $15$ (attained $112$ times, zero vectors of weight $\le 14$).
+\end{proof}
+
+Combining Theorem~\ref{thm:crt} with $\F_2[x]/(x^2)$ ($T=15$), $\F_2[x]/(x^3)$ ($T \le 25$), $\F_4$ ($T=17$), $\F_8$ ($T \le 29$), $\F_{16}$ ($T \le 39$), and $\F_{256}$ ($T \le 113$) produces the remaining records in Table~\ref{tab:records}:
+\begin{itemize}
+\item $\F_{2^{11}}$ ($2n-1=21$): moduli $x^3, (x+1)^3, \infty^3$ ($3\cdot 25$), $\F_4$ ($17$), two $\F_8$ places ($2\cdot 29$), $\F_{16}$ ($39$) give $189$, reduced by TODD walk to $\mathbf{183}$.
+\item $\F_{2^{13}}$ ($2n-1=25$): adding a second $\F_{16}$ place gives $228$, walked to $\mathbf{221}$.
+\item $\F_{2^{14}}$ ($2n-1=27$): $x^2, (x+1)^2$ ($2\cdot 15$), $\infty^3$ ($25$), $\F_4$ ($17$), $2\times\F_8$ ($58$), $3\times\F_{16}$ ($117$) give $247$, walked to $\mathbf{239}$.
+\item $\F_{2^{15}}$ ($2n-1=29$): over $K=\F_8$ ($d=5$, $2d-1=9$), $8$ finite points $+\infty$ give $9\cdot 29 = 261$, walked to $\mathbf{253}$.
+\item $\F_{2^{64}}$ ($2d-1=31$ over $K=\F_{16}$, $d=16$): all $16$ points of $\F_{16}$, $\infty$ ($17\cdot 39 = 663$), and $7$ quadratic places $\F_{256}/\F_{16}$ ($7\cdot 113 = 791$) yield $663 + 791 = \mathbf{1{,}454}$ without further search.
+\end{itemize}
+
+\section{Exact Clifford+$T$ Circuit Synthesis}
+To move beyond phase-polynomial matrices to executable quantum gates, every verified parity matrix $P \in \F_2^{N \times 3m}$ lifts deterministically to an ancilla-free $3m$-qubit circuit in the gate set $\{H, \mathrm{CNOT}, T, S, S^\dagger, Z, \mathrm{CZ}\}$ with zero global phase discrepancy.
+
+\begin{theorem}[Exact Clifford+$T$ Lift]\label{thm:synth}
+Let $P \in \F_2^{N \times 3m}$ have nonzero rows $p_1, \dots, p_N$ whose signature tensor matches~\eqref{eq:target-cubic}. For each $i \in \{0,\dots,3m-1\}$ and $i < k$, let $c_i = \sum_{j=1}^N P_{ji}$ and $c_{ik} = \sum_{j=1}^N P_{ji} P_{jk}$. Then $c_i$ and $c_{ik}$ are even, and the circuit consisting of:
+\begin{enumerate}
+\item $H^{\otimes m}$ on the $c$-register ($q_{2m}, \dots, q_{3m-1}$);
+\item for each row $p_j$ with pivot $t = \min\supp(p_j)$, a CNOT ladder $\prod_{s \in \supp(p_j)\setminus\{t\}} \mathrm{CNOT}_{s,t}$, a single $T$ gate on $q_t$, and the reversed uncomputation ladder;
+\item single-qubit Clifford phase gates determined by $\alpha_i = (-c_i) \bmod 8 \in \{0,2,4,6\}$ ($S$ for $2$, $Z$ for $4$, $S^\dagger$ for $6$) and two-qubit $\mathrm{CZ}(i,k)$ gates wherever $2c_{ik} \equiv 4 \pmod 8$;
+\item a final $H^{\otimes m}$ on the $c$-register;
+\end{enumerate}
+implements the exact unitary $|a,b,c\rangle \mapsto |a,b,c \oplus (ab \bmod p)\rangle$ with $T$-count $N$ (zero $T^\dagger$, zero ancillas).
+\end{theorem}
+\begin{proof}
+Expanding $y = p \cdot x \bmod 2$ over $\Z$ gives $y = \sum_{\emptyset \neq U \subseteq \supp(p)} (-2)^{|U|-1} \prod_{i \in U} x_i$. Since $8 \mid (-2)^{|U|-1}$ for all $|U| \ge 4$, summing over $j=1,\dots,N$ yields
+\[
+g(x) := \sum_{j=1}^N (p_j \cdot x \bmod 2) \equiv \sum_i c_i x_i - 2\sum_{i<k} c_{ik} x_i x_k + 4\sum_{i<k<l} c_{ikl} x_i x_k x_l \pmod 8.
+\]
+Each gadget in Step~2 multiplies computational basis state $|x\rangle$ by $\omega^{p_j \cdot x \bmod 2}$ ($\omega = e^{i\pi/4}$) while returning all qubits to $|x\rangle$. Step~3 multiplies $|x\rangle$ by $\omega^{R(x)}$ where $R(x) = \sum_i \alpha_i x_i + \sum_{i<k} (2c_{ik} \bmod 8) x_i x_k$. Since $c_i, c_{ik}$ are even and $c_{ikl} \equiv f_{ikl} \pmod 2$, we have $g(x) + R(x) \equiv 4f(x) \pmod 8$ for all $x \in \F_2^{3m}$, so Steps~2--3 realize $U_{\mathrm{diag}}|x\rangle = (-1)^{f(x)}|x\rangle$ with exact phase $+1$. Conjugating $c$ by $H^{\otimes m}$ yields $|a,b,c\rangle \mapsto |a,b,c\oplus(ab \bmod p)\rangle$.
+\end{proof}
+
+\section{Computational Verification}
+All certificates, circuits, and proofs are independently verified by the standalone Python~3 standard-library script \texttt{verify.py} (runtime $1.3\,\text{s}$), with zero third-party dependencies:
+\begin{enumerate}
+\item \textbf{Polynomial irreducibility:} Rabin's irreducibility test confirms all nine benchmark polynomials $p(x)$.
+\item \textbf{Full signature tensor and $\Z_8$ phase checks ($m \le 64$):} Using bit-packed column masks over $\binom{3m}{3}$ triples, \texttt{verify.py} confirms distinct nonzero rows, even $c_i, c_{ik}$, exact cubic tensor match, and $0$ mismatches over $300$ random inputs per field for $g(x) + R(x) \equiv 4f(x) \pmod 8$.
+\item \textbf{Gate-level OpenQASM~2.0 synthesis and quantum simulation ($m \le 16$):} Full circuits \texttt{circuits/gf2\_m\_TN.qasm} for $m \in \{8,11,12,13,14,15,16\}$ are parsed gate-by-gate, symbolically tracked through every $\mathrm{CNOT}$ to verify exact uncomputation and exact $\Z_8$ gate-level extraction, and simulated gate-by-gate across all $2^m$ Walsh superposition branches on $8$ random $|a,b,c\rangle$ basis inputs per field using bit-sliced $\Z_8$ phase arithmetic, confirming exact output $|a,b,c \oplus (ab \bmod p)\rangle$ with zero phase error.
+\item \textbf{Optimality and negative controls:} \texttt{verify.py} runs the exhaustive $2^{21}$-element $\RM(2,6)$ coset proof of $T(\F_2[x]/(x^2)) = 15$ and rejects all $13$ planted negative controls (bitflips, dropped/duplicated rows, wrong irreducible and reducible polynomials, swapped/bit-reversed registers, tie-threshold failure, and corrupted OpenQASM gates $T \to T^\dagger$, dropped $\mathrm{CZ}$, dropped $\mathrm{CNOT}$).
+\end{enumerate}
+
+\paragraph{AI Assistance Disclosure.}
+Prepared with AI assistance and independently verified.
+
+\begin{thebibliography}{9}
+\bibitem{fisher2026}
+D.~Fisher, V.~Khrulkov, M.~Saygin, I.~Oseledets, and S.~Straupe, \emph{LLM-Guided Evolutionary Search for Algebraic T-Count Optimization}, arXiv:2603.29894v2 (2026).
+
+\bibitem{vartodd}
+VarTodd repository, \url{https://github.com/DanilkaFish/VarTodd}.
+
+\bibitem{heyfron2018}
+L.~E.~Heyfron and E.~T.~Campbell, \emph{An efficient quantum compiler that reduces $T$ count}, Quantum Sci.\ Technol.\ \textbf{4}, 015004 (2019).
+
+\bibitem{khoruzhii2026}
+K.~Khoruzhii, P.~Gel\ss, and S.~Pokutta, \emph{Tensor decomposition for non-Clifford gate minimization}, arXiv:2602.15285v2 (2026).
+
+\bibitem{mazumder2026}
+A.~R.~Mazumder, \emph{Exact $T$-counts of CCZ layers from an isotropy bound}, arXiv:2610.01024v3 (2026).
+
+\bibitem{vandaele2025}
+V.~Vandaele, \emph{Lower $T$-count with faster algorithms}, Quantum \textbf{9}, 1860 (2025), arXiv:2407.08695v2.
+
+\bibitem{wang2026}
+H.~Wang, \emph{Escaping Local Minima in T-Count Post-Optimization: Full-Signature TODD Nullspace Walks and Anchored Reed-Muller 4-Cube Search}, arXiv:2612.03497v1 (2026).
+\end{thebibliography}
+
+\end{document}

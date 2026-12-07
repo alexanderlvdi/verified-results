@@ -1,0 +1,35 @@
+=== 1. Main GF(2^m) Parity Certificates & Executable OpenQASM 2.0 Circuits ===
+PASS GF(2^ 8) | N= 113 < SOTA  123 (margin -  10) | tensor+Z8(300) OK | QASM(T=113, CX=2486, CZ=137, S/Sdg=12, Z=7, H=16) sim=8x2^8 PASS
+PASS GF(2^11) | N= 183 < SOTA  215 (margin -  32) | tensor+Z8(300) OK | QASM(T=183, CX=5462, CZ=259, S/Sdg=23, Z=6, H=22) sim=8x2^11 PASS
+PASS GF(2^12) | N= 195 < SOTA  243 (margin -  48) | tensor+Z8(300) OK | QASM(T=195, CX=6266, CZ=316, S/Sdg=0, Z=16, H=24) sim=8x2^12 PASS
+PASS GF(2^13) | N= 221 < SOTA  293 (margin -  72) | tensor+Z8(300) OK | QASM(T=221, CX=7790, CZ=375, S/Sdg=18, Z=12, H=26) sim=8x2^13 PASS
+PASS GF(2^14) | N= 239 < SOTA  319 (margin -  80) | tensor+Z8(300) OK | QASM(T=239, CX=9386, CZ=407, S/Sdg=24, Z=6, H=28) sim=8x2^14 PASS
+PASS GF(2^15) | N= 253 < SOTA  363 (margin - 110) | tensor+Z8(300) OK | QASM(T=253, CX=10382, CZ=489, S/Sdg=24, Z=10, H=30) sim=8x2^15 PASS
+PASS GF(2^16) | N= 273 < SOTA  383 (margin - 110) | tensor+Z8(300) OK | QASM(T=273, CX=12198, CZ=561, S/Sdg=0, Z=23, H=32) sim=8x2^16 PASS
+PASS GF(2^32) | N= 585 < SOTA 1177 (margin - 592) | tensor+Z8(300) OK | phase-poly Z8 verified
+PASS GF(2^64) | N=1454 < SOTA 3729 (margin -2275) | tensor+Z8(300) OK | phase-poly Z8 verified
+
+=== 2. Exact Optimality of F_2[x]/(x^2) & Base Component Certificates ===
+OPT  F_2[x]/(x^2) exact T=15 certified (RM(2,6) 2^21 coset min=15, multiplicity=112)
+BASE F_2          N= 7 exact tensor OK
+BASE GF(2^2)      N=17 exact tensor OK
+BASE F_2[x]/(x^3) N=25 exact tensor OK
+BASE GF(2^3)      N=29 exact tensor OK
+BASE GF(2^4)      N=39 exact tensor OK
+
+=== 3. Planted Negative Controls (all must be REJECTED) ===
+NEG  bitflip P[0,0] in GF(2^8)                        -> REJECTED (odd linear column weight at index 0)
+NEG  drop last row in GF(2^11)                        -> REJECTED (odd linear column weight at index 1)
+NEG  duplicate row in GF(2^12)                        -> REJECTED (duplicate row present)
+NEG  wrong irred poly 0x11B for GF(2^8)               -> REJECTED (cubic tensor mismatch at (1,15,17): got 0, exp 1)
+NEG  reducible poly x^13 + 1                          -> REJECTED (polynomial 0x2001 is not irreducible of degree 13)
+NEG  swap a<->c registers in GF(2^14)                 -> REJECTED (cubic tensor mismatch at (0,15,29): got 0, exp 1)
+NEG  bit-reversed c register in GF(2^15)              -> REJECTED (cubic tensor mismatch at (0,15,30): got 0, exp 1)
+NEG  bitflip last col in GF(2^64)                     -> REJECTED (odd linear column weight at index 191)
+NEG  tie threshold check (N >= 113)                   -> REJECTED (T-count 113 >= threshold 113)
+NEG  QASM t->tdg corruption (GF(2^8))                 -> REJECTED (forbidden gate 'tdg' inside diagonal subcircuit)
+NEG  QASM dropped cz gate (GF(2^11))                  -> REJECTED (Clifford CZ correction mismatch)
+NEG  QASM dropped cx gate (GF(2^12))                  -> REJECTED (non-basis Clifford correction inside diagonal block)
+NEG  QASM dropped cx pair around T (GF(2^13))         -> REJECTED (odd linear column weight at index 1)
+
+VERIFY PASS: all 9 GF(2^m) records, 7 OpenQASM circuits, F_2[x]/(x^2)=15 optimality, and 13 negative controls verified in 1.10s.
