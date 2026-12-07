@@ -1,0 +1,12 @@
+[PASS] SHA256SUMS verified
+[PASS] WIN_gf2_233: n=233, qubits=699, T=6342 (< SOTA 24816), CZ=122036, CX=1031826, Z8/cubic/Rabin OK
+[PASS] WIN_gf2_283: n=283, qubits=849, T=7956 (< SOTA 34848), CZ=180110, CX=1575014, Z8/cubic/Rabin OK
+[NEG PASS] NC1_cert_bitflip -> REJECTED (AssertionError: cert tensor verify failed rc=1)
+[NEG PASS] NC2_cert_drop_row -> REJECTED (AssertionError: cert tensor verify failed rc=1)
+[NEG PASS] NC3_reducible_poly -> REJECTED (AssertionError: reducible)
+[NEG PASS] NC4_wrong_irred_poly -> REJECTED (AssertionError: cert tensor verify failed rc=3)
+[NEG PASS] NC5_swap_a_c -> REJECTED (AssertionError: cert tensor verify failed rc=3)
+[NEG PASS] NC6_qasm_tamper_t_tdg -> REJECTED (AssertionError: QASM Z8/cubic verify failed rc=1)
+[NEG PASS] NC7_qasm_drop_cz -> REJECTED (AssertionError: QASM Z8/cubic verify failed rc=2)
+[NEG PASS] NC8_qasm_drop_cx -> REJECTED (AssertionError: CNOT frame not restored at 17)
+ALL_VERIFICATIONS_PASSED in 32.28s

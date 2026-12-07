@@ -1,0 +1,88 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.78in}
+
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Low-$T$-Count Ancilla-Free Clifford+$T$ Multipliers for the NIST Binary Elliptic-Curve Fields $\mathbb{F}_{2^{233}}$ and $\mathbb{F}_{2^{283}}$}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct explicit ancilla-free ($3m$-qubit, $0$-ancilla, $0$-measurement) unitary Clifford+$T$ OpenQASM~2.0 circuits realizing out-of-place field multiplication $|a,b,c\rangle \mapsto |a,b,c \oplus (ab \bmod p(x))\rangle$ with deterministic $+1$ global phase for the two high-security NIST binary elliptic-curve fields $\F_{2^{233}}$ (NIST~B-233, $p_{233}(x)=x^{233}+x^{74}+1$) and $\F_{2^{283}}$ (NIST~B-283, $p_{283}(x)=x^{283}+x^{12}+x^7+x^5+1$). Using coprime polynomial Chinese Remainder Theorem (CRT) decompositions combined with full-width TODD phase-polynomial optimization, we achieve $\mathbf{T = 6{,}342}$ on $699$ qubits for $\F_{2^{233}}$---improving by $74.9\%$--$85.7\%$ over the $6{,}323$-Toffoli NIST~B-233 benchmark of Jang et al.~(IACR ePrint~2025/017; $\ge 25{,}292\,T$ at $4T/\mathrm{Tof}$, $44{,}261\,T$ at $7T/\mathrm{CCX}$) and well below the $6{,}204$-Toffoli ($x^{233}+x^{10}+x^5+x+1$) bound of Yosri--Gavinsky--Maslov~(arXiv:2511.20618v3, Table~1)---and $\mathbf{T = 7{,}956}$ on $849$ qubits for $\F_{2^{283}}$, which is strictly fewer $T$-gates than the best published Toffoli count ($8{,}712$ Toffolis in Yosri--Gavinsky--Maslov Table~1, $\ge 34{,}848\,T$, a $77.2\%$--$87.0\%$ reduction). Both certificates and executable circuits are verified from scratch in C/Python across all $\binom{3m}{3}$ cubic triples, exact $\Z_8$ phase evaluations, and CNOT frame restoration.
+\end{abstract}
+
+\section{Introduction and Summary of Bounds}
+Elliptic-curve discrete logarithm attacks via Shor's algorithm over the NIST binary curves B-233 ($\F_{2^{233}}$) and B-283 ($\F_{2^{283}}$) rely on reversible out-of-place modular multiplication
+\begin{equation}\label{eq:mul}
+U_{\mathrm{mul}} : |a\rangle |b\rangle |c\rangle \longmapsto |a\rangle |b\rangle |c \oplus (ab \bmod p(x))\rangle
+\end{equation}
+on $3m$ qubits. Conjugating the target register $c$ by $H^{\otimes m}$ converts $U_{\mathrm{mul}}$ into a diagonal phase unitary $D_f|u\rangle = (-1)^{f(u)}|u\rangle$ ($u=(a,b,c)\in\F_2^{3m}$) whose cubic Boolean polynomial is
+\[
+f(a,b,c) = \sum_{k=0}^{m-1} c_k \, (a\cdot b \bmod p(x))_k \pmod{2}.
+\]
+Any binary parity matrix $P \in \F_2^{r \times 3m}$ implements $D_f$ using $r$ $T$-gates up to diagonal Clifford gates $\{S, S^\dagger, Z, \mathrm{CZ}\}$ if and only if over $\Z_8$ the column parities satisfy $S_1(u) \equiv 0 \pmod 2$, the pairwise column intersections satisfy $S_2(u,v) \equiv 0 \pmod 2$, and the triple intersections $S_3(u,v,w) = \bigoplus_{t=1}^r P_{tu} P_{tv} P_{tw}$ match the exact cubic multiplication tensor of $\F_2[x]/(p(x))$ across $(a_i, b_j, c_k)$ and vanish elsewhere.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\caption{Ancilla-free ($3m$-qubit, $0$-measurement) Clifford+$T$ multipliers vs.\ published Toffoli-based SOTA.}
+\label{tab:sota}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Field & Polynomial & Qubits & Published SOTA (Toffoli / $T$-equiv.) & Our $T$ & Reduction \\
+\midrule
+$\F_{2^{233}}$ (B-233) & $x^{233}+x^{74}+1$ & $699$ & $6{,}323$ Tof ($\ge 25{,}292\,T$ at $4T$, $44{,}261\,T$ at $7T$, \cite{jang2025}) & $\mathbf{6{,}342}$ & $-74.9\%$ to $-85.7\%$ \\
+ & ($x^{233}+x^{10}+x^5+x+1$) & & $6{,}204$ Tof ($\ge 24{,}816\,T$ at $4T$, \cite{yosri2025} Table~1) & & ($-74.4\%$ vs $24{,}816\,T$) \\
+$\F_{2^{283}}$ (B-283) & $x^{283}+x^{12}+x^7+x^5+1$ & $849$ & $8{,}712$ Tof ($\ge 34{,}848\,T$ at $4T$, $60{,}984\,T$ at $7T$, \cite{yosri2025} Table~1) & $\mathbf{7{,}956}$ & $-77.2\%$ to $-87.0\%$ \\
+ & & & $10{,}273$ Tof (\cite{jang2025}) & & (below SOTA Tof count) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:sota} compares our verified $T$-counts against the recent ancilla-free Karatsuba-based Toffoli constructions of Jang et al.~\cite{jang2025} and Yosri--Gavinsky--Maslov~\cite{yosri2025} (Table~1). On NIST~B-283, our $T$-count of $7{,}956$ is strictly smaller than even the raw Toffoli count ($8{,}712$) of~\cite{yosri2025}.
+
+\section{Construction and Clifford Gate Tradeoff}
+Because $233$ and $283$ are prime, neither $\F_{2^{233}}$ nor $\F_{2^{283}}$ admits nontrivial subfields $\F_{2^k}$. We therefore lift polynomial multiplication in $\F_2[x]$ of degree $< 2m - 1$ through coprime polynomial CRT decompositions over small irreducible moduli, local power rings $\F_2[x]/(x^k)$, and the point at infinity, synthesizing an initial phase-polynomial parity matrix over $\F_2^{3m}$ and applying windowed Large-Neighborhood Search (LNS) together with full-width ($699$-bit and $849$-bit) TODD nullspace parity cancellation.
+
+Each reduced matrix ($6{,}342 \times 699$ for B-233; $7{,}956 \times 849$ for B-283) is compiled into an executable OpenQASM~2.0 circuit over $\{H, \mathrm{CX}, \mathrm{CZ}, S, S^\dagger, Z, T\}$ with zero ancillas, zero $T^\dagger$, and zero measurements:
+\begin{itemize}
+\item \textbf{NIST B-233 (\texttt{WIN\_gf2\_233.qasm.gz}, $699$ qubits):} $6{,}342\,T$, $1{,}031{,}826\,\mathrm{CX}$, $122{,}036\,\mathrm{CZ}$, $367\,S/S^\dagger$, $161\,Z$, and $466\,H$ ($H^{\otimes 233}$ on both ends of the $c$-register).
+\item \textbf{NIST B-283 (\texttt{WIN\_gf2\_283.qasm.gz}, $849$ qubits):} $7{,}956\,T$, $1{,}575{,}014\,\mathrm{CX}$, $180{,}110\,\mathrm{CZ}$, $412\,S/S^\dagger$, $207\,Z$, and $566\,H$.
+\end{itemize}
+
+\begin{remark}[Clifford-Count Tradeoff]
+Global phase-polynomial synthesis trades two-qubit Clifford count for non-Clifford $T$-count: the ancilla-free circuits above use $1.03\text{M}$ $\mathrm{CX}$ / $122\text{k}$ $\mathrm{CZ}$ on B-233 and $1.58\text{M}$ $\mathrm{CX}$ / $180\text{k}$ $\mathrm{CZ}$ on B-283, versus roughly $130\text{k}$ and $200\text{k}$ $\mathrm{CNOT}$s in the Toffoli-based circuits of~\cite{yosri2025} (Table~1). In surface-code fault-tolerant compilation where non-Clifford $T$-factories dominate spacetime volume, the $74.9\%$--$87.0\%$ $T$-count reduction yields substantial net resource savings.
+\end{remark}
+
+\section{Exact Verification and Negative Controls}
+The standalone zero-shared-code verifier \texttt{verify.py} (compiled C99 kernels via \texttt{gcc -O3}, total runtime $< 100\,\mathrm{s}$) checks both certificates and compressed OpenQASM~2.0 circuits from first principles:
+\begin{enumerate}
+\item \textbf{Irreducibility \& cubic tensor completeness:} Rabin's test confirms $p_{233}(x)$ and $p_{283}(x)$ are irreducible over $\F_2$. The C kernel verifies $S_1 \equiv 0 \pmod 2$, $S_2 \equiv 0 \pmod 2$, and exact $S_3$ tensor equality across all $\binom{699}{3}$ and $\binom{849}{3}$ triples, plus $200$ random $\Z_8$ phase checks against canonical diagonal Clifford completions.
+\item \textbf{OpenQASM symbolic $\Z_8$ verification:} Decompresses both OpenQASM~2.0 circuits, tracks the $\F_2$ parity frame across all $\mathrm{CX}$ gates (confirming exact identity restoration on all $699$ / $849$ wires) and exact $\Z_8$ linear/quadratic/cubic phase polynomials across all $\{T, S, S^\dagger, Z, \mathrm{CZ}\}$ gates.
+\item \textbf{Planted negative controls:} Rejects all $8$ negative controls (\texttt{NC1}--\texttt{NC8}: certificate bitflip, dropped row, reducible polynomial, wrong irreducible polynomial, swapped $a \leftrightarrow c$ registers, tampered QASM $T\to T^\dagger$, dropped $\mathrm{CZ}$, and dropped $\mathrm{CX}$ breaking frame restoration) and verifies \texttt{SHA256SUMS}.
+\end{enumerate}
+
+\noindent\emph{Prepared with AI assistance and independently verified.}
+
+\begin{thebibliography}{9}
+\bibitem{jang2025} K.~Jang, V.~Srivastava, A.~Baksi, S.~Sarkar, and H.~Seo, ``New Quantum Cryptanalysis of Binary Elliptic Curves (Extended Version),'' IACR ePrint 2025/017 (2025).
+\bibitem{yosri2025} N.~Yosri, D.~Gavinsky, and D.~Maslov, ``Asymptotic yet practical optimization of quantum circuits implementing $\mathrm{GF}(2^m)$ multiplication and division operations,'' arXiv:2511.20618v3 (2026), Sec.~IX, Table~1.
+\end{thebibliography}
+
+\end{document}

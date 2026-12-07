@@ -1,6 +1,6 @@
 # Verified Math & Quantum Compilation Results
 
-Thirty-five self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`; `python-sat` for `32`, `35`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
+Thirty-six self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`; `python-sat` for `32`, `35`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
 
 ## Results
 
@@ -41,6 +41,7 @@ Thirty-five self-contained folders of explicit constructions, counterexamples, i
 | 33 | SKINNY-128 `S_8` & `S_8^{-1}` AND-depth | `4` AND-depth (Beierle et al., CRYPTO 2016); `5` (ePrint 2023/1426) | **Optimal AND-depth `3`** (`10` AND, `31` XOR, `4` NOT) for both `S_8` and `S_8^{-1}` (`-25%` depth) | 3-page PDF preprint, `.slp` circuits & `7/7` controls | `33-skinny128-and-depth3-sbox/` |
 | 34 | Measurement-assisted AES S-box (`26q/128T` & `30q/131T`) | `137q/136T/34M` (Jaques et al., EUROCRYPT 2020); `41q/164T/41M`; `45q/192T` (`arXiv:2503.06097v2`); `123q/128T` uncleaned (`arXiv:2611.41529v1`) | **`26q = 128` T (`36` meas, 0 leakage)** & **`30q = 131` T (`14` meas)** | 3-page PDF preprint, OpenQASM circuits, $`\mathbb{Z}[\omega_8]`$ proofs & `8/8` controls | `34-measurement-assisted-aes-sbox/` |
 | 35 | Weight-6 CSS qLDPC codes beyond 2BGA (`w = 6`, col wt `3`) | Lee `arXiv:2610.13880v1` (`[[120,8,12]]`); Liang et al. *PRX Quantum* 2025 (`[[124,10,10]]`, `[[90,8,10]]`); ATB `arXiv:2606.17268v1` (`w=7`); Gross `[[144,12,12]]` | **`[[124, 10, 12]]`** (`11.61`, Pareto-undominated $`n \le 143`$), **3× non-2BGA `[[144, 12, 12]]`** (ties Gross), **`[[96, 8, 10]]`** (`LP-22`) | 3-page PDF preprint, exact SAT distance proofs & `7/7` controls | `35-qldpc-weight6-beyond-2bga/` |
+| 36 | NIST B-233 & B-283 ancilla-free multipliers | `6,323` Tof (`>= 25,292` T, Jang et al. ePrint 2025/017) & `6,204` Tof (`24,816+` T, `arXiv:2511.20618v3`) on B-233; `8,712` Tof (`34,848+` T) on B-283 | **`GF(2^233) = 6,342` T** (`699q`, `-74.9%..-85.7%`) & **`GF(2^283) = 7,956` T** (`849q`, `-77.2%..-87.0%`, below SOTA Toffoli count) | 2-page PDF preprint, OpenQASM circuits, full cubic tensor checks & `8/8` controls | `36-quantum-nist-b233-b283-tcount/` |
 
 ## Usage
 
