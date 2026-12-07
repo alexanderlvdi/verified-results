@@ -1,6 +1,8 @@
 # New Global Weight-6 CSS qLDPC Record: `[[340, 16, 20]]` (`kd^2/n = 18.82`)
 
 > **Preprint:** [paper.tex](paper.tex), [paper.pdf](paper.pdf)
+>
+> **Subsequent Weight-6 Breakthrough (`kd^2/n = 21.51`):** See [`56-qldpc-weight6-372-20-20`](../56-qldpc-weight6-372-20-20/) for our commuting $2 \times 2$ adjugate **`[[372, 20, 20]]`** code (`+4` logicals at $d = 20$ over `[[340, 16, 20]]`, $+6$ logicals over `[[372, 14, 20]]`).
 
 This package presents an exactly proved `(3, 6)`-regular weight-6 CSS quantum LDPC code **`[[340, 16, 20]]`** ($`kd^2/n = 18.82`$) constructed as a cyclic Lifted Product (**`LP-22`**) over $`C_{85}`$ (`SmallGroup(85, 1)`):
 
