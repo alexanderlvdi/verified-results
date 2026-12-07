@@ -1,0 +1,105 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.78in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rk}{\operatorname{rank}}
+
+\title{Weight-$6$ CSS Quantum LDPC Codes Beyond Two-Block Group Algebras: Lifted-Product $[[124, 10, 12]]$ and Non-2BGA $[[144, 12, 12]]$ Realizations}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct five $(3,6)$-regular quantum CSS low-density parity-check (qLDPC) codes of uniform check weight $w = 6$ and uniform qubit degree $3 + 3 = 6$ outside the standard abelian two-block group-algebra (2BGA) framework via Lifted Products (LP) and Coset-2BGA constructions. Our flagship code is an LP-$22$ code over $C_{31}$ with exact parameters $\mathbf{[[124, 10, 12]]}$ ($kd^2/n = 11.61$), establishing a Pareto-undominated $w \le 6$ CSS LDPC record for $n \le 143$ against the abelian 2BGA and twisted-torus censuses of Lee~(arXiv:2610.13880v1, Tables~9--10), Liang et al.~(\emph{PRX Quantum}~6, 020357, 2025, Table~1, including $[[124,10,10]]$, $[[126,12,10]]$, and $[[120,8,12]]$), Aydin--Tamo--Barg~(arXiv:2606.17268v1, Table~4, where $[[124,10,12]]$ has weight~$7$), and Bravyi et al.~(\emph{Nature}~627, 778--782, 2024). In addition, we construct three distinct non-2BGA $w=6$ realizations tying the IBM Gross code $[[144, 12, 12]]$ ($kd^2/n = 12.00$)---an LP-$33$ code over $C_{12}\times C_2$ and two Coset-2BGA codes over $(A_4/C_2)\times C_{12}$ and $(\mathrm{Heis}(3)\times C_2/C_3)\times C_4$---together with a compact abelian LP-$22$ realization of $[[96, 8, 10]]$ over $C_{12}\times C_2$. For all five codes, exact distances $d_X = d_Z = d$ are proved without heuristic approximation by combining verified automorphism orbit reductions with exact CDCL SAT unsatisfiability proofs (\texttt{Cadical195}, independently cross-checked by \texttt{Kissat404}) and explicit weight-$d$ logical witnesses.
+\end{abstract}
+
+\section{Introduction and Comparison to Published $w \le 6$ Censuses}
+Quantum CSS LDPC codes of check weight $w = 6$ and qubit degree $3+3=6$ sit at the hardware sweet spot of fault-tolerant quantum memory architectures~\cite{bravyi2024}. Over finite groups $G$, abelian two-block group-algebra (2BGA) / bivariate bicycle (BB) codes have been exhaustively mapped up to large block lengths: Lee~\cite{lee2026} (Tables~9--10 and Section~3.3) showed that no $w=6$ 2BGA code with $n \le 130$ exceeds $[[120, 8, 12]]$ ($kd^2/n = 9.60$) and that the IBM Gross code $[[144, 12, 12]]$ ($kd^2/n = 12.00$) is the unique abelian $w=6$ 2BGA optimum for $n \le 200$. On twisted tori, Liang et al.~\cite{liang2025} (Table~1) obtained optimal weight-$6$ generalized toric codes including $[[90, 8, 10]]$, $[[98, 6, 12]]$, $[[120, 8, 12]]$, $[[124, 10, 10]]$, and $[[126, 12, 10]]$. Meanwhile, Aydin, Tamo, and Barg~\cite{aydin2026} introduced coset-based two-block constructions, reporting a $w=7$ cover code $[[124, 10, 12]]$ (Table~4, weight $3+4=7$) and a non-abelian order-$384$ Coset-2BGA $[[96, 8, 10]]$ (Table~2).
+
+Exploring Lifted Products ($\mathrm{LP}\text{-}22$ and $\mathrm{LP}\text{-}33$) and Coset-2BGA codes beyond standard abelian 2BGA yields the five exact $(3,6)$-regular CSS codes in Table~\ref{tab:summary}.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\caption{Verified $(3,6)$-regular weight-$6$ CSS qLDPC codes with exact SAT-proved distances $d_X = d_Z = d$.}
+\label{tab:summary}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Code & Family \& Group & $[[n, k, d]]$ & $kd^2/n$ & Orbits & Relation to SOTA ($w \le 6$) \\
+\midrule
+\texttt{LP22\_C31\_124\_10\_12} & LP-22 ($C_{31}$) & $\mathbf{[[124, 10, 12]]}$ & $\mathbf{11.61}$ & $4\times 31$ & \textbf{Pareto-undominated $w\le 6$ for $n\le 143$} \\
+\texttt{LP33\_C12xC2\_144\_12\_12} & LP-33 ($C_{12}\times C_2$) & $[[144, 12, 12]]$ & $12.00$ & $6\times 24$ & Ties IBM Gross~\cite{bravyi2024} (non-2BGA LP-33) \\
+\texttt{COSET\_SG\_12\_4\_H2\_xC12} & Coset-2BGA ($(A_4/C_2)\times C_{12}$) & $[[144, 12, 12]]$ & $12.00$ & $2\times 72$ & Ties IBM Gross~\cite{bravyi2024} (non-2BGA) \\
+\texttt{COSET\_Heis3xC2\_H3\_xC4} & Coset-2BGA ($(\mathrm{Heis}(3)\times C_2/C_3)\times C_4$) & $[[144, 12, 12]]$ & $12.00$ & $2\times 72$ & Ties IBM Gross~\cite{bravyi2024} (non-2BGA) \\
+\texttt{LP22\_C12xC2\_96\_8\_10} & LP-22 ($C_{12}\times C_2$) & $[[96, 8, 10]]$ & $8.33$ & $4\times 24$ & Abelian $|G|=24$ LP-22; $n=96 > 90$~\cite{liang2025} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Pareto Status and Bounded Check Weight]
+\begin{enumerate}
+\item \textbf{Pareto-undominated $[[124, 10, 12]]$ ($n \le 143$, $w \le 6$):} No published $w \le 6$ CSS LDPC code in~\cite{lee2026,liang2025,aydin2026,bravyi2024,lin2024} dominates $[[124, 10, 12]]$: it improves upon $[[124, 10, 10]]$~\cite{liang2025} by $+2$ distance at the same $(n,k)$, improves upon $[[120, 8, 12]]$~\cite{liang2025,lee2026} by $+2$ logical qubits ($+20.9\%$ in $kd^2/n$), uses $20$ fewer physical qubits than Gross $[[144, 12, 12]]$~\cite{bravyi2024}, and strictly beats the weight-$7$ $[[124, 10, 12]]$ cover code of~\cite{aydin2026} (Table~4) in check weight ($w=6 < 7$).
+\item \textbf{Ties and dominated points:} The three $[[144, 12, 12]]$ codes tie the Gross code in $(n,k,d)$ while demonstrating that $[[144, 12, 12]]$ is achievable outside abelian 2BGA. The $[[96, 8, 10]]$ LP-$22$ code provides an abelian order-$24$ group realization complementing the order-$384$ Coset-2BGA $[[96, 8, 10]]$ of~\cite{aydin2026} (Table~2), though it is dominated in block length $n$ by the twisted-torus code $[[90, 8, 10]]$ of~\cite{liang2025} (Table~1).
+\item \textbf{Bounded check weight vs.\ dense stabilizer tables:} All Pareto comparisons above apply strictly to $w \le 6$ CSS LDPC codes. Unconstrained dense stabilizer codes in Grassl's \texttt{codetables.de}~\cite{grassl} achieve larger distances at the same $(n,k)$ without low-weight parity constraints.
+\end{enumerate}
+\end{remark}
+
+\section{Non-2BGA Constructions and Exact Logical Witnesses}
+Each code is stored as an explicit binary check pair $(H_X, H_Z)$ with connected Tanner graph, uniform check weight $w=6$, uniform column weight $3$, $H_X H_Z^\top \equiv 0 \pmod{2}$, and $k = n - \rk_{\F_2}(H_X) - \rk_{\F_2}(H_Z)$:
+\begin{itemize}
+\item \textbf{Lifted Product $\mathrm{LP}\text{-}22$ and $\mathrm{LP}\text{-}33$:} Given $2\times 2$ or $3\times 3$ base matrices $A, B$ over $\F_2[G]$ satisfying $A B = B A$, the lifted CSS matrices $H_X = [A \otimes I \mid I \otimes B]$ and $H_Z = [I \otimes B^\top \mid A^\top \otimes I]$ (with weight-$3$ columns/rows summing to $w=6$) decompose the $n$ physical qubits into $4$ (for $\mathrm{LP}\text{-}22$) or $6$ (for $\mathrm{LP}\text{-}33$) regular group orbits of size $|G|$ under the diagonal group action.
+  \begin{itemize}
+  \item \texttt{LP22\_C31\_124\_10\_12} ($|G|=31$, $n=124$, $\rk(H_X)=\rk(H_Z)=57$, $k=10$, $4$ orbits of size $31$):\\
+  $w_X = \{1, 8, 25, 41, 47, 62, 77, 93, 97, 103, 109, 122\}$,\quad $w_Z = \{31, 32, 37, 40, 42, 46, 47, 58, 79, 86, 103, 117\}$.
+  \item \texttt{LP33\_C12xC2\_144\_12\_12} ($|G|=24$, $n=144$, $\rk(H_X)=\rk(H_Z)=66$, $k=12$, $6$ orbits of size $24$):\\
+  $w_X = \{0, 2, 4, 9, 25, 26, 31, 33, 48, 49, 52, 55\}$,\quad $w_Z = \{0, 2, 4, 6, 8, 9, 10, 14, 15, 17, 18, 21\}$.
+  \item \texttt{LP22\_C12xC2\_96\_8\_10} ($|G|=24$, $n=96$, $\rk(H_X)=\rk(H_Z)=44$, $k=8$, $4$ orbits of size $24$):\\
+  $w_X = \{4, 5, 14, 20, 28, 47, 57, 63, 88, 92\}$,\quad $w_Z = \{16, 32, 38, 41, 44, 65, 68, 73, 89, 91\}$.
+  \end{itemize}
+\item \textbf{Coset-2BGA ($A_4/C_2$ and $\mathrm{Heis}(3)\times C_2/C_3$):} Taking a finite group $G$ of order $144$ with subgroup $H$ of index $72$ and left-coset action on $G/H$ yields $72\times 72$ incidence blocks partitioning the $144$ qubits into $2$ orbits of size $72$:
+  \begin{itemize}
+  \item \texttt{COSET\_SG\_12\_4\_H2\_xC12} ($(A_4/C_2)\times C_{12}$, $\rk=66$, $k=12$):\\
+  $w_X = \{2, 8, 14, 20, 27, 33, 37, 40, 43, 46, 48, 54\}$,\quad $w_Z = \{1, 2, 3, 4, 7, 8, 9, 10, 12, 14, 18, 20\}$.
+  \item \texttt{COSET\_Heis3xC2\_H3\_xC4} ($(\mathrm{Heis}(3)\times C_2/C_3)\times C_4$, $\rk=66$, $k=12$):\\
+  $w_X = \{8, 10, 12, 14, 41, 43, 44, 46, 48, 49, 50, 51\}$,\quad $w_Z = \{0, 2, 4, 6, 9, 11, 12, 14, 16, 17, 18, 19\}$.
+  \end{itemize}
+\end{itemize}
+
+\section{Automorphism-Reduced Exact SAT Verification}
+For each code, \texttt{verify.py} verifies from raw matrices in \texttt{codes/*.json} (with zero shared search code, runtime $< 60\,\mathrm{s}$):
+\begin{enumerate}
+\item \textbf{Structural \& algebraic checks:} \texttt{SHA256SUMS} integrity, exact binary shapes, uniform row weight $6$, uniform column weight $3$, $H_X H_Z^\top \equiv 0 \pmod{2}$, BFS Tanner connectedness, exact $\F_2$ RREF ranks, and explicit membership of $w_X \in \ker(H_X)\setminus\operatorname{rowspace}(H_Z)$ and $w_Z \in \ker(H_Z)\setminus\operatorname{rowspace}(H_X)$.
+\item \textbf{Verified automorphism orbits:} Every permutation generator in \texttt{aut\_generators} is directly checked to preserve the row sets of $H_X$ and $H_Z$ and to induce transitive qubit orbits $O_0, \dots, O_{m-1}$ ($m \in \{2,4,6\}$). Consequently, any nontrivial logical vector $v$ of weight $\le d-1$ can be mapped into one of $m$ canonical orbit representatives ($v_{r_t}=1$ with $v_j=0$ for $j \in O_0 \cup \dots \cup O_{t-1}$).
+\item \textbf{Exact CDCL SAT UNSAT proofs:} Across all $36$ orbit-sector branching tasks (covering both $X$ and $Z$ sectors of all $5$ codes at weight $\le d-1$), \texttt{Cadical195} returns \texttt{UNSAT}, proving $d_X = d_Z = d$ exactly (independently confirmed using \texttt{Kissat404} with sequential-counter cardinality constraints).
+\item \textbf{Negative controls:} All $7$ planted negative controls are rejected: weight-preserving non-commuting column swap, row weight $>6$, disconnected Tanner graph, wrong dimension $k$, trivial stabilizer as witness, inflated distance $d+1$ caught by \texttt{Cadical195}, and non-automorphism permutation.
+\end{enumerate}
+
+\noindent\emph{Prepared with AI assistance and independently verified.}
+
+\begin{thebibliography}{9}
+\bibitem{aydin2026} A.~Aydin, I.~Tamo, and A.~Barg, ``Breaking the bicycle frame: Coset-based quantum LDPC codes,'' arXiv:2606.17268v1 (2026).
+\bibitem{bravyi2024} S.~Bravyi, A.~W.~Cross, J.~M.~Gambetta, D.~Maslov, P.~Rall, and T.~J.~Yoder, ``High-threshold and low-overhead fault-tolerant quantum memory,'' \emph{Nature} \textbf{627}, 778--782 (2024), arXiv:2308.07915.
+\bibitem{grassl} M.~Grassl, ``Bounds on the minimum distance of linear codes and quantum codes,'' \url{https://codetables.de}.
+\bibitem{lee2026} G.~Lee, ``Bicycle Race: small two-block codes on the Pareto frontier,'' arXiv:2610.13880v1 (2026).
+\bibitem{liang2025} Z.~Liang, K.~Liu, H.~Song, and Y.-A.~Chen, ``Generalized toric codes on twisted tori for quantum error correction,'' \emph{PRX Quantum} \textbf{6}, 020357 (2025), arXiv:2503.03827v1.
+\bibitem{lin2024} H.-K.~Lin and L.~P.~Pryadko, ``Quantum two-block group algebra codes,'' \emph{Phys.\ Rev.\ A} \textbf{109}, 022407 (2024), arXiv:2306.16400.
+\end{thebibliography}
+
+\end{document}

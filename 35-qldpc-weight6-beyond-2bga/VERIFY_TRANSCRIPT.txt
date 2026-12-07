@@ -1,0 +1,26 @@
+[SHA256SUMS] Verified 9 files OK
+[STRUCT+WITNESS OK] code_124_10_12_lp22.json: [[124,10,12]] w=6 col=3 orbits=[31, 31, 31, 31] kd2/n=11.61
+[STRUCT+WITNESS OK] code_144_12_12_coset.json: [[144,12,12]] w=6 col=3 orbits=[72, 72] kd2/n=12.00
+[STRUCT+WITNESS OK] code_144_12_12_heis.json: [[144,12,12]] w=6 col=3 orbits=[72, 72] kd2/n=12.00
+[STRUCT+WITNESS OK] code_144_12_12_lp33.json: [[144,12,12]] w=6 col=3 orbits=[24, 24, 24, 24, 24, 24] kd2/n=12.00
+[STRUCT+WITNESS OK] code_96_8_10_lp22.json: [[96,8,10]] w=6 col=3 orbits=[24, 24, 24, 24] kd2/n=8.33
+
+Running 36 exact Cadical195 UNSAT orbit tasks across 4 workers...
+  [EXACT UNSAT OK] COSET_Heis3xC2_H3_xC4_144_12_12: d_X=12, d_Z=12 (UNSAT <= 11, total SAT CPU=28.17s)
+  [EXACT UNSAT OK] COSET_SG_12_4_H2_xC12_144_12_12: d_X=12, d_Z=12 (UNSAT <= 11, total SAT CPU=29.36s)
+  [EXACT UNSAT OK] LP22_C12xC2_96_8_10: d_X=10, d_Z=10 (UNSAT <= 9, total SAT CPU=2.06s)
+  [EXACT UNSAT OK] LP22_C31_124_10_12: d_X=12, d_Z=12 (UNSAT <= 11, total SAT CPU=35.17s)
+  [EXACT UNSAT OK] LP33_C12xC2_144_12_12: d_X=12, d_Z=12 (UNSAT <= 11, total SAT CPU=44.18s)
+All 36 SAT tasks UNSAT in 36.51s wall-clock.
+
+--- Running 7 Planted Negative Controls ---
+  [PASS neg] neg1_non_commuting_weight_preserving: rejected cleanly (LP22_C12xC2_96_8_10: CSS commutation HX @ HZ^T != 0 (mod 2))
+  [PASS neg] neg2_weight_exceeds_6: rejected cleanly (LP22_C12xC2_96_8_10: check weight 7 > 6)
+  [PASS neg] neg3_disconnected_tanner: rejected cleanly (Disconnected Tanner graph: visited 96/192 qubits)
+  [PASS neg] neg4_wrong_k: rejected cleanly (LP22_C12xC2_96_8_10: GF(2) rank gives k=8 != claimed 9)
+  [PASS neg] neg5_witness_is_stabilizer: rejected cleanly (LP22_C31_124_10_12: witness_Z is in rowspace(HX) (trivial stabilizer))
+  [PASS neg] neg6_fake_distance_caught_by_sat: rejected cleanly (LP22_C12xC2_96_8_10: SAT counterexample found in LP22_C12xC2_96_8_10_Z_orb0 with weight 14 <= d-1: [0, 4, 6, 10, 12, 13, 14, 15, 18, 21, 29, 53, 59, 64])
+  [PASS neg] neg7_fake_automorphism: rejected cleanly (HX not invariant under aut_generator 0)
+  All 7 negative controls rejected cleanly!
+
+ALL_VERIFICATIONS_PASSED in 37.59s
