@@ -1,6 +1,8 @@
 # Weight-6 qLDPC Breakthrough: `[[372, 20, 20]]` ($`kd^2/n = 21.51`$)
 
 > **Preprint:** [paper.tex](paper.tex), [paper.pdf](paper.pdf)
+>
+> **Subsequent Weight-6 Peak (`kd^2/n = 22.22`):** See [`57-qldpc-weight6-360-20-20`](../57-qldpc-weight6-360-20-20/) for our non-abelian `LP-22` **`[[360, 20, 20]]`** code (`-12` fewer qubits at identical $k=20, d=20$; keep `56` intact for the commuting $2 \times 2$ adjugate $`\mathbb{Z}_{93}`$ ansatz).
 
 **Author:** Alexander LaVerdi
 

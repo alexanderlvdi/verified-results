@@ -1,0 +1,79 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.76in}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{A Weight-6 Non-Abelian Lifted-Product Code $[[360, 20, 20]]$ ($kd^2/n = 22.22$) over $C_3 \times C_3 \times D_{10}$}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+
+\begin{abstract}
+We construct an exact-distance-proved $(3,6)$-biregular weight-$6$ CSS quantum LDPC code $[[360, 20, 20]]$ ($kd^2/n = 22.2222$) as a non-abelian Lifted Product ($\mathrm{LP\text{-}22}$) over $G = \mathrm{SmallGroup}(90, 5) \cong C_3 \times C_3 \times D_{10}$ ($m=90$, $n=4m=360$). Every stabilizer check has uniform weight $6$, every physical qubit has degree $3+3=6$, the Tanner graph is connected, $\operatorname{rk}(H_X)=\operatorname{rk}(H_Z)=170$, and two explicit automorphisms generate a subgroup of order $45$ ($8$ orbits of size $45$). This improves our prior commuting-$2\times 2$ record $[[372, 20, 20]]$ ($21.51$) by $-12$ physical qubits at identical $k=20, d=20$, beats Liang et al.\ $[[372, 14, 20]]$ ($15.05$) by $-12$ qubits and $+6$ logical qubits, surpasses IBM's $[[288, 12, 18]]$ ($13.50$) by $+8.72$ in $kd^2/n$ (while encoding $+8$ logical qubits at $n=360$ vs.\ IBM's unproved $[[360, 12, \le 24]]$), and exceeds weight-$9$ $[[288, 18, 18]]$ ($20.25$) at strictly lower weight $w=6$. Exact connected-cluster leaf partitioning plus \texttt{Cadical195} proves \texttt{UNSAT} for weight $\le 19$ on both sectors ($17{,}606$ leaves), while weight-$20$ witnesses certify $d_X = d_Z = 20$.
+\end{abstract}
+
+\noindent\textit{Disclosure:} Prepared with AI assistance and independently verified.
+
+\section{Non-Abelian $\mathrm{LP\text{-}22}$ Construction}
+Over the group algebra $\F_2[G]$ for $G = \mathrm{SmallGroup}(90, 5) \cong C_3 \times C_3 \times D_{10}$ (explicit $90\times 90$ Cayley table stored in \texttt{codes/code\_360\_20\_20.json}), define
+\[
+A = \begin{pmatrix} e + g_{59} & g_{11} \\ e & g_{9} + g_{37} \end{pmatrix}, \qquad
+B = \begin{pmatrix} e + g_{69} + g_{71} \end{pmatrix},
+\]
+and set $H_X = [A_L \mid \operatorname{diag}_2(B_R)]$ and $H_Z = [\operatorname{diag}_2(B_R)^\top \mid A_L^\top]$, where $A_L$ acts on $\F_2[G]$ by left multiplication ($x \mapsto s \cdot x$) and $B_R$ acts by right multiplication ($x \mapsto x \cdot t$). Group associativity $(s \cdot x) \cdot t = s \cdot (x \cdot t)$ implies $A_L B_R = B_R A_L$, so $H_X H_Z^\top = 0 \pmod 2$. Table~\ref{tab:sota} compares $[[360, 20, 20]]$ against published weight-$6$--$9$ exact-distance CSS qLDPC codes.
+
+\begin{table}[h]
+\centering
+\caption{Exact-distance CSS qLDPC codes ($w \in \{6, 7, 9\}$) vs.\ $[[360, 20, 20]]$.}
+\label{tab:sota}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllccrl@{}}
+\toprule
+Reference & Code $[[n, k, d]]$ & Weight $w$ & Exact $d$? & $kd^2/n$ & Gain of $[[360,20,20]]$ & Source Location \\
+\midrule
+Bravyi et al.~\cite{bravyi2024} & $[[288, 12, 18]]$ (two-Gross) & $6$ & Yes & $13.50$ & $+8.72$ ($+64.6\%$) & \emph{Nature} 2024, Table~1 \\
+Qian \& Li~\cite{qian2026} & $[[336, 12, 20]]$ & $6$ & Yes & $14.29$ & $+8k$ at $d=20$ & arXiv:2608.08996v1, Table~1 \\
+Liang et al.~\cite{liang2025} & $[[372, 14, 20]]$ & $6$ & Yes & $15.05$ & $-12q, +6k$ at $d=20$ & \emph{PRX Quantum} 2025, Table~8 \\
+Liang et al.~\cite{liang2025} & $[[340, 16, 18]]$ & $6$ & Yes & $15.25$ & $+4k, +2d$ ($+6.97$) & \emph{PRX Quantum} 2025, Tables~4, 8 \\
+Earlier LP-22 (folder 47) & $[[340, 16, 20]]$ & $6$ & Yes & $18.82$ & $+4k$ at $d=20$ ($+3.40$) & Series companion \\
+Earlier comm-$2\times 2$ (folder 56) & $[[372, 20, 20]]$ & $6$ & Yes & $21.51$ & $-12q$ at $k=20, d=20$ & Series companion \\
+Qian \& Li~\cite{qian2026} & $[[288, 16, 18]]$ & $7$ & Yes & $18.00$ & $+4.22$ at lower $w=6$ & arXiv:2608.08996v1, Table~1 \\
+Qian \& Li~\cite{qian2026} & $[[288, 18, 18]]$ & $9$ & Yes & $20.25$ & $+1.97$ at lower $w=6$ & arXiv:2608.08996v1, Table~1 \\
+\textbf{This work} & $\mathbf{[[360, 20, 20]]}$ & \textbf{6} & \textbf{Yes} & \textbf{22.22} & \textbf{Baseline} & \texttt{codes/code\_360\_20\_20.json} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+At $n=360$, Bravyi et al.~\cite{bravyi2024} (Table~1) also list an unproved candidate $[[360, 12, \le 24]]$; our construction encodes $+8$ logical qubits ($20$ vs.\ $12$) with exact proved distance $20$. As noted in~\cite{grassl}, general unbounded-weight stabilizer codes achieve higher distances without sparsity constraints.
+
+\section{Logical Witnesses and Connected-Cluster Exact SAT Proof}
+Two explicit weight-$20$ logical operators certify $d_X \le 20$ and $d_Z \le 20$:
+\begin{align*}
+w_X &= \{17, 36, 61, 71, 75, 85, 99, 106, 109, 121, 131, 154, 180, 196, 206, 241, 250, 261, 276, 322\}, \\
+w_Z &= \{3, 109, 114, 118, 122, 130, 146, 155, 158, 178, 183, 185, 217, 220, 258, 275, 294, 313, 320, 348\},
+\end{align*}
+satisfying $H_X w_X = 0$, $w_X \notin \operatorname{rowspace}(H_Z)$, $H_Z w_Z = 0$, and $w_Z \notin \operatorname{rowspace}(H_X)$.
+
+The standalone verifier \texttt{verify.py} compiles \texttt{cluster\_split.cpp} from scratch, checks \texttt{SHA256SUMS}, $(3,6)$-biregularity, CSS commutation, Tanner connectedness, $\F_2$ ranks, the order-$45$ automorphism subgroup ($8$ orbits of size $45$), and partitions all weight-$\le 19$ logicals down to $\texttt{stop\_rem} = 2$. Every leaf ($8{,}861$ $Z$-sector leaves and $8{,}745$ $X$-sector leaves, $17{,}606$ total) is proved \texttt{UNSAT} by \texttt{Cadical195}, establishing $d_X = d_Z = 20$ exactly. All $7/7$ planted negative controls (including a fake-$d=12$ $\mathrm{SmallGroup}(90,5)$ mutant caught at weight $10$ by \texttt{Cadical195}) are rejected cleanly.
+
+\begin{thebibliography}{9}
+\bibitem{bravyi2024} S.~Bravyi, A.~W.~Cross, J.~M.~Gambetta, D.~Maslov, P.~Rall, and T.~J.~Yoder, ``High-threshold and low-overhead fault-tolerant quantum memory,'' \emph{Nature} \textbf{627}, 778--782 (2024), \href{https://arxiv.org/abs/2308.07915}{arXiv:2308.07915}, Table~1.
+\bibitem{grassl} M.~Grassl, ``Bounds on the minimum distance of linear codes and quantum codes,'' \url{https://codetables.de}.
+\bibitem{liang2025} Z.~Liang, K.~Liu, H.~Song, and Y.-A.~Chen, ``Generalized toric codes on twisted tori for quantum error correction,'' \emph{PRX Quantum} \textbf{6}, 020357 (2025), \href{https://arxiv.org/abs/2503.03827}{arXiv:2503.03827}, Tables~4 \& 8.
+\bibitem{qian2026} D.~Qian and T.~Li, ``Multi-agent discovery of practical quantum LDPC codes,'' \href{https://arxiv.org/abs/2608.08996}{arXiv:2608.08996v1} (2026), Table~1.
+\end{thebibliography}
+
+\end{document}

@@ -1,6 +1,6 @@
 # Verified Math & Quantum Compilation Results
 
-Fifty-six self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`, `41`, `42`, `43`, `47`, `51`, `52`, `55`, `56`; `python-sat` for `32`, `35`, `37`, `40`, `42`, `45`, `46`, `47`, `49`, `50`, `54`, `56`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`, `42`, `47`, `48`, `49`, `53`, `55`, `56`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
+Fifty-seven self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`, `41`, `42`, `43`, `47`, `51`, `52`, `55`, `56`, `57`; `python-sat` for `32`, `35`, `37`, `40`, `42`, `45`, `46`, `47`, `49`, `50`, `54`, `56`, `57`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`, `42`, `47`, `48`, `49`, `53`, `55`, `56`, `57`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
 
 ## Results
 
@@ -62,6 +62,7 @@ Fifty-six self-contained folders of explicit constructions, counterexamples, inf
 | 54 | $`[[393, 39, 5]]`$ triorthogonal MSD factory ($`\gamma = 1.4354`$) | $k \le 26$ pure-$T$ closure ($n \le 393$), `[[208,16,5]]` ($`\gamma=1.5937`$) | **`[[393, 39, 5]]`** ($N=77$, $`\gamma=1.4354`$, $+13\,k$ vs closure) | 2-page PDF preprint, JSON certificate, exact MITM `d_Z=5` & `16/16` controls | `54-magic-distill-393-39-5/` |
 | 55 | $`\mathrm{GF}(2^{10})`$ ancilla-free multiplication at $T = 143$ (`0x409`) | `157` (`arXiv:2603.29894v2`), `153` (`44` ATQ) | **`143`** (`-14` vs `157`; sym min **`150`**) | 2-page PDF preprint, $2^{30}$-state C++ exhaustive check & `11/11` controls | `55-quantum-gf210-t143/` |
 | 56 | Weight-6 `(3,6)` CSS qLDPC **`[[372, 20, 20]]`** ($`kd^2/n = 21.51`$) | `[[372, 14, 20]]` (`15.05`, `PRX Quantum` '25), `[[340, 16, 20]]` (`18.82`, `47`) | **`[[372, 20, 20]]`** (`21.51`, $+6k$ vs `[[372,14,20]]`, commuting adjugate $`\mathbb{Z}_{93}`$) | 2-page PDF preprint, `15,429`-leaf `Cadical195` UNSAT & `7/7` controls | `56-qldpc-weight6-372-20-20/` |
+| 57 | Weight-6 `(3,6)` non-abelian `LP-22` **`[[360, 20, 20]]`** ($`kd^2/n = 22.22`$) | `[[372, 20, 20]]` (`21.51`, `56`), `[[372, 14, 20]]` (`15.05`) | **`[[360, 20, 20]]`** (`22.22`, $-12q$ vs `56`, $`C_3\times C_3\times D_{10}`$) | 2-page PDF preprint, `17,606`-leaf `Cadical195` UNSAT & `7/7` controls | `57-qldpc-weight6-360-20-20/` |
 
 ## Usage
 
