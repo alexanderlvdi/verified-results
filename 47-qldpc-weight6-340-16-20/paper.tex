@@ -1,0 +1,79 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.78in}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+
+\title{\textbf{A $(3,6)$-Regular Weight-6 CSS Quantum LDPC Code $[[340, 16, 20]]$ with Exact Distance Proof and $kd^2/n = 18.82$}}
+\author{Alexander LaVerdi}
+\date{December 2026}
+\maketitle
+
+\begin{abstract}
+We construct an explicit $(3,6)$-regular CSS quantum LDPC code $[[340, 16, 20]]$ over the cyclic group $C_{85}$ via the Lifted Product $\mathrm{LP}\text{-}22$ family, achieving exact check weight $w = 6$, uniform qubit degree $3 + 3 = 6$, exact CSS distance $d_X = d_Z = 20$, and distance-rate figure of merit $kd^2/n = 18.8235$. Exact distance $20$ is certified by explicit weight-$20$ $X$- and $Z$-logical witnesses together with an exhaustive connected-cluster automorphism-orbit partition ($|{\mathrm{Aut}}| = 85$, $7{,}866$ $Z$-sector leaves and $9{,}034$ $X$-sector leaves) proved unsatisfiable at weight $\le 19$ by \texttt{Cadical195}. Within weight-$6$ CSS qLDPC codes, $[[340, 16, 20]]$ strictly surpasses Liang et al.'s $[[340, 16, 18]]$ ($kd^2/n = 15.25$, $+23.4\%$) at identical $(n,k)$ and $[[372, 14, 20]]$ ($15.05$), Qian and Li's weight-$6$ $[[336, 12, 20]]$ ($14.29$) and weight-$7$ $[[288, 16, 18]]$ ($18.00$), Bravyi et al.'s two-Gross $[[288, 12, 18]]$ ($13.50$, $+39.4\%$) and unproved Section~4 $[[784, 24, \le 24]]$ ($\le 17.63$), Lee's weight-$6$ 2BGA maximum $[[288, 16, 16]]$ ($14.22$, $+32.4\%$), and our earlier $[[280, 12, 20]]$ ($17.14$, $+9.8\%$).
+\end{abstract}
+
+\noindent\textit{Disclosure:} Prepared with AI assistance and independently verified.
+
+\section{Construction and SOTA Comparison}
+Let $R = \mathbb{F}_2[x]/(x^{85}-1)$ be the group algebra of $C_{85} = \mathrm{SmallGroup}(85,1)$. Our code \texttt{LP22\_85\_C85\_340\_16\_20} is defined by an $\mathrm{LP}\text{-}22$ pair over $R$ with $2\times 2$ base matrix $A(x)$ and $1\times 1$ polynomial $B(x)$ yielding $n = 4 \times 85 = 340$ physical qubits, $170$ $X$-checks, and $170$ $Z$-checks. Every row of $H_X$ and $H_Z$ has exact Hamming weight $w = 6$, every qubit participates in exactly $3$ $X$-checks and $3$ $Z$-checks, $H_X H_Z^\top \equiv 0 \pmod 2$, the Tanner graph is connected, and $\mathrm{rk}(H_X) = \mathrm{rk}(H_Z) = 162$, giving logical dimension $k = 340 - 162 - 162 = 16$. Table~\ref{tab:sota} compares $[[340, 16, 20]]$ with leading weight-$6$ (and weight-$7$) CSS qLDPC benchmarks.
+
+\begin{table}[h]
+\centering
+\caption{Comparison against leading exact-distance weight-$6$ (and unproved/weight-$7$) CSS qLDPC codes.}
+\label{tab:sota}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllccrl@{}}
+\toprule
+Reference & Code $[[n, k, d]]$ & Weight $w$ & Exact $d$? & $kd^2/n$ & Gain of $[[340,16,20]]$ & Source Location \\
+\midrule
+Bravyi et al.~\cite{bravyi2024} & $[[288, 12, 18]]$ (two-Gross) & $6$ & Yes & $13.50$ & $+39.4\%$ & \emph{Nature} 2024, Table~1 \\
+Bravyi et al.~\cite{bravyi2024} & $[[784, 24, \le 24]]$ & $6$ & $\le 24$ & $\le 17.63$ & $+6.8\%$ ($<44\%$ $n$) & \emph{Nature} 2024, Sec.~4 / Methods \\
+Lee~\cite{lee2026} & $[[288, 16, 16]]$ & $6$ & Yes & $14.22$ & $+32.4\%$ & arXiv:2610.13880v1, Sec.~3.3, Table~4 \\
+Liang et al.~\cite{liang2025} & $[[340, 16, 18]]$ & $6$ & Yes & $15.25$ & $+23.4\%$ ($+2d$) & \emph{PRX Quantum} 2025, Tables~4, 7/8 \\
+Liang et al.~\cite{liang2025} & $[[372, 14, 20]]$ & $6$ & Yes & $15.05$ & $-32q, +2k$ & \emph{PRX Quantum} 2025, Tables~7/8 \\
+Qian \& Li~\cite{qian2026} & $[[336, 12, 20]]$ & $6$ & Yes & $14.29$ & $+4k$ at $d=20$ & arXiv:2608.08996v1, Table~1 \\
+Qian \& Li~\cite{qian2026} & $[[288, 16, 18]]$ & $7$ & Yes & $18.00$ & $+4.6\%$ at $w=6$ & arXiv:2608.08996v1, Table~1 \\
+Earlier LP-22 & $[[280, 12, 20]]$ & $6$ & Yes & $17.14$ & $+9.8\%$ ($+4k$) & This series \\
+\textbf{This work} & $\mathbf{[[340, 16, 20]]}$ & \textbf{6} & \textbf{Yes} & \textbf{18.82} & \textbf{Baseline} & \texttt{code\_340\_16\_20\_lp22.json} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+As noted in \cite{grassl}, general unbounded-weight stabilizer codes achieve higher distances at $n = 340$; the record here is within weight-$6$ ($w = 6$, column weight $3$) CSS qLDPC codes.
+
+\section{Logical Witnesses and Connected-Cluster Exact SAT Proof}
+Two explicit weight-$20$ logical operators certify $d_X \le 20$ and $d_Z \le 20$:
+\begin{align*}
+w_X &= \{5, 55, 75, 111, 123, 139, 140, 158, 161, 175, 208, 224, 243, 265, 267, 277, 300, 310, 313, 327\}, \\
+w_Z &= \{0, 2, 14, 20, 29, 33, 36, 49, 51, 64, 66, 68, 188, 197, 206, 226, 273, 311, 331, 337\},
+\end{align*}
+satisfying $H_X w_X = 0$, $w_X \notin \operatorname{rowspace}(H_Z)$, $H_Z w_Z = 0$, and $w_Z \notin \operatorname{rowspace}(H_X)$.
+
+The standalone verifier \texttt{verify.py} (compiling \texttt{cluster\_split.cpp} with zero shared search code) verifies \texttt{SHA256SUMS}, structural invariants, Tanner connectedness, $\mathbb{F}_2$ ranks, the order-$85$ cyclic automorphism group ($4$ orbits of size $85$), and runs the exact connected-cluster orbit partition down to remaining weight budget $\texttt{stop\_rem} = 2$. Every leaf ($7{,}866$ $Z$-sector leaves and $9{,}034$ $X$-sector leaves, $16{,}900$ total) is proved \texttt{UNSAT} at weight $\le 19$ by \texttt{Cadical195}, establishing $d_X = d_Z = 20$ exactly. All $7$ planted negative controls (including a fake-$d=20$ $C_{85}$ mutant caught via a \texttt{Cadical195} SAT weight-$16$ logical counterexample) are rejected cleanly.
+
+\begin{thebibliography}{9}
+\bibitem{bravyi2024} S.~Bravyi, A.~W.~Cross, J.~M.~Gambetta, D.~Maslov, P.~Rall, and T.~J.~Yoder, ``High-threshold and low-overhead fault-tolerant quantum memory,'' \emph{Nature} \textbf{627}, 778--782 (2024), arXiv:2308.07915, Table~1 \& Sec.~4.
+\bibitem{grassl} M.~Grassl, ``Bounds on the minimum distance of linear codes and quantum codes,'' \url{https://codetables.de}.
+\bibitem{lee2026} G.~Lee, ``Bicycle Race: small two-block codes on the Pareto frontier,'' arXiv:2610.13880v1 (2026), Sec.~3.3 \& Table~4.
+\bibitem{liang2025} Z.~Liang, K.~Liu, H.~Song, and Y.-A.~Chen, ``Generalized toric codes on twisted tori for quantum error correction,'' \emph{PRX Quantum} \textbf{6}, 020357 (2025), arXiv:2503.03827, Tables~4 \& 7/8.
+\bibitem{qian2026} D.~Qian and T.~Li, ``Multi-agent discovery of practical quantum LDPC codes,'' arXiv:2608.08996v1 (2026), Table~1.
+\end{thebibliography}
+
+\end{document}

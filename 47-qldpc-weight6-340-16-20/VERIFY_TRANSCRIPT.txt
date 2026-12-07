@@ -1,0 +1,14 @@
+[SHA256SUMS] Verified 6 files OK
+[EXACT VERIFIED] code_340_16_20_lp22.json: [[340,16,20]] w=6 col=3 kd2/n=18.82 |Aut|=85 (Z_leaves=7866, X_leaves=9034, Cadical195 UNSAT <= 19 in 15.59s wall / 27.84s SAT)
+
+--- Running 7 Planted Negative Controls ---
+  [PASS neg] neg1_non_commuting_weight_preserving: rejected cleanly (LP22_85_C85_340_16_20: CSS commutation HX @ HZ^T != 0 (mod 2))
+  [PASS neg] neg2_weight_exceeds_6: rejected cleanly (LP22_85_C85_340_16_20: check weight 7 > 6)
+  [PASS neg] neg3_disconnected_tanner: rejected cleanly (Disconnected Tanner graph: visited 340/680 qubits)
+  [PASS neg] neg4_wrong_k: rejected cleanly (LP22_85_C85_340_16_20: GF(2) rank gives k=16 != claimed 17)
+  [PASS neg] neg5_witness_is_stabilizer: rejected cleanly (LP22_85_C85_340_16_20: witness_Z is in rowspace(HX) (trivial stabilizer))
+  [PASS neg] neg6_fake_distance_caught_by_sat: rejected cleanly (LP22_85_C85_fake_d20_actually_le14: SAT counterexample found in LP22_85_C85_fake_d20_actually_le14_Z with weight 16 <= d-1: [0, 2, 10, 12, 29, 41, 51, 53, 63, 65, 73, 77, 170, 199, 259, 287])
+  [PASS neg] neg7_fake_automorphism: rejected cleanly (HX not invariant under aut_generator 0)
+  All 7 negative controls rejected cleanly!
+
+ALL_VERIFICATIONS_PASSED in 29.78s
