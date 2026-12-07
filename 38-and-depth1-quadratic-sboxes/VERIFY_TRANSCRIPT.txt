@@ -3,6 +3,7 @@
 [PASS] x3_gf256_13AND.json (n=8, SOTA=14): {'ANDs': 13, 'XORs': 153, 'NOTs': 0, 'AND_depth': 1}
 [PASS] x9_gf256_13AND.json (n=8, SOTA=14): {'ANDs': 13, 'XORs': 145, 'NOTs': 0, 'AND_depth': 1}
 [PASS] x129_gf256_13AND.json (n=8, SOTA=14): {'ANDs': 13, 'XORs': 135, 'NOTs': 0, 'AND_depth': 1}
+[PASS] x17_gf256_9AND.json (n=8, SOTA=10): {'ANDs': 9, 'XORs': 101, 'NOTs': 0, 'AND_depth': 1}
 [PASS] S81_13AND.json (n=8, SOTA=14): {'ANDs': 13, 'XORs': 137, 'NOTs': 0, 'AND_depth': 1}
 [PASS] X3trunc_13AND.json (n=8, SOTA=14): {'ANDs': 13, 'XORs': 127, 'NOTs': 0, 'AND_depth': 1}
 [PASS] x3_gf512_18AND.json (n=9, SOTA=19): {'ANDs': 18, 'XORs': 184, 'NOTs': 0, 'AND_depth': 1}

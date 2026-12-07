@@ -140,6 +140,7 @@ def main():
         ("circuits/x3_gf256_13AND.json", 8, spec_power((3,), 8, 0x11D, 8, 0xFF), 14),
         ("circuits/x9_gf256_13AND.json", 8, spec_power((9,), 8, 0x11D, 8, 0xFF), 14),
         ("circuits/x129_gf256_13AND.json", 8, spec_power((129,), 8, 0x11D, 8, 0xFF), 14),
+        ("circuits/x17_gf256_9AND.json", 8, spec_power((17,), 8, 0x11D, 8, 0xFF), 10),
         ("circuits/S81_13AND.json", 8, s81_spec, 14),
         ("circuits/X3trunc_13AND.json", 8, x3trunc_spec, 14),
         ("circuits/x3_gf512_18AND.json", 9, spec_power((3,), 9, 0x211, 9, 0x1FF), 19),

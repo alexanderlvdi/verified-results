@@ -401,6 +401,7 @@ d2691582053b15d25824f2960273f4ced769d5e6f11851cacce321ca869faa5d  ./37-sha256-bo
 9029b3b605221ab07b797c9508bfebf8c1c568fcd91871e593203295e0eb46f1  ./37-sha256-boolean-mc-and-depth/VERIFY_TRANSCRIPT.txt
 efe776a65b582ef87bf86cbf4d7145e5ed6a84f3f10e0f9768e53b12e75bec54  ./38-and-depth1-quadratic-sboxes/circuits/S81_13AND.json
 ef5eb46b4140eae4c97028c46b2a797aa9dcc019ebec7cdb94672fcfb7658734  ./38-and-depth1-quadratic-sboxes/circuits/x129_gf256_13AND.json
+cb62b2470886127caf109c79388c440098cfe3982f23173be8b9923e607a90a6  ./38-and-depth1-quadratic-sboxes/circuits/x17_gf256_9AND.json
 6a841386eedd091596877d4924b8d5c2fbecf9bfc99b33ea34484ca4459a25d6  ./38-and-depth1-quadratic-sboxes/circuits/x3_gf256_13AND.json
 bac36f44b87d17394d333b6d1d94dcd00dfbb4a3e0fbac1e52b34b54b31a9bbf  ./38-and-depth1-quadratic-sboxes/circuits/x3_gf512_18AND.json
 0935deac882dd4633d7b80d1476188c45f7316d4a615958c8ed1ac295935e181  ./38-and-depth1-quadratic-sboxes/circuits/x3p5_gf512_17AND.json
@@ -411,13 +412,13 @@ c1810c103e394c3f9897f2d75ca4771e2da4bf2009abe10310929f57f46a99a4  ./38-and-depth
 5325aee23c0cf4c0ccca3e1457c398ac33ef34537eafc540c5d014659fcbc4f0  ./38-and-depth1-quadratic-sboxes/circuits/x65_gf512_16AND.json
 f0c7b932e8c35e142ea7bb81976ca1a926add908593de48b6371e04eec59128b  ./38-and-depth1-quadratic-sboxes/circuits/x9_gf256_13AND.json
 ba96d1d6d252344583260204d37a26a25d028047a49bdff6b9ef54f19d3ea3a3  ./38-and-depth1-quadratic-sboxes/circuits/x9_gf512_16AND.json
-88c165c7262b283f777884f6d5455fb96d49877ee008c51c55cfe9c0a2f2d0c8  ./38-and-depth1-quadratic-sboxes/paper.pdf
-56f07fb1491fbb01fe5e5eafd88fcd0d505b5a87a60f5a715fda6dc54a1dd5c7  ./38-and-depth1-quadratic-sboxes/paper.tex
-cea9d14031f49050cd72c28abc4d399c6b3dbbffdb66b2dfbfbd1320be7b1861  ./38-and-depth1-quadratic-sboxes/README.md
-dec7f5eaea0c2facc7e869dda03a5f73b3f12a915b5a3eb46fbb7c86bc62b8b4  ./38-and-depth1-quadratic-sboxes/SHA256SUMS
+c83a2e30818affc486cc40bec544fe8d77b1b7e94b2068f9c47cc2eece239931  ./38-and-depth1-quadratic-sboxes/paper.pdf
+de8723b697142a2f132cd6b12f3a990d92252b362f58d9660bc047e592c8b291  ./38-and-depth1-quadratic-sboxes/paper.tex
+28aa3f86a7e3e98e880e5a324680e531a31740b8392cf24c3a8c3d4966571c62  ./38-and-depth1-quadratic-sboxes/README.md
+3cad6834740242fd75063f42338caf417848058c8e4ec87ec0193f26d92f531e  ./38-and-depth1-quadratic-sboxes/SHA256SUMS
 7b793bfcba38c6249faa1a413b4432a62ae83fa51c6dc1606dfa1686fd5e37dd  ./38-and-depth1-quadratic-sboxes/spec_S81_lut.txt
-6dd9201165888afc038fb7a106bee34449040466f881d9d3b20af12d1d2107bc  ./38-and-depth1-quadratic-sboxes/verify.py
-d7c46cb6820e04fd18546a2aa0a764203c4294255790ce31922247c9d7ec1072  ./38-and-depth1-quadratic-sboxes/VERIFY_TRANSCRIPT.txt
+ef0c7f9fd74d3ecb22c2a0c83b284c357dd278fd55af7b23fd6822b6af281bb8  ./38-and-depth1-quadratic-sboxes/verify.py
+ea7457eb64c04d7707ed990ea0d2ed23776dbe7391ca35ce8e61c2d5ef342714  ./38-and-depth1-quadratic-sboxes/VERIFY_TRANSCRIPT.txt
 e920f29d13fbcb87011f82faf8903f92e78c3a8b982685bb1ba7064ce72d6812  ./39-primates-inv-exact-mc8/paper.pdf
 00350b2566d73f3004255660250c47a6d20a90f71066fa855badf431477c8a5c  ./39-primates-inv-exact-mc8/paper.tex
 82e12a14cea981ac5b13068551662e93e67aa455c326d490caa6b36771a8c358  ./39-primates-inv-exact-mc8/primate_7AND_ctl.json
@@ -490,6 +491,6 @@ a01773ba3f72eb1ec1703bea9a9cf772b0ecd67fababbf2ce42f665b812fa9c4  ./45-prefixgpt
 b1e750d8d6215565bd2afdb054058797ade4250f5df4129be4aabfb0408cf7e6  ./45-prefixgpt-exact-sat-refutation/verify.py
 05c2676d597cc0e07e4f35cf7f4e70b30591bbad44de3e55399c914cc68332ad  ./45-prefixgpt-exact-sat-refutation/VERIFY_TRANSCRIPT.txt
 e0a227f71f02b6d830dc60424e31d641ba7f07ecfe25919a09270e0be676c583  ./.gitignore
-e6b0680a58629aa30333f372659dc9b462b7a48e9250334334669dc0eaf6d384  ./README.md
+ec54caa0e966970a018ba477cd179c187f05f020e31ff9648c5e8d4365b75e4f  ./README.md
 8cbda80601f91e3d8da7e8bc94b83ea509ecc5c928066f30d956bed09de4a0ab  ./requirements.txt
 c8872030355e18c8db0acd9c0b4ae3182a41e0fda3d7baa3b439dcdc7da919f5  ./verify_all.sh
