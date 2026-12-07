@@ -2,8 +2,6 @@
 
 Twenty-seven self-contained folders of explicit constructions, counterexamples, infinite theorems, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
 
-> Results were discovered by an autonomous multi-node AI + HPC verification pipeline (Claude Opus 5.5 synthesis paired with independent zero-shared-code adversarial auditors, planted negative controls, and parallel C++/Kissat/CaDiCaL/Arb compute engines).
-
 ## Results
 
 | # | Problem | Prior Published Bound | Result | Status | Folder |
@@ -57,6 +55,7 @@ sha256sum -c SHA256.txt
 - Folders `04` through `27` include negative controls (corrupted witnesses/claims that must fail loudly).
 - Folder `23` omits the 44 MB third-party `[S2026b]` base histogram (`hist60.txt.gz`, SHA-256 `faeb3840...`) from git; `verify.py` verifies all 6,656 primes, exact `ord_q(2)` values, brute-force Jensen inequalities, and 6 negative controls offline, and automatically triggers full histogram replay if `dl/hist60.txt.gz` + `numpy` are present.
 - Folders `22` and `24`–`27` run exact rational/`Fraction`/schema/rank checks + negative controls cleanly without `python-flint`, and automatically run full Arb/FLINT interval verification (`verify_win.py`) when `python-flint` is installed.
+- Note: results, proofs, and verification scripts were developed with AI assistance.
 
 ## Folder Index
 
