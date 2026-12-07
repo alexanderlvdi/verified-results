@@ -12,7 +12,7 @@ Improving Small-$n$ Circuit Complexity Bounds}}
 \maketitle
 
 \begin{abstract}
-We present explicit combinational Boolean circuits over the full $2$-input binary basis $B_2$ computing unsigned integer multiplication $\mathrm{MULT}_n : \{0,1\}^{2n} \to \{0,1\}^{2n}$ for $n \in \{3, 4, 5, 6, 7, 8\}$ with gate counts \textbf{26} ($n=3$), \textbf{56} ($n=4$), \textbf{103} ($n=5$), \textbf{155} ($n=6$), \textbf{222} ($n=7$), and \textbf{297} ($n=8$). Starting from Dadda and Sergeev's modified-full-adder (MDFA) constructions~\cite{sergeev2016}---which remain the published small-$n$ bounds in recent $B_2$ addition/multiplication literature~\cite{gkl2026,averkov2024}---SAT-based exact local window resynthesis improves every benchmark by $2$ to $5$ gates ($-13.3\%$ at $n=3$, $-8.2\%$ at $n=4$). All six circuits use exclusively non-degenerate $2$-input gates ($\mathrm{tt} \notin \{0,3,5,10,12,15\}$), are exhaustively verified over all $2^{2n}$ inputs ($64$ to $65{,}536$), and pass $54/54$ planted negative controls.
+We present explicit combinational Boolean circuits over the full $2$-input binary basis $B_2$ computing unsigned integer multiplication $\mathrm{MULT}_n : \{0,1\}^{2n} \to \{0,1\}^{2n}$ for $n \in \{3, 4, 5, 6, 7, 8\}$ with gate counts \textbf{26} ($n=3$), \textbf{55} ($n=4$), \textbf{102} ($n=5$), \textbf{155} ($n=6$), \textbf{222} ($n=7$), and \textbf{297} ($n=8$). Starting from Dadda and Sergeev's modified-full-adder (MDFA) constructions~\cite{sergeev2016}---which remain the published small-$n$ bounds in recent $B_2$ addition/multiplication literature~\cite{gkl2026,averkov2024}---SAT-based exact local window and reconvergence-driven cut/closure resynthesis improves every benchmark by $2$ to $6$ gates ($-13.3\%$ at $n=3$, $-9.8\%$ at $n=4$). All six circuits use exclusively non-degenerate $2$-input gates ($\mathrm{tt} \notin \{0,3,5,10,12,15\}$), are exhaustively verified over all $2^{2n}$ inputs ($64$ to $65{,}536$), and pass $54/54$ planted negative controls.
 \end{abstract}
 
 \section{Main Results and SOTA Comparison}
@@ -28,8 +28,8 @@ Let $C_{B_2}(\mathrm{MULT}_n)$ denote the minimum number of $2$-input Boolean ga
 Function & Inputs ($2^{2n}$) & Pub.~\cite{sergeev2016} & \textbf{Ours ($B_2$)} & Gain & Certificate \\
 \midrule
 $\mathrm{MULT}_3$ & $6$ ($64$) & $30$ & \textbf{26} & $-4$ ($-13.3\%$) & \texttt{mult3\_B2.json} \\
-$\mathrm{MULT}_4$ & $8$ ($256$) & $61$ & \textbf{56} & $-5$ ($-8.2\%$) & \texttt{mult4\_B2.json} \\
-$\mathrm{MULT}_5$ & $10$ ($1{,}024$) & $105$ & \textbf{103} & $-2$ ($-1.9\%$) & \texttt{mult5\_B2.json} \\
+$\mathrm{MULT}_4$ & $8$ ($256$) & $61$ & \textbf{55} & $-6$ ($-9.8\%$) & \texttt{mult4\_B2.json} \\
+$\mathrm{MULT}_5$ & $10$ ($1{,}024$) & $105$ & \textbf{102} & $-3$ ($-2.9\%$) & \texttt{mult5\_B2.json} \\
 $\mathrm{MULT}_6$ & $12$ ($4{,}096$) & $158$ & \textbf{155} & $-3$ ($-1.9\%$) & \texttt{mult6\_B2.json} \\
 $\mathrm{MULT}_7$ & $14$ ($16{,}384$) & $224$ & \textbf{222} & $-2$ ($-0.9\%$) & \texttt{mult7\_B2.json} \\
 $\mathrm{MULT}_8$ & $16$ ($65{,}536$) & $299$ & \textbf{297} & $-2$ ($-0.7\%$) & \texttt{mult8\_B2.json} \\
@@ -41,7 +41,7 @@ $\mathrm{MULT}_8$ & $16$ ($65{,}536$) & $299$ & \textbf{297} & $-2$ ($-0.7\%$) &
 \section{Basis Convention and Resynthesis Method}
 Each gate $[tt, a, b]$ computes bit $(tt \gg (2 v_a + v_b)) \bmod 2$. Our circuits employ general non-degenerate $B_2$ gates, including implication / $\mathrm{AND}$-$\mathrm{NOT}$ gates ($tt \in \{2, 4, 11, 13\}$); Sergeev's basis $\{\mathrm{AND},\mathrm{OR},\mathrm{XOR},\mathrm{NAND},\mathrm{NOR},\mathrm{XNOR}\}$ with inverted inputs lies inside $B_2$ (over bases forbidding $tt \in \{2,4,11,13\}$ without free inverters, counts differ).
 
-Starting from Dadda ($n=3$) and MDFA ($n=4..8$) seed circuits reproducing $30, 61, 105, 158, 224, 299$ gates, we iteratively select connected subcircuits $W$ of $3$--$12$ gates with at most $7$ inputs, extract their care set across all $2^{2n}$ global inputs, and search for strictly smaller acyclic replacements via Kojevnikov--Kulikov--Yaroslavtsev exact SAT synthesis (\texttt{Cadical195}). Every accepted replacement is verified globally on all $2^{2n}$ inputs.
+Starting from Dadda ($n=3$) and MDFA ($n=4..8$) seed circuits reproducing $30, 61, 105, 158, 224, 299$ gates, we iteratively select connected subcircuits $W$ of $3$--$12$ gates (up to $7$ inputs) and reconvergence-driven cut/closure windows of up to $16$ gates ($8$ leaves), extract their care set across all $2^{2n}$ global inputs, and search for strictly smaller acyclic replacements via Kojevnikov--Kulikov--Yaroslavtsev exact SAT synthesis (\texttt{Cadical195}). Every accepted replacement is verified globally on all $2^{2n}$ inputs.
 
 \section{Independent Verification}
 Running \texttt{python3 verify.py} checks \texttt{SHA256SUMS}, confirms strict topological ordering and non-degeneracy ($\mathrm{tt} \notin \{0,3,5,10,12,15\}$), bit-parallel evaluates all $2^{2n}$ input pairs against integer multiplication $A \cdot B$, verifies strict size $< L(n)$, and rejects $54/54$ planted negative controls ($9$ per certificate).

@@ -9,26 +9,26 @@ REAL certs/mult3_B2.json True OK: MULT_3 correct on all 64 inputs, size 26 < bas
   NEG non_topological: REJECTED (pass) -- gate 0 not topological
   NEG wrong_basis: REJECTED (pass) -- basis must be B2
   NEG degenerate_unary_gate: REJECTED (pass) -- gate 26 has degenerate unary/constant truth table 3
-REAL certs/mult4_B2.json True OK: MULT_4 correct on all 256 inputs, size 56 < baseline 61 (Sergeev 1602.02362 Table 1)
-  NEG corrupted_gate: REJECTED (pass) -- gate 53 has degenerate unary/constant truth table 15
-  NEG claimed_off_by_one: REJECTED (pass) -- claimed_size 55 != actual gate count 56
+REAL certs/mult4_B2.json True OK: MULT_4 correct on all 256 inputs, size 55 < baseline 61 (Sergeev 1602.02362 Table 1)
+  NEG corrupted_gate: REJECTED (pass) -- gate 53 has degenerate unary/constant truth table 0
+  NEG claimed_off_by_one: REJECTED (pass) -- claimed_size 54 != actual gate count 55
   NEG swapped_outputs: REJECTED (pass) -- output bit 1 wrong
   NEG wrong_n: REJECTED (pass) -- need 10 outputs, got 8
   NEG tie_with_baseline: REJECTED (pass) -- correct but size 61 not strictly below baseline 61
   NEG malformed: REJECTED (pass) -- malformed file: JSONDecodeError
   NEG non_topological: REJECTED (pass) -- gate 0 not topological
   NEG wrong_basis: REJECTED (pass) -- basis must be B2
-  NEG degenerate_unary_gate: REJECTED (pass) -- gate 56 has degenerate unary/constant truth table 3
-REAL certs/mult5_B2.json True OK: MULT_5 correct on all 1024 inputs, size 103 < baseline 105 (Sergeev 1602.02362 Table 1)
-  NEG corrupted_gate: REJECTED (pass) -- gate 99 has degenerate unary/constant truth table 0
-  NEG claimed_off_by_one: REJECTED (pass) -- claimed_size 102 != actual gate count 103
+  NEG degenerate_unary_gate: REJECTED (pass) -- gate 55 has degenerate unary/constant truth table 3
+REAL certs/mult5_B2.json True OK: MULT_5 correct on all 1024 inputs, size 102 < baseline 105 (Sergeev 1602.02362 Table 1)
+  NEG corrupted_gate: REJECTED (pass) -- gate 99 has degenerate unary/constant truth table 15
+  NEG claimed_off_by_one: REJECTED (pass) -- claimed_size 101 != actual gate count 102
   NEG swapped_outputs: REJECTED (pass) -- output bit 1 wrong
   NEG wrong_n: REJECTED (pass) -- need 12 outputs, got 10
   NEG tie_with_baseline: REJECTED (pass) -- correct but size 105 not strictly below baseline 105
   NEG malformed: REJECTED (pass) -- malformed file: JSONDecodeError
   NEG non_topological: REJECTED (pass) -- gate 0 not topological
   NEG wrong_basis: REJECTED (pass) -- basis must be B2
-  NEG degenerate_unary_gate: REJECTED (pass) -- gate 103 has degenerate unary/constant truth table 3
+  NEG degenerate_unary_gate: REJECTED (pass) -- gate 102 has degenerate unary/constant truth table 3
 REAL certs/mult6_B2.json True OK: MULT_6 correct on all 4096 inputs, size 155 < baseline 158 (Sergeev 1602.02362 Table 1)
   NEG corrupted_gate: REJECTED (pass) -- gate 151 has degenerate unary/constant truth table 0
   NEG claimed_off_by_one: REJECTED (pass) -- claimed_size 154 != actual gate count 155
@@ -59,4 +59,4 @@ REAL certs/mult8_B2.json True OK: MULT_8 correct on all 65536 inputs, size 297 <
   NEG non_topological: REJECTED (pass) -- gate 0 not topological
   NEG wrong_basis: REJECTED (pass) -- basis must be B2
   NEG degenerate_unary_gate: REJECTED (pass) -- gate 297 has degenerate unary/constant truth table 3
-ALL_PASS=True elapsed=1.22s
+ALL_PASS=True elapsed=1.31s
