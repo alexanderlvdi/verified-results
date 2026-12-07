@@ -1,6 +1,6 @@
 # Verified Math & Quantum Compilation Results
 
-Sixty-six self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`, `41`, `42`, `43`, `47`, `51`, `52`, `55`, `56`, `57`, `62`, `64`, `65`, `66`; `python-sat` for `32`, `35`, `37`, `40`, `42`, `45`, `46`, `47`, `49`, `50`, `54`, `56`, `57`, `58`, `61`, `65`, `66`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`, `42`, `47`, `48`, `49`, `53`, `55`, `56`, `57`, `59`, `60`, `63`, `65`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
+Sixty-seven self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`, `41`, `42`, `43`, `47`, `51`, `52`, `55`, `56`, `57`, `62`, `64`, `65`, `66`; `python-sat` for `32`, `35`, `37`, `40`, `42`, `45`, `46`, `47`, `49`, `50`, `54`, `56`, `57`, `58`, `61`, `65`, `66`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`, `42`, `47`, `48`, `49`, `53`, `55`, `56`, `57`, `59`, `60`, `63`, `65`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
 
 ## Results
 
@@ -72,6 +72,7 @@ Sixty-six self-contained folders of explicit constructions, counterexamples, inf
 | 64 | Ancilla-free $`\mathrm{GF}(2^m)`$ multipliers ($`m \in \{11,13,16,32,64,128,163\}`$) | `215..4704` (`2603.29894v2`, `2602.15285v2`); `183..4252` (`30`/prior) | **`181, 219, 267, 571, 1396, 3102, 4108`** (`-15.8%..-51.5%` vs pub.) | 2-page PDF preprint, exact $`\mathbb{F}_2`$ signatures, mod-8 checks & `56/56` controls | `64-quantum-gf216-gf232-t267-t571/` |
 | 65 | Weight-6 `(k >= 24, d = 20)` CSS qLDPC `[[448, 24, 20]]` ($`C_4\times C_{28}`$) | `[[360,20,20]]` (`57`), `[[372,14,20]]` (`2503.03827`), `[[288,12,18]]` (`2308.07915`) | **`[[448, 24, 20]]`** ($`kd^2/n = 21.43`$, **`+4 k` at `d=20`**) | 2-page PDF preprint, `cluster_split` (`14,751` leaves) + `Cadical195` & `7/7` controls | `65-qldpc-weight6-448-24-20/` |
 | 66 | Global $`d_Z = 5`$ pure-$T$ record `[[388, 40, 5]]` + 3 shorter $`d_Z \in \{4,5\}`$ factories | `[[393,39,5]]` (`54`, $`\gamma=1.4354`$), `[[276,22,5]]` (`61`), `[[249,39,4]]` (`58`) | **`[[388, 40, 5]]`** ($`\gamma=1.4118`$, `9.70 T/st.`), `[[285,23,5]]`, `[[274,22,5]]`, `[[248,38,4]]` | 1-page PDF preprint, 4 JSON certs, NumPy MITM + `Cadical153` & `19/19` controls | `66-magic-distill-388-40-5/` |
+| 67 | Exact $`B_2`$ circuits for $`n`$-bit multiplication ($`\mathrm{MULT}_3`$–$`\mathrm{MULT}_8`$) | `30, 61, 105, 158, 224, 299` (Sergeev `1602.02362` Table 1) | **`26, 56, 103, 155, 222, 297`** (`-2` to `-5` gates) | 2-page PDF preprint, 6 JSON DAGs, exhaustive $`2^{2n}`$ sim & `54/54` controls | `67-boolean-mult-circuit/` |
 
 ## Usage
 
