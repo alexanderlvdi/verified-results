@@ -26,50 +26,47 @@
 \maketitle
 
 \begin{abstract}
-We present sixteen exact integer ($\Z$-coefficient, zero rational denominators) and ternary ($\mathrm{ZT}$, entries in $\{-1,0,+1\}$) bilinear tensor decompositions improving published $\Z$-ranks, $\mathrm{ZT}$-ranks, and dynamic-programming (DP) bounds for rectangular matrix multiplication and symmetric outer-product multiplication $\mathrm{SYRK}(n,k) : X \mapsto X X^\top$ ($X \in \Z^{n\times k}$). For rectangular matrix multiplication, Smith Normal Form (SNF) clearing reduces $\langle 4,11,16\rangle$ over $\Z$ from $480$ to $\mathbf{477}$ ($\max |c| = 2$), concise $(5,12,9)$ $\F_2$ flip-walk plus $2$-adic Hensel $\Z$-lifting reduces $\langle 4,11,13\rangle$ over $\Z$ from $401$ to $\mathbf{399}$ ($\max |c| = 4$), and non-ternary term splitting plus ternary-capped flip walks yield new $\mathrm{ZT}$-column records $\langle 4,11,16\rangle = \mathbf{478}$ (vs.\ $480$) and $\langle 4,11,14\rangle = \mathbf{428}$ (vs.\ $429$). For $\mathrm{SYRK}(n,k)$, where Khoruzhii--Gel{\ss}--Pokutta~(arXiv:2511.10786v2, Tables~1--3) cataloged exact $\Z$-schemes only up to $n = 5$, gauge-fixed, full-pivot, and support-structured $2$-adic Hensel lifting yields exact $\Z$-ranks $\mathbf{51}$ for $(5,4)$, $\mathbf{36}$ for $(6,2)$, $\mathbf{54}$ for $(6,3)$, $\mathbf{70}$ for $(6,4)$, $\mathbf{48}$ for $(7,2)$, $\mathbf{71}$ for $(7,3)$, and ternary ($\max|c|=1$) $\mathbf{90}$ for $(8,3)$, whose block $\Z$-compositions establish $\mathbf{90}$ for $(6,5)$, $\mathbf{106}$ for $(6,6)$, $\mathbf{124}$ for $(6,7)$, $\mathbf{140}$ for $(6,8)$, and $\mathbf{160}$ for $(6,9)$. All sixteen schemes are verified identically in exact integer arithmetic.
+We present twenty-five exact integer ($\Z$-coefficient, zero rational denominators) and ternary ($\mathrm{ZT}$, entries in $\{-1,0,+1\}$) bilinear tensor decompositions improving published $\Z$-ranks, $\mathrm{ZT}$-ranks, and dynamic-programming (DP) bounds for rectangular matrix multiplication and symmetric outer-product multiplication $\mathrm{SYRK}(n,k) : X \mapsto X X^\top$ ($X \in \Z^{n\times k}$). For rectangular matrix multiplication over $\Z$, Smith Normal Form clearing reduces $\langle 4,11,16\rangle$ ($480 \to \mathbf{477}$, $\max|c|=2$) and $(5,12,9)$ $\F_2$ flip-walk plus $2$-adic Hensel $\Z$-lifting reduces $\langle 4,11,13\rangle$ ($401 \to \mathbf{399}$, $\max|c|=4$). Converting published non-ternary $\Z$ schemes via exact ternary term splitting and ternary-capped flip walks yields eleven new $\mathrm{ZT}$-column records: $\langle 4,11,16\rangle = \mathbf{478}$ ($-2$), $\langle 4,11,14\rangle = \mathbf{428}$ ($-1$), $\langle 4,13,15\rangle = \mathbf{535}$ ($-1$), $\langle 8,12,14\rangle = \mathbf{857}$ ($-4$), $\langle 9,10,14\rangle = \mathbf{815}$ ($-5$), $\langle 9,11,12\rangle = \mathbf{760}$ ($-2$), $\langle 9,13,14\rangle = \mathbf{1043}$ ($-7$), $\langle 9,14,16\rangle = \mathbf{1257}$ ($-3$), $\langle 11,14,16\rangle = \mathbf{1549}$ ($-1$), $\langle 12,13,15\rangle = \mathbf{1450}$ ($-14$), and $\langle 12,16,16\rangle = \mathbf{1839}$ ($-23$). For $\mathrm{SYRK}(n,k)$, $2$-adic Hensel lifting and block $\Z$-compositions establish twelve exact records for $(5,4)$, $(6,2..9)$, $(7,2..3)$, and ternary $(8,3)$. All twenty-five schemes are verified identically in exact \texttt{int64} arithmetic.
 \end{abstract}
 
 \section{Introduction and SOTA Comparison}
-Schemes over $\Z$ (and especially ternary $\mathrm{ZT} \subset \{-1,0,+1\}$, which remain valid over $\Z, \Q, \F_2, \F_3$) avoid divisions by integers $>1$. Table~\ref{tab:sota} compares our sixteen constructions against published $\Z/\mathrm{ZT}$-ranks~\cite{perminov2026,lacelle2026} and DP compositions from~\cite{khoruzhii2025} and \texttt{ranks.md}.
+Schemes over $\Z$ (and especially ternary $\mathrm{ZT} \subset \{-1,0,+1\}$, valid simultaneously over $\Z, \Q, \F_2, \F_3$) avoid divisions by integers $>1$. Table~\ref{tab:sota} compares our twenty-five constructions against published $\Z/\mathrm{ZT}$-ranks~\cite{perminov2026,lacelle2026} and DP compositions from~\cite{khoruzhii2025} and \texttt{ranks.md}.
 
 \begin{table}[h]
 \centering
 \caption{Exact integer ($\Z$) and ternary ($\mathrm{ZT}$) bilinear rank records vs.\ published $\Z/\mathrm{ZT}$-rank and DP bounds.}
 \label{tab:sota}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llrrrl@{}}
+\begin{tabular}{@{}llrrl|llrrrl@{}}
 \toprule
-Problem & Tensor & Prior Pub.\ / Tighter DP & Ours & $\max|c|$ & Method \\
+Problem & Pub./DP & Ours & $|c|_{\max}$ & Method & Problem & Tensor & Pub./DP & Ours & $|c|_{\max}$ & Method \\
 \midrule
-$\langle 4,11,16\rangle$ ($\Z$) & $44\!\times\!176\!\times\!64$ & $480$ (\cite{perminov2026,lacelle2026}) & $\mathbf{477}$ ($-3$) & $2$ & SNF rank-$3$ clearing ($\Q=477$) \\
-$\langle 4,11,16\rangle$ ($\mathrm{ZT}$) & $44\!\times\!176\!\times\!64$ & $480$ ($\mathrm{ZT}$~\cite{perminov2026}) & $\mathbf{478}$ ($-2$) & $1$ & Split + ternary flip walk from $477$ \\
-$\langle 4,11,14\rangle$ ($\mathrm{ZT}$) & $44\!\times\!154\!\times\!56$ & $429$ ($\mathrm{ZT}$~\cite{perminov2026}; $\Z\!=\!426$) & $\mathbf{428}$ ($-1$) & $1$ & Split + ternary flip walk from $426$ \\
-$\langle 4,11,13\rangle$ ($\Z$) & $44\!\times\!143\!\times\!52$ & $401$ (\cite{perminov2026,lacelle2026}) & $\mathbf{399}$ ($-2$) & $4$ & Concise $\F_2$ walk + Hensel $\Z$-lift \\
-$\mathrm{SYRK}(5,4)$ & $20\!\times\!20\!\times\!15$ & $52$ ($26\!+\!26$~\cite{khoruzhii2025}) & $\mathbf{51}$ ($-1$) & $4$ & Multi-walk $p=2$ Hensel $\Z$-lift \\
-$\mathrm{SYRK}(6,2)$ & $12\!\times\!12\!\times\!21$ & $39$ pub.\ DP ($37$ tighter) & $\mathbf{36}$ ($-3/-1$) & $8$ & Gauge-fixed 2-adic Hensel $\Z$-lift \\
-$\mathrm{SYRK}(6,3)$ & $18\!\times\!18\!\times\!21$ & $57$ ($2\cdot 17\!+\!23$~\cite{khoruzhii2025}) & $\mathbf{54}$ ($-3$) & $3$ & Full $p=2$ Hensel lift from $\F_2$ \\
-$\mathrm{SYRK}(6,4)$ & $24\!\times\!24\!\times\!21$ & $72$ pub.\ ($71$ prior) & $\mathbf{70}$ ($-2/-1$) & $3$ & Gauge-fixed 2-adic Hensel $\Z$-lift \\
-$\mathrm{SYRK}(6,5)$ & $30\!\times\!30\!\times\!21$ & $92$ pub.\ DP ($91$ tighter) & $\mathbf{90}$ ($-2/-1$) & $8$ & $\Z$-composition of $(6,2)$ and $(6,3)$ \\
-$\mathrm{SYRK}(6,6)$ & $36\!\times\!36\!\times\!21$ & $110$ pub.\ DP ($107$ prior) & $\mathbf{106}$ ($-4/-1$) & $8$ & $\Z$-composition of $(6,4)$ and $(6,2)$ \\
-$\mathrm{SYRK}(6,7)$ & $42\!\times\!42\!\times\!21$ & $129$ pub.\ DP ($125$ prior) & $\mathbf{124}$ ($-5/-1$) & $3$ & $\Z$-composition of $(6,4)$ and $(6,3)$ \\
-$\mathrm{SYRK}(6,8)$ & $48\!\times\!48\!\times\!21$ & $143$ pub.\ DP ($142$ prior) & $\mathbf{140}$ ($-3/-2$) & $3$ & $\Z$-composition of two $(6,4)$ \\
-$\mathrm{SYRK}(6,9)$ & $54\!\times\!54\!\times\!21$ & $163$ pub.\ DP ($161$ DP) & $\mathbf{160}$ ($-3/-1$) & $8$ & $\Z$-composition of $(6,4)$ and $(6,5)$ \\
-$\mathrm{SYRK}(7,2)$ & $14\!\times\!14\!\times\!28$ & $51$ pub.\ ($50$/$49$ DP) & $\mathbf{48}$ ($-3/-1$) & $4$ & Gauge-fixed 2-adic Hensel $\Z$-lift \\
-$\mathrm{SYRK}(7,3)$ & $21\!\times\!21\!\times\!28$ & $75$ pub.\ DP ($72$ int.) & $\mathbf{71}$ ($-4/-1$) & $2$ & Gauge-fixed 2-adic Hensel $\Z$-lift \\
-$\mathrm{SYRK}(8,3)$ & $24\!\times\!24\!\times\!36$ & $94$ pub.\ ($93$/$91$ DP) & $\mathbf{90}$ ($-4/-1$) & $1$ & Support-structured 2-adic Hensel lift \\
+$\langle 4,11,16\rangle_{\Z}$ & $480$ & $\mathbf{477}$ & $2$ & SNF clearing & $\mathrm{SYRK}(5,4)$ & $20\!\times\!20\!\times\!15$ & $52$ & $\mathbf{51}$ & $4$ & Hensel lift \\
+$\langle 4,11,16\rangle_{\mathrm{ZT}}$ & $480$ & $\mathbf{478}$ & $1$ & Split + walk & $\mathrm{SYRK}(6,2)$ & $12\!\times\!12\!\times\!21$ & $39/37$ & $\mathbf{36}$ & $8$ & Gauge Hensel \\
+$\langle 4,11,14\rangle_{\mathrm{ZT}}$ & $429$ & $\mathbf{428}$ & $1$ & Split + walk & $\mathrm{SYRK}(6,3)$ & $18\!\times\!18\!\times\!21$ & $57$ & $\mathbf{54}$ & $3$ & Full Hensel \\
+$\langle 4,11,13\rangle_{\Z}$ & $401$ & $\mathbf{399}$ & $4$ & Walk + Hensel & $\mathrm{SYRK}(6,4)$ & $24\!\times\!24\!\times\!21$ & $72$ & $\mathbf{70}$ & $3$ & Gauge Hensel \\
+$\langle 4,13,15\rangle_{\mathrm{ZT}}$ & $536$ & $\mathbf{535}$ & $1$ & Split ($532_{\Z}$) & $\mathrm{SYRK}(6,5)$ & $30\!\times\!30\!\times\!21$ & $92/91$ & $\mathbf{90}$ & $8$ & $(6,2)+(6,3)$ \\
+$\langle 8,12,14\rangle_{\mathrm{ZT}}$ & $861$ & $\mathbf{857}$ & $1$ & Split + walk & $\mathrm{SYRK}(6,6)$ & $36\!\times\!36\!\times\!21$ & $110$ & $\mathbf{106}$ & $8$ & $(6,4)+(6,2)$ \\
+$\langle 9,10,14\rangle_{\mathrm{ZT}}$ & $820$ & $\mathbf{815}$ & $1$ & Split ($814_{\Z}$) & $\mathrm{SYRK}(6,7)$ & $42\!\times\!42\!\times\!21$ & $129$ & $\mathbf{124}$ & $3$ & $(6,4)+(6,3)$ \\
+$\langle 9,11,12\rangle_{\mathrm{ZT}}$ & $762$ & $\mathbf{760}$ & $1$ & Split + walk & $\mathrm{SYRK}(6,8)$ & $48\!\times\!48\!\times\!21$ & $143$ & $\mathbf{140}$ & $3$ & $2\times(6,4)$ \\
+$\langle 9,13,14\rangle_{\mathrm{ZT}}$ & $1050$ & $\mathbf{1043}$ & $1$ & Split ($1039_{\Z}$) & $\mathrm{SYRK}(6,9)$ & $54\!\times\!54\!\times\!21$ & $163/161$ & $\mathbf{160}$ & $8$ & $(6,4)+(6,5)$ \\
+$\langle 9,14,16\rangle_{\mathrm{ZT}}$ & $1260$ & $\mathbf{1257}$ & $1$ & Split ($1256_{\Z}$) & $\mathrm{SYRK}(7,2)$ & $14\!\times\!14\!\times\!28$ & $51/49$ & $\mathbf{48}$ & $4$ & Gauge Hensel \\
+$\langle 11,14,16\rangle_{\mathrm{ZT}}$ & $1550$ & $\mathbf{1549}$ & $1$ & Split + walk & $\mathrm{SYRK}(7,3)$ & $21\!\times\!21\!\times\!28$ & $75/72$ & $\mathbf{71}$ & $2$ & Gauge Hensel \\
+$\langle 12,13,15\rangle_{\mathrm{ZT}}$ & $1464$ & $\mathbf{1450}$ & $1$ & Split ($1443_{\Z}$) & $\mathrm{SYRK}(8,3)$ & $24\!\times\!24\!\times\!36$ & $94/91$ & $\mathbf{90}$ & $1$ & Ternary Hensel \\
+$\langle 12,16,16\rangle_{\mathrm{ZT}}$ & $1862$ & $\mathbf{1839}$ & $1$ & Split + walk & & & & & & \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
 \begin{remark}[Published vs.\ Tighter DP Bounds and $\mathrm{ZT}$ vs.\ $\Z$]
-On $\langle 4,11,16\rangle$, $\langle 4,11,14\rangle$, and $\langle 4,11,13\rangle$,~\cite{perminov2026,lacelle2026} list $(\mathrm{ZT}, \Z, \Q) = (480, 480, 477)$, $(429, 426, 426)$, and $(401, 401, 397)$; our non-ternary $\Z$ schemes ($477$ and $399$, $\max|c| \in \{2, 4\}$) improve $\Z$-rank, while our ternary $\mathrm{ZT}$ schemes (\texttt{4x11x16\_m478\_ZT.brent.txt} and \texttt{4x11x14\_m428\_ZT.brent.txt}, $\max|c| = 1$) strictly lower the $\mathrm{ZT}$-column records ($480 \to 478$, $429 \to 428$). For $\mathrm{SYRK}$, Khoruzhii--Gel{\ss}--Pokutta~\cite{khoruzhii2025} (Tables~1--3) give exact $\Z$-ranks for $n \le 5$ ($\mathrm{gt}_{\Z}(3,3)=17$, $\mathrm{gt}_{\Z}(4,4)=34$, $\mathrm{gt}_{\Z}(5,5)=63$), which combine with rectangular matmul $\Z$-ranks in~\cite{perminov2026} to give published DP bounds ($39, 57, 72, 92, 110, 129, 143, 163, 51, 75, 94$, and $93$ from our shipped $(6,3)=54$, or $91$ using an internal $\mathrm{SYRK}(5,3)=38$ bound), all strictly beaten by our schemes and their column-block $\Z$-compositions.
+On the eleven $\mathrm{ZT}$ matmul cells, our ternary schemes ($\max|c|=1$) improve the $\mathrm{ZT}$ column of~\cite{perminov2026} (`ranks.md`) by converting published non-ternary $\Z$ schemes (and our $477_{\Z}$ scheme for $\langle 4,11,16\rangle$) without lowering the non-ternary $\Z$ or $\Q$ columns ($477_{\Z}$ and $399_{\Z}$ remain our $\Z$-rank records). For $\mathrm{SYRK}$, Khoruzhii--Gel{\ss}--Pokutta~\cite{khoruzhii2025} (Tables~1--3) give exact $\Z$-ranks for $n \le 5$, which combine with~\cite{perminov2026} to give published DP bounds ($39, 57, 72, 92, 110, 129, 143, 163, 51, 75, 94$, plus $93$ from our $(6,3)=54$ and $91$ via internal $\mathrm{SYRK}(5,3)=38$), all strictly beaten by our schemes.
 \end{remark}
 
 \section{Methods and Verification}
-Using SNF denominator clearing (\texttt{4x11x16\_m477\_Z.json}), concise residual $(5,12,9)$ $\F_2$ flip-walk + 2-adic Hensel lifting (\texttt{4x11x13\_m399\_Z.json}, keeping $376$ integral terms and lifting $R_1$ to rank $13$ and $R_2$ to rank $10$), non-ternary term splitting + ternary-capped flip-walk descent (\texttt{4x11x16\_m478\_ZT.brent.txt}, \texttt{4x11x14\_m428\_ZT.brent.txt}), gauge-fixed, full-pivot, and support-structured 2-adic Hensel lifting on $\F_2$ flip-graph schemes (\texttt{SYRK(5,4)}, \texttt{(6,2)}, \texttt{(6,3)}, \texttt{(6,4)}, \texttt{(7,2)}, \texttt{(7,3)}, and ternary \texttt{(8,3)}), and exact column-block $\Z$-compositions ($70+36=106$, $70+54=124$, $70+70=140$, $70+90=160$, $36+54=90$) produces all sixteen certificates with $\max|c| \le 8$ ($\max|c|=1$ on $\mathrm{SYRK}(8,3)$ and both $\mathrm{ZT}$ schemes).
+Using SNF denominator clearing (\texttt{4x11x16\_m477\_Z.json}), concise residual $(5,12,9)$ $\F_2$ flip-walk + 2-adic Hensel lifting (\texttt{4x11x13\_m399\_Z.json}), non-ternary term splitting + ternary-capped flip-walk descent (\texttt{schemes/*\_ZT.brent.txt}), gauge-fixed/full/support-structured 2-adic Hensel lifting (\texttt{SYRK(5,4)}, \texttt{(6,2..4)}, \texttt{(7,2..3)}, and ternary \texttt{(8,3)}), and exact column-block $\Z$-compositions ($70+36=106$, $70+54=124$, $70+70=140$, $70+90=160$, $36+54=90$) produces all twenty-five certificates.
 
-The standalone verifier \texttt{verify.py} (zero shared search code, runtime $< 3\,\mathrm{s}$) checks \texttt{SHA256SUMS}, strictly enforces Python \texttt{int} types (and $\{-1,0,+1\}$ on $\mathrm{ZT}$), verifies exact \texttt{int64} $3$-tensor equality across all sixteen tensors plus $10$ random extreme-integer ($[-10^4, 10^4]$) matrix products per scheme, and rejects all $8$ planted negative controls (perturbed entry, float $0.5$, dropped term, wrong C layout, overclaimed rank, corrupted $\mathrm{SYRK}$ entry, fraction \texttt{"1/2"} parsed via \texttt{load\_gt\_txt}, and non-ternary $\mathrm{ZT}$ rejection).
+The standalone verifier \texttt{verify.py} (zero shared search code, runtime $< 10\,\mathrm{s}$) checks \texttt{SHA256SUMS}, strictly enforces Python \texttt{int} types (and $\{-1,0,+1\}$ on $\mathrm{ZT}$), verifies exact \texttt{int64} $3$-tensor equality across all twenty-five tensors plus $10$ random extreme-integer ($[-10^4, 10^4]$) matrix products per scheme, and rejects all $8$ planted negative controls.
 
 \noindent\emph{Prepared with AI assistance and independently verified.}
 

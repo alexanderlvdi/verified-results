@@ -1,15 +1,24 @@
 # Exact Integer ($\mathbb{Z}$) & Ternary (`ZT`) Tensor Rank Records for Rectangular Matmul & `SYRK` ($XX^\top$)
 
-We present sixteen exact integer ($\mathbb{Z}$, zero floating-point or rational denominators) and ternary (`ZT`, entries in `{-1, 0, +1}`) bilinear algorithms improving published $\mathbb{Z}$-ranks, `ZT`-ranks, and DP composition bounds for rectangular matrix multiplication (`<4, 11, 16>`, `<4, 11, 14>`, and `<4, 11, 13>`) and structured symmetric rank-$k$ updates (`SYRK(n,k)` = lower triangle of $XX^\top$ for $`X \in \mathbb{Z}^{n \times k}`$).
+We present twenty-five exact integer ($\mathbb{Z}$, zero floating-point or rational denominators) and ternary (`ZT`, entries in `{-1, 0, +1}`) bilinear algorithms improving published $\mathbb{Z}$-ranks, `ZT`-ranks, and DP composition bounds for rectangular matrix multiplication (`<4,11,16>`, `<4,11,14>`, `<4,11,13>`, `<4,13,15>`, `<8,12,14>`, `<9,10,14>`, `<9,11,12>`, `<9,13,14>`, `<9,14,16>`, `<11,14,16>`, `<12,13,15>`, `<12,16,16>`) and structured symmetric rank-$k$ updates (`SYRK(n,k)` = lower triangle of $XX^\top$ for $`X \in \mathbb{Z}^{n \times k}`$).
 
 ## Verified Results & Live SOTA Comparison
 
 | Problem | Format / Tensor | Prior Best Rank / DP Bound | **Ours Rank** | Max $|coeff|$ | Technique & SOTA Reference |
 |---|---|---:|---:|---:|---|
 | Matmul `<4,11,16>` ($\mathbb{Z}$) | $4 \times 11$ by $11 \times 16$ | `480` (`ZT`/`Z`, Perminov 2026) | **477** (`-3`, $\mathbb{Z}$) | `2` | Exact SNF rank-3 clearing of `4x11x16_m477_Q.json` (`Q=477`); beats `arXiv:2606.02480` & `arXiv:2606.13408` |
-| Matmul `<4,11,16>` (`ZT`) | $4 \times 11$ by $11 \times 16$ | `480` (`ZT`, Perminov 2026) | **478** (`-2`, `ZT`) | `1` | Subset split + ternary-capped flip walk from `477` ($\mathbb{Z}$); beats live `ranks.md` `ZT=480` (`4x11x16_m478_ZT.brent.txt`) |
-| Matmul `<4,11,14>` (`ZT`) | $4 \times 11$ by $11 \times 14$ | `429` (`ZT`, `ranks.md`; `Z=426`) | **428** (`-1`, `ZT`) | `1` | Split + ternary-capped flip walk from `gsidebottom` `426` ($\mathbb{Z}$); beats live `ranks.md` `ZT=429` (`4x11x14_m428_ZT.brent.txt`) |
-| Matmul `<4,11,13>` ($\mathbb{Z}$) | $4 \times 11$ by $11 \times 13$ | `401` (`ZT`/`Z`, Perminov 2026; `400` prior) | **399** (`-2` vs pub.) | `4` | Concise $(5,12,9)$ $`\mathbb{F}_2`$ flip-walk + 2-adic Hensel $\mathbb{Z}$-lift of `4x11x13_m397_Q.json` (`Q=397`) |
+| Matmul `<4,11,16>` (`ZT`) | $4 \times 11$ by $11 \times 16$ | `480` (`ZT`, `ranks.md`) | **478** (`-2`, `ZT`) | `1` | Subset split + ternary-capped flip walk (`4x11x16_m478_ZT.brent.txt`) |
+| Matmul `<4,11,14>` (`ZT`) | $4 \times 11$ by $11 \times 14$ | `429` (`ZT`, `ranks.md`; `Z=426`) | **428** (`-1`, `ZT`) | `1` | Split + ternary-capped flip walk (`4x11x14_m428_ZT.brent.txt`) |
+| Matmul `<4,11,13>` ($\mathbb{Z}$) | $4 \times 11$ by $11 \times 13$ | `401` (`ZT`/`Z`, Perminov 2026; `400` prior) | **399** (`-2` vs pub.) | `4` | Concise $(5,12,9)$ $`\mathbb{F}_2`$ flip-walk + 2-adic Hensel $\mathbb{Z}$-lift (`4x11x13_m399_Z.json`) |
+| Matmul `<4,13,15>` (`ZT`) | $4 \times 13$ by $13 \times 15$ | `536` (`ZT`, `ranks.md`; `Z=532`) | **535** (`-1`, `ZT`) | `1` | Exact ternary split from published `Z=532` (`4x13x15_m535_ZT.brent.txt`) |
+| Matmul `<8,12,14>` (`ZT`) | $8 \times 12$ by $12 \times 14$ | `861` (`ZT`, `ranks.md`; `Z=856`) | **857** (`-4`, `ZT`) | `1` | Ternary split (`859`) + ternary flip walk (`8x12x14_m857_ZT.brent.txt`) |
+| Matmul `<9,10,14>` (`ZT`) | $9 \times 10$ by $10 \times 14$ | `820` (`ZT`, `ranks.md`; `Z=814`) | **815** (`-5`, `ZT`) | `1` | Exact ternary split from published `Z=814` (`9x10x14_m815_ZT.brent.txt`) |
+| Matmul `<9,11,12>` (`ZT`) | $9 \times 11$ by $11 \times 12$ | `762` (`ZT`, `ranks.md`; `Z=756`) | **760** (`-2`, `ZT`) | `1` | Ternary split (`764`) + ternary flip walk (`9x11x12_m760_ZT.brent.txt`) |
+| Matmul `<9,13,14>` (`ZT`) | $9 \times 13$ by $13 \times 14$ | `1050` (`ZT`, `ranks.md`; `Z=1039`) | **1043** (`-7`, `ZT`) | `1` | Exact ternary split from published `Z=1039` (`9x13x14_m1043_ZT.brent.txt`) |
+| Matmul `<9,14,16>` (`ZT`) | $9 \times 14$ by $14 \times 16$ | `1260` (`ZT`, `ranks.md`; `Z=1256`) | **1257** (`-3`, `ZT`) | `1` | Exact ternary split from published `Z=1256` (`9x14x16_m1257_ZT.brent.txt`) |
+| Matmul `<11,14,16>` (`ZT`) | $11 \times 14$ by $14 \times 16$ | `1550` (`ZT`, `ranks.md`; `Z=1540`) | **1549** (`-1`, `ZT`) | `1` | Ternary split (`1553`) + ternary flip walk (`11x14x16_m1549_ZT.brent.txt`) |
+| Matmul `<12,13,15>` (`ZT`) | $12 \times 13$ by $13 \times 15$ | `1464` (`ZT`, `ranks.md`; `Z=1443`) | **1450** (`-14`, `ZT`) | `1` | Exact ternary split from published `Z=1443` (`12x13x15_m1450_ZT.brent.txt`) |
+| Matmul `<12,16,16>` (`ZT`) | $12 \times 16$ by $16 \times 16$ | `1862` (`ZT`, `ranks.md`; `Z=1830`) | **1839** (`-23`, `ZT`) | `1` | Ternary split (`1848`) + ternary flip walk (`12x16x16_m1839_ZT.brent.txt`) |
 | `SYRK(5,4)` | $XX^\top$, $`X \in \mathbb{Z}^{5 \times 4}`$ | `52` ($\mathbb{Z}$ block `26+26`) | **51** (`-1`) | `4` | Multi-walk `--full` $p=2$ Hensel $\mathbb{Z}$-lift from $`\mathbb{F}_2`$ rank-51 scheme |
 | `SYRK(6,2)` | $XX^\top$, $`X \in \mathbb{Z}^{6 \times 2}`$ | `39` pub. DP (`37` tighter DP) | **36** (`-3` / `-1`) | `8` | Gauge-fixed 2-adic `--full` Hensel $\mathbb{Z}$-lift from $`\mathbb{F}_2`$ rank-36 scheme |
 | `SYRK(6,3)` | $XX^\top$, $`X \in \mathbb{Z}^{6 \times 3}`$ | `57` ($\mathbb{Z}$ block `17+17+23`) | **54** (`-3`) | `3` | `--full` $p=2$ Hensel $\mathbb{Z}$-lift from $`\mathbb{F}_2`$ rank-54 scheme |
@@ -24,7 +33,7 @@ We present sixteen exact integer ($\mathbb{Z}$, zero floating-point or rational 
 | `SYRK(8,3)` | $XX^\top$, $`X \in \mathbb{Z}^{8 \times 3}`$ | `94` pub. DP (`93` shipped DP / `91` int. DP) | **90** (`-4` / `-3` / `-1`) | `1` | Support-structured 2-adic Hensel $\mathbb{Z}$-lift (`{-1,0,+1}`, `nnz=1055`) |
 
 ### Literature Context & Transparent Scope
-- **Rectangular Matmul (`arXiv:2606.02480` Perminov, June 2026; `arXiv:2606.13408` Lacelle, June 2026):** In `FastMatrixMultiplication/docs/ranks.md`, `<4,11,16>` has `ZT=480, Z=480, Q=477`, `<4,11,14>` has `ZT=429, Z=426, Q=426`, and `<4,11,13>` has `ZT=401, Z=401, Q=397`. Our [4x11x16_m477_Z.json](schemes/4x11x16_m477_Z.json) and [4x11x13_m399_Z.json](schemes/4x11x13_m399_Z.json) strictly drop the exact $\mathbb{Z}$-rank from `480 -> 477` (`-3`) and `401 -> 399` (`-2`) with `max_coeff > 1` (improving $\mathbb{Z}$-rank without altering `ZT`), while our ternary (`{-1, 0, +1}`) schemes [4x11x16_m478_ZT.brent.txt](schemes/4x11x16_m478_ZT.brent.txt) and [4x11x14_m428_ZT.brent.txt](schemes/4x11x14_m428_ZT.brent.txt) strictly improve the `ZT` column from `480 -> 478` (`-2`) and `429 -> 428` (`-1`) respectively (non-ternary `Z`-ranks remain `477` here and `426` in `ranks.md`).
+- **Rectangular Matmul (`arXiv:2606.02480` Perminov, June 2026; `arXiv:2606.13408` Lacelle, June 2026):** In `FastMatrixMultiplication/docs/ranks.md`, our [4x11x16_m477_Z.json](schemes/4x11x16_m477_Z.json) and [4x11x13_m399_Z.json](schemes/4x11x13_m399_Z.json) strictly drop exact $\mathbb{Z}$-rank (`480 -> 477` and `401 -> 399`) with `max_coeff > 1` (improving $\mathbb{Z}$-rank without altering `ZT`), while our eleven ternary (`{-1, 0, +1}`) schemes (`schemes/*_ZT.brent.txt`) strictly improve the **`ZT` column only** across `<4,11,16>` (`480->478`), `<4,11,14>` (`429->428`), `<4,13,15>` (`536->535`), `<8,12,14>` (`861->857`), `<9,10,14>` (`820->815`), `<9,11,12>` (`762->760`), `<9,13,14>` (`1050->1043`), `<9,14,16>` (`1260->1257`), `<11,14,16>` (`1550->1549`), `<12,13,15>` (`1464->1450`), and `<12,16,16>` (`1862->1839`) — derived from the published non-ternary $\mathbb{Z}$ schemes in `ranks.md` (and `477` for `<4,11,16>`), whose $\mathbb{Z}$ and $\mathbb{Q}$ bounds remain unchanged.
 - **`SYRK` (`arXiv:2511.10786v2` Khoruzhii–Gelß–Pokutta, Tables 1–3):** Pokutta et al. cataloged square structured `gt` ($XX^\top$) decompositions over $`\mathbb{F}_2, \mathbb{F}_3, \mathbb{Z}, \mathbb{Q}`$ for $n \in \{2,3,4,5\}$ (`gt(3,3)=17`, `gt(4,4)=34`, `gt(5,5)=63` over $\mathbb{Z}$) and report no `n >= 6` or rectangular `SYRK(n,k)` base cases (`RXTX` `arXiv:2505.09814v2` likewise has no rectangular `SYRK` base cases). Combining `arXiv:2511.10786v2` Tables 1–3 with rectangular matmul $\mathbb{Z}$-ranks from `ranks.md` (`MM_Z(2,4,4)=26`, `MM_Z(3,3,4)=29`, `MM_Z(2,3,5)=25`, `MM_Z(2,5,4)=33`, `MM_Z(3,2,3)=15`, `MM_Z(4,2,2)=14`, `MM_Z(3,3,6)=42`, `MM_Z(2,7,4)=45`, `MM_Z(2,8,4)=51`, `MM_Z(3,2,4)=20`, `MM_Z(1,2,6)=12`) yields the published DP composition bounds:
   - `SYRK(5,4)` ([Z_gt5_4_r51.txt](schemes/Z_gt5_4_r51.txt)): `26+26 = 52` vs **`51`**;
   - `SYRK(6,2)` ([Z_gt6_2_r36.txt](schemes/Z_gt6_2_r36.txt)): pub. DP `39` (`37` tighter DP) vs **`36`**;
@@ -41,8 +50,8 @@ We present sixteen exact integer ($\mathbb{Z}$, zero floating-point or rational 
 
 ## Paper & Verification
 - Writeup: [paper.tex](paper.tex), [paper.pdf](paper.pdf)
-- Run `python3 verify.py` (`< 5s`):
+- Run `python3 verify.py` (`< 10s`):
   - Verifies `SHA256SUMS` across all files.
-  - Parses all 16 decompositions from scratch, strictly asserting exact integer types (`int`, zero floats/fractions) and `{-1, 0, +1}` for ternary `ZT` schemes.
-  - Checks exact 3-tensor equality in `int64` over **all** entries of `<4,11,16>` ($\mathbb{Z}$ & `ZT`), `<4,11,14>` (`ZT`), `<4,11,13>`, `gt(5,4)`, `gt(6,2..9)`, `gt(7,2..3)`, and `gt(8,3)`, plus 10 random extreme-integer `[-10^4, 10^4]` matrix evaluations per scheme.
+  - Parses all 25 decompositions from scratch, strictly asserting exact integer types (`int`, zero floats/fractions) and `{-1, 0, +1}` for all 11 ternary `ZT` schemes.
+  - Checks exact 3-tensor equality in `int64` over **all** entries across all 13 rectangular matmul tensors (`2` $\mathbb{Z}$ + `11` `ZT`) and 12 `SYRK` tensors, plus 10 random extreme-integer `[-10^4, 10^4]` matrix evaluations per scheme.
   - Rejects `8/8` planted negative controls (`NC1`–`NC8`).

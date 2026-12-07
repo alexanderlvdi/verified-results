@@ -63,13 +63,13 @@ def verify_mm(dims, U, V, W):
     n1, n2, n3 = dims
     da, db, dc = n1 * n2, n2 * n3, n1 * n3
     assert U.shape[1] == da and V.shape[1] == db and W.shape[1] == dc
-    T_rec = np.einsum("ra,rb,rc->abc", U, V, W)
-    T_gt = np.zeros((da, db, dc), dtype=np.int64)
-    for i in range(n1):
-        for j in range(n2):
-            for k in range(n3):
-                T_gt[i * n2 + j, j * n3 + k, k * n1 + i] = 1
-    assert np.array_equal(T_rec, T_gt), f"Matmul tensor mismatch for {dims}"
+    for a in range(da):
+        i, j = divmod(a, n2)
+        M = (V.T * U[:, a]) @ W
+        Tm = np.zeros((db, dc), dtype=np.int64)
+        for k in range(n3):
+            Tm[j * n3 + k, k * n1 + i] = 1
+        assert np.array_equal(M, Tm), f"Matmul tensor mismatch for {dims}"
     # Also direct matrix multiply test on extreme ints
     rng = random.Random(42)
     for _ in range(10):
@@ -122,6 +122,15 @@ def main():
     zt_specs = [
         ("schemes/4x11x16_m478_ZT.brent.txt", (4, 11, 16), 478, 480),
         ("schemes/4x11x14_m428_ZT.brent.txt", (4, 11, 14), 428, 429),
+        ("schemes/4x13x15_m535_ZT.brent.txt", (4, 13, 15), 535, 536),
+        ("schemes/8x12x14_m857_ZT.brent.txt", (8, 12, 14), 857, 861),
+        ("schemes/9x10x14_m815_ZT.brent.txt", (9, 10, 14), 815, 820),
+        ("schemes/9x11x12_m760_ZT.brent.txt", (9, 11, 12), 760, 762),
+        ("schemes/9x13x14_m1043_ZT.brent.txt", (9, 13, 14), 1043, 1050),
+        ("schemes/9x14x16_m1257_ZT.brent.txt", (9, 14, 16), 1257, 1260),
+        ("schemes/11x14x16_m1549_ZT.brent.txt", (11, 14, 16), 1549, 1550),
+        ("schemes/12x13x15_m1450_ZT.brent.txt", (12, 13, 15), 1450, 1464),
+        ("schemes/12x16x16_m1839_ZT.brent.txt", (12, 16, 16), 1839, 1862),
     ]
     for rel, dims, exp_r, sota_zt in zt_specs:
         d2, r, U, V, W = load_brent_zt_txt(os.path.join(ROOT, rel), *dims)
