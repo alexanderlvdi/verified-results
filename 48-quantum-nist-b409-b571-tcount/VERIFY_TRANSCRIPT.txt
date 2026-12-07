@@ -9,4 +9,4 @@
 [NEG PASS] NC6_qasm_tamper_t_tdg -> REJECTED (AssertionError: QASM C verify failed rc=100)
 [NEG PASS] NC7_qasm_drop_cz -> REJECTED (AssertionError: QASM C verify failed rc=10000)
 [NEG PASS] NC8_qasm_drop_cx -> REJECTED (AssertionError: QASM C verify failed rc=-12)
-ALL_VERIFICATIONS_PASSED in 22.00s
+ALL_VERIFICATIONS_PASSED in 22.22s

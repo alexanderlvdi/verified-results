@@ -512,12 +512,12 @@ c69cf713c55338e0d548d0caa356b3f52a7832e1d72cc0e1a457b4c352453e60  ./47-qldpc-wei
 f888551fb2f0cd228decb4cef8f1ef1ee6de1e652acf9355f79242e43651b412  ./48-quantum-nist-b409-b571-tcount/circuits/WIN_gf2_409.qasm.xz
 819b5f866bd8f61c3060d0d038382cf03079809167c73796839d9aef69738ea3  ./48-quantum-nist-b409-b571-tcount/circuits/WIN_gf2_571.qasm.xz.part00
 8c94dc158a2ba1b94549268a4c421206481d7da718ce62055a00ed07a14242c3  ./48-quantum-nist-b409-b571-tcount/circuits/WIN_gf2_571.qasm.xz.part01
-131acd39f0ffd79980d506219b939df760b63b52fcd322fe8a356505f13f52d1  ./48-quantum-nist-b409-b571-tcount/paper.pdf
-64a6bc9cf392f673e19d5746731d678c850b711fc04550db34518a27efdbde5a  ./48-quantum-nist-b409-b571-tcount/paper.tex
+9f023e8b5f2c415e55e228821faa38b87d689e420af9143f821798bd913ae611  ./48-quantum-nist-b409-b571-tcount/paper.pdf
+9f82a6ed84f531e548751d5be791745ee0eb524cb78ebab865530a0c3e2551c0  ./48-quantum-nist-b409-b571-tcount/paper.tex
 23b6171ccfaadc39dacbc7c7a5a72949d2a9b3ae0ae75419d1f83b0e9874f6c0  ./48-quantum-nist-b409-b571-tcount/README.md
-1f6a10660fc3a3af909146c7dc408298820a232d02d488c2fb7e7c82292da322  ./48-quantum-nist-b409-b571-tcount/SHA256SUMS
+a22b5aeabd6e09a26b91b328c470d4c4a721b21b4996038ec653367ac773b709  ./48-quantum-nist-b409-b571-tcount/SHA256SUMS
 de03d54b13669c2f502131d1767bdde7a7fb0b7387ad02f1560d7f5e023ad7a5  ./48-quantum-nist-b409-b571-tcount/verify.py
-be71c3aae42de80699a94672b3921da55fc4fa070882a9e5470a0132abffbbfe  ./48-quantum-nist-b409-b571-tcount/VERIFY_TRANSCRIPT.txt
+6e42f2ad942d1e4432f2b51612aae88ce6fb95a6fcb28068314675d022388051  ./48-quantum-nist-b409-b571-tcount/VERIFY_TRANSCRIPT.txt
 e0a227f71f02b6d830dc60424e31d641ba7f07ecfe25919a09270e0be676c583  ./.gitignore
 acdf820a32a9d4bd2209d028d9a9ac28b7ca4f158f1659d9d8dc728f9d53bbb7  ./README.md
 8cbda80601f91e3d8da7e8bc94b83ea509ecc5c928066f30d956bed09de4a0ab  ./requirements.txt
