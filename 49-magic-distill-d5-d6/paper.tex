@@ -1,0 +1,65 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.78in}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Pure-$T^{\otimes k}$ Generalized Triorthogonal Magic-State Distillation Codes at Distance $d_Z \in \{5, 6\}$}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+
+\begin{abstract}
+We construct four explicit pure-$T^{\otimes k}$ generalized triorthogonal CSS magic-state distillation (MSD) codes at $Z$-distance $d_Z \in \{5, 6\}$ beyond the exhaustive $n \le 54$ classification: $[[66, 2, 5]]$ (strongly triorthogonal with zero $\mathrm{CZ}$/Clifford $S$/$Z$ corrections, footprint $N = 18$, $\gamma = 2.1725$), $[[97, 3, 5]]$ ($N = 23$, $\gamma = 2.1602$), $[[110, 4, 5]]$ ($N = 25$, $\gamma = 2.0598$), and $[[134, 2, 6]]$ ($N = 36$, $\gamma = 2.3468$). Each code beats published 2012--2026 distillation records for fixed $(k, d_Z)$ in input $T$-count, notably cutting $[[102, 2, 5]]$ by $36\,T$ and $2 \times [[49, 1, 5]] = [[98, 2, 5]]$ by $32\,T$ ($-32.7\%$), cutting Haah--Hastings $[[125, 3, 5]]$ by $28\,T$ ($-22.4\%$), cutting restricted $[[127, 5, 5]]$ by $17\,T$ at $k=4$, and improving $[[138, 2, 6]]$ by $4\,T$. Exact generalized triorthogonality, $T^{\otimes k}$ phase identity, dual exact $d_Z$ proofs (combinatorial meet-in-the-middle and \texttt{Cadical195} SAT UNSAT at weight $\le d_Z - 1$), and standalone OpenQASM~2.0 Clifford$+T$ circuits are verified in $< 5\,\mathrm{s}$.
+\end{abstract}
+
+\noindent\textit{Disclosure:} Prepared with AI assistance and independently verified.
+
+\section{Main Constructions and Literature Comparison}
+Following standard MSD convention~\cite{wills2026,jain2026,dastbasteh2026}, a generalized triorthogonal matrix $G = \binom{G_0}{G_1} \in \F_2^{(r+k)\times n}$ with stabilizer matrix $H_X = G_0$ and logical matrix $G_1$ defines a pure-$T^{\otimes k}$ protocol whenever transversal $T^{\otimes n}$ maps the code space by $T^{\otimes k}$ (or $(T^\dagger)^{\otimes k}$) up to diagonal Clifford gates, with $Z$-distance $d_Z = \min\{\mathrm{wt}(v) : G_0 v = 0,\; G_1 v \neq 0\}$ ($d_X$ is not claimed). Table~\ref{tab:msd} summarizes all four new constructions and their exact margins over published 2012--2026 SOTA.
+
+\begin{table}[h]
+\centering
+\caption{New pure-$T^{\otimes k}$ generalized triorthogonal MSD codes at $d_Z \in \{5, 6\}$ vs.\ published baselines.}
+\label{tab:msd}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccrl@{}}
+\toprule
+Code $[[n, k, d_Z]]$ & $N=k+r$ & $\gamma$ & Witness wt & Published Comparison ($T$-count, $\gamma$) & Improvement & Circuit / Cert \\
+\midrule
+$[[66, 2, 5]]$ & $18$ & $2.1725$ & $5$ & $[[102,2,5]]$~\cite{dastbasteh2026}, $2\times[[49,1,5]]$ ($\gamma=2.418$)~\cite{wills2026} & $-36\,T$ / $-32\,T$, strongly triorth. & \texttt{triorth\_66\_2\_5} \\
+$[[97, 3, 5]]$ & $23$ & $2.1602$ & $5$ & $[[125,3,5]]$ ($\gamma=2.318$)~\cite{haah2018,jain2026}, $3\times[[49,1,5]]$ & $-28\,T$ ($-22.4\%$) / $-50\,T$ & \texttt{triorth\_97\_3\_5} \\
+$[[110, 4, 5]]$ & $25$ & $2.0598$ & $5$ & Restricted $[[127,5,5]]$~\cite{jain2026}, $[[125,3,5]]{+}[[49,1,5]]$ & $-17\,T$ / $-64\,T$ ($-43.9\%$ vs $4\times[[49,1,5]]$) & \texttt{triorth\_110\_4\_5} \\
+$[[134, 2, 6]]$ & $36$ & $2.3468$ & $6$ & $[[138,2,6]]$~\cite{dastbasteh2026} (none in~\cite{jain2026} Table~V) & $-4\,T$ & \texttt{triorth\_134\_2\_6} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Note that for $[[110, 4, 5]]$, the $k=5$ code $[[127, 5, 5]]$~\cite{jain2026} (Table~V $\#94$, $N=19$) achieves lower $\gamma = 2.011$ at $k=5$, whereas $[[110, 4, 5]]$ achieves the smallest known $n = 110$ for $k=4$ ($-17\,T$ vs restricted $[[127, 5, 5]]$). Remarkably, $[[66, 2, 5]]$ is \emph{strongly triorthogonal}: its OpenQASM~2.0 circuit (\texttt{triorth\_66\_2\_5.qasm}) uses $276\,\mathrm{CX}$ and $66\,T$ with $0\,\mathrm{CZ}$ and $0\,S/S^\dagger/Z$ gates.
+
+\section{Construction and Exact Dual Verification}
+Seeding from matrix-product generalized triorthogonal constructions~\cite{dastbasteh2026} built from the $[[17, 1, 5]]$ doubly-even self-orthogonal CSS seed, the $[23, 11, 8]$ Golay even subcode, and $[[49, 1, 5]]$ doubling~\cite{jain2025}, we run $(S_1, S_2, S_3)$-preserving TODD coset reductions and anchored $\mathrm{RM}(m-4, m)$ $4$-cube moves guarded at every step by an exact meet-in-the-middle $d_Z$ check, followed by $\F_2$ row-basis compression to minimal footprint $N = k + r$ and nearest-neighbor Clifford$+T$ OpenQASM~2.0 synthesis.
+
+The standalone verifier (\texttt{verify.py}, runtime $< 5\,\mathrm{s}$) checks \texttt{SHA256SUMS}, $\F_2$ ranks ($\mathrm{rk}(G_0) = r$, $\mathrm{rk}([G_1; G_0]) = k + r$), exhaustive generalized triorthogonality and $T^{\otimes k}$ phase identity, \textbf{two independent exact $d_Z$ proofs} (a C99 combinatorial meet-in-the-middle checker and \texttt{Cadical195} SAT UNSAT for weight $\le d_Z - 1$) plus minimum-weight witnesses (\texttt{[1,62,63,64,65]}, \texttt{[23,28,36,54,65]}, \texttt{[3,5,10,80,82]}, \texttt{[36,37,84,85,90,91]}), exhaustive $2^{18} = 262{,}144$-state $\Z_8$ verification of \texttt{triorth\_66\_2\_5.qasm}, symbolic $\Z_8$ + $20{,}000$-sample checks of all larger circuits, and rejects $7/7$ planted negative controls.
+
+\begin{thebibliography}{9}
+\bibitem{dastbasteh2026} R.~Dastbasteh, E.~C.~Moreno, J.~E.~Martinez, E.~Berardini, and G.~Z\'emor, ``One Construction To Find Them: Matrix Product Quantum Codes for More Logical Qubits and Finer $Z$-Rotations,'' \href{https://arxiv.org/abs/2611.41321}{arXiv:2611.41321v1} (2026).
+\bibitem{haah2018} J.~Haah and M.~B.~Hastings, ``Codes and Protocols for Distilling $T$, controlled-$S$, and Toffoli Gates,'' \emph{Quantum} \textbf{2}, 71 (2018), \href{https://arxiv.org/abs/1709.02832}{arXiv:1709.02832}.
+\bibitem{jain2025} S.~P.~Jain and V.~V.~Albert, ``Transversal Clifford and T-gate codes of short length and high distance,'' \href{https://arxiv.org/abs/2408.12752}{arXiv:2408.12752v3} (2025).
+\bibitem{jain2026} S.~P.~Jain, A.~Wills, and S.~Singh, ``Symmetry and AI-assisted discovery of magic-state factories,'' \href{https://arxiv.org/abs/2610.06535}{arXiv:2610.06535v1} (2026).
+\bibitem{wills2026} A.~Wills, S.~P.~Jain, and S.~Singh, ``Classification of Generalised Triorthogonal Codes through Length 54,'' \href{https://arxiv.org/abs/2609.30860}{arXiv:2609.30860v1} (2026).
+\end{thebibliography}
+
+\end{document}

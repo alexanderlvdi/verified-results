@@ -1,0 +1,13 @@
+[PASS] SHA256SUMS verified (12 files)
+[PASS] triorth_110_4_5: [[110, 4, 5]] N=25 (CX=482, CZ=98, S/Z=17), MITM+Cadical195+QASM OK
+[PASS] triorth_134_2_6: [[134, 2, 6]] N=36 (CX=388, CZ=10, S/Z=9), MITM+Cadical195+QASM OK
+[PASS] triorth_66_2_5: [[66, 2, 5]] N=18 (CX=276, CZ=0, S/Z=0), MITM+Cadical195+QASM OK
+[PASS] triorth_97_3_5: [[97, 3, 5]] N=23 (CX=334, CZ=57, S/Z=14), MITM+Cadical195+QASM OK
+[NEG PASS] NC1_flip_stabilizer_bit -> REJECTED (AssertionError: stabilizer 0 odd weight)
+[NEG PASS] NC2_drop_stabilizer_row_cuts_dZ -> REJECTED (AssertionError: MITM distance proof failed rc=-4 (found logical weight < 5))
+[NEG PASS] NC3_flip_logical_bit -> REJECTED (AssertionError: odd pair (3,0))
+[NEG PASS] NC4_duplicate_G0_col -> REJECTED (AssertionError: MITM distance proof failed rc=-2 (found logical weight < 5))
+[NEG PASS] NC5_puncture_col_breaks_triorth -> REJECTED (AssertionError: stabilizer 1 odd weight)
+[NEG PASS] NC6_claim_fake_higher_d6 -> REJECTED (AssertionError: MITM distance proof failed rc=-5 (found logical weight < 6))
+[NEG PASS] NC7_qasm_tamper_t_tdg -> REJECTED (AssertionError: Exhaustive 2^18 Z8 check failed at x=2)
+ALL_VERIFICATIONS_PASSED in 2.67s
