@@ -1,6 +1,6 @@
 # Verified Math & Quantum Compilation Results
 
-Thirty-nine self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`; `python-sat` for `32`, `35`, `37`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
+Forty self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`; `python-sat` for `32`, `35`, `37`, `40`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
 
 ## Results
 
@@ -45,6 +45,7 @@ Thirty-nine self-contained folders of explicit constructions, counterexamples, i
 | 37 | SHA-256 Boolean circuits (`#AND` & `AND-depth`) & 32b prefix adder | `22,272` AND (Goldfeder); `22,572/73` AND (Bristol); `1,519` depth @ `450k` AND (`arXiv:2006.03845`); `size=57` (`PrefixGPT`) | **`22,226` AND** (512b), **`22,520` AND** (768b, `1,607`d), **`AND-depth = 490`** (`47,128/47,896` AND), **`32b d=7` size `56`** | 2-page PDF preprint, `.slp.gz` circuits, `CaDiCaL` SAT miters & `7/7` controls | `37-sha256-boolean-mc-and-depth/` |
 | 38 | AND-depth-1 quadratic 8-bit & 9-bit S-boxes | Bolzer–Duval–Minier (`arXiv:2601.08368v1` Tables XI–XII): `14` (8b); `19/20/18` (9b) | **8b `x^3, x^9, x^{129} = 13` AND**; **9b `x^3, x^5 = 18` AND**; **9b `x^3+x^5, x^3+x^9, x^3+x^5+x^{17} = 17` AND** | 2-page PDF preprint, 8 JSON circuits & `10/10` controls | `38-and-depth1-quadratic-sboxes/` |
 | 39 | Exact MC of inverse PRIMATEs 5-bit S-box | `MC in [7, 8]` (Zhang & Huang, ePrint 2023/1721 Table 9); `[6, 10]` (Stoffelen, FSE 2016) | **Exact `MC(PRIMATEs^{-1}) = 8`** (new exhaustive `K=7` span-BFS LB `>= 8` across `66,341` spans) | 2-page PDF preprint, 8-AND circuits (`40` XOR Paar) & `10/10` controls | `39-primates-inv-exact-mc8/` |
+| 40 | IBM-beating weight-6 CSS qLDPC codes (`w = 6`, col wt `3`) | IBM `[[288,12,18]]` (`13.50`, *Nature* 2024); Lee `[[288,16,16]]` (`14.22`); Liang `[[254,14,16]]` (`14.11`); ATB `[[224,12,16]]` (`13.71`) | **`[[252, 12, 18]]`** (`15.43`), **`[[270, 12, 18]]`** (`14.40`), **`[[280, 12, 18]]`** (`13.89`), **`[[288, 16, 16]]`** (`LP-33`) | 2-page PDF preprint, cluster-SAT exact proofs & `7/7` controls | `40-qldpc-ibm-beating-weight6/` |
 
 ## Usage
 

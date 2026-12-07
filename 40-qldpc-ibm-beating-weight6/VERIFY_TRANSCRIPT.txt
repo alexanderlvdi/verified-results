@@ -1,0 +1,17 @@
+[SHA256SUMS] Verified 9 files OK
+[EXACT VERIFIED] code_252_12_18_lp22.json: [[252,12,18]] w=6 col=3 kd2/n=15.43 |Aut|=63 (Z_leaves=4959, X_leaves=4279, Cadical195 UNSAT <= 17 in 6.01s wall / 7.63s SAT)
+[EXACT VERIFIED] code_270_12_18_coset.json: [[270,12,18]] w=6 col=3 kd2/n=14.40 |Aut|=45 (Z_leaves=3256, X_leaves=3250, Cadical195 UNSAT <= 17 in 4.92s wall / 6.37s SAT)
+[EXACT VERIFIED] code_280_12_18_lp22.json: [[280,12,18]] w=6 col=3 kd2/n=13.89 |Aut|=70 (Z_leaves=2566, X_leaves=2635, Cadical195 UNSAT <= 17 in 4.63s wall / 6.19s SAT)
+[EXACT VERIFIED] code_288_16_16_lp33.json: [[288,16,16]] w=6 col=3 kd2/n=14.22 |Aut|=16 (Z_leaves=862, X_leaves=855, Cadical195 UNSAT <= 15 in 2.46s wall / 2.63s SAT)
+
+--- Running 7 Planted Negative Controls ---
+  [PASS neg] neg1_non_commuting_weight_preserving: rejected cleanly (LP22_18_g63_2: CSS commutation HX @ HZ^T != 0 (mod 2))
+  [PASS neg] neg2_weight_exceeds_6: rejected cleanly (LP22_18_g63_2: check weight 7 > 6)
+  [PASS neg] neg3_disconnected_tanner: rejected cleanly (Disconnected Tanner graph: visited 252/504 qubits)
+  [PASS neg] neg4_wrong_k: rejected cleanly (LP22_18_g63_2: GF(2) rank gives k=12 != claimed 13)
+  [PASS neg] neg5_witness_is_stabilizer: rejected cleanly (LP22_18_g63_2: witness_Z is in rowspace(HX) (trivial stabilizer))
+  [PASS neg] neg6_fake_distance_caught_by_sat: rejected cleanly (LP33_0_g48_3: SAT counterexample found in LP33_0_g48_3_Z with weight 16 <= d-1: [0, 5, 9, 11, 15, 17, 24, 25, 31, 38, 146, 174, 197, 207, 251, 254])
+  [PASS neg] neg7_fake_automorphism: rejected cleanly (HX not invariant under aut_generator 0)
+  All 7 negative controls rejected cleanly!
+
+ALL_VERIFICATIONS_PASSED in 23.20s
