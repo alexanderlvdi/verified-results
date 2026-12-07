@@ -1,0 +1,120 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.78in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Low-$T$-Count Unitary Clifford+$T$ Realizations for Cryptographic Binary Fields ($\mathbb{F}_{2^{128}}$, $\mathbb{F}_{2^{163}}$) and the AES S-box}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present new strict upper bounds on the unitary, measurement-free Clifford+$T$ $T$-count of three central quantum cryptographic primitives: AES-GCM GHASH multiplication over $\F_{2^{128}}$ ($x^{128}+x^7+x^2+x+1$), NIST B-163 binary elliptic-curve multiplication over $\F_{2^{163}}$ ($x^{163}+x^7+x^6+x^3+1$), and the reversible FIPS-197 AES S-box over $\F_{2^8}$. For ancilla-free ($3m$-qubit) multiplication $|a,b,c\rangle \mapsto |a,b,c \oplus (ab \bmod p)\rangle$, subfield Chinese Remainder Theorem (CRT) decompositions combined with full-width TODD nullspace minimization reduce the $T$-count of $\F_{2^{128}}$ to $\mathbf{3{,}223}$ on $384$ qubits---improving upon the best published phase-polynomial count of $11{,}545$ (Vandaele, arXiv:2407.08695v2, Sec.~4.2, Table~3) by $72.1\%$ and upon the $672$-Toffoli construction of Khoruzhii et al.~(arXiv:2602.15285v2, Table~3; $4{,}704$ unitary $T$-gates at $7T/\mathrm{CCX}$) by $31.5\%$---and reduce $\F_{2^{163}}$ to $\mathbf{4{,}252}$ on $489$ qubits, improving upon the $3{,}605$-Toffoli ancilla-free construction of Yosri--Gavinsky--Maslov (arXiv:2511.20618v3, Sec.~IX, Table~1; $\ge 14{,}420\,T$) by $70.5\%$--$83.2\%$. For the reversible AES S-box $|x,y,0^{\mathrm{anc}}\rangle \mapsto |x,y \oplus S(x),0^{\mathrm{anc}}\rangle$ with strictly zero measurements or resets, combining a tower-field $\F_{(2^4)^2}$ isomorphism, a SAT-minimal $5$-$\mathrm{AND}$ $\F_{2^4}$ inverter via relative-phase Margolus uncomputation, and a TODD-compressed joint $20$-variable multiplier yields a $30$-qubit circuit with $\mathbf{187}$ $T$-gates and a compact $25$-qubit circuit with $\mathbf{193}$ $T$-gates, improving upon the unitary Boyar--Peralta baseline ($256\,T$), Khoruzhii et al.~($52$ Toffolis $= 364\,T$, arXiv:2602.15285v2, Table~4), and the $45$-qubit measurement-assisted $c_2^1$ design ($192\,T$, arXiv:2503.06097v2, Table~IX).
+\end{abstract}
+
+\section{Introduction and Summary of Bounds}
+Fault-tolerant quantum cryptanalysis of symmetric ciphers (Grover search on AES) and binary elliptic-curve cryptography (Shor's algorithm on NIST B-163) is dominated by the cost of non-Clifford $T$-gates. When implementing an out-of-place binary field multiplier
+\begin{equation}\label{eq:gfmul}
+U_{\mathrm{mul}} : |a\rangle |b\rangle |c\rangle \longmapsto |a\rangle |b\rangle |c \oplus (ab \bmod p(x))\rangle
+\end{equation}
+on $m = 3n$ qubits without ancillas, conjugating the $c$-register by $H^{\otimes n}$ maps $U_{\mathrm{mul}}$ to the diagonal phase unitary $D_f|u\rangle = (-1)^{f(u)}|u\rangle$ with $u=(a,b,c)\in\F_2^{3n}$ and cubic Boolean polynomial
+\[
+f(a,b,c) = \sum_{k=0}^{n-1} c_k \, (a\cdot b \bmod p(x))_k \pmod{2}.
+\]
+Over $\Z_8$, any sequence of parity-supported $T$-rotations $\exp(i\frac{\pi}{4}(\alpha_t \cdot u \bmod 2))$ corresponds to a binary matrix $P \in \F_2^{r \times 3n}$ whose binary parity sum satisfies
+\begin{equation}\label{eq:z8}
+\sum_{t=1}^r (\alpha_t \cdot u \bmod 2) \equiv \sum_{p} S_1(p) u_p - 2\sum_{p<q} S_2(p,q) u_p u_q + 4\sum_{p<q<s} S_3(p,q,s) u_p u_q u_s \pmod{8},
+\end{equation}
+where $S_1(p) = \sum_t P_{tp}$, $S_2(p,q) = \sum_t P_{tp}P_{tq}$, and $S_3(p,q,s) = \bigoplus_t P_{tp}P_{tq}P_{ts}$. Thus $P$ realizes $D_f$ up to diagonal Clifford gates $\{S,S^\dagger,Z,\mathrm{CZ}\}$ if and only if $S_1(p)\equiv 0\pmod 2$, $S_2(p,q)\equiv 0\pmod 2$, and $S_3(p,q,s)$ equals the exact cubic tensor $T_{i,j,k}$ of multiplication modulo $p(x)$ on $(p,q,s)=(i,n+j,2n+k)$ (and $0$ elsewhere).
+
+Table~\ref{tab:summary} summarizes our verified circuit bounds alongside the best published results. For the AES S-box, we carefully distinguish \emph{purely unitary ($0$-measurement) reversible circuits} from \emph{measurement-assisted} designs that trade additional qubits and mid-circuit $X$-basis measurements with classical feed-forward to halve uncomputation costs.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Verified Clifford+$T$ $T$-counts vs.\ published state-of-the-art (SOTA). All circuits use zero measurements.}
+\label{tab:summary}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Primitive & Specification & Qubits & Published SOTA & Our $T$ & Reduction \\
+\midrule
+$\F_{2^{128}}$ Mult & $x^{128}+x^7+x^2+x+1$ & $384$ & $11{,}545\,T$ (\cite{vandaele2024} Sec.~4.2 Table~3) & $\mathbf{3{,}223}$ & $-8{,}322$ ($-72.1\%$) \\
+                     & (AES-GCM GHASH)       &       & $672$ Tof ($=4{,}704\,T$ unitary, \cite{khoruzhii2026} Table~3) &        & $-1{,}481$ ($-31.5\%$) \\
+$\F_{2^{163}}$ Mult & $x^{163}+x^7+x^6+x^3+1$ & $489$ & $3{,}605$ Tof ($\ge 14{,}420\,T$, \cite{yosri2025} Sec.~IX Table~1) & $\mathbf{4{,}252}$ & $-10{,}168$ ($-70.5\%$) \\
+AES S-box & FIPS-197 (\texttt{0x11B}, unitary) & $30$ & $256\,T$ (BP) / $364\,T$ (\cite{khoruzhii2026} Table~4) & $\mathbf{187}$ & $-69\,T$ / $-177\,T$ \\
+AES S-box & FIPS-197 (\texttt{0x11B}, unitary) & $25$ & $256\,T$ (BP) / $364\,T$ (\cite{khoruzhii2026} Table~4) & $\mathbf{193}$ & $-63\,T$ / $-171\,T$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{AES-GCM GHASH Multiplier over $\mathbb{F}_{2^{128}}$ ($T = 3{,}223$)}
+Let $p_{128}(x) = x^{128}+x^7+x^2+x+1$. Rather than applying binary Karatsuba recursion ($2{,}187$ Toffolis) or binary-field TODD directly over $\F_2[x]$ ($11{,}545\,T$ in~\cite{vandaele2024}), we embed the subfield $K = \F_{2^4} \subset \F_{2^{128}}$ using a tower representation $\F_{2^{128}} \cong K[y]/(g(y))$ with $\deg(g) = d = 32$. Multiplying two degree-$31$ polynomials over $K$ yields a degree-$62$ product requiring $2d - 1 = 63$ evaluation degrees over $K$ via algebraic-function-field CRT interpolation:
+\begin{itemize}
+\item \textbf{Linear places over $K$ ($16$ finite + $\infty$):} Every element $\alpha \in K$ gives an evaluation $f(\alpha)\in K$, together with the leading-coefficient evaluation at $\infty$. Each uses an ancilla-free $\F_{2^4}$ phase-polynomial decomposition of $T(\F_{2^4}) = 39$ ($17$ places $\times\,39 = 663\,T$).
+\item \textbf{Quadratic places over $K$ ($23$ conjugate pairs):} Choosing $23$ Frobenius-conjugate pairs $\{z, z^{16}\} \subset \F_{2^8} \setminus \F_{2^4}$ supplies the remaining $46$ CRT evaluation degrees ($17 + 46 = 63$). Each quadratic place corresponds to multiplication in $\F_{2^8}$, for which we substitute an optimized phase-polynomial decomposition with $T(\F_{2^8}) = 113$ ($23 \times 113 = 2{,}599\,T$).
+\end{itemize}
+Pulling back all $63$ CRT components via $\F_2$-linear encoding/decoding matrices $A_e \in \F_2^{d_e \times 128}$ and $L_e \in \F_2^{128 \times d_e}$ produces an exact $\F_{2^{128}}$ certificate of initial rank $r_0 = 663 + 2{,}599 = 3{,}262$ on $m = 384$ columns.
+
+Crucially, cross-block linear combinations across the $40$ algebraic places introduce global linear dependencies in $\F_2^{384}$ that cannot be seen within individual small-field pieces. Applying windowed Large-Neighborhood Search (LNS) over $d \le 160$-dimensional subspaces lowers the count from $3{,}262 \to 3{,}241$, after which full-width $384$-bit TODD nullspace steps ($z = P_a \oplus P_b$, $\mathrm{RREF}$ over $384$-bit rows) eliminate $9$ additional parity pairs down to $\mathbf{T = 3{,}223}$.
+
+We synthesize the $3{,}223$-row matrix into an explicit ancilla-free OpenQASM~2.0 Clifford+$T$ circuit on $384$ qubits using incremental pivot parity routing: terms are partitioned by pivot qubit $p$, ordered via nearest-neighbor Hamming TSP to emit only differential $\mathrm{CX}$ updates, and closed with exact $\Z_8$ phase-residue corrections ($S, S^\dagger, Z, \mathrm{CZ}$) plus $H^{\otimes 128}$ conjugation on $q[256\dots 383]$. The resulting $349{,}951$-gate circuit ($3{,}223\,T$, $309{,}444\,\mathrm{CX}$, $36{,}739\,\mathrm{CZ}$, $256\,H$, $197\,S/S^\dagger$, $92\,Z$) restores all $384$ qubit parities to identity and has zero measurements.
+
+\section{NIST B-163 Multiplier over $\mathbb{F}_{2^{163}}$ ($T = 4{,}252$)}
+For the NIST prime-degree elliptic-curve field $\F_{2^{163}}$ defined by $p_{163}(x) = x^{163}+x^7+x^6+x^3+1$, no nontrivial subfield $\F_{2^k}$ exists ($163$ is prime), precluding subfield Toom--Cook over $\F_{2^k}$. Instead, we decompose polynomial multiplication in $\F_2[x]$ of degree $< 325$ via coprime polynomial CRT over irreducible and local moduli in $\F_2[x]$ plus the point at infinity, using optimized component certificates for small rings $\F_2[x]/(m(x))$ and $\F_2[x]/(x^k)$:
+\[
+r_0 = 4{,}294 \xrightarrow{\text{windowed LNS}} 4{,}284 \xrightarrow{\text{full }489\text{-bit TODD}} \mathbf{4{,}252}.
+\]
+In $489$-bit global TODD, parallel $\F_2$-RREF nullspace steps eliminate $16$ parity pairs across the $4{,}284$ CRT rows, reaching $\mathbf{T = 4{,}252}$. Synthesizing the executable ancilla-free Clifford+$T$ circuit on $489$ qubits yields $582{,}786$ gates ($4{,}252\,T$, $518{,}316\,\mathrm{CX}$, $59{,}531\,\mathrm{CZ}$, $326\,H$, $244\,S/S^\dagger$, $117\,Z$). Compared to the ancilla-free Karatsuba-like construction of Yosri--Gavinsky--Maslov~\cite{yosri2025} ($3{,}605$ Toffolis, requiring $25{,}235\,T$ under standard $7T/\mathrm{CCX}$ or $\ge 14{,}420\,T$ even at $4T$ per Toffoli), our phase-polynomial construction cuts $T$-count by $70.5\%$--$83.2\%$.
+
+\section{Unitary Zero-Measurement AES S-box Circuits ($T = 187$ and $T = 193$)}
+The FIPS-197 AES S-box maps $x \in \F_{2^8} \cong \F_2[x]/(\texttt{0x11B})$ to $S(x) = A_{\mathrm{aff}}(x^{-1}) \oplus \texttt{0x63}$ (with $0^{-1}=0$). We synthesize reversible XOR circuits $|x, y, 0^{a}\rangle \mapsto |x, y \oplus S(x), 0^{a}\rangle$ using strictly unitary Clifford+$T$ gates ($0$ measurements, $0$ resets). Mapping $\F_{2^8}$ via a basis isomorphism $M_{\mathrm{iso}} \in \mathrm{GL}_8(\F_2)$ to the quadratic tower $\F_{2^4}[z]/(z^2+z+\nu)$ ($\nu = 8$, base $\F_{2^4}=\F_2[u]/(u^4+u+1)$) splits $x \mapsto (h, l) \in \F_{2^4}^2$, where $(h z + l)^{-1} = d(h z + h + l)$ for $d = (h^2\nu \oplus hl \oplus l^2)^{-1} \in \F_{2^4}$. Our circuits combine three algebraic optimizations:
+\begin{enumerate}
+\item \textbf{Norm computation \& uncomputation:}
+  \begin{itemize}
+  \item \emph{$30$-qubit variant ($a=14$, $72\,T$):} Computes $z = h^2\nu \oplus hl \oplus l^2$ via $9$-AND Karatsuba multiplication over $\F_{2^4}$ onto $9$ ancilla qubits using relative-phase Margolus $\mathrm{RCCX}$ gates ($4T$ each, $36\,T$ compute + $36\,T$ $\mathrm{RCCX}^\dagger$ uncompute $= 72\,T$).
+  \item \emph{$25$-qubit variant ($a=9$, $78\,T$):} Saves $5$ qubits by computing $z$ directly into a $4$-qubit register via the phase-polynomial $\F_{2^4}$ multiplier ($39\,T$ compute + $39\,T$ uncompute $= 78\,T$).
+  \end{itemize}
+\item \textbf{SAT-minimal $5$-AND $\F_{2^4}$ inversion ($40\,T$):} Using an exact SAT encoding over straight-line $\F_2$ circuits of $\mathrm{AND}$-depth/size $K$, we verified $K=4$ is unsatisfiable and extracted a $5$-AND circuit for $d = z^{-1} \in \F_{2^4}$. Realized onto $5$ ancilla qubits with $\mathrm{RCCX}$ / $\mathrm{RCCX}^\dagger$, computing and uncomputing $d$ requires $5\times 4 + 5\times 4 = 40\,T$.
+\item \textbf{TODD-compressed joint $\F_{2^4}$ output multiplication ($75\,T$):} Rather than computing $(d\cdot h, d\cdot l)$ into $8$ temporary qubits and uncomputing, we concatenate $d\cdot h$ and $d\cdot l$ linearly through $L_{\mathrm{out}} = A_{\mathrm{aff}} M_{\mathrm{iso}}^{-1}$ directly into the $8$-qubit output $y$-register as a single $20$-variable ($4+8+8$) coupled bilinear phase polynomial. Starting from two separate $T=39$ blocks ($78\,T$), TODD + $\mathrm{RM}(2,6)$ coset search compresses the coupled tensor to $\mathbf{75\,T}$.
+\end{enumerate}
+Summing the three stages gives $72 + 40 + 75 = \mathbf{187\,T}$ on $30$ qubits (`131 t + 56 tdg`, $3{,}319$ total gates) and $78 + 40 + 75 = \mathbf{193\,T}$ on $25$ qubits (`134 t + 59 tdg`, $2{,}711$ total gates).
+
+\begin{remark}[Unitary vs.\ Measurement-Assisted Baselines]
+Replacing all $32$ Boyar--Peralta AND gates with unitary Margolus $\mathrm{RCCX}$/$\mathrm{RCCX}^\dagger$ pairs requires $32\times 8 = 256\,T$ on $48$ qubits, while Khoruzhii et al.~\cite{khoruzhii2026} (Table~4) achieve $52$ Toffolis ($364\,T$ unitary) on $20$ qubits. Even relative to measurement-assisted $\mathrm{QAND}$ circuits, our $30$-qubit unitary $187\,T$ improves upon $c_2^1$ of~\cite{sbox2503} (Table~IX: $45$ qubits, $192\,T$). Non-unitary out-of-place architectures using mid-circuit measurement and classical feed-forward (e.g., Jaques et al.~\cite{jaques2020}: $136\,T$, $34$ measurements, $137$ qubits) trade measurement-based uncomputation and qubit width for lower $T$-count and are in a separate non-unitary model.
+\end{remark}
+
+\section{Computational Verification}
+All packaged artifacts in \texttt{31-quantum-aes-and-nist-crypto/} are verified from first principles by the standalone zero-shared-code verifier \texttt{verify.py} (executing in $< 30\,\mathrm{s}$) together with \texttt{SHA256SUMS}:
+\begin{itemize}
+\item \textbf{Field irreducibility \& exact cubic tensors:} Rabin's irreducibility test confirms $p_{128}(x)$ and $p_{163}(x)$; a compiled C99 kernel independently checks $S_1 \equiv S_2 \equiv 0 \pmod 2$ and exact $S_3$ tensor equality across all $\binom{384}{3}$ and $\binom{489}{3}$ triples for \texttt{WIN\_gf2\_128.txt} ($T=3{,}223$) and \texttt{WIN\_gf2\_163.txt} ($T=4{,}252$), alongside $200$ random $\Z_8$ phase checks with canonical Clifford completions.
+\item \textbf{Symbolic $\Z_8$ OpenQASM verification:} Decompresses \texttt{circuits/WIN\_gf2\_128.qasm.gz} ($349{,}951$ gates) and \texttt{circuits/WIN\_gf2\_163.qasm.gz} ($582{,}786$ gates), tracks the $\F_2$ basis across all $\mathrm{CX}$ gates and $\Z_8$ linear/quadratic/cubic phases across all $T, T^\dagger, S, S^\dagger, Z, \mathrm{CZ}$ gates, and proves exact basis restoration and cubic match.
+\item \textbf{Exhaustive AES S-box statevector simulation:} Simulates \texttt{circuits/aes\_sbox\_30q\_T187\_opt.qasm} ($187\,T$) and \texttt{circuits/aes\_sbox\_25q\_T193\_opt.qasm} ($193\,T$) over all $256$ inputs $x \in \{0,\dots,255\}$ (plus nonzero $y$-register masks \texttt{0xA5}, \texttt{0xFF}) against an independent FIPS-197 reference, confirming deterministic $+1$ phase, zero ancilla leakage, and zero measurement gates.
+\item \textbf{Planted negative controls:} \texttt{verify.py} confirms strict rejection of all $9$ planted negative controls (single bit-flip, dropped row, duplicate row, reducible polynomial $x^{163}+1$, swapped $b\leftrightarrow c$ blocks, sub-SOTA tie threshold, tampered $\F_{2^{128}}$ QASM gate, tampered AES S-box $T \to T^\dagger$, and non-unitary \texttt{measure} gate) as well as \texttt{SHA256SUMS} integrity checks.
+\end{itemize}
+\noindent\emph{Prepared with AI assistance and independently verified.}
+
+\begin{thebibliography}{9}
+\bibitem{vandaele2024} V.~Vandaele, ``Lower $T$-count with faster algorithms,'' \emph{Quantum} 9, 1860 (2025), arXiv:2407.08695v2 (Sec.~4.2, Table~3).
+\bibitem{khoruzhii2026} K.~Khoruzhii, P.~Gel\ss, and S.~Pokutta, ``Tensor Decomposition for Non-Clifford Gate Minimization,'' arXiv:2602.15285v2 (2026), Tables~3 \& 4.
+\bibitem{yosri2025} N.~Yosri, D.~Gavinsky, and D.~Maslov, ``Asymptotic yet practical optimization of quantum circuits implementing $\mathrm{GF}(2^m)$ multiplication and division operations,'' arXiv:2511.20618v3 (2026), Sec.~IX, Table~1.
+\bibitem{sbox2503} H.~Chen, B.~Cai, F.~Gao, and S.~Lin, ``Quantum circuit for implementing AES S-box with low costs,'' \emph{Quantum Inf. Process.} 25, 59 (2026), arXiv:2503.06097v2, Table~IX.
+\bibitem{jaques2020} S.~Jaques, M.~Naehrig, M.~Roetteler, and F.~Virdia, ``Implementing Grover Oracles for Quantum Key Search on AES and LowMC,'' \emph{EUROCRYPT 2020}, LNCS 12106, pp.~280--310.
+\end{thebibliography}
+
+\end{document}

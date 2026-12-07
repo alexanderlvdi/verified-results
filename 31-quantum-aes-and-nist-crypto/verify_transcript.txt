@@ -1,0 +1,21 @@
+=== POSITIVE VERIFICATIONS ===
+[PASS] SHA256SUMS: verified 10 packaged files
+[PASS] WIN_gf2_128.txt: n=128 poly=0x100000000000000000000000000000087 (irreducible) T=3223 < SOTA(11545 / 4704)
+[PASS] WIN_gf2_128.qasm.gz: 384 qubits, gates=349951, T=3223, exact symbolic Z8 match
+[PASS] WIN_gf2_163.txt: n=163 poly=0x800000000000000000000000000000000000000c9 (irreducible) T=4252 < SOTA(14420)
+[PASS] WIN_gf2_163.qasm.gz: 489 qubits, gates=582786, T=4252, exact symbolic Z8 match
+[PASS] aes_sbox_30q_T187_opt.qasm: 30 qubits, gates=3319, T=187 < SOTA(256 / 364), 256/256 exact FIPS-197 match
+[PASS] aes_sbox_25q_T193_opt.qasm: 25 qubits, gates=2711, T=193 < SOTA(256 / 364), 256/256 exact FIPS-197 match
+
+=== PLANTED NEGATIVE CONTROLS ===
+[NEG PASS] NC1: GF(2^128) single bit-flip -> REJECTED (Cert tensor check failed with code 1)
+[NEG PASS] NC2: GF(2^128) dropped row -> REJECTED (Cert tensor check failed with code 1)
+[NEG PASS] NC3: GF(2^163) duplicate row -> REJECTED (Cert tensor check failed with code 1)
+[NEG PASS] NC4: GF(2^163) reducible poly x^163+1 -> REJECTED (Polynomial 0x80000000000000000000000000000000000000001 is NOT irreducible over GF(2)^163)
+[NEG PASS] NC5: GF(2^128) swapped b<->c blocks -> REJECTED (Cert tensor check failed with code 3)
+[NEG PASS] NC6: GF(2^128) sub-SOTA tie rejected -> REJECTED (T-count 3223 does not strictly beat SOTA 3223)
+[NEG PASS] NC7: GF(2^128) QASM gate t->s tamper -> REJECTED (QASM symbolic check failed with code 12)
+[NEG PASS] NC8: AES S-box QASM gate t->tdg tamper -> REJECTED (AES S-box input 0: non-deterministic superposition size 2)
+[NEG PASS] NC9: AES S-box non-unitary measure rejected -> REJECTED (Forbidden/non-unitary gate 'measure' in AES S-box QASM)
+
+ALL POSITIVE CHECKS AND 9/9 NEGATIVE CONTROLS PASSED in 26.94s
