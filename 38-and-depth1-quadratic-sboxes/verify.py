@@ -58,7 +58,7 @@ def diff_uniformity(T, n):
     return du
 
 
-def check_circuit(circ, spec, n, sota, claimed_depth=1, tamper_x=None):
+def check_circuit(circ, spec, n, sota, claimed_depth=1, tamper_x=None, pub_xor=None):
     if circ.get("n_inputs") != n:
         return False, "n_inputs mismatch"
     N = 1 << n
@@ -114,6 +114,8 @@ def check_circuit(circ, spec, n, sota, claimed_depth=1, tamper_x=None):
         return False, f"depth {depth} > 1 {stats}"
     if cnt["AND"] >= sota:
         return False, f"AND count {cnt['AND']} >= SOTA {sota}"
+    if pub_xor is not None and cnt["XOR"] > pub_xor:
+        return False, f"XOR count {cnt['XOR']} > published XOR {pub_xor}"
     return True, stats
 
 
@@ -137,67 +139,72 @@ def main():
     print("[PASS] LUT & spec differential sanity: delta(S_81)=8, delta(X3trunc)=4")
 
     specs = [
-        ("circuits/x3_gf256_13AND.json", 8, spec_power((3,), 8, 0x11D, 8, 0xFF), 14),
-        ("circuits/x9_gf256_13AND.json", 8, spec_power((9,), 8, 0x11D, 8, 0xFF), 14),
-        ("circuits/x129_gf256_13AND.json", 8, spec_power((129,), 8, 0x11D, 8, 0xFF), 14),
-        ("circuits/x17_gf256_9AND.json", 8, spec_power((17,), 8, 0x11D, 8, 0xFF), 10),
-        ("circuits/S81_13AND.json", 8, s81_spec, 14),
-        ("circuits/X3trunc_13AND.json", 8, x3trunc_spec, 14),
-        ("circuits/x3_gf512_18AND.json", 9, spec_power((3,), 9, 0x211, 9, 0x1FF), 19),
-        ("circuits/x5_gf512_18AND.json", 9, spec_power((5,), 9, 0x211, 9, 0x1FF), 20),
-        ("circuits/x9_gf512_16AND.json", 9, spec_power((9,), 9, 0x211, 9, 0x1FF), 18),
-        ("circuits/x65_gf512_16AND.json", 9, spec_power((65,), 9, 0x211, 9, 0x1FF), 18),
-        ("circuits/x3p5_gf512_17AND.json", 9, spec_power((3, 5), 9, 0x211, 9, 0x1FF), 18),
-        ("circuits/x3p9_gf512_17AND.json", 9, spec_power((3, 9), 9, 0x211, 9, 0x1FF), 18),
-        ("circuits/x3p5p17_gf512_16AND.json", 9, spec_power((3, 5, 17), 9, 0x211, 9, 0x1FF), 18),
+        ("circuits/x3_gf256_dom.json", 8, spec_power((3,), 8, 0x11D, 8, 0xFF), 14, 77),
+        ("circuits/x9_gf256_dom.json", 8, spec_power((9,), 8, 0x11D, 8, 0xFF), 14, 75),
+        ("circuits/x129_gf256_dom.json", 8, spec_power((129,), 8, 0x11D, 8, 0xFF), 14, 81),
+        ("circuits/x33_gf256_dom.json", 8, spec_power((33,), 8, 0x11D, 8, 0xFF), 14, 76),
+        ("circuits/S81_dom.json", 8, s81_spec, 14, 70),
+        ("circuits/X3trunc_dom.json", 8, x3trunc_spec, 14, 70),
+        ("circuits/x17_gf256_dom.json", 8, spec_power((17,), 8, 0x11D, 8, 0xFF), 10, 48),
+        ("circuits/x3_gf512_dom.json", 9, spec_power((3,), 9, 0x211, 9, 0x1FF), 19, 94),
+        ("circuits/x5_gf512_dom.json", 9, spec_power((5,), 9, 0x211, 9, 0x1FF), 20, 109),
+        ("circuits/x9_gf512_dom.json", 9, spec_power((9,), 9, 0x211, 9, 0x1FF), 18, 100),
+        ("circuits/x65_gf512_dom.json", 9, spec_power((65,), 9, 0x211, 9, 0x1FF), 18, 97),
+        ("circuits/x3p5_gf512_dom.json", 9, spec_power((3, 5), 9, 0x211, 9, 0x1FF), 18, 100),
+        ("circuits/x3p9_gf512_17AND.json", 9, spec_power((3, 9), 9, 0x211, 9, 0x1FF), 18, None),
+        ("circuits/x3p5p17_gf512_dom.json", 9, spec_power((3, 5, 17), 9, 0x211, 9, 0x1FF), 18, 96),
     ]
 
     loaded = []
-    for rel, n, sp, sota in specs:
+    for rel, n, sp, sota, pub_xor in specs:
         circ = json.load(open(os.path.join(ROOT, rel)))
-        ok, info = check_circuit(circ, sp, n, sota, claimed_depth=1)
+        ok, info = check_circuit(circ, sp, n, sota, claimed_depth=1, pub_xor=pub_xor)
         assert ok, f"FAIL {rel}: {info}"
-        print(f"[PASS] {os.path.basename(rel)} (n={n}, SOTA={sota}): {info}")
-        loaded.append((rel, circ, n, sp, sota, info))
+        print(f"[PASS] {os.path.basename(rel)} (n={n}, SOTA={sota}/{pub_xor}): {info}")
+        loaded.append((rel, circ, n, sp, sota, pub_xor, info))
 
-    # 10 Planted Negative Controls on representative 8-bit and 9-bit circuits
-    _, C0, n0, sp0, sota0, _ = loaded[0]   # x3_gf256_13AND
-    _, C1, n1, sp1, sota1, info1 = loaded[-1]  # x3p5p17_gf512_16AND
+    # 11 Planted Negative Controls on representative 8-bit and 9-bit circuits
+    _, C0, n0, sp0, sota0, px0, _ = loaded[0]   # x3_gf256_dom
+    _, C1, n1, sp1, sota1, px1, info1 = loaded[-1]  # x3p5p17_gf512_dom
 
     def first(c, op):
         return next(i for i, g in enumerate(c["gates"]) if g[0] == op)
 
     neg_cases = []
     c = copy.deepcopy(C0); c["gates"][first(c, "AND")][0] = "XOR"
-    neg_cases.append(("NC1_AND_to_XOR", c, sp0, n0, sota0, 1, None))
+    neg_cases.append(("NC1_AND_to_XOR", c, sp0, n0, sota0, 1, None, px0))
 
     c = copy.deepcopy(C0); li = max(i for i, g in enumerate(c["gates"]) if g[0] == "XOR"); c["gates"][li][0] = "AND"
-    neg_cases.append(("NC2_XOR_to_AND", c, sp0, n0, sota0, 1, None))
+    neg_cases.append(("NC2_XOR_to_AND", c, sp0, n0, sota0, 1, None, px0))
 
-    neg_cases.append(("NC3_wrong_exponent_spec", copy.deepcopy(C0), spec_power((5,), 8, 0x11D, 8, 0xFF), n0, sota0, 1, None))
+    neg_cases.append(("NC3_wrong_exponent_spec", copy.deepcopy(C0), spec_power((5,), 8, 0x11D, 8, 0xFF), n0, sota0, 1, None, px0))
 
     c = copy.deepcopy(C0); gi = first(c, "AND"); c["gates"][gi][1] = f"g{len(c['gates'])-1}"
-    neg_cases.append(("NC4_cycle_forward_edge", c, sp0, n0, sota0, 1, None))
+    neg_cases.append(("NC4_cycle_forward_edge", c, sp0, n0, sota0, 1, None, px0))
 
     c = copy.deepcopy(C0); c["gates"].append(["AND", "in_0", "in_0"])
-    neg_cases.append(("NC5_hidden_extra_AND_ties_SOTA", c, sp0, n0, sota0, 1, None))
+    neg_cases.append(("NC5_hidden_extra_AND_ties_SOTA", c, sp0, n0, sota0, 1, None, px0))
 
-    neg_cases.append(("NC6_understated_depth_0", copy.deepcopy(C0), sp0, n0, sota0, 0, None))
+    neg_cases.append(("NC6_understated_depth_0", copy.deepcopy(C0), sp0, n0, sota0, 0, None, px0))
 
     c = copy.deepcopy(C0); c["gates"][first(c, "XOR")][0] = "OR3"
-    neg_cases.append(("NC7_unknown_op", c, sp0, n0, sota0, 1, None))
+    neg_cases.append(("NC7_unknown_op", c, sp0, n0, sota0, 1, None, px0))
 
     c = copy.deepcopy(C0); c["outputs"][1] = "g99999"
-    neg_cases.append(("NC8_dangling_output", c, sp0, n0, sota0, 1, None))
+    neg_cases.append(("NC8_dangling_output", c, sp0, n0, sota0, 1, None, px0))
 
-    neg_cases.append(("NC9_single_input_bitflip_9bit", copy.deepcopy(C1), sp1, n1, sota1, 1, 77))
+    neg_cases.append(("NC9_single_input_bitflip_9bit", copy.deepcopy(C1), sp1, n1, sota1, 1, 77, px1))
 
-    neg_cases.append(("NC10_non_improving_SOTA_tie", copy.deepcopy(C1), sp1, n1, info1["ANDs"], 1, None))
+    neg_cases.append(("NC10_non_improving_SOTA_tie", copy.deepcopy(C1), sp1, n1, info1["ANDs"], 1, None, px1))
 
-    for idx, (label, circ, sp, n, sota, cd, tx) in enumerate(neg_cases, 1):
-        ok, inf = check_circuit(circ, sp, n, sota, claimed_depth=cd, tamper_x=tx)
+    c = copy.deepcopy(C0)
+    for _ in range(4): c["gates"].append(["XOR", "in_0", "in_0"])
+    neg_cases.append(("NC11_xor_exceeds_pareto_sota", c, sp0, n0, sota0, 1, None, px0))
+
+    for idx, (label, circ, sp, n, sota, cd, tx, px) in enumerate(neg_cases, 1):
+        ok, inf = check_circuit(circ, sp, n, sota, claimed_depth=cd, tamper_x=tx, pub_xor=px)
         assert not ok, f"NEGATIVE CONTROL FAILED: {label}"
-        print(f"[NEG PASS {idx}/10] {label} -> REJECTED ({str(inf)[:90]})")
+        print(f"[NEG PASS {idx}/11] {label} -> REJECTED ({str(inf)[:90]})")
 
     print(f"ALL_PASS elapsed={time.time() - t0:.2f}s")
 
