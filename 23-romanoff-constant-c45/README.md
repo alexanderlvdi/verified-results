@@ -1,4 +1,4 @@
-# 23 — Romanoff's Constant (`teorth` Row `45a`): $C_{45} < 0.48935468$
+# 23 — Romanoff's Constant (`teorth` Row `45a`): $`C_{45} < 0.48935468`$
 
 Certifies an upper density bound **`< 0.48935468`** (`S <= 0.489354674122702927044887928685`) on odd integers expressible as $p + 2^k$ using **21,270 primes** (`35` base primes + `1,052` cluster primes across `833` moduli + `2,583` coupled primes + `15,553` fractional units + `2,047` primes in `999` translation-orbit joint Jensen groups).
 

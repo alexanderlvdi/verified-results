@@ -95,7 +95,7 @@ e6aac8077666bcc7e25a034856f9f9a703807d5b7346b22f20c7d8ab647c48bc  ./13-no-three-
 5b539161e4c7e5ac64e2a8740de6defe0612b843e6d815d030832bb2cd2c2937  ./13-no-three-in-line-3d/verify.py
 bd4a6b0cd691be40ec2d2dfde09b5a57c72b3cc63a6786dcf7b925e42b472c53  ./14-berkovich-dhar-counterexample/README.md
 76b28317318117ad7cb71633c12ec5d013b4a91b31681238997c8ceee4c552b8  ./14-berkovich-dhar-counterexample/verify.py
-9a209e6622ff81594f04a9d814d5b526c02400d133f3d672ad6ce32ce061b8ff  ./15-stanley-jucys-murphy-snf/README.md
+e9c9715a16c74c5741dcbc2a3ba3fd7717f90aa3b0a9edf5530fb22fedf11e17  ./15-stanley-jucys-murphy-snf/README.md
 0265b93b4777754bdaa349f17c933346a0a40aed477e910779edf8d367d4bada  ./15-stanley-jucys-murphy-snf/stanley_snf_counterexamples.pdf
 aba52f3ff70d3c26547974ccb11b70f5566c155e814dd479629429a3350f60c4  ./15-stanley-jucys-murphy-snf/stanley_snf_counterexamples.tex
 a62baca9a7fc75c2f1787744d89bb3f52f7a0cdb18cdd26bdf006ca159a98acd  ./15-stanley-jucys-murphy-snf/THEOREM_INFINITE_SNF_r2.md
@@ -106,7 +106,7 @@ ae971cf704b3fac8bbe34169f28a9e6fbb6ea7e2d83ca0903ecbc064f20c1fae  ./15-stanley-j
 a62f3c446d957bd64f7749eb335cdd7e824f2296a93981bbc730973ed3cf7335  ./16-no-three-in-line-2d-c98/certificate_C98_M24.json
 4fb1f3314b14eef7247cedc6acb9a3ce6731249d4e2c792bf753f13dcecfb489  ./16-no-three-in-line-2d-c98/d2026_verifier_result.json
 ed1ae5b3c9d6ec1255dc9f231bea8ddcb1e2f0ba0afdf251554d7a94a0641101  ./16-no-three-in-line-2d-c98/d2026_verifier_transcript.txt
-c71a4f9d703c6350c486c43e5cb0849abd85f31af468761931fde21ad134f220  ./16-no-three-in-line-2d-c98/README.md
+c99e4b270b9b0ede22125494649689ae0fcc7d5acd5eaa9355fd8934ac25d1a5  ./16-no-three-in-line-2d-c98/README.md
 39a48ce5c6b2c0b11ea991925f458b8034b5d3bd9f6d0371a576458807b70757  ./16-no-three-in-line-2d-c98/replay24.c
 80f59c36298929337cbd3e0a9bfa01717e2befb5468e1ee4748f6e55c5124671  ./16-no-three-in-line-2d-c98/replay24.diff
 5c18115bf8b9aec0207fa9c4d7603695672da79c9c0b55805bc328f30bfb0e85  ./16-no-three-in-line-2d-c98/verify_c98_exact.py
@@ -121,12 +121,12 @@ dcaa3245505d53651cd87a5d209c70420537a8ea5b45d8fd691f5a790f692072  ./17-behrend-a
 1de0567b61628669401a56358d3629cdbe177f4bc7353493b7cd448ca447d69c  ./17-behrend-apex-notch-25857/run_controls.py
 bebfa56a6bce971a6c6ced4c361c6b273e66b7ecc42202496dca92261a4d8d31  ./17-behrend-apex-notch-25857/verify.py
 4ef59d5af9f972d33eb1e922fe37f6a5fc731647ca0d8934237088eb91f1af1a  ./18-fourier-extremal-c97/certificate_C97.json
-8d227276bb5c383f582b3d16f815446d64eaf988fecb5e6b22aaf20a894702fb  ./18-fourier-extremal-c97/README.md
+5f255dc133e6c1e483daf2b818cfb4934fbb8a9f3d283d99c13c0b0be12f913f  ./18-fourier-extremal-c97/README.md
 cd586d74ef2cf928f225dd752d05c41ac57fbc14c5b824973889388e49600a0d  ./18-fourier-extremal-c97/verify_c97_ld.c
 53b076cb9b4c5793160a7eb185075a6df5d2e870dd6744e1be0ad3777d883601  ./18-fourier-extremal-c97/verify.py
 d354765275621d249e3a53ccfb1fd16edd4759aaa329ebbcf65f1f5d0c5f9dc7  ./18-fourier-extremal-c97/verify_win_arb.py
 3aa1f36224fde842e3fcc11080e424b014ba68ab3d62e0e1eefe14c721a5b854  ./19-shannon-capacity-c7/candidate_cert.json
-dcd4da4a180dc293cd054540189fdf55199a0e9b5511d1224b8d377ed44b8120  ./19-shannon-capacity-c7/README.md
+c6fe12afcc837a247b7910b296cec39bb4147f751d32718480184da243c0d57f  ./19-shannon-capacity-c7/README.md
 fc10630c2b33803fbac4987fb3d195cfa0c7af308e1cc46a66a0f39e74fdc5e8  ./19-shannon-capacity-c7/upstream/data/bpz_seed.json
 7d3d4a30d56e071bd94c92d88be528515a4880f48fcc04b4ade5827e719ef2bb  ./19-shannon-capacity-c7/upstream/data/claim.json
 6c51c1bb85045e7afb575f1d570ea9e13ac52211375a646f854b645b3c9be131  ./19-shannon-capacity-c7/upstream/data/exchanges.txt
@@ -134,7 +134,7 @@ fc10630c2b33803fbac4987fb3d195cfa0c7af308e1cc46a66a0f39e74fdc5e8  ./19-shannon-c
 074adea9b28907e5a14cb40a1f7f34509e6c0a99d103ad915cd8c6044e479e80  ./19-shannon-capacity-c7/upstream/data/rules.json
 f2ea7024449d3ead04400230b39c5fbca54c667844a1a52c4d360a3e3e392db1  ./19-shannon-capacity-c7/upstream/data/side_codes.json.gz
 8813ec8a2c18aecceb956bcbbb7a8c6a498e8793a5dc9d6ca7297d721dbbceae  ./19-shannon-capacity-c7/verify.py
-97538d81f741933306d18af0a980562a25ae044015f1becec445f25611871d79  ./20-erdos-discrepancy-c3/README.md
+ad59f577839da893cab206f24d12cc4adf85f589cc7a04a68a216e1d2bfb55c5  ./20-erdos-discrepancy-c3/README.md
 ed9cf4bde88a93992840d7eefe73445ec69fd132a8906b60dfa30e750b61bd98  ./20-erdos-discrepancy-c3/sequence_n169650.txt
 390ab5e903b162b0920ffab03b6129cf83c1174864c03a5fe7a8660ccccb3eed  ./20-erdos-discrepancy-c3/verify.py
 8632e5e9f8e449496a6e0b1da533eef9ff9fe13bba80c9439737031759014a75  ./21-lonely-runner-p37-m703/certs_z1.txt
@@ -176,7 +176,7 @@ e87d0b17a7f39eed9de0b092c5bc8841d3d6dfd2362a9b198361bd5096ba2b94  ./22-stanley-s
 b8fbbb34ac1d3f66fb4d71611389c72e9b70fe9ef6cd8a55950e3e0df11f4f74  ./22-stanley-snf-theorem-r-and-grinberg-gt/mo_497831_draft.md
 5283afb9956e7192d4662904c8c6d3f66a70452720f177c033b2cf80228c89a9  ./22-stanley-snf-theorem-r-and-grinberg-gt/paper.pdf
 984ac92cb04a77a2d62b11d1d965ae5af41305d5108da9cfd175f6c95a9d58c1  ./22-stanley-snf-theorem-r-and-grinberg-gt/paper.tex
-105d017c1623ba22209d1caaecc5db22b1fac19f7f921b5b755251d58be32024  ./22-stanley-snf-theorem-r-and-grinberg-gt/README.md
+3757b3514b6f458732c8a0259cc1e667dea0c50919cfb89e462a8f65a0773264  ./22-stanley-snf-theorem-r-and-grinberg-gt/README.md
 d5cdb4d64d18867ecc6db64688cd7427fe1869476668ce9b814fd37767488cf6  ./22-stanley-snf-theorem-r-and-grinberg-gt/SHA256SUMS.txt
 8f2af59fbdd934c23d01f3672d97668184c55879cdd861fab42240208d83e01b  ./22-stanley-snf-theorem-r-and-grinberg-gt/src/gt_n9_cert.c
 1502cf3b9b7706c54c9034fe72d6d6fea6a19732ca151aa0da6f1f0f1509a1f1  ./22-stanley-snf-theorem-r-and-grinberg-gt/src/gt_n9_crt.c
@@ -202,7 +202,7 @@ a7fba575839859f4279161f23864b692c158f9b38c90a1ac1a07e7b0ecc10786  ./22-stanley-s
 cba88ab9e92c130498ce89ca9dc53e1d89c284fa1e2a264b387b80382d4bf81d  ./23-romanoff-constant-c45/audit/AUDIT.md
 a9ef8456cda5b8648629f1a0b18e5e5da2093db29ee6c8f6a11e24ba527aaffe  ./23-romanoff-constant-c45/audit/audit_verify.py
 23a0494df7889f1dc5489b0f7811761959503c18a2ea07d10503ccc79d4bad26  ./23-romanoff-constant-c45/cert_r8.json
-6b42c5629ceb44204b77735b978705732a73d6e462ab8155dc7bd4e9b28bf189  ./23-romanoff-constant-c45/README.md
+50933c36214a31a971f11fccf61431206268dbdf83088a30ddb22235ae0e3b93  ./23-romanoff-constant-c45/README.md
 4243d48f7582bf42f59cfa084475dced6ee96a55f96dfdae0a03a46d53596735  ./23-romanoff-constant-c45/VERDICT.md
 4a595f226f92ff65efc37b0fd23c9dac620d7236cd6d0922e7598af2e4125698  ./23-romanoff-constant-c45/verify.py
 e26a2f68616e91aa31011bf7f9535233fef8c8082e7ebc3d3e2b3a1b1669b472  ./23-romanoff-constant-c45/verify_transcript.txt
@@ -213,7 +213,7 @@ ae71adf610b66f2742021b8abcb7fb0156d79936db44b727eee18fe4891213a8  ./24-sign-unce
 b91aab9b5c38bf5c58c2ed47afc9dab4b859fbc1b1e2438fc462fb2a4fc7518d  ./24-sign-uncertainty-c93/cert.json
 c019cf5955d6462e02dcdf8ce4a29a5db91ceb7f0fce1ce9842572c7fb53ac74  ./24-sign-uncertainty-c93/nc11_gmodes.json
 650fb473f6f43bbb3da6a8db767b793fd8c7d2c3e4ba5ff91cdc5c69f573db20  ./24-sign-uncertainty-c93/nc5_gmodes.json
-1949cf61619d6ae4aa8dddcb8a8d2454f4d0244c491c1322fac3fd2fec2013f1  ./24-sign-uncertainty-c93/README.md
+c72127b6f4d69d96ee3f8a2ffd85f37f6379d79efdb538bc92c8bff84ad8aa58  ./24-sign-uncertainty-c93/README.md
 e7295294b80c69a46e38397d9d7f2ae68d72b1b401f3dcbd014d7a71f13ea9e8  ./24-sign-uncertainty-c93/VERDICT.md
 1abbe090e9a3aef099b0b52bf30e87f83c10ea8471cec648b52e30502773dc85  ./24-sign-uncertainty-c93/verify.py
 4a78ac98d72f8745feb1f9314bc3a8bcbea3dcc3a4093bdaccecdd8cc4db1201  ./24-sign-uncertainty-c93/verify_transcript.txt
@@ -237,7 +237,7 @@ fdddb9643ab46875aa73bc429ba1d36fafef89d563e805d4bfd815ec58bccb2f  ./25-brun-cons
 7de6c2726572dfef2855ea52e751e588257a605a96470c08be2baef3f6498f78  ./25-brun-constant-c81/data/2d13.txt.gz
 72d428e4468ced2276269461aa4b2b4de64bdccd10727a5d296edf9f5f44da55  ./25-brun-constant-c81/data/2d14.txt.gz
 f05651263bb57e026d6665c7720b62d5d36dd49f5524fc30712fb57de6191b9f  ./25-brun-constant-c81/data/2d15.txt.gz
-dfc56227e1e4da21cb82fc8d2e3ef87f75e48866aabbce797a3f7e7109765acc  ./25-brun-constant-c81/README.md
+53b8d3f769eda59265e9272fd9063e7fb332dd556b86c66113fe573d8fa670d2  ./25-brun-constant-c81/README.md
 66952678dfa385267286d436ba99bbdb6d1bf20fec458c5d3cdfe4af86e23a81  ./25-brun-constant-c81/VERDICT.md
 97c60489dfcb397e01215c51b5c23975a8ef99fea5509e971821084ea194f477  ./25-brun-constant-c81/verify.py
 5204ee05be0f99947b1c34ac8b53850f19616de1abbb727bca87853f300b7a7b  ./25-brun-constant-c81/verify_transcript.txt
@@ -252,7 +252,7 @@ e5b75b212f0bcedf3b5410e8a382818c40ebbccfbc60e4765385f93ab2a770b3  ./26-zhang-zag
 0eba1145ef296cb9735e538fdbc6cacf68751e513afdf8da402be92c89d073e6  ./26-zhang-zagier-c82/lb/run_all_checks.py
 0fd456552726286db09a079703df66f2e6a2eb81d8d74acbba9f071a44b9428f  ./26-zhang-zagier-c82/lb/VERDICT.md
 30f7d437d84f5a52d60bbd42029de50e05715a1c46caf5be2eae8f0eec13326c  ./26-zhang-zagier-c82/lb/verify_win.py
-1c061dddcd3443e61d777803e9533bb6627d6434d504fa33d649b622f0aea575  ./26-zhang-zagier-c82/README.md
+f2df1110448dc7460a0aab64b51ea7f763d9e7037d5e9cd86acf67c89f7dd8d5  ./26-zhang-zagier-c82/README.md
 2c1bfb1f09f873bcc905330186c2692f5a4899a3772afccbedc57fd931f06e99  ./26-zhang-zagier-c82/run_all_checks.py
 6412d047013da74b46a78a7f3a47910756dc97848cb1b490c3684c5f0f9b2e1a  ./26-zhang-zagier-c82/VERDICT.md
 88cf664b1646818e38b9f84bd1458d4373080391768484cd8af7600bd5f663f5  ./26-zhang-zagier-c82/verify.py
@@ -264,7 +264,7 @@ e5b75b212f0bcedf3b5410e8a382818c40ebbccfbc60e4765385f93ab2a770b3  ./26-zhang-zag
 da75dcc8db4c100513ace6d47b44fc19a71844b8187e2f847d9cf3204ab1fc1b  ./27-smyth-trace-c86/cert/fs_engine.py
 399ef7c060a1b9171606877eced173ae3c92285491d0d8a6d9419e3083646808  ./27-smyth-trace-c86/cert/nc1_target.txt
 a049630697c242a0f040c617ed30c4aa27345eaab168011c87b6097fcdbeb223  ./27-smyth-trace-c86/cert/run_engine.py
-210f80fe0a4c24461874b1904240226d3a8aa5615887d70e89bdca3fcf586598  ./27-smyth-trace-c86/README.md
+069bd11e89d0b16a5d9956e5e51e3a200a2e9e6b1dc59901b01c954fe25d4a80  ./27-smyth-trace-c86/README.md
 9d42b2ed2f3d1bfd88eab724c7aee189fabec2ae166a671f8774e3fee4a27ef2  ./27-smyth-trace-c86/VERDICT.md
 da9b3435cf0927e4d8b9a4de1580ff937a4bc2aaa9731b60aa58d8ccb05deee0  ./27-smyth-trace-c86/verify.py
 7ecef47fe9a5610c9ca2d297898a8e3d0cdae9deb356a793bdf0364e8548eebb  ./27-smyth-trace-c86/verify_win.log
@@ -273,7 +273,7 @@ da9b3435cf0927e4d8b9a4de1580ff937a4bc2aaa9731b60aa58d8ccb05deee0  ./27-smyth-tra
 af418ef0852041c00796aad672e157b3ddfb172fcbebedec7ab0f5a938ce640b  ./28-ex-q7-c4-304/paper.pdf
 3a1b9fdfadf3c09e0bd0c88e40daa664de0c746091e1f0b7eef8ad4ad7b4630b  ./28-ex-q7-c4-304/paper.tex
 b728020dabc69fd24b87a5988e2e76d6d1fbe1fb447b678d777031b23a632759  ./28-ex-q7-c4-304/PROOF.md
-effae7325fdfd75c6702704989de12f5b111207cf0df2765d9c0ee2018042b38  ./28-ex-q7-c4-304/README.md
+ba4c7150d747a150109f29bf1f4cb8ad9e43bf36744f86c5922288a17433e951  ./28-ex-q7-c4-304/README.md
 b77398422c386b8805cfd4047c50b6dbd246833bbdb6a6c21553ddd1a44ee8a2  ./28-ex-q7-c4-304/ref_r5/hit304_ctrl.txt
 2183135d1945a00a094d2590964bcc60a89268d8db0eafe34064a53089a749b0  ./28-ex-q7-c4-304/ref_r5/recon_304_00.txt
 47cedee05ad01526378d51fada7882a57a35e9eb3d047eec6508e86c4354a0e8  ./28-ex-q7-c4-304/ref_r5/sym_304_25.txt
@@ -321,8 +321,8 @@ ae56df3097c51b90445ecdce1c211a5fd565553ef087b2005029cb6adeaebb7e  ./30-quantum-g
 a846deef460dd093fe34b0846173662cecea46980db2b990a6cdabb34e9b99b9  ./30-quantum-gf2m-tcount/circuits/gf2_8_T113.qasm
 26bbbe0a4789f6de9de7e96533cc09be5f6e43c18b7ba69ad144a2dc934bdcf2  ./30-quantum-gf2m-tcount/paper.pdf
 03dfeac5c71a763b8c4b2f9873d7959b32d348a249cfdd46634ee3484b4460da  ./30-quantum-gf2m-tcount/paper.tex
-0fa4dac0c41c24dc97dff0228e04d7384b8f4f3b52df031c61445a2e240dda9a  ./30-quantum-gf2m-tcount/README.md
-67e11d6a29a1e61a825d9935cfbc5d0340252a9406b77dcca23a64a8125e06bd  ./30-quantum-gf2m-tcount/SHA256SUMS
+536b34cc8568b34d82f933fc952e4b3a5997954609dbf49bf3361d1069a1aa82  ./30-quantum-gf2m-tcount/README.md
+6c6acf4cbe216e89c369466a26ff9c6b14b81885f459c7fb2da96b098018930e  ./30-quantum-gf2m-tcount/SHA256SUMS
 d8647015e718856d541c0594e6171ff943f1a628b18a61c4ada3f293eabc3caa  ./30-quantum-gf2m-tcount/VARTODD_ISSUE_DRAFT.md
 7c4cf89adc7f5d3dddfa3ec00976927ee32f3961290227f554411e8bba3cb6d3  ./30-quantum-gf2m-tcount/verify.py
 aaf85eb14ea15f76803a43b5765923750b30b51aba5a0361881233f14144a1c7  ./30-quantum-gf2m-tcount/verify_transcript.txt
@@ -343,14 +343,14 @@ e4e9c81efebe5c776fd4a663930bbcd888186b60221d65576cf427a325e570b9  ./32-qldpc-wei
 310d0330076d515552fa40b02a270fb7b6529aa5437cfc9d136cc01c1d64fad8  ./32-qldpc-weight8-bb-2bga/codes/code_128_22_10.json
 b9d7c8e291b88a01ba7e414bab2c8fa04e09122fd0bf288ddb4f67f79aeecafd  ./32-qldpc-weight8-bb-2bga/paper.pdf
 1471c0ccb0d285a782b174bd8250a2000d358358698de664e14c34daa8c8964f  ./32-qldpc-weight8-bb-2bga/paper.tex
-1539d9f207928e98efd7a8728506a7f477f6263beda59ac2c62bb08dd89482f3  ./32-qldpc-weight8-bb-2bga/README.md
-bc679b5eb9574c9d77703f207ef06610e7861f69d856b0099219e01f0d572805  ./32-qldpc-weight8-bb-2bga/SHA256SUMS
+ee3cbf9b974e6d939f6f3d4e866b41c9ac8fb92581e4f0b054c07b72d3889bf0  ./32-qldpc-weight8-bb-2bga/README.md
+dce79217d03d73af2b0fc2b207234cd2dfd1c8ae956aed06986e9a5d7fa739e2  ./32-qldpc-weight8-bb-2bga/SHA256SUMS
 bbe12947e480659100775aa009ab43a54ac5642993d1f4656ca1f646524a044a  ./32-qldpc-weight8-bb-2bga/verify.py
 26b4cb5769017c67aa2e99102a0410c1688a1e050d94fc14fb0bdc148a91bb66  ./32-qldpc-weight8-bb-2bga/VERIFY_TRANSCRIPT.txt
 ee4a5689b4c7f75c3cb383a0fa3e672f90c0d33f173d1dd71cc180b490ec25eb  ./33-skinny128-and-depth3-sbox/paper.pdf
 b27431499233cd0458f77bfd3b5e4c77db77bdce8520cf64094893c8815eee94  ./33-skinny128-and-depth3-sbox/paper.tex
-3d42550b61e59dda12ad5ae1a72f1bc644f7ee44b51aa099b32738482d190387  ./33-skinny128-and-depth3-sbox/README.md
-3e6649d638d663efc4279280dbe15c7a0494e162628d5a05cd99709de2e8d517  ./33-skinny128-and-depth3-sbox/SHA256SUMS
+028255cc5c6e61b675e2981e67cbde8781e741432c50c88d3987ac600ca120f8  ./33-skinny128-and-depth3-sbox/README.md
+6969defe994abbf52d24ebf4b8d6bcf52ee9a5735ef00bc66373170651430814  ./33-skinny128-and-depth3-sbox/SHA256SUMS
 9ae9f88f65e39f1085b81251c2c97477aa6d5b4f46fcd9f32d224870a0e5a57b  ./33-skinny128-and-depth3-sbox/skinny128_invsbox_d3_a10.slp
 16ed67d0f742e70566c132553b548b5f8736d366c31a60ec036c031fd2fb37cf  ./33-skinny128-and-depth3-sbox/skinny128_sbox_d3_a10.slp
 e2f4159532947d8b3e6360bb1e3cea3d952fc67907022866221038f28873281b  ./33-skinny128-and-depth3-sbox/verify.py

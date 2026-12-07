@@ -1,8 +1,8 @@
-# 16 — Classic 2D No-Three-in-Line Constant $C_{98} \ge 22100911/14400000 = 1.534785486111\dots$ (Tao Row 98a)
+# 16 — Classic 2D No-Three-in-Line Constant $`C_{98} \ge 22100911/14400000 = 1.534785486111\dots`$ (Tao Row 98a)
 
-Improves the lower bound on `teorth/optimizationproblems` **Row `98a`** ($C_{98} = \liminf_{n \to \infty} F(n)/n$, largest subset of $[n]^2$ with no three points collinear):
+Improves the lower bound on `teorth/optimizationproblems` **Row `98a`** ($`C_{98} = \liminf_{n \to \infty} F(n)/n`$, largest subset of $[n]^2$ with no three points collinear):
 - **Live Upstream SOTA (`[D2026]`, DualverseAI, 6 Dec 2026)**: $6120099/4000000 = 1.53002475\dots*$ (using a $20 \times 20$ rational density table under the quadratic wavefront $t(x,y) = -(1-x)^2 - (1-y)^2$).
-- **Our Certificate (`certificate_C98_M24.json`)**: **$C_{98} \ge 22100911/14400000 = 1.534785486111\dots$** — a **`+342773/72000000` (`+4.761e-3`)** improvement using a symmetric $24 \times 24$ nonnegative rational density table (`denominator = 100000`, $\max \mu = 953483/480000 = 1.986422917 < 2$).
+- **Our Certificate (`certificate_C98_M24.json`)**: **$`C_{98} \ge 22100911/14400000 = 1.534785486111\dots`$** — a **`+342773/72000000` (`+4.761e-3`)** improvement using a symmetric $24 \times 24$ nonnegative rational density table (`denominator = 100000`, $\max \mu = 953483/480000 = 1.986422917 < 2$).
 
 ## Triple Independent Verification
 1. **Unmodified Official `[D2026]` Interval Verifier (`d2026_verifier_result.json`, `d2026_verifier_transcript.txt`)**:
