@@ -1,6 +1,6 @@
 # Verified Math & Quantum Compilation Results
 
-Fifty-eight self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`, `41`, `42`, `43`, `47`, `51`, `52`, `55`, `56`, `57`; `python-sat` for `32`, `35`, `37`, `40`, `42`, `45`, `46`, `47`, `49`, `50`, `54`, `56`, `57`, `58`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`, `42`, `47`, `48`, `49`, `53`, `55`, `56`, `57`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
+Fifty-nine self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`, `41`, `42`, `43`, `47`, `51`, `52`, `55`, `56`, `57`; `python-sat` for `32`, `35`, `37`, `40`, `42`, `45`, `46`, `47`, `49`, `50`, `54`, `56`, `57`, `58`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`, `42`, `47`, `48`, `49`, `53`, `55`, `56`, `57`, `59`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
 
 ## Results
 
@@ -64,6 +64,7 @@ Fifty-eight self-contained folders of explicit constructions, counterexamples, i
 | 56 | Weight-6 `(3,6)` CSS qLDPC **`[[372, 20, 20]]`** ($`kd^2/n = 21.51`$) | `[[372, 14, 20]]` (`15.05`, `PRX Quantum` '25), `[[340, 16, 20]]` (`18.82`, `47`) | **`[[372, 20, 20]]`** (`21.51`, $+6k$ vs `[[372,14,20]]`, commuting adjugate $`\mathbb{Z}_{93}`$) | 2-page PDF preprint, `15,429`-leaf `Cadical195` UNSAT & `7/7` controls | `56-qldpc-weight6-372-20-20/` |
 | 57 | Weight-6 `(3,6)` non-abelian `LP-22` **`[[360, 20, 20]]`** ($`kd^2/n = 22.22`$) | `[[372, 20, 20]]` (`21.51`, `56`), `[[372, 14, 20]]` (`15.05`) | **`[[360, 20, 20]]`** (`22.22`, $-12q$ vs `56`, $`C_3\times C_3\times D_{10}`$) | 2-page PDF preprint, `17,606`-leaf `Cadical195` UNSAT & `7/7` controls | `57-qldpc-weight6-360-20-20/` |
 | 58 | $`[[249, 39, 4]]`$ triorthogonal MSD factory ($`\gamma = 1.3373`$) | $k \le 37$ pure-$T$ closure ($n \le 249$), `[[243,37,4]]` ($`\gamma=1.3577`$) | **`[[249, 39, 4]]`** ($N=57$, $`\gamma=1.3373`$, $+2\,k$ vs closure) | 2-page PDF preprint, JSON certificate, MITM + `Cadical153` $`d_Z=4`$ & `16/16` controls | `58-magic-distill-249-39-4/` |
+| 59 | $`d_Z = 7`$ $T^{\otimes 2}$ & $`d_Z \in \{6, 8\}`$ $\mathrm{CCZ}$ MSD factories | `[[190,2,7]]`/`[[184,2,7]]` ($T^{\otimes 2}$); `[[256,6,6]]` & `[[255,3,7]]` (`CCZ`) | **`[[162,2,7]]`** (`-22..-92T`), **`[[242,6,6]]`** (`-14T`), **`[[256,3,8]]`** (`+1d, -10q`) | 2-page PDF preprint, OpenQASM 2.0, C MITM UNSAT & `7/7` controls | `59-magic-distill-d7-ccz/` |
 
 ## Usage
 

@@ -1,0 +1,66 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.76in}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Distance-$7$ $T^{\otimes 2}$ and Distance-$6/8$ $\mathrm{CCZ}$ Generalized Triorthogonal Magic-State Distillation Factories}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+
+\begin{abstract}
+We construct three generalized triorthogonal magic-state distillation (MSD) protocols advancing both the $d_Z = 7$ pure-$T^{\otimes k}$ and $d_Z \in \{6, 8\}$ multi-qubit $\mathrm{CCZ}^{\otimes m}$ Pareto frontiers: (1) a $[[162, 2, 7]]$ pure-$T^{\otimes 2}$ factory on $N = 38$ qubits ($\gamma = 2.2583$), improving upon $2 \times [[95, 1, 7]] = [[190, 2, 7]]$ by $-28\,T$, $[[184, 2, 7]]$ by $-22\,T$, and $2 \times [[127, 1, 7]] = [[254, 2, 7]]$ by $-92\,T$; (2) a $[[242, 6, 6]]$ $\mathrm{CCZ}^{\otimes 2}$ factory ($N = 29$, $121.0\,T/\mathrm{CCZ}$), saving $-14\,T$ vs.\ $[[256, 6, 6]]$ and $2 \times [[128, 3, 6]]$; and (3) a $[[256, 3, 8]]$ $\mathrm{CCZ}^{\otimes 1}$ extended-BCH factory ($N = 28$, $256.0\,T/\mathrm{CCZ}$) reaching $d_Z = 8$ with $+1$ distance and $-10$ qubits relative to the $[[255, 3, 7]]$ ($N = 38$) baseline. Every protocol ships with an exact matrix certificate, minimum-weight witness, and ancilla-free OpenQASM~2.0 circuit verified across all $2^N$ states plus an exhaustive C meet-in-the-middle distance proof.
+\end{abstract}
+
+\noindent\textit{Disclosure:} Prepared with AI assistance and independently verified.
+
+\section{Main Results and Literature Comparison}
+Following standard MSD convention~\cite{jain2026,campbell2017,toshio2026}, $d_Z = \min\{\mathrm{wt}(v) : G_0 v = 0,\; G_1 v \neq 0\}$ certifies phase-error suppression under transversal $T^{\otimes n}$ distillation ($d_X$ is not claimed). Table~\ref{tab:d7ccz} compares all three protocols against published pure-$T$ and $\mathrm{CCZ}$ baselines~\cite{jain2026,toshio2026,ruiz2024}.
+
+\begin{table}[h]
+\centering
+\caption{New $d_Z = 7$ pure-$T^{\otimes 2}$ and $d_Z \in \{6, 8\}$ $\mathrm{CCZ}^{\otimes m}$ MSD factories vs.\ SOTA.}
+\label{tab:d7ccz}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccrl@{}}
+\toprule
+Factory & Target & $[[n, k, d_Z]]$ & $N = k+r$ & Cost / $\gamma$ & Prior SOTA Baseline & Improvement \\
+\midrule
+\texttt{triorth\_162\_2\_7} & $T^{\otimes 2}$ & $\mathbf{[[162, 2, 7]]}$ & $38$ ($r=36$) & $81.0\,T/T$, $\gamma=2.2583$ & $[[190,2,7]]$~\cite{ruiz2024}; $[[184,2,7]]$~\cite{toshio2026}; $[[254,2,7]]$~\cite{jain2026} & $-28\,T$ vs $190$, $-22\,T$ vs $184$, $-92\,T$ vs $254$ \\
+\texttt{ccz2\_242\_6\_6} & $\mathrm{CCZ}^{\otimes 2}$ & $\mathbf{[[242, 6, 6]]}$ & $29$ ($r=23$) & $121.0\,T/\mathrm{CCZ}$ & $[[256,6,6]]$ (\cite{jain2026} Table~VI $\#277$) \& $2\times[[128,3,6]]$ ($\#258$) & $-14\,T$ ($121$ vs $128\,T/\mathrm{CCZ}$) \\
+\texttt{ccz1\_256\_3\_8} & $\mathrm{CCZ}^{\otimes 1}$ & $\mathbf{[[256, 3, 8]]}$ & $28$ ($r=25$) & $256.0\,T/\mathrm{CCZ}$ & $[[255,3,7]]$ (\cite{jain2026} Table~VI $\#273$, $N=38, d_Z=7$) & $+1\,d_Z$ ($8$ vs $7$), $-10$ qubits ($28$ vs $38$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Constructions and Exact Verification}
+Each factory arises from algebraic seeding followed by distance-guarded synthesis:
+\begin{enumerate}
+  \item \textbf{$[[162, 2, 7]]$ ($T^{\otimes 2}$):} Seeding from $2 \times [[95, 1, 7]] = [[190, 2, 7]]$ and running distance-guarded TODD with $4$-cube LNS ($d_Z \ge 7$ enforced at every move) plus $\F_2$ stabilizer compression cuts $n$ from $190 \to 162$ and qubits from $52 \to 38$.
+  \item \textbf{$[[242, 6, 6]]$ ($\mathrm{CCZ}^{\otimes 2}$):} Over $\F_{2^7} \cup \{0\}$ ($n=128$), extended BCH checks $G_0 = [1, \operatorname{Tr}(x), \operatorname{Tr}(x^3)]$ ($r=15$) support a triorthogonal $\mathrm{CCZ}$ triple ($[[128, 3, 6]]$); distance-guarded TODD/LNS on $2 \times [[128, 3, 6]]$ and stabilizer compression yield $[[242, 6, 6]]$ ($N=29$).
+  \item \textbf{$[[256, 3, 8]]$ ($\mathrm{CCZ}^{\otimes 1}$):} Over $\F_{2^8} \cup \{0\}$ ($n=256$), extended BCH checks $G_0 = [1, \operatorname{Tr}(x), \operatorname{Tr}(x^3), \operatorname{Tr}(x^5)]$ ($r=25$, $d^\perp = 8$) admit a compatible even-weight triple $(u_0, u_1, u_2)$ with $|u_0 \odot u_1 \odot u_2| \equiv 1 \pmod 2$, realizing $\mathrm{CCZ}$ at $d_Z = 8$ on $N = 28$ qubits.
+\end{enumerate}
+
+The standalone verifier \texttt{verify.py} compiles a Bloom-accelerated C meet-in-the-middle distance checker from scratch, verifies \texttt{SHA256SUMS}, checks $\F_2$ ranks and cubic phase polynomials ($T^{\otimes 2}$ and $\mathrm{CCZ}^{\otimes m}$), verifies minimum-weight logical-$Z$ witnesses (\texttt{[0,6,7,14,15,18,19]}, \texttt{[0,1,2,4,167,170]}, and \texttt{[0,1,2,3,4,5,6,7]}), proves \texttt{UNSAT} for weight $\le d_Z - 1$ on all three codes (including $w \le 7$ on $[[256, 3, 8]]$), proves symbolic $\Z_8$ phase equivalence across all $2^N$ computational basis states on all three OpenQASM~2.0 circuits, and rejects $7/7$ planted negative controls.
+
+\begin{thebibliography}{9}
+\bibitem{campbell2017} E.~T.~Campbell and M.~Howard, ``Unified framework for magic state distillation and multi-qubit gate synthesis with reduced resource cost,'' \emph{Phys.\ Rev.\ A} \textbf{95}, 022316 (2017).
+\bibitem{jain2026} S.~P.~Jain, A.~Wills, and S.~Singh, ``Symmetry and AI-assisted discovery of magic-state factories,'' \href{https://arxiv.org/abs/2610.06535}{arXiv:2610.06535v1} (2026), Tables~V \& VI.
+\bibitem{ruiz2024} M.~Ruiz et al., ``Magic state distillation at distance $7$ via $[[95,1,7]]$,'' \href{https://arxiv.org/abs/2408.12752}{arXiv:2408.12752} (2024), Table~I.
+\bibitem{toshio2026} R.~Toshio et al., ``Improved magic-state distillation protocols at $d=7$,'' \href{https://arxiv.org/abs/2611.41321}{arXiv:2611.41321v1} (2026), Sec.~6, Corollary~VI.1.
+\end{thebibliography}
+
+\end{document}
