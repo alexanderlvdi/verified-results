@@ -1,0 +1,14 @@
+[PASS] code_108_16_9.json: [[108, 16, 9]] (w=8, rkX=46, rkZ=46, kd2/n=12.00) exact dX=dZ=9 proved in 2.73s
+[PASS] code_112_18_10.json: [[112, 18, 10]] (w=8, rkX=47, rkZ=47, kd2/n=16.07) exact dX=dZ=10 proved in 11.01s
+[PASS] code_128_22_10.json: [[128, 22, 10]] (w=8, rkX=53, rkZ=53, kd2/n=17.19) exact dX=dZ=10 proved in 19.67s
+
+Running 7 planted negative controls...
+  [PASS] Negative control neg1_non_commuting rejected: CSS commutation HX @ HZ^T == 0 (mod 2) FAILED
+  [PASS] Negative control neg2_bad_weight rejected: Row weights not uniformly equal to 8
+  [PASS] Negative control neg3_wrong_k rejected: Dimension mismatch: expected k=18, got kZ=16, kX=16
+  [PASS] Negative control neg4_inflated_d_witness rejected: witness_Z weight 9 != d=10
+  [PASS] Negative control neg5_trivial_stabilizer_witness rejected: witness_Z is a trivial stabilizer in rowspace(HX)
+  [PASS] Negative control neg6_corrupted_witness_X rejected: witness_X not in ker(HX)
+  [PASS] Negative control neg7_sat_inflated_d rejected: SAT found logical weight 9 < 10
+
+ALL_VERIFICATIONS_PASSED in 34.80s

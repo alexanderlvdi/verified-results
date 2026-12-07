@@ -1,0 +1,170 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.8in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rk}{\operatorname{rank}}
+
+\title{New Pareto-Undominated Weight-$8$ Abelian Two-Block Group-Algebra Quantum LDPC Codes with Exact Distance Proofs}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct three new quantum CSS low-density parity-check (qLDPC) codes of uniform check weight $w=8$ and uniform qubit degree $4+4=8$ via abelian bivariate and trivariate bicycle group-algebra realizations: $[[108,16,9]]$ over $C_3 \times C_3 \times C_6$ ($kd^2/n = 12.00$), $[[112,18,10]]$ over $C_4 \times C_{14}$ ($kd^2/n = 16.07$), and $[[128,22,10]]$ over $C_4 \times C_{16}$ ($kd^2/n = 17.19$). For each code, we prove exact $X$- and $Z$-distances $d_X = d_Z = d$ by combining two-orbit shift-automorphism symmetry breaking with exact CDCL SAT unsatisfiability certificates (`Cadical195`, cross-checked by OR-Tools CP-SAT and `Kissat404`) and explicit weight-$d$ logical operator witnesses. Across all published weight-$w \le 8$ two-block group-algebra and coset qLDPC catalogs---including Lin--Pryadko~\cite{lin2024}, Aydin--Tamo--Barg~\cite{aydin2026}, and the $19{,}935$-code Pareto database of Lee~\cite{lee2026}---no known code satisfies $n' \le n$, $k' \ge k$, $d' \ge d$, and $w' \le 8$ for any of these three parameter triples.
+\end{abstract}
+
+\section{Introduction and Summary of Parameters}
+Two-block group-algebra (2BGA) codes~\cite{lin2024} and their abelian specializations---bivariate and multivariate bicycle codes~\cite{bravyi2024}---provide compact quantum CSS error-correcting codes with regular low-weight parity checks and translation-invariant syndrome structure. Let $G$ be a finite abelian group of order $L$ and let $a, b \in \F_2[G]$ be group-algebra elements of Hamming weight $4$, identified with their regular representation matrices $A, B \in \F_2^{L \times L}$. Defining $n = 2L$ physical qubits and parity-check matrices
+\begin{equation}\label{eq:css-2bga}
+H_X = \begin{bmatrix} A & B \end{bmatrix} \in \F_2^{L \times 2L}, \qquad
+H_Z = \begin{bmatrix} B^\top & A^\top \end{bmatrix} \in \F_2^{L \times 2L},
+\end{equation}
+commutativity $H_X H_Z^\top = AB + BA = 0 \pmod{2}$ holds identically because $G$ is abelian. Every check in $H_X$ and $H_Z$ has weight $w = \wt(a) + \wt(b) = 8$, and every data qubit participates in $4$ $X$-checks and $4$ $Z$-checks. The logical dimension and exact CSS distances are
+\[
+k = 2L - \rk_{\F_2}(H_X) - \rk_{\F_2}(H_Z) = 2\bigl(L - \rk_{\F_2}(H_X)\bigr),
+\]
+\[
+d_Z = \min\{\wt(v) : v \in \ker(H_Z) \setminus \operatorname{rowspace}(H_X)\}, \qquad
+d_X = \min\{\wt(v) : v \in \ker(H_X) \setminus \operatorname{rowspace}(H_Z)\},
+\]
+with code distance $d = \min(d_X, d_Z)$.
+
+While Lin and Pryadko~\cite{lin2024} exhaustively enumerated abelian weight-$8$ 2BGA codes up to order $L = 38$ ($n \le 76$) and Lee~\cite{lee2026} conducted large-scale Pareto censuses up to $320$ qubits, the block-length regime $n \in \{108, 112, 128\}$ at check weight $w = 8$ left gaps in both $k d^2 / n$ and high-rate Pareto points (in particular, $n = 108$ and $n = 128$ at $w = 8$ are absent from~\cite{lee2026}, which also omits $2$-groups such as $C_4 \times C_{16}$). Using rank-filtered $\F_2[G]$ enumeration combined with randomized Information-Set Decoding (ISD) screening and exact SAT distance proving, we establish the three new Pareto-undominated codes summarized in Table~\ref{tab:main}.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}lcccccl@{}}
+\toprule
+$[[n, k, d]]$ & Group $G$ & $w$ & $kd^2/n$ & $\rk(H_X)$ & Generators $(a, b)$ & Prior SOTA at $(n, w \le 8)$ \\
+\midrule
+$[[108, 16, 9]]$  & $C_3 \times C_3 \times C_6$ & $8$ & $12.00$ & $46$ & $[0,19,21,46]$, $[0,24,25,43]$ & $[[108,10,11]]$ ($11.20$)~\cite{lin2024}, $[[108,12,9]]$~\cite{aydin2026} \\
+$[[112, 18, 10]]$ & $C_4 \times C_{14}$           & $8$ & $16.07$ & $47$ & $[0,1,16,46]$, $[0,5,48,51]$   & $[[112,12,12]]$ ($15.43$)~\cite{lin2024}, $[[112,16,10]]$~\cite{aydin2026} \\
+$[[128, 22, 10]]$ & $C_4 \times C_{16}$           & $8$ & $17.19$ & $53$ & $[0,14,19,37]$, $[0,15,28,63]$ & $[[128,8,14]]$ ($12.25$)~\cite{lin2024}, $[[128,16,12]]$~\cite{aydin2026} \\
+\bottomrule
+\end{tabular}
+\caption{New weight-$8$ abelian CSS qLDPC codes with exact distances $d_X = d_Z = d$. Support indices encode coordinates $(x,y,z)$ in $C_{d_1}\times C_{d_2}\times C_{d_3}$ via $\operatorname{idx}(x,y,z) = (x d_2 + y) d_3 + z$.}
+\label{tab:main}
+\end{table}
+
+\begin{remark}[Bounded Check Weight vs.\ Unbounded Stabilizer Tables]
+All Pareto-dominance claims in this note apply to \textbf{low-density CSS / 2BGA codes with check weight $w \le 8$}. Without check-weight constraints, general dense additive stabilizer codes cataloged in Grassl's \texttt{codetables.de}~\cite{grassl} ($q = 4$) achieve larger distances at the same $(n,k)$---namely $[[108,16,19]]$, $[[112,18,18]]$, and $[[128,22,20]]$---at the cost of high-weight parity checks.
+\end{remark}
+
+\section{Algebraic Constructions and Explicit Witnesses}
+
+For $G = C_{d_1} \times C_{d_2} \times C_{d_3}$ of order $L = d_1 d_2 d_3$, we index elements $g = (x,y,z)$ by $\operatorname{idx}(x,y,z) = (x d_2 + y) d_3 + z \in \{0,\dots,L-1\}$. Each generator $S \subseteq \{0,\dots,L-1\}$ of size $4$ defines an $L \times L$ binary matrix $M(S)$ with $M(S)_{r, c} = 1$ whenever $c = r + s$ in $G$ for an odd number of $s \in S$.
+
+\begin{theorem}[Explicit Code Parameters and Exact Distances]\label{thm:codes}
+The three matrix pairs $(H_X, H_Z)$ constructed via~\eqref{eq:css-2bga} have connected Tanner graphs, uniform row weight $8$, uniform column weight $4$, and exact parameters:
+\begin{enumerate}
+\item \textbf{$[[108, 16, 9]]$ over $C_3 \times C_3 \times C_6$} ($d_1=3, d_2=3, d_3=6$, $L=54$):
+\[
+a_{\mathrm{supp}} = \{0, 19, 21, 46\}, \qquad b_{\mathrm{supp}} = \{0, 24, 25, 43\},
+\]
+corresponding to $a = 1 + x z + x z^3 + x^2 y z^4$ and $b = 1 + x y + x y z + x^2 y z$ in $(x,y,z) \in \Z_3 \times \Z_3 \times \Z_6$ (where $19 = (1,0,1)$, $21 = (1,0,3)$, $46 = (2,1,4)$, $24 = (1,1,0)$, $25 = (1,1,1)$, and $43 = (2,1,1)$). Thus $\rk(H_X) = \rk(H_Z) = 46$ and $k = 108 - 92 = 16$. Explicit weight-$9$ logical operators are
+\[
+w_Z = \{0, 6, 12, 72, 78, 84, 93, 99, 105\}, \qquad w_X = \{0, 2, 4, 30, 32, 34, 42, 44, 46\},
+\]
+satisfying $H_Z w_Z = 0$, $w_Z \notin \operatorname{rowspace}(H_X)$, $H_X w_X = 0$, $w_X \notin \operatorname{rowspace}(H_Z)$, and no nontrivial logical $X$ or $Z$ operator exists of weight $\le 8$.
+
+\item \textbf{$[[112, 18, 10]]$ over $C_4 \times C_{14}$} ($d_1=4, d_2=14, d_3=1$, $L=56$):
+\[
+a_{\mathrm{supp}} = \{0, 1, 16, 46\} \;\; (1 + y + x y^2 + x^3 y^4), \qquad
+b_{\mathrm{supp}} = \{0, 5, 48, 51\} \;\; (1 + y^5 + x^3 y^6 + x^3 y^9),
+\]
+giving $\rk(H_X) = \rk(H_Z) = 47$ and $k = 112 - 94 = 18$. Explicit weight-$10$ logical witnesses are
+\[
+w_Z = \{0, 30, 32, 41, 46, 48, 80, 85, 93, 101\}, \qquad w_X = \{0, 16, 26, 32, 37, 41, 71, 82, 88, 103\},
+\]
+and no nontrivial logical $X$ or $Z$ operator exists of weight $\le 9$.
+
+\item \textbf{$[[128, 22, 10]]$ over $C_4 \times C_{16}$} ($d_1=4, d_2=16, d_3=1$, $L=64$):
+\[
+a_{\mathrm{supp}} = \{0, 14, 19, 37\} \;\; (1 + y^{14} + x y^3 + x^2 y^5), \qquad
+b_{\mathrm{supp}} = \{0, 15, 28, 63\} \;\; (1 + y^{15} + x y^{12} + x^3 y^{15}),
+\]
+giving $\rk(H_X) = \rk(H_Z) = 53$ and $k = 128 - 106 = 22$. Explicit weight-$10$ logical witnesses are
+\[
+w_Z = \{0, 37, 39, 52, 53, 56, 65, 101, 113, 119\}, \qquad w_X = \{0, 8, 55, 63, 65, 73, 112, 119, 120, 127\},
+\]
+and no nontrivial logical $X$ or $Z$ operator exists of weight $\le 9$.
+\end{enumerate}
+\end{theorem}
+
+\section{Exact Distance Proof Methodology}
+Heuristic decoders and randomized ISD estimate only upper bounds on $d$. To certify exact equality $d_X = d_Z = d$, we convert minimum-weight logical search into an exact Boolean satisfiability problem with sound two-orbit symmetry breaking.
+
+\begin{proposition}[Two-Orbit Symmetry Reduction]
+Let $G$ act simultaneously by left-regular translation on both data blocks $\{0,\dots,L-1\}$ and $\{L,\dots,2L-1\}$. Since every translation permutes the rows of $H_X$ and $H_Z$ while preserving Hamming weight, any vector $v \in \ker(H_Z) \setminus \operatorname{rowspace}(H_X)$ of weight $w$ can be translated to a vector $v' \in \ker(H_Z) \setminus \operatorname{rowspace}(H_X)$ of the same weight $w$ satisfying either:
+\begin{itemize}
+\item \textbf{Case 1:} $v'_0 = 1$, or
+\item \textbf{Case 2:} $v'_0 = \dots = v'_{L-1} = 0$ and $v'_L = 1$.
+\end{itemize}
+The same reduction holds symmetrically for $\ker(H_X) \setminus \operatorname{rowspace}(H_Z)$.
+\end{proposition}
+\begin{proof}
+If $v$ has nonzero support on the first block $\{0,\dots,L-1\}$, pick $i < L$ with $v_i = 1$ and apply the unique $g \in G$ mapping $i \mapsto 0$ (which acts transitively on each block), yielding Case~1. Otherwise $v$ vanishes on $\{0,\dots,L-1\}$ and must be nonzero at some $L + j$ ($0 \le j < L$); translating $j \mapsto 0$ yields Case~2.
+\end{proof}
+
+To encode $v \notin \operatorname{rowspace}(H_X)$ for $v \in \ker(H_Z)$, we compute a sparse basis $L_X \in \F_2^{k \times 2L}$ of $\ker(H_X) \setminus \operatorname{rowspace}(H_Z)$ via randomized RREF minimization. Because $\dim(\ker(H_Z)) = \rk(H_X) + k$ and $L_X \subseteq \ker(H_X)$ has full rank $k$ modulo $\operatorname{rowspace}(H_Z)$, a vector $v \in \ker(H_Z)$ lies in $\operatorname{rowspace}(H_X)$ if and only if $L_X v = 0 \pmod{2}$. Introducing indicator bits $z_1, \dots, z_k$ with $(L_X v)_j \equiv z_j \pmod{2}$, the existence of a nontrivial logical operator of weight $\le d - 1$ reduces to the satisfiability of:
+\begin{equation}\label{eq:sat-enc}
+H_Z v = 0 \pmod{2}, \qquad L_X v \equiv z \pmod{2}, \qquad \bigvee_{j=1}^k z_j = \mathrm{True}, \qquad \sum_{i=0}^{2L-1} v_i \le d - 1,
+\end{equation}
+under Case~1 and Case~2. Linear $\F_2$ parity constraints are decomposed into $4$-variable XOR trees and the weight cap is encoded via a totalizer cardinality network. Unsatisfiability of both cases proves $d_Z \ge d$ without approximation; symmetric checks on $(H_X, L_Z)$ prove $d_X \ge d$.
+
+\section{Novelty Against Existing Censuses}
+We cross-checked all three codes against live literature and public code archives:
+\begin{itemize}
+\item \textbf{Lee~\cite{lee2026} (\texttt{bicycle-race}, $19{,}935$ codes):} No code with $n' \le n$, $k' \ge k$, $d' \ge d$, and $w' \le 8$ exists in \texttt{data/codes.jsonl} or \texttt{literature\_v8.jsonl} for any of $[[108,16,9]]$, $[[112,18,10]]$, or $[[128,22,10]]$. Weight-$8$ codes at $n=108, 112, 128$ are absent from \texttt{codes.jsonl}.
+\item \textbf{Lin--Pryadko~\cite{lin2024} (\texttt{2BGA-codes}):} Abelian weight-$8$ enumeration stopped at $n=76$ ($L=38$). Across non-abelian groups up to $n=200$, the best weight-$8$ entries at these lengths are $[[108,10,11]]$ ($11.20$) / $[[108,18,8]]$ ($10.67$), $[[112,12,12]]$ ($15.43$), and $[[128,8,14]]$ ($12.25$).
+\item \textbf{Aydin--Tamo--Barg~\cite{aydin2026} and other 2026 works:} Coset-2BGA constructions report $[[108,12,9]]$ (Table~4), $[[112,16,10]]$, and $[[128,16,12]]$, all strictly lower in logical dimension $k$ than our $[[108,16,9]]$, $[[112,18,10]]$, and $[[128,22,10]]$.
+\end{itemize}
+
+\section{Computational Verification}
+All code matrices, parameters, and exact distance proofs are packaged in \texttt{codes/code\_*.json} and verified end-to-end by the standalone Python script \texttt{verify.py} (requiring only \texttt{numpy} and \texttt{python-sat}; runtime $<55\,\text{s}$):
+\begin{enumerate}
+\item \textbf{Matrix, weight, and rank checks:} Parses raw binary strings \texttt{HX\_rows} and \texttt{HZ\_rows}, verifies uniform row weight $8$, column weight $4$, $H_X H_Z^\top = 0 \pmod{2}$, Tanner connectedness, and $\dim(\ker(H_Z)) - \rk(H_X) = \dim(\ker(H_X)) - \rk(H_Z) = k$.
+\item \textbf{Symmetry, witness, and exact SAT proofs:} Directly verifies invariance and two-orbit transitivity under all cyclic group generators on the raw matrices, verifies both explicit weight-$d$ witnesses $w_Z, w_X$, and proves UNSAT via \texttt{Cadical195} for weight $\le d-1$ across both $Z$ and $X$ sectors. Independent zero-shared-code checks using \texttt{Kissat404} (and OR-Tools CP-SAT on $[[112,18,10]]$) confirm identical results.
+\item \textbf{Planted negative controls:} \texttt{verify.py} rejects all $7$ planted negative controls: a weight-preserving column-swapped non-commuting matrix ($H_X H_Z^\top \neq 0$), a corrupted row weight ($9 \neq 8$), an inflated dimension ($k+2$), an inflated distance witness, a trivial stabilizer disguised as a logical witness, a parity-violating $X$-witness, and a direct SAT refutation of $d_{\mathrm{claim}} = 10$ on $[[108,16,9]]$.
+\end{enumerate}
+
+\paragraph{AI Assistance Disclosure.}
+Prepared with AI assistance and independently verified.
+
+\begin{thebibliography}{9}
+\bibitem{aydin2026}
+A.~Aydin, I.~Tamo, and A.~Barg, \emph{Breaking the bicycle frame: Coset-based quantum LDPC codes}, arXiv:2606.17268v1 (2026).
+
+\bibitem{bravyi2024}
+S.~Bravyi, A.~W.~Cross, J.~M.~Gambetta, D.~Maslov, P.~Rall, and T.~J.~Yoder, \emph{High-threshold and low-overhead fault-tolerant quantum memory}, Nature \textbf{627}, 778--782 (2024), arXiv:2308.07915.
+
+\bibitem{grassl}
+M.~Grassl, \emph{Bounds on the minimum distance of linear codes and quantum codes}, \url{https://codetables.de} (accessed December 2026).
+
+\bibitem{lee2026}
+G.~Lee, \emph{Bicycle Race: small two-block codes on the Pareto frontier}, arXiv:2610.13880v1 (2026), \url{https://github.com/gideonlsx/bicycle-race}.
+
+\bibitem{lin2024}
+H.-K.~Lin and L.~P.~Pryadko, \emph{Quantum two-block group algebra codes}, Phys.\ Rev.\ A \textbf{109}, 022407 (2024), arXiv:2306.16400.
+\end{thebibliography}
+
+\end{document}

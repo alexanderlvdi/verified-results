@@ -338,6 +338,15 @@ f46b29a6d9077d9629c67c7303987b81937e6a15fdc4613b7f9b0bebfd209aac  ./31-quantum-a
 c5e0694fd98c9c0575302ef8d4b4d6a511907bce2dcad4d8c21179da41e86eab  ./31-quantum-aes-and-nist-crypto/verify_transcript.txt
 7fbf124a5c6222fac484f1532be7572dd07c844c6dcb013946d6fce219ae8193  ./31-quantum-aes-and-nist-crypto/WIN_gf2_128.txt
 56f1ff235b231e6c39a8b94526c9e1c260f03b283f27e40cec61cd9f3aa3a2b6  ./31-quantum-aes-and-nist-crypto/WIN_gf2_163.txt
+302f21edfd36da3316c6ebf70c91c8f3ebe556de4dd1a0ec3c4a2ad69a9149aa  ./32-qldpc-weight8-bb-2bga/codes/code_108_16_9.json
+e4e9c81efebe5c776fd4a663930bbcd888186b60221d65576cf427a325e570b9  ./32-qldpc-weight8-bb-2bga/codes/code_112_18_10.json
+310d0330076d515552fa40b02a270fb7b6529aa5437cfc9d136cc01c1d64fad8  ./32-qldpc-weight8-bb-2bga/codes/code_128_22_10.json
+b9d7c8e291b88a01ba7e414bab2c8fa04e09122fd0bf288ddb4f67f79aeecafd  ./32-qldpc-weight8-bb-2bga/paper.pdf
+1471c0ccb0d285a782b174bd8250a2000d358358698de664e14c34daa8c8964f  ./32-qldpc-weight8-bb-2bga/paper.tex
+1539d9f207928e98efd7a8728506a7f477f6263beda59ac2c62bb08dd89482f3  ./32-qldpc-weight8-bb-2bga/README.md
+bc679b5eb9574c9d77703f207ef06610e7861f69d856b0099219e01f0d572805  ./32-qldpc-weight8-bb-2bga/SHA256SUMS
+bbe12947e480659100775aa009ab43a54ac5642993d1f4656ca1f646524a044a  ./32-qldpc-weight8-bb-2bga/verify.py
+26b4cb5769017c67aa2e99102a0410c1688a1e050d94fc14fb0bdc148a91bb66  ./32-qldpc-weight8-bb-2bga/VERIFY_TRANSCRIPT.txt
 e0a227f71f02b6d830dc60424e31d641ba7f07ecfe25919a09270e0be676c583  ./.gitignore
 8cf245d3dc6d767d0ec3ec840abb399029fdad791f554fd426181d323837a12a  ./README.md
 8cbda80601f91e3d8da7e8bc94b83ea509ecc5c928066f30d956bed09de4a0ab  ./requirements.txt
