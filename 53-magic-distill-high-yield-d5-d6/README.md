@@ -1,6 +1,8 @@
 # High-Yield Distance-5 and Distance-6 Generalized Triorthogonal Magic-State Distillation Factories
 
 > **Preprint:** [paper.tex](paper.tex), [paper.pdf](paper.pdf)
+>
+> **Subsequent $`d_Z = 5`$ Record:** See [`54-magic-distill-393-39-5`](../54-magic-distill-393-39-5/) for our **`[[393, 39, 5]]`** factory ($`\gamma = 1.4354`$, $+13\,k$ over direct-sum closure at $n \le 393$).
 
 **Author:** Alexander LaVerdi
 

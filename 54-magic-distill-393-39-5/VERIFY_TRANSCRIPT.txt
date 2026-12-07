@@ -1,0 +1,23 @@
+SHA256SUMS: OK (5 files)
+MAIN p432_d5_k39 [[393,39,5]] exact_checks_pass= True {'triorthogonal': True, 'css_commute': True, 'k': 39, 'phase_identity_exact': True, 'phase_identity_checked': 4000, 'logical_T_powers': [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], 'witness_ok': True, 'enum_no_weight<=d-1': True, 'z3_weight<=d-1': 'not_run(n>300: CaDiCaL/HiGHS exceed budget; exact MITM enumeration above is the proof)'}
+SOTA_GATE strict_improvement= True | non-dominated and gamma=1.4354 < best known gamma 1.5937 among d=5, n'<=393
+NEG 1 broken triple/pair overlap (2-bit flip in G1 row): verify_ok=False -> control PASS | triorthogonality: pair 0,38
+NEG 2 CSS non-commuting X stabilizer added: verify_ok=False -> control PASS | H_X H_Z^T != 0
+NEG 3 rank/logical-count shift (k+1 claim): verify_ok=False -> control PASS | k mismatch computed 39 claimed 40
+NEG 4 unproved d+1 distance claim (witness check skipped; distance search must reject): verify_ok=False -> control PASS | weight-5 logical [0, 1, 5, 144, 350]
+NEG 5 planted fake weight-d witness: verify_ok=False -> control PASS | bad weight-d witness
+NEG 6 [[14,2,2]] planted weight-2 logical, claimed d=3 (witness check skipped): verify_ok=False -> control PASS | weight-2 logical [0, 1]
+POS-CONTROL [[14,2,2]] d=2 exact verify: True 
+NEG 7 sub-SOTA tie [[14,2,2]] rejected by SOTA gate: PASS | dominated/tied by known [[14,2,2]]
+NEG 8 tie [[15,1,3]] rejected: PASS | dominated/tied by known [[15,1,3]]
+NEG 9 triple-only overlap break (pairs/weights intact): verify_ok=False -> control PASS | triorthogonality: triple 0,1,2
+NEG 10 direct-sum [[126,22,3]]=2x[[63,11,3]] rejected: PASS | dominated/tied by known [[124,22,3]]
+NEG 11 direct-sum [[232,24,4]]=2x[[116,12,4]] rejected: PASS | dominated/tied by known [[224,32,4]]
+NEG 12 direct-sum [[254,10,5]]=2x[[127,5,5]] rejected: PASS | dominated/tied by known [[244,12,5]]
+NEG 13 tie with round-5 record [[224,32,4]] rejected: PASS | dominated/tied by known [[224,32,4]]
+NEG 14 direct-sum [[488,24,5]]=2x[[244,12,5]] (round-6 record) rejected: PASS | dominated/tied by known [[488,24,6]]
+NEG 15 tie [[430,82,4]] (2610.06535 Table 5) rejected: PASS | dominated/tied by known [[428,82,4]]
+NEG 16 tie [[476,36,5]] = 2x[[238,18,5]] (catalogue) rejected: PASS | dominated by direct sum of known codes (k=36 at length<=476, d>=5)
+NEG_CONTROLS passed 16/16
+TOTAL_RUNTIME_S 1.62
+ALL_PASS

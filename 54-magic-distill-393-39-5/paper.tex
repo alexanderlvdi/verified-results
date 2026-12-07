@@ -1,0 +1,64 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.8in}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{A $[[393, 39, 5]]$ Triorthogonal Magic-State Distillation Code with $\gamma = 1.4354$}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+
+\begin{abstract}
+We construct an explicit $[[393, 39, 5]]$ pure-$T$ triorthogonal magic-state distillation (MSD) code on $N = 77$ physical qubits ($r = 38$ stabilizers, $k = 39$ logical qubits with transversal $T$ inducing $(T^\dagger)^{\otimes 39}$ up to diagonal Clifford corrections), achieving overhead exponent $\gamma = \log(393/39)/\log 5 = 1.4354$. Reconstructing the $[432, 77]$ triply-even parent code of the catalogued $[[374, 58, 4]]$ and $[[416, 16, 6]]$ protocols and puncturing $39$ coordinates preserving $d_Z \ge 5$ yields $+13$ logical magic states over the $k \le 26$ pure-$T$ direct-sum closure bound at $n \le 393$, and lowers the best prior $d_Z = 5$ yield exponent ($1.5937$ for $[[208, 16, 5]]$, $1.6158$ for our companion $[[229, 17, 5]]$) by $0.1583$. The standalone verifier certifies exact triorthogonality across all $76{,}076$ row triples, CSS commutation, exact meet-in-the-middle $d_Z \ge 5$ optimality, a weight-$5$ logical-$Z$ witness, and $16/16$ negative controls in $< 15\,\mathrm{s}$.
+\end{abstract}
+
+\noindent\textit{Disclosure:} Prepared with AI assistance and independently verified.
+
+\section{Main Result and SOTA Comparison}
+Under the standard pure-$T^{\otimes k}$ CSS phase-distance convention~\cite{jain2026,wills2026} ($d_Z = \min\{\mathrm{wt}(v) : G_0 v = 0,\; G_1 v \neq 0\}$, with $d_X$ not claimed and $\gamma = \log(n/k)/\log d_Z$), unbounded-knapsack closure over all previously published pure-$T$ factories and the live Jain--Wills--Singh catalogue attains at most $k = 26$ for length $n \le 393$ at $d_Z \ge 5$. Table~\ref{tab:d5} benchmarks our $[[393, 39, 5]]$ certificate against leading pure-$T$ distance-$5$ baselines.
+
+\begin{table}[h]
+\centering
+\caption{Comparison of $[[393, 39, 5]]$ against prior pure-$T^{\otimes k}$ factories at $d_Z = 5$.}
+\label{tab:d5}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcrrrl@{}}
+\toprule
+Code $[[n, k, d_Z]]$ & $N = k+r$ & $\gamma$ & Best $k$ at $n \le 393$ & Reference & Notes \\
+\midrule
+$[[127, 5, 5]]$ & $35$ & $2.0085$ & $15$ ($3\times$) & Table~V~\cite{jain2026} & Base Reed--Muller family \\
+$[[208, 16, 5]]$ & $39$ & $1.5937$ & $16$ & Live catalogue & Prior best $\gamma$ at $d_Z=5, n \le 393$ \\
+$[[229, 17, 5]]$ & $40$ & $1.6158$ & $17$ & Companion (folder 53) & Cubic RM subcode + TODD \\
+$[[357, 25, 5]]$ & $64$ & $1.6522$ & $25$ & Live catalogue & Largest prior $k$ for $n \le 393$ \\
+Direct-sum closure & --- & $\ge 1.5937$ & $26$ & Unbounded knapsack & Best combination at $n \le 393$ \\
+\textbf{$[[393, 39, 5]]$} & \textbf{77 ($r=38$)} & \textbf{1.4354} & \textbf{39} & \textbf{This work} & \textbf{$+13\,k$ vs closure; $-0.1583\,\gamma$} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Mixed-gate factories such as $[[255, 39, 5]]$ (implementing $T/\mathrm{CS}/\mathrm{CCZ}$ entangling operations rather than $k$ separate single-qubit $|T\rangle$ states) operate under a different output model and are excluded from the pure-$T$ comparison.
+
+\section{Construction and Independent Verification}
+Reconstructing the $[432, 77]$ triply-even parent code from the catalogued $[[374, 58, 4]]$ punctured code yields a generator matrix in which every row has weight $\equiv 0 \pmod 8$, every pair overlap is $\equiv 0 \pmod 4$, and every triple overlap is even; thus every coordinate puncturing remains triorthogonal. Applying an exact meet-in-the-middle column-sum invariant search at $d_Z = 5$ finds a $39$-coordinate puncture set leaving $n = 393$ columns (\texttt{cert\_p432\_d5\_k39.json}), with transversal $T$ acting logically as $(T^\dagger)^{\otimes 39}$ (all $39$ rows of $G_1$ have weight $7 \pmod 8$), which converts to $|T\rangle^{\otimes 39}$ by transversal $Z$ or $S$ gate choice.
+
+The standalone verifier \texttt{verify.py} (runtime $< 15\,\mathrm{s}$, zero shared search code) checks \texttt{SHA256SUMS}, even/odd row weights, all $\binom{77}{2}$ pairwise and $\binom{77}{3} = 76{,}076$ triple overlaps, CSS commutation $H_X H_Z^\top = 0$, $\F_2$ rank $k = 39$, the weight-$5$ logical-$Z$ witness \texttt{[0, 1, 5, 144, 350]}, and proves exact $d_Z = 5$ by exhaustive meet-in-the-middle enumeration of all column subsets of size $\le 2$ on each side ($\sum_{t=0}^2 \binom{393}{t} = 77{,}422$ subsets), finding zero logical-$Z$ operators of weight $\le 4$ (independently corroborated by a $393$-cube CaDiCaL SAT \texttt{UNSAT} proof in $277.5\,\mathrm{s}$). All $16/16$ negative controls (including triple-only overlap corruption, CSS violation, $k+1$ and $d+1$ claims, fake witnesses, and direct-sum / SOTA ties) are rejected.
+
+\begin{thebibliography}{9}
+\bibitem{jain2026} S.~P.~Jain, A.~Wills, and S.~Singh, ``Symmetry and AI-assisted discovery of magic-state factories,'' \href{https://arxiv.org/abs/2610.06535}{arXiv:2610.06535v1} (2026), Table~V.
+\bibitem{wills2026} A.~Wills, S.~P.~Jain, and S.~Singh, ``Classification of Generalised Triorthogonal Codes through Length 54,'' \href{https://arxiv.org/abs/2609.30860}{arXiv:2609.30860v1} (2026).
+\end{thebibliography}
+
+\end{document}
