@@ -32,30 +32,30 @@ In bilinear complexity, schemes over $\Z$ avoid divisions by integers $>1$ and r
 
 \begin{table}[h]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{3.6pt}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
 \caption{Exact integer ($\Z$) bilinear rank records vs.\ published $\Z$-rank and block-recursive bounds.}
 \label{tab:sota}
 \begin{tabular}{@{}llrrrl@{}}
 \toprule
-Problem & Tensor / Shape & Prior $\Z$ / Block Bound & Ours $\Z$-rank & $\max|c|$ & Method \& SOTA Source \\
+Problem & Tensor & Prior $\Z$ / Block & Ours & $\max|c|$ & Method \\
 \midrule
-Matmul $\langle 4,11,16\rangle$ & $44\times 176\times 64$ & $480$ (\cite{perminov2026,lacelle2026}, $\Q=477$) & $\mathbf{477}$ ($-3$) & $2$ & Exact SNF rank-$3$ clearing \\
-Matmul $\langle 4,11,13\rangle$ & $44\times 143\times 52$ & $401$ (\cite{perminov2026,lacelle2026}, $\Q=397$) & $\mathbf{400}$ ($-1$) & $7$ & SNF $(10,21,15)$ + $\F_2$ walk + Hensel $\Z$-lift \\
-$\mathrm{SYRK}(6,3)$ & $18\times 18\times 21$ & $57$ ($2\cdot 17 + 23$~\cite{khoruzhii2025}) & $\mathbf{54}$ ($-3$) & $3$ & Full-pivot $p=2$ Hensel lift from $\F_2$ \\
-$\mathrm{SYRK}(6,6)$ & $36\times 36\times 21$ & $110$ ($2\cdot 34 + 42$~\cite{khoruzhii2025,perminov2026}) & $\mathbf{108}$ ($-2$) & $3$ & Direct $\Z$-composition of $\mathrm{SYRK}(6,3)=54$ \\
-$\mathrm{SYRK}(5,4)$ & $20\times 20\times 15$ & $52$ ($26 + 26$~\cite{khoruzhii2025}) & $\mathbf{51}$ ($-1$) & $4$ & Multi-walk full $p=2$ Hensel $\Z$-lift \\
+$\langle 4,11,16\rangle$ & $44\!\times\!176\!\times\!64$ & $480$ (\cite{perminov2026,lacelle2026}) & $\mathbf{477}$ ($-3$) & $2$ & SNF rank-$3$ clearing ($\Q=477$) \\
+$\langle 4,11,13\rangle$ & $44\!\times\!143\!\times\!52$ & $401$ (\cite{perminov2026,lacelle2026}) & $\mathbf{400}$ ($-1$) & $7$ & SNF + $\F_2$ walk + Hensel $\Z$-lift \\
+$\mathrm{SYRK}(6,3)$ & $18\!\times\!18\!\times\!21$ & $57$ ($2\cdot 17\!+\!23$~\cite{khoruzhii2025}) & $\mathbf{54}$ ($-3$) & $3$ & Full $p=2$ Hensel lift from $\F_2$ \\
+$\mathrm{SYRK}(6,6)$ & $36\!\times\!36\!\times\!21$ & $110$ ($2\cdot 34\!+\!42$~\cite{khoruzhii2025,perminov2026}) & $\mathbf{108}$ ($-2$) & $3$ & $\Z$-composition of $\mathrm{SYRK}(6,3)$ \\
+$\mathrm{SYRK}(5,4)$ & $20\!\times\!20\!\times\!15$ & $52$ ($26\!+\!26$~\cite{khoruzhii2025}) & $\mathbf{51}$ ($-1$) & $4$ & Multi-walk $p=2$ Hensel $\Z$-lift \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{remark}[Scope of Integer Coefficient Bound]
-On $\langle 4,11,16\rangle$ and $\langle 4,11,13\rangle$, Perminov's \texttt{FastMatrixMultiplication/docs/ranks.md}~\cite{perminov2026} and Lacelle's catalog~\cite{lacelle2026} list $\mathrm{ZT} = \Z = 480$ ($\Q = 477$) and $\mathrm{ZT} = \Z = 401$ ($\Q = 397$), respectively. Because our integer schemes have $\max|c| \in \{2, 7\}$, they strictly improve the $\Z$-rank ($480 \to 477$ and $401 \to 400$) while leaving the ternary $\mathrm{ZT}$-rank unchanged. For $\mathrm{SYRK}(n,k)$, Khoruzhii--Gel{\ss}--Pokutta~\cite{khoruzhii2025} (Table~3) reported exact $\Z$-ranks only for $n \le 5$; our $p=2$ Hensel lifts turn known $\F_2$-ranks ($54, 108, 51$) into exact $\Z$-schemes beating block-recursive $\Z$ compositions ($57, 110, 52$).
+On $\langle 4,11,16\rangle$ and $\langle 4,11,13\rangle$, Perminov's \texttt{ranks.md}~\cite{perminov2026} and Lacelle~\cite{lacelle2026} list $\mathrm{ZT} = \Z = 480$ ($\Q = 477$) and $\mathrm{ZT} = \Z = 401$ ($\Q = 397$), respectively. Because our integer schemes have $\max|c| \in \{2, 7\}$, they strictly improve the $\Z$-rank ($480 \to 477$ and $401 \to 400$) while leaving the ternary $\mathrm{ZT}$-rank unchanged. For $\mathrm{SYRK}(n,k)$, Khoruzhii--Gel{\ss}--Pokutta~\cite{khoruzhii2025} (Table~3) reported exact $\Z$-ranks only for $n \le 5$; our $p=2$ Hensel lifts turn known $\F_2$-ranks ($54, 108, 51$) into exact $\Z$-schemes beating block-recursive $\Z$ compositions ($57, 110, 52$).
 \end{remark}
 
 \section{Denominator Clearing and Full-Pivot Hensel Lifting}
 \begin{enumerate}
-\item \textbf{SNF denominator clearing ($\langle 4,11,16\rangle = 477$):} Starting from the rational rank-$477$ scheme \texttt{4x11x16\_m477\_Q.json}, left/right matrix sandwiching $(P, Q, R) \in \mathrm{GL}_4(\Q)\times\mathrm{GL}_{11}(\Q)\times\mathrm{GL}_{16}(\Q)$ aligned via Smith Normal Form clears all denominators simultaneously, producing \texttt{4x11x16\_m477\_Z.json} with $\max |c| = 2$.
+\item \textbf{SNF denominator clearing ($\langle 4,11,16\rangle = 477$):} Starting from the rational rank-$477$ scheme \texttt{4x11x16\_m477\_Q.json}, left/right sandwiching $(P, Q, R) \in \mathrm{GL}_4(\Q)\times\mathrm{GL}_{11}(\Q)\times\mathrm{GL}_{16}(\Q)$ aligned via Smith Normal Form clears all denominators simultaneously, producing \texttt{4x11x16\_m477\_Z.json} with $\max |c| = 2$.
 \item \textbf{SNF + $\F_2$ flip-walk + Hensel $\Z$-lifting ($\langle 4,11,13\rangle = 400$):} Reducing the rational rank-$397$ scheme via SNF $(10,21,15)$ and projecting modulo $2$ followed by $\F_2$ flip-graph exploration and full-pivot $2$-adic Hensel lifting ($U,V,W \bmod 2^k \to \Z$) yields \texttt{4x11x13\_m400\_Z.json} with $\max |c| = 7$.
 \item \textbf{Full-pivot $2$-adic Hensel lift for $\mathrm{SYRK}$:} Simple $\{-1,0,+1\}$ sign-lifting fails on $\F_2$ schemes for $\mathrm{gt}(6,3)=54$ and $\mathrm{gt}(5,4)=51$. Using unrestricted integer Newton steps over $\Z/2^k\Z$ yields exact $\Z$-schemes \texttt{Z\_gt6\_3\_r54.txt} ($\max|c|=3$) and \texttt{Z\_gt5\_4\_r51.txt} ($\max|c|=4$); direct $\Z$-composition of two copies of \texttt{Z\_gt6\_3\_r54.txt} on split columns $X = [X_1 \mid X_2] \in \Z^{6\times 6}$ gives \texttt{Z\_gt6\_6\_r108.txt} ($54 + 54 = 108$, $\max|c|=3$).
 \end{enumerate}
