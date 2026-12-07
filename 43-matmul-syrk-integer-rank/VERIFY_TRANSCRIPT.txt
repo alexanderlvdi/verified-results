@@ -4,11 +4,12 @@ PASS MATMUL schemes/4x11x13_m399_Z.json: dims=(4, 11, 13) Z_rank=399 (beats SOTA
 PASS SYRK schemes/Z_gt5_4_r51.txt: gt(5,4) Z_rank=51 max_coeff=4
 PASS SYRK schemes/Z_gt6_2_r36.txt: gt(6,2) Z_rank=36 max_coeff=8
 PASS SYRK schemes/Z_gt6_3_r54.txt: gt(6,3) Z_rank=54 max_coeff=3
-PASS SYRK schemes/Z_gt6_4_r71.txt: gt(6,4) Z_rank=71 max_coeff=3
+PASS SYRK schemes/Z_gt6_4_r70.txt: gt(6,4) Z_rank=70 max_coeff=3
 PASS SYRK schemes/Z_gt6_5_r90.txt: gt(6,5) Z_rank=90 max_coeff=8
-PASS SYRK schemes/Z_gt6_6_r107.txt: gt(6,6) Z_rank=107 max_coeff=8
-PASS SYRK schemes/Z_gt6_7_r125.txt: gt(6,7) Z_rank=125 max_coeff=3
-PASS SYRK schemes/Z_gt6_8_r142.txt: gt(6,8) Z_rank=142 max_coeff=3
+PASS SYRK schemes/Z_gt6_6_r106.txt: gt(6,6) Z_rank=106 max_coeff=8
+PASS SYRK schemes/Z_gt6_7_r124.txt: gt(6,7) Z_rank=124 max_coeff=3
+PASS SYRK schemes/Z_gt6_8_r140.txt: gt(6,8) Z_rank=140 max_coeff=3
+PASS SYRK schemes/Z_gt6_9_r160.txt: gt(6,9) Z_rank=160 max_coeff=8
 PASS SYRK schemes/Z_gt7_2_r48.txt: gt(7,2) Z_rank=48 max_coeff=4
 PASS SYRK schemes/Z_gt7_3_r71.txt: gt(7,3) Z_rank=71 max_coeff=2
 PASS SYRK schemes/Z_gt8_3_r90.txt: gt(8,3) Z_rank=90 max_coeff=1
@@ -19,4 +20,4 @@ PASS NEGATIVE NC4_wrong_C_layout: rejected (Matmul tensor mismatch for (4, 11, 1
 PASS NEGATIVE NC5_overclaim_rank: rejected (Overclaimed SOTA rank 477)
 PASS NEGATIVE NC6_corrupt_syrk: rejected (SYRK gt(6,3) tensor mismatch)
 PASS NEGATIVE NC7_non_integer_syrk: rejected (invalid literal for int() with base 10: '1/2')
-ALL_PASS elapsed=1.05s
+ALL_PASS elapsed=1.06s
