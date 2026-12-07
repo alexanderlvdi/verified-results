@@ -1,0 +1,41 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\title{\vspace{-1.2em}\textbf{Compact $[[839, 131, 5]]$ ($\gamma = 1.1538$) and $[[838, 130, 5]]$ ($\gamma = 1.1578$) Pure-$T$ Magic-State Distillation Factories}}
+\author{Alexander LaVerdi\thanks{Prepared with AI assistance and independently verified.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present two explicit generalized triorthogonal pure-$T$ magic-state distillation codes, \textbf{$[[839, 131, 5]]$} ($\gamma = \log(839/131)/\log(5) = \mathbf{1.1538}$, $6.40$ $T$-gates per output) and \textbf{$[[838, 130, 5]]$} ($\gamma = \mathbf{1.1578}$, $6.45$ $T$-gates per output). In the regime $n' \le 839$ and $d' \ge 5$, both codes strictly improve upon the prior best overhead $\gamma = 1.1973$ of $[[838, 122, 5]]$ from the Jain--Wills--Singh catalogue~\cite{jws2026}, yielding $+9$ and $+8$ additional logical qubits respectively. Both certificates pass independent triorthogonality, CSS commutativity, $\mathbb{Z}_8$ phase-polynomial, exact meet-in-the-middle distance ($d_Z = 5$), and $21/21$ planted negative-control checks, and are further confirmed by an independent class-multiset cube-and-conquer \texttt{CaDiCaL} SAT UNSAT proof across $13{,}276$ instances.
+\end{abstract}
+
+\section{Results and Regime}
+Starting from the $[[844, 128, 5]]$ generalized triorthogonal parent code in~\cite{jws2026}, iterative shorten-and-re-extend walks within the Clifford-corrected triorthogonal class produce the two non-dominated $d_Z = 5$ codes in Table~\ref{tab:msd}.
+
+\begin{table}[h]
+\centering
+\caption{New non-dominated $d_Z = 5$ pure-$T$ factories ($n \le 839$).}
+\label{tab:msd}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Code $[[n, k, d_Z]]$ & $\gamma = \log(n/k)/\log(d_Z)$ & $n/k$ & Prior $\gamma$ ($n' \le n$) \\
+\midrule
+\textbf{$[[839, 131, 5]]$} & \textbf{1.1538} & 6.40 & 1.1973 \\
+\textbf{$[[838, 130, 5]]$} & \textbf{1.1578} & 6.45 & 1.1973 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Independent Verification}
+Running \texttt{python3 verify.py} validates \texttt{SHA256SUMS}, checks triorthogonality, CSS commutativity ($H_X H_Z^T = 0$), exact logical count $k$, the exact $\mathbb{Z}_8$ phase-polynomial identity, exact meet-in-the-middle $Z$-distance $d_Z = 5$ with explicit weight-$5$ logical witnesses, Pareto and $\gamma$-overhead dominance across all known $d' \ge d$ pure-$T$ codes in~\cite{jws2026} and our prior packages, and rejects $21/21$ planted negative controls. An independent class-multiset cube-and-conquer \texttt{CaDiCaL 1.5.3} encoding (\texttt{src/satms.py}) partitions all weight $\le 4$ supports into $13{,}276$ SAT instances, all proved UNSAT.
+
+\begin{thebibliography}{9}
+\bibitem{jws2026} S.~Jain, A.~Wills, and M.~Singh, ``Magic State Distillation with Generalized Triorthogonal Codes,'' \texttt{arXiv:2610.06535v1}, 2026.
+\end{thebibliography}
+
+\end{document}

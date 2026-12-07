@@ -8,7 +8,8 @@ Explicit constructions, counterexamples, proofs, and certificates across combina
 |---|---|---|---|
 | Quantum LDPC (`w=6`) | `[[360, 20, 20]]` ($`kd^2/n = 22.22`$, exact `CaDiCaL` $`d=20`$) | `[[372, 14, 20]]` (`15.05`), IBM `[[288, 12, 18]]` (`13.50`) | [`57-qldpc-weight6-360-20-20/`](57-qldpc-weight6-360-20-20/) · [paper.pdf](57-qldpc-weight6-360-20-20/paper.pdf) |
 | Quantum LDPC (`k >= 24`) | `[[448, 24, 20]]` ($`kd^2/n = 21.43`$, exact `CaDiCaL` $`d=20`$) | `[[372, 14, 20]]` (`PRX Quantum` '25) | [`65-qldpc-weight6-448-24-20/`](65-qldpc-weight6-448-24-20/) · [paper.pdf](65-qldpc-weight6-448-24-20/paper.pdf) |
-| Magic-State Distillation | `[[371, 41, 5]]` ($`\gamma = 1.3686`$) + 8 non-dominated `d=4,5` pure-$`T`$ codes | `[[208, 16, 5]]` (`1.5937`, Jain–Wills–Singh) | [`71-magic-distill-371-41-5/`](71-magic-distill-371-41-5/) · [paper.pdf](71-magic-distill-371-41-5/paper.pdf) |
+| Magic-State Distillation | `[[371, 41, 5]]` ($`\gamma = 1.3686`$) + `[[839, 131, 5]]` ($`\gamma = 1.1538`$) | `[[208, 16, 5]]` (`1.5937`), `[[838, 122, 5]]` (`1.1973`) | [`71-magic-distill-371-41-5/`](71-magic-distill-371-41-5/) · [`72-magic-distill-839-131-5/`](72-magic-distill-839-131-5/) |
+| Cayley Degree–Diameter | **16 Cayley-graph records** at $`D \in \{2, 3, 4\}`$ (`208..21,336` vertices) | CombinatoricsWiki Cayley table (`200..21,333`) | [`73-cayley-degree-diameter/`](73-cayley-degree-diameter/) · [paper.pdf](73-cayley-degree-diameter/paper.pdf) |
 | Cryptographic Circuits | `GF(2^8)` AES multiplier in `111` gates at depth `6` (`36` AND + `75` XOR) | `112` gates at depth `6` (Jain Oct 2026) | [`68-gf256-aes-mul-111-d6/`](68-gf256-aes-mul-111-d6/) · [paper.pdf](68-gf256-aes-mul-111-d6/paper.pdf) |
 | Zarankiewicz Numbers | `z(23,23;3,4) >= 265`, `z(n,n;3,4)` (`24..32`), & 7 `z(m,n;3,3)` beats | `253` (Ye Zenodo `24671075`); R23 table (`148..169`) | [`69-zarankiewicz-records/`](69-zarankiewicz-records/) · [paper.pdf](69-zarankiewicz-records/paper.pdf) |
 | Constant-Weight Codes | `A(30, 10, 15) >= 1,504` (`+46` codewords) | `1,458` (Brouwer `Andw.html`) | [`70-constant-weight-a30-10-15/`](70-constant-weight-a30-10-15/) · [paper.pdf](70-constant-weight-a30-10-15/paper.pdf) |
@@ -91,6 +92,8 @@ Explicit constructions, counterexamples, proofs, and certificates across combina
 | 69 | Zarankiewicz $`z(23,23;3,4)`$, open $`z(n,n;3,4)`$ (`24..32`), & 7 $`z(m,n;3,3)`$ cells | `253` (Ye Zenodo `24671075`); `iscottyd/zarankiewicz` R23 (`148..169`) | **`z(23,23;3,4) >= 265`** (`+12`), **`n=24..32`** (`288..416`), **7 `(3,3)` beats** (`+1..+4`) | 1-page PDF preprint, 17 matrices, dual row/col check & `6/6` controls | `69-zarankiewicz-records/` |
 | 70 | Binary constant-weight code $`A(30, 10, 15)`$ | `1,458` (Brouwer `Andw.html` LB; `A(30,10,14)=1,467`) | **`A(30, 10, 15) >= 1,504`** (**`+46` codewords**, $`\mathbb{Z}_{28}`$ Singer cycle) | 1-page PDF preprint, dual `1,130,256`-pair exact check & `6/6` controls | `70-constant-weight-a30-10-15/` |
 | 71 | Compact $`d_Z = 5`$ pure-$T$ MSD code `[[371, 41, 5]]` + 8 $`d_Z \in \{4, 5\}`$ factories | `[[388,40,5]]` (`66`, $`\gamma=1.4118`$), `[[285,23,5]]`, `[[338,54,4]]`, `[[407,73,4]]` | **`[[371, 41, 5]]`** ($`\gamma=1.3686`$, `9.05 T/st.`), `[[273,23,5]]`, `[[262,22,5]]`, + 6 more | 1-page PDF preprint, 9 JSON certs, MITM + `Cadical153` & `12/12` controls | `71-magic-distill-371-41-5/` |
+| 72 | Compact $`d_Z = 5`$ pure-$T$ MSD codes `[[839, 131, 5]]` & `[[838, 130, 5]]` | `[[838, 122, 5]]` (`arXiv:2610.06535v1`, $`\gamma = 1.1973`$) | **`[[839, 131, 5]]`** ($`\gamma=1.1538`$, `6.40 T/st.`), **`[[838, 130, 5]]`** ($`\gamma=1.1578`$) | 1-page PDF preprint, 2 JSON certs, MITM + `CaDiCaL` cube-and-conquer SAT & `21/21` controls | `72-magic-distill-839-131-5/` |
+| 73 | Cayley graph degree–diameter lower bounds ($`D \in \{2, 3, 4\}`$, 16 graphs) | CombinatoricsWiki Cayley table (`200..21,333`) | **`208, 216, 216`** (`D=2, d=18..20`), **`1200..2016`** (`D=3, d=16..20`), **`3924..21336`** (`D=4, d=12,14..20`) | 1-page PDF preprint, 16 compact group+`S` JSONs (< 1 KB each), BFS rebuild & `10/10` controls | `73-cayley-degree-diameter/` |
 
 ## Usage
 
@@ -110,7 +113,7 @@ sha256sum -c SHA256.txt
 ## Verification Notes
 
 - All verifiers use relative paths and require zero network access.
-- Folders `04` through `71` include negative controls (corrupted witnesses or claims that must fail verification).
+- Folders `04` through `73` include negative controls (corrupted witnesses or claims that must fail verification).
 - Folders `23` and `29` omit the 44 MB third-party `[S2026b]` base histogram (`hist60.txt.gz`, SHA-256 `faeb3840...`) from git; `verify.py` verifies all primes, exact multiplicative orders, and negative controls offline, and automatically triggers full histogram replay if `dl/hist60.txt.gz` + `numpy` are present.
 - Folders `22` and `24`–`27` run exact rational/`Fraction`/schema/rank checks + negative controls cleanly without `python-flint`, and automatically run full Arb/FLINT interval verification (`verify_win.py`) when `python-flint` is installed.
 - Note: results, proofs, and verification scripts were developed with AI assistance.
