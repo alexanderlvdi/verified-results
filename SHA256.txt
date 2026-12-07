@@ -409,8 +409,8 @@ b8158aa2d5feefac6dca73e22fc45406b21e21a0aae705920130c2c83744c2fa  ./38-and-depth
 f0c7b932e8c35e142ea7bb81976ca1a926add908593de48b6371e04eec59128b  ./38-and-depth1-quadratic-sboxes/circuits/x9_gf256_13AND.json
 2fccb17fa433dd072e4453f026a673e659e2da596302b4c5de8f54042598fa83  ./38-and-depth1-quadratic-sboxes/paper.pdf
 253e6c2aba27fd700cab23a43c024208b16f3e18059013a4e8e6f09190411d0f  ./38-and-depth1-quadratic-sboxes/paper.tex
-dd4a69383e8c6b71789af052bb08c58b2b8a2113c68da42589f7db0940d6fada  ./38-and-depth1-quadratic-sboxes/README.md
-7c8ea35fe578a582f97d32dd82794031fab3e19f275a1c87a7f54a092c655412  ./38-and-depth1-quadratic-sboxes/SHA256SUMS
+03276528177c66dcefb4c720a081e055a4236ac553e27fdfd6b1a2855f65b6cb  ./38-and-depth1-quadratic-sboxes/README.md
+6f921744455979fbd77cb479bc7b0d0a2bc3dbab8b67926a2716aa62077920f5  ./38-and-depth1-quadratic-sboxes/SHA256SUMS
 613b4a37cc5ffcc10270cae451a9c61c16a96d8de995b44fb146f01a7a95ab91  ./38-and-depth1-quadratic-sboxes/verify.py
 9dc6cc9e8333de42b270aff0fcbd56df441ccd8761fa0a16f49a4fbc834b3102  ./38-and-depth1-quadratic-sboxes/VERIFY_TRANSCRIPT.txt
 e920f29d13fbcb87011f82faf8903f92e78c3a8b982685bb1ba7064ce72d6812  ./39-primates-inv-exact-mc8/paper.pdf
