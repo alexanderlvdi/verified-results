@@ -1,0 +1,59 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.8in}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{A $[[249, 39, 4]]$ Triorthogonal Magic-State Distillation Code with $\gamma = 1.3373$}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+
+\begin{abstract}
+We construct an explicit $[[249, 39, 4]]$ pure-$T$ triorthogonal magic-state distillation (MSD) code on $N = 57$ physical qubits ($r = 18$ stabilizers, $k = 39$ logical qubits with transversal $T$ inducing $(T^\dagger)^{\otimes 39}$ up to diagonal Clifford corrections), achieving overhead exponent $\gamma = \log(249/39)/\log 4 = 1.3373$. Puncturing $39$ coordinates of the $[288, 57]$ triply-even parent code while preserving $d_Z \ge 4$ yields $+2$ logical magic states over the $k \le 37$ pure-$T$ direct-sum closure bound at $n \le 249$ and strictly improves upon the best prior $d_Z = 4$ yield exponent in that range ($1.3577$ for $[[243, 37, 4]]$ and $1.4037$ for our companion $[[224, 32, 4]]$). The standalone verifier proves $d_Z = 4$ by both exact meet-in-the-middle enumeration and \texttt{Cadical153} SAT \texttt{UNSAT} at weight $\le 3$, verifies a weight-$4$ witness \texttt{[5, 6, 159, 240]}, and rejects $16/16$ negative controls in $< 5\,\mathrm{s}$.
+\end{abstract}
+
+\noindent\textit{Disclosure:} Prepared with AI assistance and independently verified.
+
+\section{Main Result and SOTA Comparison}
+Under the pure-$T^{\otimes k}$ CSS phase-distance convention~\cite{jain2026,wills2026} ($d_Z = \min\{\mathrm{wt}(v) : G_0 v = 0,\; G_1 v \neq 0\}$, with $d_X$ not claimed and $\gamma = \log(n/k)/\log d_Z$), unbounded-knapsack closure over all previously published pure-$T$ factories and the live Jain--Wills--Singh catalogue attains at most $k = 37$ for length $n \le 249$ at $d_Z \ge 4$. Table~\ref{tab:d4} compares our certificate against leading $d_Z = 4$ baselines.
+
+\begin{table}[h]
+\centering
+\caption{Comparison of $[[249, 39, 4]]$ against prior pure-$T^{\otimes k}$ factories at $d_Z = 4$.}
+\label{tab:d4}
+\begin{tabular}{@{}lcrrrl@{}}
+\toprule
+Code $[[n, k, d_Z]]$ & $N = k+r$ & $\gamma$ & Best $k$ at $n \le 249$ & Reference & Notes \\
+\midrule
+$[[116, 12, 4]]$ & $28$ & $1.6365$ & $24$ ($2\times$) & Table~V~\cite{jain2026} & Base catalogue $d=4$ block \\
+$[[224, 32, 4]]$ & $51$ & $1.4037$ & $32$ & Companion (folder 46) & Punctured length-$256$ cubic RM \\
+$[[243, 37, 4]]$ & $57$ & $1.3577$ & $37$ & Live catalogue & Prior best $\gamma$ \& $k$ at $d_Z=4, n \le 249$ \\
+Direct-sum closure & --- & $\ge 1.3577$ & $37$ & Unbounded knapsack & Best combination at $n \le 249$ \\
+\textbf{$[[249, 39, 4]]$} & \textbf{57 ($r=18$)} & \textbf{1.3373} & \textbf{39} & \textbf{This work} & \textbf{$+2\,k$ vs closure; $-0.0204\,\gamma$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Construction and Dual Exact Verification}
+Starting from the $[288, 57]$ triply-even parent code, an exact meet-in-the-middle column-sum invariant search at $d_Z = 4$ finds a $39$-coordinate puncture set leaving $n = 249$ columns (\texttt{cert\_p288\_d4\_k39.json}), with transversal $T$ acting logically as $(T^\dagger)^{\otimes 39}$ (all $39$ rows of $G_1$ have weight $7 \pmod 8$).
+
+The standalone verifier \texttt{verify.py} (runtime $< 5\,\mathrm{s}$, zero shared search code) checks \texttt{SHA256SUMS}, even/odd row weights, all $\binom{57}{2}$ pairwise and $\binom{57}{3} = 29{,}260$ triple overlaps, CSS commutation $H_X H_Z^\top = 0$, $\F_2$ rank $k = 39$, the weight-$4$ logical-$Z$ witness \texttt{[5, 6, 159, 240]}, and proves exact $d_Z = 4$ via \textbf{both} exhaustive meet-in-the-middle enumeration ($\mathrm{wt} \le 3$) and an ordered-slot \texttt{Cadical153} SAT \texttt{UNSAT} proof ($\mathrm{wt} \le 3$), while rejecting all $16/16$ planted negative controls.
+
+\begin{thebibliography}{9}
+\bibitem{jain2026} S.~P.~Jain, A.~Wills, and S.~Singh, ``Symmetry and AI-assisted discovery of magic-state factories,'' \href{https://arxiv.org/abs/2610.06535}{arXiv:2610.06535v1} (2026), Table~V.
+\bibitem{wills2026} A.~Wills, S.~P.~Jain, and S.~Singh, ``Classification of Generalised Triorthogonal Codes through Length 54,'' \href{https://arxiv.org/abs/2609.30860}{arXiv:2609.30860v1} (2026).
+\end{thebibliography}
+
+\end{document}

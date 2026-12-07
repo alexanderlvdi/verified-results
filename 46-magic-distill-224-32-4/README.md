@@ -1,6 +1,8 @@
 # `[[224, 32, 4]]` Triorthogonal Magic-State Distillation Code ($`\gamma = 1.4037`$)
 
 > **Preprint:** [paper.tex](paper.tex), [paper.pdf](paper.pdf)
+>
+> **Subsequent $`d_Z = 4`$ Yield Record:** See [`58-magic-distill-249-39-4`](../58-magic-distill-249-39-4/) for our **`[[249, 39, 4]]`** factory ($`\gamma = 1.3373`$, $+2\,k$ over direct-sum closure at $n \le 249$; `46` remains the Pareto-optimal record for $n \le 224$).
 
 We present three new pure-$`T^{\otimes k}`$ triorthogonal magic-state distillation codes of distance $`d_Z = 4`$ constructed by puncturing degree-3 monomial subsets of length-$256$ codes on $8$ Boolean variables, strictly beating the prior best pure-$`T^{\otimes k}`$ $`d=4`$ protocol below $n = 407$ qubits (`[[116, 12, 4]]` / direct sum `[[232, 24, 4]]`, $`\gamma = 1.6365`$, Jain–Wills–Singh `arXiv:2610.06535v1` Table V).
 
