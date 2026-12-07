@@ -1,0 +1,12 @@
+[PASS] SHA256SUMS verified (9 files)
+[PASS] WIN_gf2_409: n=409, qubits=1227, T=11649 (< SOTA 60372), CZ=375713, CX=3601022, Z8/cubic/Rabin OK
+[PASS] WIN_gf2_571: n=571, qubits=1713, T=16617 (< SOTA 104832), CZ=733143, CX=7362318, Z8/cubic/Rabin OK
+[NEG PASS] NC1_cert_bitflip -> REJECTED (AssertionError: Clifford check failed rc=-1)
+[NEG PASS] NC2_cert_drop_row -> REJECTED (AssertionError: Clifford check failed rc=-1)
+[NEG PASS] NC3_reducible_poly -> REJECTED (AssertionError: reducible)
+[NEG PASS] NC4_wrong_irred_poly -> REJECTED (AssertionError: Cubic tensor check failed rc=1)
+[NEG PASS] NC5_swap_a_c -> REJECTED (AssertionError: Cubic tensor check failed rc=1)
+[NEG PASS] NC6_qasm_tamper_t_tdg -> REJECTED (AssertionError: QASM C verify failed rc=100)
+[NEG PASS] NC7_qasm_drop_cz -> REJECTED (AssertionError: QASM C verify failed rc=10000)
+[NEG PASS] NC8_qasm_drop_cx -> REJECTED (AssertionError: QASM C verify failed rc=-12)
+ALL_VERIFICATIONS_PASSED in 22.00s

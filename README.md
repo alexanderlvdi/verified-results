@@ -1,6 +1,6 @@
 # Verified Math & Quantum Compilation Results
 
-Forty-seven self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`, `41`, `42`, `43`, `47`; `python-sat` for `32`, `35`, `37`, `40`, `42`, `45`, `46`, `47`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`, `42`, `47`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
+Forty-eight self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`, `41`, `42`, `43`, `47`; `python-sat` for `32`, `35`, `37`, `40`, `42`, `45`, `46`, `47`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`, `42`, `47`, `48`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
 
 ## Results
 
@@ -53,6 +53,7 @@ Forty-seven self-contained folders of explicit constructions, counterexamples, i
 | 45 | SAT refutation of `PrefixGPT` Table 1 `(48,7)` & overlapping-DAG optimality | `PrefixGPT` Table 1 claims `94` (`Ko.`) & `98` (`Br.`) (`arXiv:2511.19472v2`); `cell_map` only (`ArithTree`) | **`cell_map(48,7) >= 102`** (UNSAT `<= 101`, **refutes `94/98`**); **`overlap_dag` `(16,5)=31`, `(24,6)=45`** | 2-page PDF preprint, `Cadical195`/`Kissat404` proofs & `6/6` controls | `45-prefixgpt-exact-sat-refutation/` |
 | 46 | Triorthogonal magic-state distillation code `[[224, 32, 4]]` ($`\gamma = 1.4037`$) | `[[116, 12, 4]]` / `[[232, 24, 4]]` ($`\gamma = 1.6365`$, `arXiv:2610.06535v1` Table V pure-$`T^{\otimes k}`$, $n < 407$) | **`[[224, 32, 4]]`** ($`\gamma = 1.4037`$, **`-8q, +8k, -14.2%` $`\gamma`$**), `[[227, 29, 4]]`, `[[231, 25, 4]]` | 2-page PDF preprint, $`\binom{224}{\le 3}`$ + `Cadical153` $`d_Z=4`$ proof & `11/11` controls | `46-magic-distill-224-32-4/` |
 | 47 | Global weight-6 CSS qLDPC record `[[340, 16, 20]]` | Liang `[[340,16,18]]` (`15.25`); Qian–Li `w=6` `[[336,12,20]]` (`14.29`) & `w=7` `[[288,16,18]]` (`18.00`); IBM `[[288,12,18]]` (`13.50`) | **`[[340, 16, 20]]`** ($`kd^2/n = 18.82`$, `+23.4%` vs `[[340,16,18]]`, `+39.4%` vs IBM) | 2-page PDF preprint, `16,900`-leaf `Cadical195` UNSAT proof & `7/7` controls | `47-qldpc-weight6-340-16-20/` |
+| 48 | Ancilla-free NIST B-409 & B-571 quantum multipliers | `15,093`–`17,101` Tof (`>=60,372`–`68,404` T) & `26,208`–`31,171` Tof (`>=104,832` T) (`arXiv:2511.20618v3`, `ePrint 2025/017`) | **B-409 `T = 11,649`** (`-80.7%`/`-83.0%`), **B-571 `T = 16,617`** (`-84.1%`/`-90.9%`) | 2-page PDF preprint, OpenQASM 2.0 circuits & `8/8` controls | `48-quantum-nist-b409-b571-tcount/` |
 
 ## Usage
 

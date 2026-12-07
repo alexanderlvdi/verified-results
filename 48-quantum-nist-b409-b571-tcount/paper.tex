@@ -1,0 +1,67 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.78in}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Ancilla-Free Clifford$+T$ Quantum Multipliers for NIST Binary Elliptic Curves $\mathrm{GF}(2^{409})$ and $\mathrm{GF}(2^{571})$}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+
+\begin{abstract}
+We construct ancilla-free, measurement-free Clifford$+T$ quantum circuits implementing out-of-place multiplication $|a,b,c\rangle \mapsto |a,b,c \oplus (ab \bmod p_m)\rangle$ with $+1$ global phase for the two largest NIST binary elliptic-curve fields: NIST~B-409 ($\F_{2^{409}}$, $p_{409}(x)=x^{409}+x^{87}+1$, $1{,}227$ qubits) at $T$-count $\mathbf{11{,}649}$, and NIST~B-571 ($\F_{2^{571}}$, $p_{571}(x)=x^{571}+x^{10}+x^5+x^2+1$, $1{,}713$ qubits) at $T$-count $\mathbf{16{,}617}$. Against the best published Toffoli-based constructions in Yosri, Gavinsky, and Maslov~(arXiv:2511.20618v3, Table~1) and Jang et al.~(IACR ePrint~2025/017), our circuits cut $T$-count by $\mathbf{80.7\%}$--$\mathbf{83.0\%}$ on $\F_{2^{409}}$ (from $\ge 60{,}372\,T$ custom / $\ge 68{,}404\,T$ NIST B-409 down to $11{,}649\,T$) and by $\mathbf{84.1\%}$--$\mathbf{90.9\%}$ on $\F_{2^{571}}$ (from $\ge 104{,}832\,T$ at $4\,T$/Toffoli or $183{,}456\,T$ at $7\,T$/Toffoli down to $16{,}617\,T$)—achieving fewer total $T$ gates than prior Toffoli counts alone. Both OpenQASM~2.0 circuits over $\{H,\mathrm{CX},\mathrm{CZ},S,S^\dagger,Z,T\}$ and their parity certificates are verified from first principles across all $\binom{3m}{3}$ cubic triples, exact $\Z_8$ phase polynomials, and Rabin irreducibility checks.
+\end{abstract}
+
+\noindent\textit{Disclosure:} Prepared with AI assistance and independently verified.
+
+\section{Main Results and Literature Comparison}
+Table~\ref{tab:nist} compares our ancilla-free Clifford$+T$ multipliers against published quantum circuits for $\F_{2^{409}}$ and $\F_{2^{571}}$ using standard $4\,T$ (measurement-free relative/clean Toffoli lower bound) and $7\,T$ ($\mathrm{CCX}$ decomposition) accounting~\cite{yosri2025,jang2025}.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Comparison of ancilla-free $\mathrm{GF}(2^m)$ quantum multipliers for NIST B-409 and NIST B-571.}
+\label{tab:nist}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Field & Polynomial & Published SOTA (Toffoli $\to T$) & Our $T$-Count & Total Reduction & Artifacts \\
+\midrule
+$\F_{2^{409}}$ & $x^{409}+x^{87}+1$ & $17{,}101$ Tof ($\ge 68{,}404\,T$)~\cite{yosri2025} & $\mathbf{11{,}649}$ & $\mathbf{-83.0\%}$ & \texttt{WIN\_gf2\_409.txt.gz}, \texttt{.qasm.xz} \\
+$\F_{2^{409}}$ & Custom poly & $15{,}093$ Tof ($\ge 60{,}372\,T$)~\cite{yosri2025} & $\mathbf{11{,}649}$ & $\mathbf{-80.7\%}$ & (vs.\ custom poly of~\cite{yosri2025}) \\
+$\F_{2^{571}}$ & $x^{571}+x^{10}+x^5+x^2+1$ & $26{,}208$ Tof ($\ge 104{,}832\,T$ @ $4T$; $183{,}456\,T$ @ $7T$)~\cite{yosri2025} & $\mathbf{16{,}617}$ & $\mathbf{-84.1\%}$ / $\mathbf{-90.9\%}$ & \texttt{WIN\_gf2\_571.txt.gz}, \texttt{.qasm.xz.part*} \\
+$\F_{2^{571}}$ & $x^{571}+x^{10}+x^5+x^2+1$ & $31{,}171$ Tof ($\ge 124{,}684\,T$)~\cite{jang2025} & $\mathbf{16{,}617}$ & $\mathbf{-86.7\%}$ & \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Construction and Clifford Gate Tradeoff}
+We embed polynomial multiplication of degree $< 2m - 1$ over $\F_2[x]$ using mixed-$\F_2[x]$-CRT and the $\infty$-place built upon TODD-optimized small-field and local-ring multipliers, followed by global $0/1$ parity cancellation and nearest-neighbor pivot OpenQASM~2.0 synthesis over $\{H, \mathrm{CX}, \mathrm{CZ}, S, S^\dagger, Z, T\}$ with zero ancillas, zero $T^\dagger$, and zero measurements:
+\begin{itemize}
+\item \textbf{NIST B-409 (\texttt{WIN\_gf2\_409.qasm.xz}, $1{,}227$ qubits):} $11{,}649\,T$, $3{,}601{,}022\,\mathrm{CX}$, $375{,}713\,\mathrm{CZ}$, $627\,S/S^\dagger$, $301\,Z$, and $818\,H$ ($H^{\otimes 409}$ bracketing the target register).
+\item \textbf{NIST B-571 (\texttt{WIN\_gf2\_571.qasm.xz.part00/.part01}, $1{,}713$ qubits):} $16{,}617\,T$, $7{,}362{,}318\,\mathrm{CX}$, $733{,}143\,\mathrm{CZ}$, $831\,S/S^\dagger$, $443\,Z$, and $1{,}142\,H$.
+\end{itemize}
+As in our lower-degree NIST constructions, global phase-polynomial optimization trades increased Clifford gate counts for an $80.7\%$--$90.9\%$ reduction in non-Clifford $T$-gates, which dominate fault-tolerant magic-state distillation overhead.
+
+\section{Independent Verification}
+The standalone verifier \texttt{verify.py} (compiling an embedded C99 Four-Russians / OpenQASM kernel via \texttt{g++ -O3}) validates \texttt{SHA256SUMS}, Rabin irreducibility of $p_{409}$ and $p_{571}$, exact cubic tensor equality across all $\binom{1227}{3}$ and $\binom{1713}{3}$ triples ($S_1 \equiv 0$, $S_2 \equiv 0 \pmod 2$), $200$ concrete $\Z_8$ phase-polynomial tests, full C-parsed OpenQASM~2.0 identity frame restoration and exact $\Z_8$ polynomial equivalence, and rejects all $8$ planted negative controls (\texttt{NC1}--\texttt{NC8}).
+
+\begin{thebibliography}{9}
+\bibitem{jang2025} K.~Jang, V.~Srivastava, A.~Baksi, S.~Sarkar, and H.~Seo, ``New Quantum Cryptanalysis of Binary Elliptic Curves (Extended Version),'' IACR ePrint 2025/017 (2025).
+\bibitem{yosri2025} N.~Yosri, D.~Gavinsky, and D.~Maslov, ``Asymptotic yet practical optimization of quantum circuits implementing $\mathrm{GF}(2^m)$ multiplication and division operations,'' arXiv:2511.20618v3 (2026), Sec.~IX, Table~1.
+\end{thebibliography}
+
+\end{document}
