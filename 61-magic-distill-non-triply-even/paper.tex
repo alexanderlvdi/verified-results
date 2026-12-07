@@ -7,13 +7,13 @@
 \usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{microtype}
-\geometry{margin=0.72in}
+\geometry{margin=0.68in}
 
 \newcommand{\F}{\mathbb{F}}
 \newcommand{\Z}{\mathbb{Z}}
 
-\title{Seven Pure-$T$ Magic-State Distillation Codes at $d_Z \in \{3, 4, 5\}$ from Non-Triply-Even Parent Puncturing}
-\author{Alexander LaVerdi}
+\title{Fifteen Pure-$T$ Magic-State Distillation Codes at $d_Z \in \{3, 4, 5\}$ from Non-Triply-Even Parent Puncturing}
+\author{Alexander LaVerdi\thanks{Prepared with AI assistance and independently verified.}}
 \date{December 2026}
 
 \begin{document}
@@ -21,30 +21,38 @@
 \maketitle
 
 \begin{abstract}
-Relaxing the triply-even ($0 \pmod 8$) parent condition to general triorthogonal-even (Clifford-corrected $S/\mathrm{CZ}$) parents unlocks $162$ previously unsearched length-200--400 parent codes, yielding seven new pure-$T^{\otimes k}$ magic-state distillation codes across $d_Z \in \{3, 4, 5\}$: $[[338, 54, 4]]$ ($\gamma = 1.3230 < 1.3373$, $+4\,k$ over closure), four $d_Z = 5$ codes for $n \le 365$ led by $[[286, 24, 5]]$ ($\gamma = 1.5396 < 1.5937$, $+3\,k$) alongside $[[276, 22, 5]]$, $[[365, 29, 5]]$, and $[[349, 27, 5]]$, and two $d_Z = 3$ codes, $[[187, 37, 3]]$ ($-1\,T, +1\,k$ vs.\ $[[188, 36, 3]]$) and $[[157, 31, 3]]$ ($+2\,k$ at $n = 157$). All seven pass exact triorthogonality, CSS commutation, weight-$d_Z$ witnesses, exact meet-in-the-middle distance proofs, and $16/16$ negative controls.
+Relaxing the triply-even ($0 \pmod 8$) parent condition to general triorthogonal-even (Clifford-corrected $S/\mathrm{CZ}$) parents unlocks $162$ previously unsearched catalogue parents (including $N > 480$ and high-rate $\dim/N \ge 0.19$ parents), yielding fifteen new pure-$T^{\otimes k}$ magic-state distillation codes across $d_Z \in \{3, 4, 5\}$: two $d_Z = 4$ records $[[338, 54, 4]]$ ($\gamma = 1.3230 < 1.3373$, $+4\,k$ over closure) and $[[290, 46, 4]]$ ($\gamma = 1.3282$, $+3\,k$), four $d_Z = 5$ codes for $n \le 365$ led by $[[286, 24, 5]]$ ($\gamma = 1.5396 < 1.5937$, $+3\,k$), and nine $d_Z = 3$ windowed records spanning $[[156, 30, 3]]$ through $[[407, 103, 3]]$ ($\gamma = 1.2507$). All fifteen pass exact triorthogonality, CSS commutation, weight-$d_Z$ witnesses, exact meet-in-the-middle distance proofs, and $16/16$ negative controls.
 \end{abstract}
 
-\noindent\textit{Disclosure:} Prepared with AI assistance and independently verified.
-
 \section{Main Results and Windowed SOTA Comparison}
-Under the standard pure-$T^{\otimes k}$ CSS $Z$-distance convention~\cite{jain2026,wills2026} ($d_Z = \min\{\mathrm{wt}(v) : G_0 v = 0,\; G_1 v \neq 0\}$, $d_X$ not claimed), transversal $T^{\otimes n}$ realizes logical $T^{a_i}$ ($a_i \in \{1,3,5,7\}$, Clifford-equivalent to $|T\rangle^{\otimes k}$ up to $S/\mathrm{CZ}$ corrections). Table~\ref{tab:nontri} compares all seven codes against unbounded-knapsack direct-sum closure and prior best $\gamma = \log(n/k)/\log d_Z$ in each length window $n' \le n$.
+Under the standard pure-$T^{\otimes k}$ CSS $Z$-distance convention~\cite{jain2026,wills2026} ($d_Z = \min\{\mathrm{wt}(v) : G_0 v = 0,\; G_1 v \neq 0\}$, $d_X$ not claimed), transversal $T^{\otimes n}$ realizes logical $T^{a_i}$ ($a_i \in \{1,3,5,7\}$, Clifford-equivalent to $|T\rangle^{\otimes k}$ up to $S/\mathrm{CZ}$ corrections). Table~\ref{tab:nontri} compares all fifteen codes against unbounded-knapsack direct-sum closure and prior best $\gamma = \log(n/k)/\log d_Z$ in each length window $n' \le n$.
 
 \begin{table}[h]
 \centering
-\caption{Seven non-triply-even pure-$T$ MSD codes vs.\ prior $n' \le n$ baselines.}
+\caption{Fifteen non-triply-even pure-$T$ MSD codes vs.\ pre-folder-61 $n' \le n$ baselines.}
 \label{tab:nontri}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcrrrl@{}}
 \toprule
-Code $[[n, k, d_Z]]$ & $N = k+r$ & $\gamma$ & Closure $k_{\max}$ & Prior Best $\gamma$ ($n' \le n$) & Witness ($d_Z$) \& Improvement \\
+Code $[[n, k, d_Z]]$ & $N = k+r$ & $\gamma$ & Closure $k_{\max}$ & Pre-61 Best $\gamma$ ($n' \le n$) & Witness ($d_Z$) \& Improvement \\
 \midrule
 $\mathbf{[[338, 54, 4]]}$ & $74$ ($r=20$) & $\mathbf{1.3230}$ & $50$ & $1.3373$ ($[[249,39,4]]$) & \texttt{[1,2,119,196]}; $+4\,k$, $-0.0143\,\gamma$ \\
+$\mathbf{[[290, 46, 4]]}$ & $65$ ($r=19$) & $\mathbf{1.3282}$ & $43$ & $1.3373$ ($[[249,39,4]]$) & \texttt{[0,1,2,277]}; $+3\,k$, $-0.0091\,\gamma$ \\
+\midrule
 $\mathbf{[[286, 24, 5]]}$ & $55$ ($r=31$) & $\mathbf{1.5396}$ & $21$ & $1.5937$ ($[[208,16,5]]$) & \texttt{[0,1,2,10,27]}; $+3\,k$, $-0.0541\,\gamma$ \\
 $\mathbf{[[276, 22, 5]]}$ & $54$ ($r=32$) & $\mathbf{1.5716}$ & $20$ & $1.5937$ ($[[208,16,5]]$) & \texttt{[0,1,2,10,13]}; $+2\,k$, $-0.0221\,\gamma$ \\
 $\mathbf{[[365, 29, 5]]}$ & $70$ ($r=41$) & $\mathbf{1.5736}$ & $25$ & $1.5937$ ($[[208,16,5]]$) & \texttt{[0,8,201,272,319]}; $+4\,k$, $-0.0201\,\gamma$ \\
-$\mathbf{[[349, 27, 5]]}$ & $66$ ($r=39$) & $\mathbf{1.5901}$ & $24$ & $1.5937$ ($[[208,16,5]]$) & \texttt{[0,1,23,64,71]}; $+3\,k$, $-0.0036\,\gamma$ \\
-$\mathbf{[[187, 37, 3]]}$ & $47$ ($r=10$) & $\mathbf{1.4748}$ & $33$ & $1.4995$ ($[[188,36,3]]$) & \texttt{[0,2,173]}; $-1\,T, +1\,k$ vs $\#108$ \\
+$\mathbf{[[349, 27, 5]]}$ & $66$ ($r=39$) & $\mathbf{1.5901}$ & $23$ & $1.5937$ ($[[208,16,5]]$) & \texttt{[0,1,23,64,71]}; $+4\,k$, $-0.0036\,\gamma$ \\
+\midrule
+$\mathbf{[[407, 103, 3]]}$ & $114$ ($r=11$) & $\mathbf{1.2507}$ & $102$ & $1.2574$ ($[[406,102,3]]$) & \texttt{[0,14,380]}; $+1\,k$, $-0.0067\,\gamma$ \\
+$\mathbf{[[307, 71, 3]]}$ & $81$ ($r=10$) & $\mathbf{1.3327}$ & $68$ & $1.3510$ ($[[300,68,3]]$) & \texttt{[0,1,166]}; $+3\,k$, $-0.0183\,\gamma$ \\
+$\mathbf{[[209, 47, 3]]}$ & $56$ ($r=9$) & $\mathbf{1.3582}$ & $44$ & $1.4139$ ($[[208,44,3]]$) & \texttt{[0,2,42]}; $+3\,k$, $-0.0557\,\gamma$ \\
+$\mathbf{[[206, 44, 3]]}$ & $54$ ($r=10$) & $\mathbf{1.4051}$ & $43$ & $1.4216$ ($[[205,43,3]]$) & \texttt{[0,26,180]}; $+1\,k$, $-0.0165\,\gamma$ \\
+$\mathbf{[[204, 42, 3]]}$ & $52$ ($r=10$) & $\mathbf{1.4386}$ & $41$ & $1.4560$ ($[[203,41,3]]$) & \texttt{[0,8,107]}; $+1\,k$, $-0.0174\,\gamma$ \\
+$\mathbf{[[160, 32, 3]]}$ & $41$ ($r=9$) & $\mathbf{1.4650}$ & $30$ & $1.5237$ ($[[160,30,3]]$) & \texttt{[0,1,24]}; $+2\,k$ at $n=160$ ($<1.4766$) \\
+$\mathbf{[[187, 37, 3]]}$ & $47$ ($r=10$) & $\mathbf{1.4748}$ & $33$ & $1.4995$ ($[[161,31,3]]$) & \texttt{[0,2,173]}; $+4\,k$, $-1\,T,+1\,k$ vs $\#108$ \\
 $\mathbf{[[157, 31, 3]]}$ & $40$ ($r=9$) & $\mathbf{1.4766}$ & $29$ & $1.5373$ ($[[157,29,3]]$) & \texttt{[0,1,80]}; $+2\,k$ at $n=157$ vs $\#101$ \\
+$\mathbf{[[156, 30, 3]]}$ & $39$ ($r=9$) & $\mathbf{1.5007}$ & $28$ & $1.5517$ ($[[154,28,3]]$) & \texttt{[0,7,22]}; $+2\,k$, $-0.0510\,\gamma$ \\
 \bottomrule
 \end{tabular}%
 }
@@ -53,9 +61,9 @@ $\mathbf{[[157, 31, 3]]}$ & $40$ ($r=9$) & $\mathbf{1.4766}$ & $29$ & $1.5373$ (
 As noted above, global $\gamma$ is lower at larger $n$ ($[[393, 39, 5]]$ at $\gamma=1.4354$ for $d_Z=5$, and $[[750, 210, 3]]$ at $\gamma=1.159$ for $d_Z=3$); each bound here strictly improves the Pareto frontier for its respective $n' \le n$ regime.
 
 \section{Construction and Independent Verification}
-Because Bravyi--Haah triorthogonality requires only even row weights, even pairwise intersections, and even triple intersections (with quadratic phase terms absorbed by diagonal $S/\mathrm{CZ}$ Cliffords), $162$ rebuilt non-triply-even catalogue parents satisfy the exact puncturing invariant. Relaxed meet-in-the-middle puncturing search yields all seven certificates in \texttt{certs/*.json}.
+Because Bravyi--Haah triorthogonality requires only even row weights, even pairwise intersections, and even triple intersections (with quadratic phase terms absorbed by diagonal $S/\mathrm{CZ}$ Cliffords), rebuilt non-triply-even catalogue parents satisfy the exact puncturing invariant. Relaxed meet-in-the-middle puncturing search yields all fifteen certificates in \texttt{certs/*.json}.
 
-The standalone verifier \texttt{verify.py} (zero shared search code) checks \texttt{SHA256SUMS}, all $\binom{N}{2}$ pairwise and $\binom{N}{3}$ triple overlaps, CSS commutation $H_X H_Z^\top = 0$, $\F_2$ rank $k$, exact phase-identity sampling, all seven weight-$d_Z$ witnesses, exact meet-in-the-middle \texttt{UNSAT} enumeration for weight $\le d_Z - 1$ across all seven codes (plus \texttt{Cadical153} SAT \texttt{UNSAT} inside the verifier for the four $n \le 300$ codes, and external ordered-slot SAT \texttt{UNSAT} for $n > 300$), the live SOTA gate, and rejects all $16/16$ planted negative controls.
+The standalone verifier \texttt{verify.py} (zero shared search code) checks \texttt{SHA256SUMS}, all $\binom{N}{2}$ pairwise and $\binom{N}{3}$ triple overlaps, CSS commutation $H_X H_Z^\top = 0$, $\F_2$ rank $k$, exact phase-identity sampling, all fifteen weight-$d_Z$ witnesses, exact meet-in-the-middle \texttt{UNSAT} enumeration for weight $\le d_Z - 1$ across all fifteen codes (plus \texttt{Cadical153} SAT \texttt{UNSAT} inside the verifier for the ten $n \le 300$ codes, and external ordered-slot SAT \texttt{UNSAT} for the five $n > 300$ codes), the pre-folder-61 live SOTA gate, and rejects all $16/16$ planted negative controls.
 
 \begin{thebibliography}{9}
 \bibitem{jain2026} S.~P.~Jain, A.~Wills, and S.~Singh, ``Symmetry and AI-assisted discovery of magic-state factories,'' \href{https://arxiv.org/abs/2610.06535}{arXiv:2610.06535v1} (2026), Table~V ($\#101$, $\#108$).

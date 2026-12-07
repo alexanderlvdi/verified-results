@@ -3,14 +3,18 @@ PASS MATMUL schemes/4x11x16_m477_Z.json: dims=(4, 11, 16) Z_rank=477 (beats SOTA
 PASS MATMUL schemes/4x11x13_m399_Z.json: dims=(4, 11, 13) Z_rank=399 (beats SOTA 401) max_coeff=4
 PASS MATMUL_ZT schemes/4x11x16_m478_ZT.brent.txt: dims=(4, 11, 16) ZT_rank=478 (beats ZT SOTA 480) max_coeff=1
 PASS MATMUL_ZT schemes/4x11x14_m428_ZT.brent.txt: dims=(4, 11, 14) ZT_rank=428 (beats ZT SOTA 429) max_coeff=1
-PASS MATMUL_ZT schemes/4x13x15_m535_ZT.brent.txt: dims=(4, 13, 15) ZT_rank=535 (beats ZT SOTA 536) max_coeff=1
+PASS MATMUL_ZT schemes/4x13x15_m533_ZT.brent.txt: dims=(4, 13, 15) ZT_rank=533 (beats ZT SOTA 536) max_coeff=1
+PASS MATMUL_ZT schemes/6x9x16_m571_ZT.brent.txt: dims=(6, 9, 16) ZT_rank=571 (beats ZT SOTA 572) max_coeff=1
+PASS MATMUL_ZT schemes/8x11x12_m688_ZT.brent.txt: dims=(8, 11, 12) ZT_rank=688 (beats ZT SOTA 690) max_coeff=1
 PASS MATMUL_ZT schemes/8x12x14_m857_ZT.brent.txt: dims=(8, 12, 14) ZT_rank=857 (beats ZT SOTA 861) max_coeff=1
-PASS MATMUL_ZT schemes/9x10x14_m815_ZT.brent.txt: dims=(9, 10, 14) ZT_rank=815 (beats ZT SOTA 820) max_coeff=1
-PASS MATMUL_ZT schemes/9x11x12_m760_ZT.brent.txt: dims=(9, 11, 12) ZT_rank=760 (beats ZT SOTA 762) max_coeff=1
-PASS MATMUL_ZT schemes/9x13x14_m1043_ZT.brent.txt: dims=(9, 13, 14) ZT_rank=1043 (beats ZT SOTA 1050) max_coeff=1
+PASS MATMUL_ZT schemes/9x10x11_m657_ZT.brent.txt: dims=(9, 10, 11) ZT_rank=657 (beats ZT SOTA 661) max_coeff=1
+PASS MATMUL_ZT schemes/9x10x14_m814_ZT.brent.txt: dims=(9, 10, 14) ZT_rank=814 (beats ZT SOTA 820) max_coeff=1
+PASS MATMUL_ZT schemes/9x11x12_m756_ZT.brent.txt: dims=(9, 11, 12) ZT_rank=756 (beats ZT SOTA 762) max_coeff=1
+PASS MATMUL_ZT schemes/9x13x14_m1040_ZT.brent.txt: dims=(9, 13, 14) ZT_rank=1040 (beats ZT SOTA 1050) max_coeff=1
 PASS MATMUL_ZT schemes/9x14x16_m1257_ZT.brent.txt: dims=(9, 14, 16) ZT_rank=1257 (beats ZT SOTA 1260) max_coeff=1
-PASS MATMUL_ZT schemes/11x14x16_m1549_ZT.brent.txt: dims=(11, 14, 16) ZT_rank=1549 (beats ZT SOTA 1550) max_coeff=1
-PASS MATMUL_ZT schemes/12x13x15_m1450_ZT.brent.txt: dims=(12, 13, 15) ZT_rank=1450 (beats ZT SOTA 1464) max_coeff=1
+PASS MATMUL_ZT schemes/11x14x16_m1540_ZT.brent.txt: dims=(11, 14, 16) ZT_rank=1540 (beats ZT SOTA 1550) max_coeff=1
+PASS MATMUL_ZT schemes/12x12x15_m1320_ZT.brent.txt: dims=(12, 12, 15) ZT_rank=1320 (beats ZT SOTA 1326) max_coeff=1
+PASS MATMUL_ZT schemes/12x13x15_m1449_ZT.brent.txt: dims=(12, 13, 15) ZT_rank=1449 (beats ZT SOTA 1464) max_coeff=1
 PASS MATMUL_ZT schemes/12x16x16_m1839_ZT.brent.txt: dims=(12, 16, 16) ZT_rank=1839 (beats ZT SOTA 1862) max_coeff=1
 PASS SYRK schemes/Z_gt5_4_r51.txt: gt(5,4) Z_rank=51 max_coeff=4
 PASS SYRK schemes/Z_gt6_2_r36.txt: gt(6,2) Z_rank=36 max_coeff=8
@@ -32,4 +36,4 @@ PASS NEGATIVE NC5_overclaim_rank: rejected (Overclaimed SOTA rank 477)
 PASS NEGATIVE NC6_corrupt_syrk: rejected (SYRK gt(6,3) tensor mismatch)
 PASS NEGATIVE NC7_non_integer_syrk: rejected (invalid literal for int() with base 10: '1/2')
 PASS NEGATIVE NC8_non_ternary_zt: rejected (Non-ternary ZT max_coeff=2)
-ALL_PASS elapsed=64.24s
+ALL_PASS elapsed=70.68s

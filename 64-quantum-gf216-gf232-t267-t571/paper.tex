@@ -1,0 +1,55 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\title{\vspace{-1.2em}\textbf{Ancilla-Free Quantum Multipliers over $\mathrm{GF}(2^{16})$ and $\mathrm{GF}(2^{32})$\\
+at $T$-Counts $267$ and $571$}}
+\author{Alexander LaVerdi\thanks{Prepared with AI assistance and independently verified.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present explicit ancilla-free Clifford+$T$ phase-polynomial realizations of binary finite-field multiplication $|x,y,z\rangle \mapsto (-1)^{z \cdot (xy \bmod P)}|x,y,z\rangle$ over $\mathrm{GF}(2^{16})$ ($48$ qubits, $P = x^{16}+x^{12}+x^3+x+1$, \texttt{0x1100b}) at **$T$-count $267$** and over $\mathrm{GF}(2^{32})$ ($96$ qubits, $P = x^{32}+x^{28}+x^3+x^2+1$, \texttt{0x11000000d}) at **$T$-count $571$**. Relative to published VarTODD+GigaEvo records (\texttt{arXiv:2603.29894v2}, Table~1), these constructions reduce $T$-count by $116\,T$ ($30.3\%$, from $383$ to $267$) on $\mathrm{GF}(2^{16})$ and by $606\,T$ ($51.5\%$, from $1177$ to $571$) on $\mathrm{GF}(2^{32})$, while strictly improving our own recursive $\mathrm{GF}(16)^k$ Toom--Cook baselines ($273$ and $585$). Both parity tables are independently verified via exact $\mathbb{F}_2$ degree-$1,2,3$ signature matching, $65{,}536$-state modulo-$8$ phase checks of the diagonal $S/\mathrm{CZ}$ Clifford residual, and $8/8$ negative controls per field.
+\end{abstract}
+
+\section{Introduction and Main Results}
+Constructing ancilla-free $T$-depth-optimized quantum circuits for arithmetic over $\mathrm{GF}(2^m)$ requires realizing the trilinear Boolean form $f(x,y,z) = z \cdot (x y \bmod P(x)) \in \mathbb{F}_2[x,y,z]$ as a sum of odd-multiple-of-$\pi/4$ rotations $\sum_{r=1}^{T} \phi_T(\ell_r(x,y,z))$ up to an efficiently executable $S/\mathrm{CZ}$ diagonal Clifford circuit. Standard recursive Karatsuba/Toom--Cook decompositions scale subquadratically, yet recent neural/evolutionary TODD pipelines (\texttt{arXiv:2603.29894v2}) leave substantial parity-table slack at $m \in \{16, 32\}$.
+
+\begin{table}[h]
+\centering
+\caption{Ancilla-free $\mathrm{GF}(2^{16})$ and $\mathrm{GF}(2^{32})$ multipliers vs.\ prior records.}
+\label{tab:gf2}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Field & Qubits & Prior Local & Pub.\ SOTA~\cite{vartodd26} & \textbf{New $T$} & Reduction vs.\ Pub. \\
+\midrule
+$\mathrm{GF}(2^{16})$ (\texttt{0x1100b}) & 48 & 273 & 383 & \textbf{267} & $-116\,T$ ($-30.3\%$) \\
+$\mathrm{GF}(2^{32})$ (\texttt{0x11000000d}) & 96 & 585 & 1177 & \textbf{571} & $-606\,T$ ($-51.5\%$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Recursive Tower + Wide-Bitset TODD Synthesis}
+Starting from ancilla-free recursive $\mathrm{GF}(16)^k$ Toom--Cook tower expansions ($273$ $T$-gates for $m=16$, $585$ $T$-gates for $m=32$), we run kicked Third-Order Duplicate and Destroy (TODD) optimization using widened kernel-bitset and $128$-bit column engines ($48$- and $96$-bit linear forms). Because the $2^4$-element tower base induces aligned cubic cancellations across overlapping Karatsuba blocks, kicked TODD eliminates $6$ additional $T$-terms at $m=16$ ($273 \to 267$) and $14$ additional $T$-terms at $m=32$ ($585 \to 571$), requiring zero ancilla qubits.
+
+\section{Exact Algebraic and Residual Verification}
+Let $R \in \mathbb{F}_2^{T \times 3m}$ denote the parity matrix of linear forms $\ell_r(v) = R_r \cdot v \pmod 2$. Over $v = (x,y,z) \in \mathbb{F}_2^{3m}$,
+\begin{align*}
+  \sum_{r=1}^{T} (\ell_r(v) \bmod 2)
+  &\equiv \sum_{a} N_a v_a - 2\sum_{a<b} N_{ab} v_a v_b \\
+  &\quad + 4\sum_{a<b<c} N_{abc} v_a v_b v_c \pmod 8,
+\end{align*}
+where $N_S = |\{r : S \subseteq \mathrm{supp}(R_r)\}|$. The circuit realizes $(-1)^{f(x,y,z)}$ up to a diagonal $S/\mathrm{CZ}$ Clifford and $+1$ global phase if and only if $N_a \equiv 0 \pmod 2$, $N_{ab} \equiv 0 \pmod 2$, and $N_{abc} \equiv f_{abc} \pmod 2$ for every triple $a < b < c$.
+
+Running \texttt{python3 verify.py} checks \texttt{SHA256SUMS}, proves irreducibility of \texttt{0x1100b} and \texttt{0x11000000d}, evaluates $N_a, N_{ab}, N_{abc}$ over all $3m$ variables, checks exact agreement with $\sum_a N_a v_a - 2\sum_{a<b} N_{ab} v_a v_b \pmod 8$ across $65{,}536$ random basis states (including $v=0$), and passes $16/16$ planted negative controls (\texttt{NC1}--\texttt{NC8} per field).
+
+\begin{thebibliography}{9}
+\bibitem{vartodd26} \texttt{arXiv:2603.29894v2}, Table~1 (VarTODD+GigaEvo and FastTODD benchmarks on $\mathrm{GF}(2^{16})$ and $\mathrm{GF}(2^{32})$).
+\end{thebibliography}
+
+\end{document}

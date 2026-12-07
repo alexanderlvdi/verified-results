@@ -5,8 +5,8 @@
 **Author:** Alexander LaVerdi
 
 We construct **fifty-six** exact **AND-depth 1** Boolean straight-line circuits over `{AND, XOR, NOT}` that **all strictly Pareto-dominate** Tables VII, IX, X, XI, and XII of Bolzer, Duval, and Minier (*arXiv:2601.08368v1* / IACR ePrint 2025/1505 / *IEEE TCAS-I* 73(1)), plus the authors' corrected 8-AND `BL_ECCZ_1` point (Busnello audit v3):
-- **12 circuits strictly improve both `#AND` and `#XOR`** (across 8-bit and 9-bit, including 9-bit $`x^3 \oplus x^9`$ at **`17 / 87 / 0`** vs `18 / 93`),
-- **2 circuits strictly improve `#AND` while tying `#XOR`** ($`S_{81}`$: `13 / 70`, 9-bit $`x^5`$: `18 / 109`),
+- **13 circuits strictly improve both `#AND` and `(XOR + NOT)`** (across 8-bit and 9-bit, including 9-bit $`x^9`$ at **`16 / 79 / 0`** vs `18 / 100` and $`x^5`$ at **`18 / 90 / 0`** vs `20 / 109`),
+- **1 circuit strictly improves `#AND` while tying `#XOR`** ($`S_{81}`$: `13 / 70`),
 - **42 circuits strictly improve `(XOR + NOT)` at published optimal `#AND`** (`8` at 5-bit Table VII, `16` at 6-bit Table IX + `BL_ECCZ_1`, `13` at 7-bit Table X — covering every Table X entry except $`\chi_7`$ — and `5` at 8-bit Table XI, using the paper's footnote-4 convention that `NOT` counts as `1` `XOR`).
 
 > **Field Polynomials:** 5-bit power maps use $`\mathbb{F}_{2^5}`$ with `0x25` ($x^5+x^2+1$); 6-bit power maps use $`\mathbb{F}_{2^6}`$ with **`0x5B`** ($x^6+x^4+x^3+x+1$, matching the `seduval/implem-quad-sbox` erratum); 7-bit power maps use $`\mathbb{F}_{2^7}`$ with `0x83` ($x^7+x+1$); 8-bit power maps use $`\mathbb{F}_{2^8}`$ with `0x11D`; and 9-bit power maps use $`\mathbb{F}_{2^9}`$ with `0x211`.
@@ -64,13 +64,13 @@ We construct **fifty-six** exact **AND-depth 1** Boolean straight-line circuits 
 | 8-bit LUT | $`S_{83}`$ | 10 / 46 (Table XI) | **10 / 45** / 0, depth 1 | **0 AND, -1 XOR** | [S83_dom.json](circuits/S83_dom.json) |
 | 8-bit ($`\mathbb{F}_{2^8}`$, `0x11d`) | $`x^5`$ | 12 / 71 (Table XI) | **12 / 64** / 0, depth 1 | **0 AND, -7 XOR** | [x5_gf256_dom.json](circuits/x5_gf256_dom.json) |
 | 8-bit ($`\mathbb{F}_{2^8}`$, `0x11d`) | $`x^{65}`$ | 12 / 68 (Table XI) | **12 / 64** / 0, depth 1 | **0 AND, -4 XOR** | [x65_gf256_dom.json](circuits/x65_gf256_dom.json) |
-| 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^3`$ | 19 / 94 (Table XII) | **18 / 92** / 0, depth 1 | **-1 AND, -2 XOR** | [x3_gf512_dom.json](circuits/x3_gf512_dom.json) |
-| 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^5`$ | 20 / 109 (Table XII) | **18 / 109** / 0, depth 1 | **-2 AND, 0 XOR** | [x5_gf512_dom.json](circuits/x5_gf512_dom.json) |
-| 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^9`$ | 18 / 100 (Table XII) | **16 / 96** / 0, depth 1 | **-2 AND, -4 XOR** | [x9_gf512_dom.json](circuits/x9_gf512_dom.json) |
-| 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^{65}`$ | 18 / 97 (Table XII) | **16 / 94** / 0, depth 1 | **-2 AND, -3 XOR** | [x65_gf512_dom.json](circuits/x65_gf512_dom.json) |
-| 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^3 \oplus x^5`$ | 18 / 100 (Table XII) | **17 / 97** / 0, depth 1 | **-1 AND, -3 XOR** | [x3p5_gf512_dom.json](circuits/x3p5_gf512_dom.json) |
-| 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^3 \oplus x^9`$ | 18 / 93 (Table XII) | **17 / 87** / 0, depth 1 | **-1 AND, -6 XOR** | [x3p9_gf512_dom.json](circuits/x3p9_gf512_dom.json) |
-| 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^3 \oplus x^5 \oplus x^{17}`$ | 18 / 96 (Table XII) | **16 / 90** / 0, depth 1 | **-2 AND, -6 XOR** | [x3p5p17_gf512_dom.json](circuits/x3p5p17_gf512_dom.json) |
+| 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^3`$ | 19 / 94 (Table XII) | **18 / 81** / 1 (`82`), depth 1 | **-1 AND, -12 tot.** | [x3_gf512_dom.json](circuits/x3_gf512_dom.json) |
+| 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^5`$ | 20 / 109 (Table XII) | **18 / 90** / 0, depth 1 | **-2 AND, -19 XOR** | [x5_gf512_dom.json](circuits/x5_gf512_dom.json) |
+| 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^9`$ | 18 / 100 (Table XII) | **16 / 79** / 0, depth 1 | **-2 AND, -21 XOR** | [x9_gf512_dom.json](circuits/x9_gf512_dom.json) |
+| 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^{65}`$ | 18 / 97 (Table XII) | **16 / 81** / 2 (`83`), depth 1 | **-2 AND, -14 tot.** | [x65_gf512_dom.json](circuits/x65_gf512_dom.json) |
+| 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^3 \oplus x^5`$ | 18 / 100 (Table XII) | **17 / 82** / 0, depth 1 | **-1 AND, -18 XOR** | [x3p5_gf512_dom.json](circuits/x3p5_gf512_dom.json) |
+| 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^3 \oplus x^9`$ | 18 / 93 (Table XII) | **17 / 82** / 3 (`85`), depth 1 | **-1 AND, -8 tot.** | [x3p9_gf512_dom.json](circuits/x3p9_gf512_dom.json) |
+| 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^3 \oplus x^5 \oplus x^{17}`$ | 18 / 96 (Table XII) | **16 / 79** / 1 (`80`), depth 1 | **-2 AND, -16 tot.** | [x3p5p17_gf512_dom.json](circuits/x3p5p17_gf512_dom.json) |
 
 ## Algebraic Reformulation & Linear XOR Compression
 Let $Q$ be the $`\mathbb{F}_2`$-linear subspace of alternating bilinear forms representing the quadratic parts of the coordinate functions of $`F : \mathbb{F}_2^n \to \mathbb{F}_2^n`$. Quotient-space bucket search (`qs2`), Frobenius-orbit enumeration, and linear-layer re-optimization of the published AND-plane bases yield minimal `#AND` decompositions $W = Q + \mathrm{lift}(U)$ spanned by $k$ rank-2 forms $`u_i \wedge v_i`$. Subsequent Boyar–Peralta / Paar-guided linear SLP compression on the input linear forms and quadratic-to-output projection compresses `(XOR + NOT)` to strictly Pareto-dominate all 56 entries across Tables VII, IX, X, XI, and XII simultaneously.

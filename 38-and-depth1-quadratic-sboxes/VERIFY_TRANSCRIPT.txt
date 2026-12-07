@@ -49,13 +49,13 @@
 [PASS] S83_dom.json (n=8, SOTA=10/46): {'ANDs': 10, 'XORs': 45, 'NOTs': 0, 'AND_depth': 1}
 [PASS] x5_gf256_dom.json (n=8, SOTA=12/71): {'ANDs': 12, 'XORs': 64, 'NOTs': 0, 'AND_depth': 1}
 [PASS] x65_gf256_dom.json (n=8, SOTA=12/68): {'ANDs': 12, 'XORs': 64, 'NOTs': 0, 'AND_depth': 1}
-[PASS] x3_gf512_dom.json (n=9, SOTA=19/94): {'ANDs': 18, 'XORs': 92, 'NOTs': 0, 'AND_depth': 1}
-[PASS] x5_gf512_dom.json (n=9, SOTA=20/109): {'ANDs': 18, 'XORs': 109, 'NOTs': 0, 'AND_depth': 1}
-[PASS] x9_gf512_dom.json (n=9, SOTA=18/100): {'ANDs': 16, 'XORs': 96, 'NOTs': 0, 'AND_depth': 1}
-[PASS] x65_gf512_dom.json (n=9, SOTA=18/97): {'ANDs': 16, 'XORs': 94, 'NOTs': 0, 'AND_depth': 1}
-[PASS] x3p5_gf512_dom.json (n=9, SOTA=18/100): {'ANDs': 17, 'XORs': 97, 'NOTs': 0, 'AND_depth': 1}
-[PASS] x3p9_gf512_dom.json (n=9, SOTA=18/93): {'ANDs': 17, 'XORs': 87, 'NOTs': 0, 'AND_depth': 1}
-[PASS] x3p5p17_gf512_dom.json (n=9, SOTA=18/96): {'ANDs': 16, 'XORs': 90, 'NOTs': 0, 'AND_depth': 1}
+[PASS] x3_gf512_dom.json (n=9, SOTA=19/94): {'ANDs': 18, 'XORs': 81, 'NOTs': 1, 'AND_depth': 1}
+[PASS] x5_gf512_dom.json (n=9, SOTA=20/109): {'ANDs': 18, 'XORs': 90, 'NOTs': 0, 'AND_depth': 1}
+[PASS] x9_gf512_dom.json (n=9, SOTA=18/100): {'ANDs': 16, 'XORs': 79, 'NOTs': 0, 'AND_depth': 1}
+[PASS] x65_gf512_dom.json (n=9, SOTA=18/97): {'ANDs': 16, 'XORs': 81, 'NOTs': 2, 'AND_depth': 1}
+[PASS] x3p5_gf512_dom.json (n=9, SOTA=18/100): {'ANDs': 17, 'XORs': 82, 'NOTs': 0, 'AND_depth': 1}
+[PASS] x3p9_gf512_dom.json (n=9, SOTA=18/93): {'ANDs': 17, 'XORs': 82, 'NOTs': 3, 'AND_depth': 1}
+[PASS] x3p5p17_gf512_dom.json (n=9, SOTA=18/96): {'ANDs': 16, 'XORs': 79, 'NOTs': 1, 'AND_depth': 1}
 [NEG PASS 1/13] NC1_AND_to_XOR -> REJECTED (mismatch at x=1 bit 3)
 [NEG PASS 2/13] NC2_XOR_to_AND -> REJECTED (claimed depth 1 != 2)
 [NEG PASS 3/13] NC3_wrong_exponent_spec -> REJECTED (mismatch at x=2 bit 3)
@@ -65,7 +65,7 @@
 [NEG PASS 7/13] NC7_unknown_op -> REJECTED (unknown op OR3)
 [NEG PASS 8/13] NC8_dangling_output -> REJECTED (dangling output g99999)
 [NEG PASS 9/13] NC9_single_input_bitflip_9bit -> REJECTED (mismatch at x=77 bit 0)
-[NEG PASS 10/13] NC10_non_improving_SOTA_tie -> REJECTED (non-dominating tie (16, 90) vs SOTA (16, 90))
+[NEG PASS 10/13] NC10_non_improving_SOTA_tie -> REJECTED (XOR+NOT count 80 > published XOR 79)
 [NEG PASS 11/13] NC11_xor_exceeds_pareto_sota -> REJECTED (XOR+NOT count 78 > published XOR 77)
 [NEG PASS 12/13] NC12_wrong_gf128_poly_0x89 -> REJECTED (mismatch at x=4 bit 4)
 [NEG PASS 13/13] NC13_wrong_gf64_poly_0x43 -> REJECTED (mismatch at x=4 bit 3)
