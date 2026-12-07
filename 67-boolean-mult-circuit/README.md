@@ -6,7 +6,7 @@
 
 ## Summary
 
-We construct explicit combinational Boolean circuits over the full 2-input binary basis $`B_2`$ (exclusively non-degenerate binary gates, truth tables $`\mathrm{tt} \notin \{0, 3, 5, 10, 12, 15\}`$) computing exact $n \times n \to 2n$-bit unsigned integer multiplication ($`\mathrm{MULT}_n`$) for all $`n \in \{3, 4, 5, 6, 7, 8\}`$. Starting from Sergeev's Dadda / MDFA multipliers (`arXiv:1602.02362v1` Table 1 $L(m)$, confirmed as the current small-$n$ bar by Goncharov–Kulikov–Levtsov STACS 2026 `arXiv:2509.13966v2` and Averkov et al. `arXiv:2412.14933v1`), SAT-based Kojevnikov–Kulikov–Yaroslavtsev local window and reconvergence-driven cut/closure resynthesis (`Cadical195`, up to 16-gate / 8-leaf windows) strictly reduces the gate count for every $`n \in \{3, \dots, 8\}`$:
+We construct explicit combinational Boolean circuits over the full 2-input binary basis $`B_2`$ (exclusively non-degenerate binary gates, truth tables $`\mathrm{tt} \notin \{0, 3, 5, 10, 12, 15\}`$) computing exact $n \times n \to 2n$-bit unsigned integer multiplication ($`\mathrm{MULT}_n`$) for all $`n \in \{3, 4, 5, 6, 7, 8\}`$. Starting from Sergeev's Dadda / MDFA multipliers (`arXiv:1602.02362v1` Table 1 $L(m)$, confirmed as the current small-$n$ bar by Goncharov–Kulikov–Levtsov STACS 2026 `arXiv:2509.13966v2` and Averkov et al. `arXiv:2412.14933v1`), SAT-based Kojevnikov–Kulikov–Yaroslavtsev local window, reconvergence-driven cut/closure, and Boolean-relation observability don't-care (ODC) resynthesis (`Cadical195`, up to 18-gate / 10-input windows) strictly reduces the gate count for every $`n \in \{3, \dots, 8\}`$:
 
 | Problem | Inputs / Outputs | Published SOTA (`arXiv:1602.02362v1` Table 1 $L(n)$) | **Ours ($`B_2`$ gates)** | Reduction | Certificate |
 |---|---:|---:|---:|---:|---|
@@ -14,7 +14,7 @@ We construct explicit combinational Boolean circuits over the full 2-input binar
 | $`\mathrm{MULT}_4`$ | `8 -> 8` (`256` states) | `61` | **55** | **`-6`** (`-9.8%`) | [mult4_B2.json](certs/mult4_B2.json) |
 | $`\mathrm{MULT}_5`$ | `10 -> 10` (`1,024` states) | `105` | **102** | **`-3`** (`-2.9%`) | [mult5_B2.json](certs/mult5_B2.json) |
 | $`\mathrm{MULT}_6`$ | `12 -> 12` (`4,096` states) | `158` | **155** | **`-3`** (`-1.9%`) | [mult6_B2.json](certs/mult6_B2.json) |
-| $`\mathrm{MULT}_7`$ | `14 -> 14` (`16,384` states) | `224` | **222** | **`-2`** (`-0.9%`) | [mult7_B2.json](certs/mult7_B2.json) |
+| $`\mathrm{MULT}_7`$ | `14 -> 14` (`16,384` states) | `224` | **221** | **`-3`** (`-1.3%`) | [mult7_B2.json](certs/mult7_B2.json) |
 | $`\mathrm{MULT}_8`$ | `16 -> 16` (`65,536` states) | `299` | **297** | **`-2`** (`-0.7%`) | [mult8_B2.json](certs/mult8_B2.json) |
 
 ### Scope & Basis Notes

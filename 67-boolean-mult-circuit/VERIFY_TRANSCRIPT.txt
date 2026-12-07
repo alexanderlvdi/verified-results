@@ -39,16 +39,16 @@ REAL certs/mult6_B2.json True OK: MULT_6 correct on all 4096 inputs, size 155 < 
   NEG non_topological: REJECTED (pass) -- gate 0 not topological
   NEG wrong_basis: REJECTED (pass) -- basis must be B2
   NEG degenerate_unary_gate: REJECTED (pass) -- gate 155 has degenerate unary/constant truth table 3
-REAL certs/mult7_B2.json True OK: MULT_7 correct on all 16384 inputs, size 222 < baseline 224 (Sergeev 1602.02362 Table 1)
-  NEG corrupted_gate: REJECTED (pass) -- gate 221 has degenerate unary/constant truth table 15
-  NEG claimed_off_by_one: REJECTED (pass) -- claimed_size 221 != actual gate count 222
+REAL certs/mult7_B2.json True OK: MULT_7 correct on all 16384 inputs, size 221 < baseline 224 (Sergeev 1602.02362 Table 1)
+  NEG corrupted_gate: REJECTED (pass) -- gate 216 has degenerate unary/constant truth table 15
+  NEG claimed_off_by_one: REJECTED (pass) -- claimed_size 220 != actual gate count 221
   NEG swapped_outputs: REJECTED (pass) -- output bit 1 wrong
   NEG wrong_n: REJECTED (pass) -- need 16 outputs, got 14
   NEG tie_with_baseline: REJECTED (pass) -- correct but size 224 not strictly below baseline 224
   NEG malformed: REJECTED (pass) -- malformed file: JSONDecodeError
   NEG non_topological: REJECTED (pass) -- gate 0 not topological
   NEG wrong_basis: REJECTED (pass) -- basis must be B2
-  NEG degenerate_unary_gate: REJECTED (pass) -- gate 222 has degenerate unary/constant truth table 3
+  NEG degenerate_unary_gate: REJECTED (pass) -- gate 221 has degenerate unary/constant truth table 3
 REAL certs/mult8_B2.json True OK: MULT_8 correct on all 65536 inputs, size 297 < baseline 299 (Sergeev 1602.02362 Table 1)
   NEG corrupted_gate: REJECTED (pass) -- gate 296 has degenerate unary/constant truth table 15
   NEG claimed_off_by_one: REJECTED (pass) -- claimed_size 296 != actual gate count 297
@@ -59,4 +59,4 @@ REAL certs/mult8_B2.json True OK: MULT_8 correct on all 65536 inputs, size 297 <
   NEG non_topological: REJECTED (pass) -- gate 0 not topological
   NEG wrong_basis: REJECTED (pass) -- basis must be B2
   NEG degenerate_unary_gate: REJECTED (pass) -- gate 297 has degenerate unary/constant truth table 3
-ALL_PASS=True elapsed=1.31s
+ALL_PASS=True elapsed=0.80s
