@@ -67,9 +67,9 @@ We construct **fifty-six** exact **AND-depth 1** Boolean straight-line circuits 
 | 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^3`$ | 19 / 94 (Table XII) | **18 / 81** / 1 (`82`), depth 1 | **-1 AND, -12 tot.** | [x3_gf512_dom.json](circuits/x3_gf512_dom.json) |
 | 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^5`$ | 20 / 109 (Table XII) | **18 / 90** / 0, depth 1 | **-2 AND, -19 XOR** | [x5_gf512_dom.json](circuits/x5_gf512_dom.json) |
 | 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^9`$ | 18 / 100 (Table XII) | **16 / 79** / 0, depth 1 | **-2 AND, -21 XOR** | [x9_gf512_dom.json](circuits/x9_gf512_dom.json) |
-| 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^{65}`$ | 18 / 97 (Table XII) | **16 / 81** / 2 (`83`), depth 1 | **-2 AND, -14 tot.** | [x65_gf512_dom.json](circuits/x65_gf512_dom.json) |
+| 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^{65}`$ | 18 / 97 (Table XII) | **16 / 81** / 1 (`82`), depth 1 | **-2 AND, -15 tot.** | [x65_gf512_dom.json](circuits/x65_gf512_dom.json) |
 | 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^3 \oplus x^5`$ | 18 / 100 (Table XII) | **17 / 82** / 0, depth 1 | **-1 AND, -18 XOR** | [x3p5_gf512_dom.json](circuits/x3p5_gf512_dom.json) |
-| 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^3 \oplus x^9`$ | 18 / 93 (Table XII) | **17 / 82** / 3 (`85`), depth 1 | **-1 AND, -8 tot.** | [x3p9_gf512_dom.json](circuits/x3p9_gf512_dom.json) |
+| 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^3 \oplus x^9`$ | 18 / 93 (Table XII) | **17 / 80** / 1 (`81`), depth 1 | **-1 AND, -12 tot.** | [x3p9_gf512_dom.json](circuits/x3p9_gf512_dom.json) |
 | 9-bit ($`\mathbb{F}_{2^9}`$, `0x211`) | $`x^3 \oplus x^5 \oplus x^{17}`$ | 18 / 96 (Table XII) | **16 / 79** / 1 (`80`), depth 1 | **-2 AND, -16 tot.** | [x3p5p17_gf512_dom.json](circuits/x3p5p17_gf512_dom.json) |
 
 ## Algebraic Reformulation & Linear XOR Compression
