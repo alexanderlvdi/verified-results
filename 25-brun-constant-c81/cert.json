@@ -1,15 +1,15 @@
 {
  "constant": "81a Brun's constant B = sum over twin pairs (p,p+2) of 1/p+1/(p+2)",
- "method": "Rex2026 shifted Platt-Trudgian Lemma 3: B <= B(x0) + 2 int_0^inf (U(ceil y)+2 ceil(y)^(1/2))/(x0+y)^2 dy, U(N)=8CN/(logN(logN+F(N)))",
+ "method": "Rex2026 shifted Platt-Trudgian Lemma 3 for the tail beyond x0, PLUS the same shifted sieve applied inside every Oliveira e Silva bin (a,b] below x0: n(t)=#{a<p<=t} <= min(pi2(b)-pi2(a), U(ceil(t-a))+2ceil(t-a)^(1/2)), Abel summation against f(p)=1/p+1/(p+2)",
  "x0": "4000000000000000000",
  "pi2_x0": "3023463123235320",
  "PT_constants": {"C": "1.320324", "A6": "8.72606", "A7": "-8.13199", "A8": "14580.01753", "A9": "27.63359", "alpha": "2/5"},
  "route_A": {"B_N1_source": "Nicely B(1e12) in [1.8065924, 1.8065925], as cited by PT2018 Sec 4.1", "N1": "1000000000000",
-             "B_N1_interval": ["1.8065924", "1.8065925"], "B_x0_upper": "1.840517524076"},
+             "B_N1_interval": ["1.8065924", "1.8065925"], "B_x0_upper": "1.84051710346"},
  "route_B": {"B_N1_source": "Nicely B(2e16) = 1.83180806343237901198 (81a page row [N2010]); treated as exact to 1e-20", "N1": "20000000000000000",
-             "B_N1_interval": ["1.83180806343237901198", "1.83180806343237901199"], "B_x0_upper": "1.840512173351"},
- "T_upper": "0.440512221",
- "claim_upper_bound_routeA": "2.28103",
- "claim_upper_bound_routeB": "2.281025",
+             "B_N1_interval": ["1.83180806343237901198", "1.83180806343237901199"], "B_x0_upper": "1.84051203847"},
+ "T_upper": "0.44051222049",
+ "claim_upper_bound_routeA": "2.2810294",
+ "claim_upper_bound_routeB": "2.2810243",
  "tables": "data/2d00..2d15.txt.gz (Oliveira e Silva, sweet.ua.pt/tos/primes), sha256 in data/SHA256SUMS"
 }

@@ -37,6 +37,7 @@ ROUND 4 (orders need not divide T0; super-clusters dissolved).  The Jensen step 
  d > 1 can therefore be a fractional unit, and a coupled prime needs only ord_q(2) = d*l with gcd(d, l) = 1 (d may
  contain other cluster moduli; e.g. the old super-cluster primes of order l1*l2 become coupled primes of cluster
  l2 with d = l1).  Exact brute-force toy instances with orders NOT dividing T0 are checked in self_test_round4().
+ROUND 5: optional per-unit exact Jensen pre-merge (cert field unit_delta), see evaluate().
 Usage: python3 verify_win.py CERT.json [--quiet] [--controls]
 """
 import gzip, hashlib, json, math, sys, time
@@ -488,6 +489,7 @@ def evaluate(cert, quiet=False):
     phi0 = prod(q - 1 for q in base)
     lam = log2_lo()
     delta = float(cert['merge_delta'])
+    udelta = float(cert['unit_delta']) if cert.get('unit_delta') is not None else None
     P = np.array([1.0]); U = np.array([1.0])
     E = 0; ndrop = 0
     units = [(l, clusters[l] + [q for q, _ in coupled.get(l, [])],
@@ -501,6 +503,20 @@ def evaluate(cert, quiet=False):
     for l, qs, tab in units:
         Qc = prod(qs); Fc = prod(q - 1 for q in qs)
         items = [(v, c) for v, c in sorted(tab.items()) if v > 0]   # nu_c = 0 -> term exactly 0
+        if udelta is not None and len(items) > 1:
+            # ROUND 5: exact per-unit Jensen pre-merge.  Atoms of ONE unit whose values v lie in the same
+            # log-bucket of width udelta are replaced by a single atom with the exact total count sum(c) and
+            # the exact conditional mean sum(c v)/sum(c).  The unit's coordinate is independent of all other
+            # coordinates and the summand is concave in v (others fixed), so this can only enlarge S.
+            tot_c = sum(c for _, c in items); tot_vc = sum(v * c for v, c in items)
+            grp = {}
+            for v, c in items:
+                kk = math.floor(math.log(float(v) / l) / udelta)
+                g = grp.setdefault(kk, [0, Fraction(0)])
+                g[0] += c; g[1] += c * v
+            items = [(g[1] / g[0], g[0]) for _, g in sorted(grp.items())]
+            need(sum(c for _, c in items) == tot_c and sum(v * c for v, c in items) == tot_vc,
+                 "unit pre-merge mass/mean")
         hp = np.array([c / Qc for v, c in items])                # correctly rounded int/int
         hu = np.array([float(Fraction(c * v, l * Fc)) for v, c in items])   # correctly rounded rational
         need(np.all(hp > 0) and np.all(hu > 0), "cluster factor underflow")
@@ -661,8 +677,7 @@ def controls(cert_path, S_main):
     c = copy.deepcopy(base); c['clusters'] = {k: v for k, v in c['clusters'].items() if int(k) <= 300}
     c['superclusters'] = []; c['claimed_bound'] = base['claimed_bound']
     C.append(("dropped terms: only clusters with order <= 300, same claimed bound", c))
-    r2 = json.load(open('../round_2/cert_win875.json')); r2['claimed_bound'] = base['claimed_bound']
-    C.append(("round-2 875-prime certificate (no Jensen units), round-4 claimed bound", r2))
+    r2 = json.load(open('../round_2/cert_win875.json')); r2['claimed_bound'] = base['claimed_bound']; r2['unit_delta'] = base.get('unit_delta')
     c = copy.deepcopy(base); c['coupled'] = {}
     C.append(("coupled primes dropped, same claimed bound", c))
     c = copy.deepcopy(base); c['frac_units'] = [[q, d] for q, d in c['frac_units']]; c['frac_units'][0][1] = 5
@@ -671,8 +686,7 @@ def controls(cert_path, S_main):
     C.append(("fractional unit 59 claimed order 29 (true order 58)", c))
     c = copy.deepcopy(base); c['coupled'].setdefault('19', []); c['coupled']['19'] = c['coupled']['19'] + [[229, 76]]
     C.append(("coupled prime 229 on l=19 with d=76 sharing the factor 19", c))
-    r3 = json.load(open('../round_3/cert_r3.json')); r3['claimed_bound'] = base['claimed_bound']
-    C.append(("round-3 1616-prime certificate (no round-4 units), round-4 claimed bound", r3))
+    r3 = json.load(open('../round_3/cert_r3.json')); r3['claimed_bound'] = base['claimed_bound']; r3['unit_delta'] = base.get('unit_delta')
     c = copy.deepcopy(base); c['frac_units'] = [x for x in c['frac_units'] if T0_GLOBAL % x[1] == 0]
     C.append(("round-4 fractional units with order not dividing T0 dropped, same claimed bound", c))
     c = copy.deepcopy(base); k0 = sorted(c['coupled'], key=int)[0]; q0, d0 = c['coupled'][k0][0]
@@ -680,6 +694,8 @@ def controls(cert_path, S_main):
     C.append(("coupled prime %d with wrong d (%d instead of %d)" % (q0, 2 * d0, d0), c))
     c = copy.deepcopy(base); c['clusters']['29'] = c['clusters'].get('29', []) + [59]
     C.append(("prime 59 (order 58) posing as pure order-29 cluster prime", c))
+    r4 = json.load(open('../round_4/cert_r4b.json')); r4['claimed_bound'] = base['claimed_bound']; r4['unit_delta'] = base.get('unit_delta')
+    C.append(("round-4 promoted certificate cert_r4b (coupling cap 4), round-5 claimed bound", r4))
     c = copy.deepcopy(base); c['frac_units'] = c['frac_units'] + [[3, 2]]
     C.append(("fractional unit duplicates base prime 3", c))
     c = copy.deepcopy(base); c['frac_units'] = c['frac_units'] + [list(c['frac_units'][0])]

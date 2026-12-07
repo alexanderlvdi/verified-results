@@ -28,11 +28,11 @@ Twenty-seven self-contained folders of explicit constructions, counterexamples, 
 | 20 | Erdős discrepancy `C = 3`, `a(3)` (OEIS A237695) | `130,000` (Konev–Lisitsa, AIJ 2015) | **`a(3) >= 168,250`** (`+38,250` / `+29.42%`) | Dual-verified witness | `20-erdos-discrepancy-c3/` |
 | 21 | Lonely Runner `K=18`, `p=37`, `l=19` (`M=703`) | `|Z| <= 3` orbits open (`56` orbits / `987` zero-sets) | Complete `|Z| <= 3` elimination (`46/46`, `9/9`, `1/1`, `0` survivors) | Exhaustive split certificate bundle | `21-lonely-runner-p37-m703/` |
 | 22 | Stanley Conj. 7.4 `Theorem R` & Grinberg `Z`-GT Saturation | `k=3, p=2` (`clank-lab`); Grinberg `Z`-GT `n<=6` (`MO #497831`) | **`Theorem R`:** fails for all odd primes `p`, `k=p+1`, any `mu` (`2 <= mu_1 <= p-1`), `n >= p+2r`; **Grinberg `n=7,8`** proved saturated for every prime | Independently audited theorems & exact certificates | `22-stanley-snf-theorem-r-and-grinberg-gt/` |
-| 23 | Romanoff's constant `C_45` (Tao row 45a) | `0.489439341500339*` (`[S2026b]`, 60 primes) | **`C_45 < 0.48935506`** (`6,656` primes, `-8.428e-5` = **54×** prior jump) via general Jensen fractional-prime lemma | Independently audited certificate (`r4`) | `23-romanoff-constant-c45/` |
-| 24 | Positive sign uncertainty `C_93a` (Tao row 93a) | `0.303490059061597222*` (`[BCK2026]`) | **`C_93a <= 0.303489385320355195`** (`-6.737e-7`) via Arb `T0=40` ripple-zone LP | Independently audited certificate (`r4`) | `24-sign-uncertainty-c93/` |
-| 25 | Brun's constant `C_81a` (Tao row 81a) | `2.28105*` (`[Rex2026]`, certified `2.2810409776`) | **`B < 2.28103`** (`2.28102975`, Route A) / **`B < 2.281025`** (`2.28102439`, Route B) | Independently audited Arb tail bound | `25-brun-constant-c81/` |
-| 26 | Zhang–Zagier height `C_82a` (Tao row 82a) | `0.2518731*` (`[Son2026b]`, certified `0.251873024`) | **`C_82a <= 0.2518728823720683`** (`-2.18e-7` vs table, `-1.42e-7` vs certified) | Independently audited Doche certificate | `26-zhang-zagier-c82/` |
-| 27 | Schur–Siegel–Smyth trace `C_86a` (Tao row 86a) | `1.80222466706*` (`[FS2026]`) | **`C_86 >= 180222466721/100000000000 = 1.80222466721`** (`+1.5e-10`) | Independently audited Smyth certificate | `27-smyth-trace-c86/` |
+| 23 | Romanoff's constant `C_45` (Tao row 45a) | `0.489439341500339*` (`[S2026b]`, 60 primes) | **`C_45 < 0.489355`** (`10,524` primes, `-8.434e-5`) via generalized Jensen fractional-prime lemma | Independently audited certificate (`r5`) | `23-romanoff-constant-c45/` |
+| 24 | Positive sign uncertainty `C_93a` (Tao row 93a) | `0.303490059061597222*` (`[BCK2026]`) | **`C_93a <= 4742003607396739/15625000000000000 = 0.303488230873391296`** (`-1.8282e-6`) via Arb Taylor-shift LP | Independently audited certificate (`r6`) | `24-sign-uncertainty-c93/` |
+| 25 | Brun's constant `C_81a` (Tao row 81a) | `2.28105*` (`[Rex2026]`, certified `2.2810409776`) | **`B < 2.2810294`** (Route A) / **`B < 2.2810243`** (Route B) | Independently audited Arb tail bound (`r2`) | `25-brun-constant-c81/` |
+| 26 | Zhang–Zagier height `C_82a` (Tao row 82a) | `0.24983225*` (`[Son2026a]`) / `0.2518731*` (`[Son2026b]`) | **`0.24983232 <= C_82a <= 0.2518728823720683`** (`+7.0e-8` LB, `-2.18e-7` UB) | Independently audited Smyth LB (`r3`) + Doche UB (`r1`) | `26-zhang-zagier-c82/` |
+| 27 | Schur–Siegel–Smyth trace `C_86a` (Tao row 86a) | `1.80222466706*` (`[FS2026]`) | **`C_86 >= 450556169/250000000 = 1.802224676`** (`+8.94e-9`) | Independently audited Smyth certificate (`r3`) | `27-smyth-trace-c86/` |
 
 ## Usage
 
@@ -53,7 +53,7 @@ sha256sum -c SHA256.txt
 
 - All verifiers use relative paths and require zero network access.
 - Folders `04` through `27` include negative controls (corrupted witnesses/claims that must fail loudly).
-- Folder `23` omits the 44 MB third-party `[S2026b]` base histogram (`hist60.txt.gz`, SHA-256 `faeb3840...`) from git; `verify.py` verifies all 6,656 primes, exact `ord_q(2)` values, brute-force Jensen inequalities, and 6 negative controls offline, and automatically triggers full histogram replay if `dl/hist60.txt.gz` + `numpy` are present.
+- Folder `23` omits the 44 MB third-party `[S2026b]` base histogram (`hist60.txt.gz`, SHA-256 `faeb3840...`) from git; `verify.py` verifies all 10,524 primes, exact `ord_q(2)` values, brute-force Jensen inequalities, and 6 negative controls offline, and automatically triggers full histogram replay if `dl/hist60.txt.gz` + `numpy` are present.
 - Folders `22` and `24`–`27` run exact rational/`Fraction`/schema/rank checks + negative controls cleanly without `python-flint`, and automatically run full Arb/FLINT interval verification (`verify_win.py`) when `python-flint` is installed.
 - Note: results, proofs, and verification scripts were developed with AI assistance.
 
@@ -83,8 +83,8 @@ sha256sum -c SHA256.txt
 | `20-erdos-discrepancy-c3/` | Erdős discrepancy `C = 3` sequence `a(3) >= 168,250` (dual verifier + `5/5` controls) | ~0.25 s |
 | `21-lonely-runner-p37-m703/` | Lonely Runner `K=18, p=37, l=19` complete `|Z| <= 3` orbit closure (`46/46, 9/9, 1/1`) | ~0.1 s |
 | `22-stanley-snf-theorem-r-and-grinberg-gt/` | Stanley `Theorem R` (`(m,mu)`, all odd `p`), `Theorem G21`/`N`, Grinberg `Z`-GT `n=7,8` | ~28 s |
-| `23-romanoff-constant-c45/` | Romanoff `C_45 < 0.48935506` (`6,656` primes, generalized Jensen lemma + `6/6` controls) | ~3 s |
-| `24-sign-uncertainty-c93/` | Sign uncertainty `C_93a <= 0.303489385320355195` (`T0=40` Arb LP + `5/5` controls) | < 0.1 s |
-| `25-brun-constant-c81/` | Brun's constant `B < 2.28103` (Route A) / `B < 2.281025` (Route B) (`16` slices + `5/5` controls) | < 0.1 s |
-| `26-zhang-zagier-c82/` | Zhang–Zagier `C_82a <= 0.2518728823720683` (Doche H1/H2 + `5/5` controls) | < 0.1 s |
-| `27-smyth-trace-c86/` | Smyth trace `C_86 >= 1.80222466721` (Layer A exact Fraction + `5/5` controls) | ~0.3 s |
+| `23-romanoff-constant-c45/` | Romanoff `C_45 < 0.489355` (`10,524` primes, generalized Jensen lemma + `6/6` controls) | ~3 s |
+| `24-sign-uncertainty-c93/` | Sign uncertainty `C_93a <= 0.303488230873391296` (`48` Laguerre modes + `5/5` controls) | < 0.1 s |
+| `25-brun-constant-c81/` | Brun's constant `B < 2.2810294` (Route A) / `< 2.2810243` (Route B) (`16` slices + `5/5` controls) | < 0.1 s |
+| `26-zhang-zagier-c82/` | Zhang–Zagier `0.24983232 <= C_82a <= 0.2518728823720683` (Smyth LB + Doche UB + `5/5` controls) | < 0.1 s |
+| `27-smyth-trace-c86/` | Smyth trace `C_86 >= 1.802224676` (Layer A exact Fraction + `5/5` controls) | ~0.3 s |

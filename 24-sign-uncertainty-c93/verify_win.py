@@ -19,7 +19,7 @@ Checks:
  => F >= 0 on [t1, inf), F(0) < 0, F self-Fourier => C_93a <= t1/(2 pi) <= U.
  (6) U >= t1/(2 pi_lo), U < BCK SOTA.
 """
-import json, sys, time, hashlib, os
+import json, sys, time, hashlib, os, math
 from fractions import Fraction as Fr
 from math import gcd
 
@@ -45,7 +45,14 @@ def full_weights(c, g):
     for k, x in enumerate(g): W[2*k] += x
     return W
 
+_LCACHE = {}
 def lag_eval_exact(W, t):
+    """Memoised on the exact (W, t) values (pure function; identical inputs give identical outputs)."""
+    key = (tuple(W), Fr(t))
+    if key not in _LCACHE: _LCACHE[key] = _lag_eval_exact(W, t)
+    return _LCACHE[key]
+
+def _lag_eval_exact(W, t):
     """Exact sum_n W_n L_n^{(-1/2)}(t), t rational, via integer recurrence on
     S_n = (2q)^n n! L_n:  S_{n+1} = (q(4n+1) - 2p) S_n - q^2 n (4n-2) S_{n-1}."""
     t = Fr(t); p, q = t.numerator, t.denominator
@@ -102,9 +109,23 @@ def D_nonneg_after(g, T0, log):
 
 # ---------------- Arb part (zone positivity) ----------------
 PREC = 1200
+LOWPREC = 320
+_MONO = {}
 def _A(x):
     from flint import arb
     x = Fr(x); return arb(x.numerator) / x.denominator
+
+CHUNK = 4096
+def _cmul(a, b, n):
+    """First n coefficients of the product of coefficient lists a, b (arb balls), computed as a
+    sum of block products a[i:i+CHUNK]*b (exact ball arithmetic, rigorous) to cap FLINT's
+    peak memory for length-16k multiplications at high precision."""
+    from flint import arb, arb_poly
+    out = [arb(0)] * n; B = arb_poly(b[:n])
+    for i in range(0, min(len(a), n), CHUNK):
+        P = (arb_poly(a[i:i + CHUNK]) * B).coeffs()
+        for k, v in enumerate(P[:n - i]): out[i + k] += v
+    return out
 
 def mono_arb(W):
     """Rigorous arb monomial coefficients of sum W_n L_n^{(-1/2)}(t):
@@ -118,7 +139,7 @@ def mono_arb(W):
     fac = [arb(1)]
     for k in range(1, N + 1): fac.append(fac[-1] * k)
     rev = arb_poly([_A(W[n]) * G[n] for n in range(N, -1, -1)])
-    C = (rev * arb_poly([1 / f for f in fac])).coeffs()
+    C = _cmul(rev.coeffs(), [1 / f for f in fac], N + 1)
     return arb_poly([(-1)**j * C[N - j] / (G[j] * fac[j]) for j in range(N + 1)])
 
 def _zone_worker(args):
@@ -189,22 +210,35 @@ def _shift_group_worker(args):
     hmax = max(hi for lo, hi in ivs)
     prec = int(1.4427 * 2 * math.sqrt((len(W) - 1) * float(hmax))) + 150
     PREC = prec
-    F = mono_arb(W); flint.ctx.prec = prec
-    N = F.degree(); m = F.coeffs()
+    F = _MONO.get(id(W))
+    if F is None: F = mono_arb(W)
+    flint.ctx.prec = prec
+    NF = F.degree(); mF = F.coeffs()
     fac = [arb(1)]
-    for k in range(1, N + 1): fac.append(fac[-1] * k)
+    for k in range(1, NF + 1): fac.append(fac[-1] * k)
     cnt = 0; minlb = None
     for lo, hi in ivs:
+        flint.ctx.prec = prec
         c = (lo + hi) / 2; h = (hi - lo) / 2
+        # degree truncation: F = F_K + R_K with |R_K(t)| <= sum_{n>K} |m_n| hi^n for 0 <= t <= hi
+        # (rigorous arb sum over ALL dropped coefficients); K = last index with |m_n| hi^n > 2^-700
+        ahi = _A(hi); lim = arb(2) ** (-700); K = NF; RK = arb(0); pw_ = ahi ** NF
+        while K > J + 1:
+            v = abs(mF[K]) * pw_
+            if not (v < lim): break
+            RK += v; pw_ = pw_ / ahi; K -= 1
+        N = K; m = mF[:N + 1]
         # q_j = sum_{n>=j} m_n binom(n,j) c^{n-j} = (1/j!) sum_n (m_n n! c^n)/(n-j)! / c^j  (one arb convolution)
         cc = _A(c); pw = [arb(1)]
         for k in range(1, N + 1): pw.append(pw[-1] * cc)
         rev = arb_poly([m[n] * fac[n] for n in range(N, -1, -1)])
-        C = (rev * arb_poly([pw[k] / fac[k] for k in range(N + 1)])).coeffs()
+        C = _cmul(rev.coeffs(), [pw[k] / fac[k] for k in range(N + 1)], N + 1)
         q = [C[N - j] / fac[j] for j in range(N + 1)]
-        hh = _A(h); p = hh ** (J + 1); tail = arb(0)
+        hh = _A(h); p = hh ** (J + 1); tail = RK + 0
         for j in range(J + 1, N + 1):
             tail += abs(q[j]) * p; p *= hh
+        flint.ctx.prec = LOWPREC   # balls stay rigorous at any working precision; the local
+        q = [x + 0 for x in q[:J + 1]]   # coefficients q_j h^j carry no large cancellation
         T = arb_poly(q[:J + 1])
         w = 2 * h / nsub; aw = _A(w)
         for i in range(nsub):
@@ -232,7 +266,8 @@ def _shift_group_worker(args):
     return (True, None, cnt, float(minlb.lower()), prec)
 
 ZONE_BREAKS = [Fr(33, 10), Fr(5), Fr(73, 10), Fr(105, 10), Fr(145, 10), Fr(19), Fr(24), Fr(29),
-               Fr(345, 10), Fr(405, 10), Fr(47), Fr(54), Fr(615, 10), Fr(70), Fr(79)]
+               Fr(345, 10), Fr(405, 10), Fr(47), Fr(54), Fr(615, 10), Fr(70), Fr(79),
+               Fr(88), Fr(98), Fr(109), Fr(121), Fr(134), Fr(148), Fr(163), Fr(179), Fr(196), Fr(214), Fr(235), Fr(258), Fr(283), Fr(310)]
 def shift_zone_positive(W, lo, hi, log, J=300, nsub=48, J2=40, nproc=4):
     import multiprocessing as mp
     t0 = time.time()
@@ -242,6 +277,8 @@ def shift_zone_positive(W, lo, hi, log, J=300, nsub=48, J2=40, nproc=4):
     # precision is set by its highest interval (cost model ~ prec^1.6 per shift)
     import math
     pr = lambda x: 1.4427 * 2 * math.sqrt((len(W) - 1) * float(x)) + 150
+    if pr(hi) > 4200: nproc = min(nproc, 3)     # memory: cgroup cap ~4 GB; >4200-bit workers ~1 GB each
+
     groups = [[] for _ in range(nproc)]; load = [0.0] * nproc
     for iv in sorted(ivs, key=lambda v: -v[1]):
         k = min(range(nproc), key=lambda i: load[i] + (pr(groups[i][0][1]) if groups[i] else pr(iv[1])) ** 1.6)
@@ -249,11 +286,26 @@ def shift_zone_positive(W, lo, hi, log, J=300, nsub=48, J2=40, nproc=4):
         load[k] += pr(groups[k][0][1] if groups[k] else iv[1]) ** 1.6; groups[k].append(iv)
     for gr in groups: gr.sort(key=lambda v: v[0])        # cheap low-t intervals first (fail fast)
     jobs = [(W, gr, J, nsub, J2) for gr in groups if gr]
+    global PREC
+    PREC = int(pr(hi)) + 1                       # monomial form once, inherited by forked workers
+    _MONO.clear(); _MONO[id(W)] = mono_arb(W)
     res = []
-    with mp.get_context('fork').Pool(nproc) as pool:
-        for r in pool.imap_unordered(_shift_group_worker, jobs):
+    # ProcessPoolExecutor: a worker that dies (e.g. OOM-killed) raises BrokenProcessPool -> the
+    # check FAILS loudly instead of hanging (multiprocessing.Pool silently respawns and waits forever)
+    from concurrent.futures import ProcessPoolExecutor, as_completed
+    import gc; gc.collect()
+    ex = ProcessPoolExecutor(max_workers=len(jobs), mp_context=mp.get_context('fork'))
+    try:
+        futs = [ex.submit(_shift_group_worker, j) for j in jobs]
+        for fu in as_completed(futs):
+            try: r = fu.result()
+            except Exception as e:
+                log(f"    shift-zone worker crashed: {type(e).__name__} {e}"); r = (False, None, 0, None, 0)
             res.append(r)
-            if not r[0]: pool.terminate(); break      # stop early on a certified failure
+            if not r[0]: break                        # stop early on a certified failure / crash
+    finally:
+        for p in list(getattr(ex, '_processes', {}).values()): p.terminate()
+        ex.shutdown(wait=False, cancel_futures=True)
     ok = all(r[0] for r in res)
     log(f"    shift-zone [{float(lo):.15f}, {float(hi)}]: intervals={len(ivs)} J={J} J2={J2} subchecks={sum(r[2] for r in res)} "
         f"prec={[r[4] for r in res]} min certified lower bound of F e^(-t/2)="
@@ -276,7 +328,7 @@ def check(cert, coeffs=None, check_sha=True, log=print, stop_on_fail=True):
     req(tc == TC, "base cutoff equals BCK Lean cutoff tc")
     req(all(x.denominator & (x.denominator - 1) == 0 for x in g) and 0 < len(g) <= 64,
         f"correction: K={len(g)} dyadic even-Laguerre modes (self-Fourier)")
-    req(tc <= T0 <= 80, f"tc <= T0 <= 80 (T0={float(T0)})")
+    req(tc <= T0 <= 310, f"tc <= T0 <= 310 (T0={float(T0)})")
     req(D_nonneg_after(g, T0, log), "D > 0 on [T0, inf) (FLINT root isolation: no real root >= T0, D(T0)>0, lead>0)")
     W = full_weights(c, g)
     P0 = lag_eval_exact(full_weights(c, []), 0); F0 = lag_eval_exact(W, 0)
@@ -326,6 +378,26 @@ def run_controls(cert):
     g_ext = json.load(open(os.path.join(HERE, "nc11_gmodes.json")))
     ctl("NC11 planted dip in the EXTENDED zone near t=9 (beyond round-3 zone end 7.3; F(0)<0, F(t1)>0, tail OK; only shift-zone check can catch)",
         mk(g_modes=g_ext), coeffs=coeffs)
+    # NC12: genuine dip planted strictly inside [3, T0] that ONLY the shift-zone checker can see:
+    # F_bad = F - eps (eps on the constant mode L_0 = 1), eps just above min F on a float grid of [3, 40];
+    # exact rational evaluation confirms F_bad(t*) < 0 while F_bad(3) > 0 and F_bad(T0) > 0.
+    import numpy as np
+    T0 = Fr(cert["zone_end_T0"]); W = full_weights(coeffs, g)
+    tt = np.linspace(3.0, min(40.0, float(T0)), 7400); wf = np.array([float(x) for x in W])
+    prev = np.zeros_like(tt); cur = np.ones_like(tt); acc = wf[0] * cur
+    for n in range(len(wf) - 1):
+        prev, cur = cur, ((2*n + 0.5 - tt) * cur - (n - 0.5) * prev) / (n + 1); acc = acc + wf[n + 1] * cur
+    i = int(np.argmin(acc)); ts = Fr(float(tt[i])).limit_denominator(10**6)
+    Fts = lag_eval_exact(W, ts); eps = Fr(float(Fts) * 1.001)   # dyadic, > F(t*)
+    assert eps > Fts
+    Wb = list(W); Wb[0] -= eps
+    gen = lag_eval_exact(Wb, ts) < 0 and lag_eval_exact(Wb, Fr(3)) > 0 and lag_eval_exact(Wb, T0) > 0
+    print("== NC12 planted dip F - eps (eps=%.4e) at t*=%.5f inside [3, T0]: exact F_bad(t*)<0, F_bad(3)>0, F_bad(T0)>0: %s"
+          % (float(eps), float(ts), gen))
+    hi12 = min(T0, Fr(math.ceil(float(ts))) + 3)   # window around the planted dip (keeps precision/memory low)
+    r12 = gen and shift_zone_positive(Wb, Fr(3), hi12, print)
+    print("  ->", "ACCEPTED (control NOT rejected!)" if r12 else ("REJECTED as expected" if gen else "CONTROL MALFORMED"))
+    allrej = allrej and gen and not r12
     ctl("NC6 claimed U under-rounded by 2e-18", mk(claimed_U=str(U - Fr(2, 10**18))), coeffs=coeffs)
     ctl("NC7 sub-SOTA baseline: t1=tc, U=BCK SOTA", mk(new_cutoff_t1=cert["base_cutoff_tc"],
         claimed_U="151745029530798611/500000000000000000"), coeffs=coeffs)

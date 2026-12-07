@@ -1,78 +1,80 @@
-# VERDICT — tao_93a_sign_uncertainty, round 4
+# VERDICT — tao_93a_sign_uncertainty, round 6
 
-## 1. Live SOTA and open-PR check (run 2026-12-06 21:54 UTC)
-- Source: `curl -sL https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/93a.md`, saved at `/home/ubuntu/fable-daemon/runs/tao_93a_sign_uncertainty/round_4/src/93a.md`.
+## 1. Live SOTA and open-PR check (2026-12-06, 23:37 UTC)
+- I ran `curl -sL https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/93a.md` and saved the output to `src/93a.md`.
   - Live upper bound: `C_93a <= 0.303490059061597222 = 151745029530798611/500000000000000000` [BCK2026].
-  - Live lower bound: `C_93a > 0.30283009` (A_+(1) > 0.5503) [AF2026].
-  - The round 1–3 results have not been merged upstream, so BCK's entry is still the live upper bound.
-- Open PRs: `curl -sL "https://api.github.com/repos/teorth/optimizationproblems/pulls?state=open&per_page=100"`, saved at `src/pulls.json`.
-  - There are 12 open PRs (#531, #554, #566–#575). None touches 93a.
-- I did not run a new WebSearch this round. The round 1–3 auditors searched the literature today and found no published upper bound below BCK's.
+  - Live lower bound: `C_93a > 0.30283009` [AF2026].
+  - Rounds 1–5 have not been merged upstream.
+- I ran `curl -sL "https://api.github.com/repos/teorth/optimizationproblems/pulls?state=open&per_page=100"` and saved the output to `src/pulls.json`.
+  - There are 14 open PRs. Only one touches 93a: #576, "93a: improved lower bound A_+(1) > 0.5504". It is a lower-bound PR.
+  - No open PR touches the 93a upper bound.
+- WebSearch for "one-dimensional sign uncertainty constant A_+(1) upper bound 2026" turned up arXiv 2608.15415, 2611.08224 and 2505.15994. They quote A_+(1) <= 0.5671, which is about 0.3216 squared. That is much weaker than BCK. I found no published 1D upper bound below BCK.
 
 ## 2. Result (upper bound)
-**Certified:** `C_93a <= U = 60697877064071039/2e17 = 0.303489385320355195`
-- This beats BCK (0.303490059061597222) by **6.737e-7**.
-- It beats round 3's U (0.303489566027508462) by 1.81e-7, which is 37% more improvement over BCK than round 3 achieved.
-- New cutoff: `t1 = 953440023364909917/5e17`.
+**Certified:** `C_93a = A_+(1)^2 <= U = 4742003607396739/15625000000000000 = 0.303488230873391296`
+- Margin against BCK's 0.303490059061597222: **1.8282e-6**.
+- For comparison, round 5 reached 1.4543e-6 at U = 0.303488604789460297. This round improves on round 5 by a further 3.74e-7, about 26%.
+- The cutoff is `t1 = 953436396562809173/5e17` and the zone end is `T0 = 300`.
 
-### What changed structurally
-The construction is the same in form: F = (P + D) e^{-t/2}, with P the BCK degree-16384 witness (SHA-256 ae71adf6…13a8) and D = Σ_{k<48} g_k L_{2k}^{(-1/2)}, g_k dyadic with denominator 2^60. Three things are new.
+### Construction
+The witness has the same form as rounds 4–5:
+- F = (P + D) e^{-t/2}, with t = 2πx².
+- P is BCK's degree-16384 witness (SHA-256 ae71adf6…13a8).
+- D = Σ_{k<48} g_k L_{2k}^{(-1/2)}, with dyadic g_k (denominator 2^60).
+- f is self-Fourier, F(0) < 0, and F >= 0 on [t1, ∞). Together these give C <= t1/(2π) <= U.
 
-1. **New certification method.** F > 0 is now certified on the whole interval [t1, T0] by an Arb check of F itself, with **T0 = 40 instead of 7.3**. Round 3 could not do this within the time budget: Taylor models with 100 stored derivative polynomials at 2200 bits did not finish.
-   - The new method splits [t1, 40] into 10 intervals.
-   - For each interval it computes one full Taylor shift of the exact arb monomial form of F (all 16385 coefficients, one convolution) to the interval centre.
-   - Precision is chosen per interval as about log2(e^{2√(N·t_max)}) + 150 bits, between 1959 and 2485 bits.
-   - It truncates at J = 300 and bounds the tail by Σ_{j>300}|q_j|h^j, summed explicitly over all computed coefficients.
-   - It then uses two levels of sub-cells. Level 1 re-expands and re-truncates at degree 40 with an explicit tail. Level 2 bisects using a first-order bound.
-   - The Lean-imported fact (BCK: P >= 0 on [tc, ∞)) is now only used on [40, ∞), where D > 0 is checked by FLINT root isolation.
-2. **New LP freedom.** Because the zone now runs to 40, the LP allows D >= −0.95·P on all of [tc, 40]. Round 3 required D >= 0 on [7.3, ∞).
-   - LP optimum of D(tc)e^{-tc/2}, measured with K = 48, θ = 0.95 and F(0) slack 0.99 (`work/lp*.log`):
+How positivity is established on each range:
+- **[t1, T0]:** F > 0, certified directly in Arb using Taylor shifts and sub-cells.
+- **[T0, ∞):** D > 0 by FLINT root isolation. P >= 0 there by BCK's Lean theorem, since T0 >= tc.
 
-     | T0 | 7.3 | 29 | 36 | 40 | 47 | 60 | 79 |
-     |---|---|---|---|---|---|---|---|
-     | D(tc)e^{-tc/2} | 6.433e-5 | 7.473e-5 | 8.054e-5 | 8.523e-5 | 9.880e-5 | 1.115e-4 | 1.241e-4 |
+What changed this round, with measured effects:
+1. **The certified zone was pushed from T0 = 200 to T0 = 300.** The barrier was verifier memory, not mathematics. The Arb zone check at about 6100–6550 bits ran out of memory: a single 6100-bit worker together with the parent peaked at about 2.9 GB, and the cgroup cap is 3.98 GB. Three workers, and even two, crashed with BrokenProcessPool (log: `work/v_T260.txt`).
+   - **Fix:** the full-length (16385-term) Arb convolution, used both for the monomial conversion and for every Taylor shift, is now computed as a sum of block products (`_cmul`, CHUNK = 4096). This is rigorous because it is plain ball addition.
+   - With three workers at 6547, 6363 and 6082 bits, the peak memory.current was 3.73 GB.
+   - The P grid was extended to t = 330 (`work/pgrid3.py`).
+   - The verifier now accepts T0 up to 310, with new zone breaks at 235, 258, 283 and 310.
+2. **Measured LP optimum D(tc)e^{-tc/2}**, K = 48:
 
-   - K = 64 at T0 = 29 gave 7.446e-5, no better than K = 48.
-3. **Constants.** θ went from 0.92 to 0.95 and the F(0) slack from 0.98 to 0.99. These are secondary changes.
+| T0 | θ = 0.95, F(0) slack 0.99 | θ = 0.98, F(0) slack 0.995 |
+|---|---|---|
+| 200 (round 5) | 1.840e-4 | — |
+| 260 | 2.130e-4 | 2.196e-4 |
+| 300 | 2.244e-4 | 2.313e-4 |
 
-### Larger candidates (measured, not submitted)
-These certificates pass the main check, but the full run with controls does not fit the 120 s budget on this shared, loaded machine (load average 6–8 on 4 cores):
+3. **More correction modes is a dead end.** K = 64 at T0 = 200 gives 1.8575e-4, only +1% over K = 48. The K = 96 and K = 128 LP runs died with no output, probably from running out of memory.
+4. **Faster controls.** Exact Laguerre evaluation is now memoised on the exact inputs (W, t). This is a pure-function cache, and it cut the controls from 63 s to 53 s.
 
-| Certificate | U | Gain over BCK | Main-check time |
-|---|---|---|---|
-| `work/cert_T47.json` | 0.30348927806988607 | 7.81e-7 | 70 s main-only (124 s with controls) |
-| `work/cert_T60.json` | 0.3034891778201195 | 8.81e-7 | 84 s main-only |
-| `work/cert_T79.json` | 0.3034890782060453 | 9.81e-7 | 107 s main-only |
+### Certified ladder this round (each is a full run: main certificate plus 12 controls, OVERALL: PASS)
 
-- I tried an exact-integer (fmpz_poly) fixed-point Taylor shift to speed this up. It failed: the n!-scaled coefficients need about 200k bits, which ran out of memory. That attempt has been removed from the verifier.
+| cert | U | gain vs BCK | total time | log |
+|---|---|---|---|---|
+| cert_T260.json (θ = 0.95) | 0.303488375423380807 | 1.684e-6 | 98.4 s | work/v_T260b.txt |
+| **cert.json = cert_T300_98.json** | **0.303488230873391296** | **1.828e-6** | **89.9 s** | verify_transcript.txt |
 
-## 3. Verification
-Command: `time timeout 300 nice -n 10 python3 -u verify_win.py cert.json`, run in `/home/ubuntu/fable-daemon/runs/tao_93a_sign_uncertainty/round_4`. Full transcript: `verify_transcript.txt`.
+`cert_T260_98.json` (U = 0.30348832342481147) passed the main check only (`work/v_T260_98_main.txt`). I did not run its controls.
 
-Main certificate (verbatim):
+## 3. Verification transcript (verbatim excerpt from `verify_transcript.txt`)
+Command: `time timeout 180 nice -n 10 python3 -u verify_win.py cert.json`, with 4 threads.
 ```
   PASS base cutoff equals BCK Lean cutoff tc
   PASS correction: K=48 dyadic even-Laguerre modes (self-Fourier)
-  PASS tc <= T0 <= 80 (T0=40.0)
-    root isolation: deg 94, isolated roots 94, real roots >= T0: 0, D(T0) = 1.0144e+02
+  PASS tc <= T0 <= 310 (T0=300.0)
+    root isolation: deg 94, isolated roots 94, real roots >= T0: 0, D(T0) = 1.9219e+58
   PASS D > 0 on [T0, inf) (FLINT root isolation: no real root >= T0, D(T0)>0, lead>0)
-  PASS F(0) < 0  (P(0)~-9.6189245928e-06, F(0)~-9.618925e-08)
+  PASS F(0) < 0  (P(0)~-9.6189245928e-06, F(0)~-4.809462e-08)
   PASS 0 < t1 < T0
-  PASS F(t1) > 0 exact (F(t1)~5.224750e-12)
-  PASS U >= t1/(2*pi_lo)  (U=0.303489385320355187)
-  PASS U < BCK SOTA 0.303490059061597222  (diff = 6.737412e-07)
-    shift-zone [1.906880046729820, 40.0]: intervals=10 J=300 J2=40 subchecks=1596 prec=[2319, 2485, 1959, 2138] min certified lower bound of F e^(-t/2)=1.985e-12 fail_at=[] (59.4s)
+  PASS F(t1) > 0 exact (F(t1)~5.226381e-12)
+  PASS U >= t1/(2*pi_lo)  (U=0.303488230873391274)
+  PASS U < BCK SOTA 0.303490059061597222  (diff = 1.828188e-06)
+    shift-zone [1.906872793125618, 300.0]: intervals=29 J=300 J2=40 subchecks=4382 prec=[6547, 6363, 6082] min certified lower bound of F e^(-t/2)=1.985e-12 fail_at=[] (28.6s)
   PASS F > 0 on [t1, T0] (Arb full Taylor shifts + 2-level sub-cells)
-  time 67.2s
+  time 36.6s
 MAIN CERTIFICATE: VALID
-```
-Negative controls (verbatim lines from the same run):
-```
 == NC1 correction scaled x17/16 (dyadic; F(0)>0 must be caught)
-  FAIL F(0) < 0  (P(0)~-9.6189245928e-06, F(0)~4.989817e-07)
+  FAIL F(0) < 0  (P(0)~-9.6189245928e-06, F(0)~5.500823e-07)
   -> REJECTED as expected
 == NC2 cutoff t1 lowered by 1e-10 below true root (F(t1)<0)
-  FAIL F(t1) > 0 exact (F(t1)~-5.219490e-09)
+  FAIL F(t1) > 0 exact (F(t1)~-5.221108e-09)
   -> REJECTED as expected
 == NC3 tampered BCK coefficient c_100 (SHA check)
   EXCEPTION (rejected): AssertionError witness SHA-256 mismatch
@@ -81,16 +83,19 @@ Negative controls (verbatim lines from the same run):
   FAIL D > 0 on [T0, inf) (FLINT root isolation: no real root >= T0, D(T0)>0, lead>0)
   -> REJECTED as expected
 == NC5 correction with extra mode-dip (D tail negative; root isolation must fail)
-  FAIL D > 0 on [T0, inf) (FLINT root isolation: no real root >= T0, D(T0)>0, lead>0)
+  FAIL F(t1) > 0 exact (F(t1)~-3.133555e-05)
   -> REJECTED as expected
 == NC10 planted dip in ripple zone near t=4 (F(0)<0, F(t1)>0, tail OK; only Arb zone check can catch)
-  FAIL F(t1) > 0 exact (F(t1)~-2.047439e-05)
+  FAIL F(t1) > 0 exact (F(t1)~-3.995233e-04)
   -> REJECTED as expected
-== NC11 planted dip in the EXTENDED zone near t=9 (beyond round-3 zone end 7.3; F(0)<0, F(t1)>0, tail OK; only shift-zone check can catch)
-  FAIL F(t1) > 0 exact (F(t1)~-3.244131e-06)
+== NC11 planted dip in the EXTENDED zone near t=9 (...)
+  FAIL F(t1) > 0 exact (F(t1)~-3.878469e-04)
+  -> REJECTED as expected
+== NC12 planted dip F - eps (eps=6.4054e-06) at t*=3.61508 inside [3, T0]: exact F_bad(t*)<0, F_bad(3)>0, F_bad(T0)>0: True
+    shift-zone [3.000000000000000, 7.0]: intervals=3 J=300 J2=40 subchecks=19 prec=[975] min certified lower bound of F e^(-t/2)=nan fail_at=[3.387434895833333] (10.3s)
   -> REJECTED as expected
 == NC6 claimed U under-rounded by 2e-18
-  FAIL U >= t1/(2*pi_lo)  (U=0.303489385320355187)
+  FAIL U >= t1/(2*pi_lo)  (U=0.303488230873391274)
   -> REJECTED as expected
 == NC7 sub-SOTA baseline: t1=tc, U=BCK SOTA
   FAIL U < BCK SOTA 0.303490059061597222  (diff = 0.000000e+00)
@@ -99,35 +104,38 @@ Negative controls (verbatim lines from the same run):
   FAIL base cutoff equals BCK Lean cutoff tc
   -> REJECTED as expected
 == NC9 tampered BCK c_0 (+2^-13), SHA bypassed: math must fail
-  FAIL F(0) < 0  (P(0)~1.1245138791e-04, F(0)~1.219741e-04)
+  FAIL F(0) < 0  (P(0)~1.1245138791e-04, F(0)~1.220222e-04)
   -> REJECTED as expected
-controls time 41.9s
+controls time 53.3s
 NEGATIVE CONTROLS: ALL REJECTED
-TOTAL TIME 109.2s
+TOTAL TIME 89.9s
 OVERALL: PASS
-
-real	1m49.221s
-user	4m6.267s
-sys	0m2.293s
- 22:23:26 up 8 days, 17:39,  1 user,  load average: 5.33, 5.82, 6.31
+real	1m30.217s
+ 23:56:07 up 8 days, 19:12,  1 user,  load average: 7.11, 7.91, 7.08
 ```
+All 12 controls were rejected. NC12 is the one that only the shift-zone checker can catch: exact evaluation confirms the planted dip is genuinely negative.
 
-All 11 controls are rejected: NC1–NC10 plus the new NC11.
-- **Honest note on NC11:** it was meant as a dip only in the extended zone (t ≈ 9). However, my LP constrained D at tc rather than at t1, so it is actually caught earlier, by the exact check F(t1) > 0. The zone check's ability to catch dips is shown by **NC10**: a planted dip at t ≈ 4 that passes F(0), F(t1) and the tail check, and is rejected **only** by the shift-zone Arb check. NC10 now runs through the new shift-zone code.
-- **Runtime:** 109.2 s total, which is under 120 s, measured with load average about 5.3–6.3 from other tracks. On an idle machine it should be roughly half that, but I did not measure it idle. The margin under load is thin.
+The U value printed in these lines is a float rendering. The exact value is U = 4742003607396739/15625000000000000 = 0.303488230873391296.
 
-Artifacts (absolute paths):
-- `/home/ubuntu/fable-daemon/runs/tao_93a_sign_uncertainty/round_4/cert.json` — SHA-256 c57f2f58fb670e34ad7bd8f2a23e97e53d6b55fabb41a009e4066e88e4af93ef. It is the same as `work/cert_T40.json` minus an unused `zone_split` key.
-- `/home/ubuntu/fable-daemon/runs/tao_93a_sign_uncertainty/round_4/verify_win.py` — SHA-256 b5fe3add…; standalone; imports only flint, fractions and the standard library.
-- `/home/ubuntu/fable-daemon/runs/tao_93a_sign_uncertainty/round_4/BCK-degree-16384.json` (ae71adf6…13a8), `nc5_gmodes.json`, `nc11_gmodes.json`.
-- `/home/ubuntu/fable-daemon/runs/tao_93a_sign_uncertainty/round_4/verify_transcript.txt`.
-- `/home/ubuntu/fable-daemon/runs/tao_93a_sign_uncertainty/round_4/work/` — contains `glp8.py`/`glp9.py` (LPs), `build.py` (rounding and t1 bisection), `ncdip*.py` (NC11 construction), and the larger certificates.
+### Artifacts (absolute paths)
+- `/home/ubuntu/fable-daemon/runs/tao_93a_sign_uncertainty/round_6/cert.json`: SHA-256 3f2e3633930fa0474514ca026fc275799e1aecbb564e4d94a8cb63a753c1292e. It is identical to `cert_T300_98.json`.
+- `/home/ubuntu/fable-daemon/runs/tao_93a_sign_uncertainty/round_6/verify_win.py`: SHA-256 27b4ead76a3aa9ad33f205367b0254f0638b263db892a1b0e612cc4e3d7cc46e.
+- `/home/ubuntu/fable-daemon/runs/tao_93a_sign_uncertainty/round_6/BCK-degree-16384.json` (ae71adf6…13a8), `nc5_gmodes.json`, `nc11_gmodes.json`.
+- `/home/ubuntu/fable-daemon/runs/tao_93a_sign_uncertainty/round_6/verify_transcript.txt`.
+- `/home/ubuntu/fable-daemon/runs/tao_93a_sign_uncertainty/round_6/work/`:
+  - scripts: `glp12.py` (LP), `pgrid3.py` (P grid to 330), `build.py` (rounding and t1 bisection), `mainonly.py`, `zt.py`;
+  - LP solutions: `d12_*.npy`;
+  - logs: `lp*.log` and `v_*.txt`.
 
 ## 4. Assessment
-- Measured: U = 0.303489385320355195 < BCK's 0.303490059061597222, a margin of 6.74e-7. The check is rigorous (exact rationals plus Arb balls), and all 11 negative controls are rejected in 109.2 s.
-- **Dependencies:** BCK's Lean-checked P >= 0 on [tc, ∞), now used only on [40, ∞), and python-flint 0.9.0 ball arithmetic (`arb_poly` multiplication and composition, `fmpz_poly.complex_roots`).
-- **Main risk:** under heavier machine load the verifier could exceed 120 s.
-- **Next step:** a faster Taylor shift (for example, a C/Arb `arb_poly_taylor_shift`, or block-scaled fixed point) would make the already-certified T0 = 79 candidate (U = 0.30348907821, 9.81e-7 below BCK) fit the budget.
+- **Result:** U = 0.303488230873391296 < BCK's 0.303490059061597222, a margin of 1.828e-6. The proof uses exact rationals plus Arb balls. The full verifier ran in 89.9 s with 12 of 12 controls rejected, under load average about 7–9.
+- **Dependencies:** unchanged from earlier rounds.
+  - BCK's Lean theorem that P >= 0 on [tc, ∞). It is now used only on [300, ∞).
+  - python-flint ball arithmetic.
+- **Honest caveat on novelty:** the witness has the same shape as rounds 4–5. This round's gain comes from engineering that removed the verifier memory barrier (chunked Arb convolutions), so a longer zone can be certified, plus a tighter θ. Increasing the number of correction modes K was measured and is a dead end (+1%).
+- **Risks:**
+  - Peak memory is 3.73 GB against the 3.98 GB cgroup cap. If a worker is killed for lack of memory, the check fails loudly rather than giving a false pass.
+  - Pushing T0 past 310 would need a smaller CHUNK or fewer workers, and the run would then be close to the 120 s limit.
 - No lower-bound work was attempted.
 
 STATUS: CANDIDATE_WIN

@@ -4,42 +4,24 @@
   B(2e16) from B(1e12)+tables in [1.8318027763,1.8318134142] contains Nicely 1.83180806343...
   rigorous LOWER bound of the main sieve integral: 0.439439191115
 == main certificate
-  route A (PT dependencies): {"B_x0": [1.8405035410117359, 1.8405175240752139], "T_upper": 0.44051222048963706, "cells": 667150, "total": 2.281029745076, "claim": "2.28103"}
-  route B (Nicely B(2e16)): {"B_x0": [1.8405088281448767, 1.8405121733506926], "T_upper": 0.44051222048963706, "cells": 667150, "total": 2.281024394351, "claim": "2.281025"}
-  main checks passed at 19.5s
+  route A (PT dependencies): {"B_x0": [1.8405035410117359, 1.8405171030638836], "T_upper": 0.44051222048963706, "cells": 667150, "total": 2.28102932395, "claim": "2.2810294"}
+  route B (Nicely B(2e16)): {"B_x0": [1.8405088281448767, 1.8405120372865353], "T_upper": 0.44051222048963706, "cells": 667150, "total": 2.28102425896, "claim": "2.2810243"}
+  main checks passed at 21.6s
 == negative controls (each must be REJECTED)
-  REJECTED [overclaim 2.28102]: bound 2.281029745076 does not certify claim 2.28102
-  REJECTED [B(x0) upper replaced by PT lower bound 1.840503]: B(x0) claimed 1.840503 < recomputed upper 1.8405175240752
+  REJECTED [overclaim 2.2810293]: bound 2.281029323950 does not certify claim 2.2810293
+  REJECTED [B(x0) upper replaced by PT lower bound 1.840503]: B(x0) claimed 1.840503 < recomputed upper 1.8405171030639
   REJECTED [T_upper set to the rigorous LOWER bound (drops tail/rounding terms)]: T claimed 0.439439191115 < recomputed upper 0.4405122204896
   REJECTED [perturbed table count pi2(3e18)+1e13]: non-monotone pi2 at 3001000000000000000
   REJECTED [tampered table file 2d14.txt.gz (one bit flipped)]: sha mismatch data/2d14.txt.gz
   REJECTED [perturbed pi2(x0)+1]: pi2(x0) mismatch
-  REJECTED [coarse first-order quadrature (no slope credit) cannot certify T]: T claimed 0.440512221 < recomputed upper 0.4409371495081
+  REJECTED [coarse first-order quadrature (no slope credit) cannot certify T]: T claimed 0.44051222049 < recomputed upper 0.4409371495081
   REJECTED [conjectural A6=9.27436 (Selberg rho=1) substituted]: constants != PT2018 published (conjectural rho=1 A6)
   REJECTED [sub-SOTA baseline: Rex2026 numbers, claim = live certified value]: bound 2.281040977600 does not certify claim 2.2810409776
-  REJECTED [route B with understated B(2e16)/B(x0)]: B(x0) claimed 1.8405 < recomputed upper 1.8405041099183
-== 10/10 negative controls rejected; total 21.2s
-VERIFIED: B < 2.28103 (route A, PT2018 data dependencies); B < 2.281025 (route B, + Nicely B(2e16)).
+  REJECTED [route B with understated B(2e16)/B(x0)]: B(x0) claimed 1.8405 < recomputed upper 1.8405039738542
+  REJECTED [B(x0) upper 1.8405171030, just below the recomputed packed bound]: B(x0) claimed 1.8405171030 < recomputed upper 1.8405171030639
+  REJECTED [drop the in-bin shifted-sieve packing (round-1 plain bins)]: without in-bin sieve packing B(x0)<=1.840517524075, total 2.2810297446 does not certify claim
+== 12/12 negative controls rejected; total 35.1s
+VERIFIED: B < 2.2810294 (route A, PT2018 data dependencies); B < 2.2810243 (route B, + Nicely B(2e16)).
 	Command being timed: "timeout 180 nice -n 10 python3 verify_win.py ."
-	User time (seconds): 21.22
-	System time (seconds): 0.08
-	Percent of CPU this job got: 99%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:21.30
-	Average shared text size (kbytes): 0
-	Average unshared data size (kbytes): 0
-	Average stack size (kbytes): 0
-	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 64168
-	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 22180
-	Voluntary context switches: 3
-	Involuntary context switches: 65
-	Swaps: 0
-	File system inputs: 0
-	File system outputs: 4368
-	Socket messages sent: 0
-	Socket messages received: 0
-	Signals delivered: 0
-	Page size (bytes): 4096
-	Exit status: 0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:35.32
+	Maximum resident set size (kbytes): 80948

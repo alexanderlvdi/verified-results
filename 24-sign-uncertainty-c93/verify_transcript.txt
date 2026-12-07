@@ -1,35 +1,35 @@
   PASS base cutoff equals BCK Lean cutoff tc
   PASS correction: K=48 dyadic even-Laguerre modes (self-Fourier)
-  PASS tc <= T0 <= 80 (T0=40.0)
-    root isolation: deg 94, isolated roots 94, real roots >= T0: 0, D(T0) = 1.0144e+02
+  PASS tc <= T0 <= 310 (T0=300.0)
+    root isolation: deg 94, isolated roots 94, real roots >= T0: 0, D(T0) = 1.9219e+58
   PASS D > 0 on [T0, inf) (FLINT root isolation: no real root >= T0, D(T0)>0, lead>0)
-  PASS F(0) < 0  (P(0)~-9.6189245928e-06, F(0)~-9.618925e-08)
+  PASS F(0) < 0  (P(0)~-9.6189245928e-06, F(0)~-4.809462e-08)
   PASS 0 < t1 < T0
-  PASS F(t1) > 0 exact (F(t1)~5.224750e-12)
-  PASS U >= t1/(2*pi_lo)  (U=0.303489385320355187)
-  PASS U < BCK SOTA 0.303490059061597222  (diff = 6.737412e-07)
-    shift-zone [1.906880046729820, 40.0]: intervals=10 J=300 J2=40 subchecks=1596 prec=[2319, 2485, 1959, 2138] min certified lower bound of F e^(-t/2)=1.985e-12 fail_at=[] (59.4s)
+  PASS F(t1) > 0 exact (F(t1)~5.226381e-12)
+  PASS U >= t1/(2*pi_lo)  (U=0.303488230873391274)
+  PASS U < BCK SOTA 0.303490059061597222  (diff = 1.828188e-06)
+    shift-zone [1.906872793125618, 300.0]: intervals=29 J=300 J2=40 subchecks=4382 prec=[6547, 6363, 6082] min certified lower bound of F e^(-t/2)=1.985e-12 fail_at=[] (28.6s)
   PASS F > 0 on [t1, T0] (Arb full Taylor shifts + 2-level sub-cells)
-  time 67.2s
+  time 36.6s
 MAIN CERTIFICATE: VALID
 == NC1 correction scaled x17/16 (dyadic; F(0)>0 must be caught)
   PASS base cutoff equals BCK Lean cutoff tc
   PASS correction: K=48 dyadic even-Laguerre modes (self-Fourier)
-  PASS tc <= T0 <= 80 (T0=40.0)
-    root isolation: deg 94, isolated roots 94, real roots >= T0: 0, D(T0) = 1.0777e+02
+  PASS tc <= T0 <= 310 (T0=300.0)
+    root isolation: deg 94, isolated roots 94, real roots >= T0: 0, D(T0) = 2.0420e+58
   PASS D > 0 on [T0, inf) (FLINT root isolation: no real root >= T0, D(T0)>0, lead>0)
-  FAIL F(0) < 0  (P(0)~-9.6189245928e-06, F(0)~4.989817e-07)
+  FAIL F(0) < 0  (P(0)~-9.6189245928e-06, F(0)~5.500823e-07)
   stopped at first failed requirement
   -> REJECTED as expected
 == NC2 cutoff t1 lowered by 1e-10 below true root (F(t1)<0)
   PASS base cutoff equals BCK Lean cutoff tc
   PASS correction: K=48 dyadic even-Laguerre modes (self-Fourier)
-  PASS tc <= T0 <= 80 (T0=40.0)
-    root isolation: deg 94, isolated roots 94, real roots >= T0: 0, D(T0) = 1.0144e+02
+  PASS tc <= T0 <= 310 (T0=300.0)
+    root isolation: deg 94, isolated roots 94, real roots >= T0: 0, D(T0) = 1.9219e+58
   PASS D > 0 on [T0, inf) (FLINT root isolation: no real root >= T0, D(T0)>0, lead>0)
-  PASS F(0) < 0  (P(0)~-9.6189245928e-06, F(0)~-9.618925e-08)
+  PASS F(0) < 0  (P(0)~-9.6189245928e-06, F(0)~-4.809462e-08)
   PASS 0 < t1 < T0
-  FAIL F(t1) > 0 exact (F(t1)~-5.219490e-09)
+  FAIL F(t1) > 0 exact (F(t1)~-5.221108e-09)
   stopped at first failed requirement
   -> REJECTED as expected
 == NC3 tampered BCK coefficient c_100 (SHA check)
@@ -38,62 +38,68 @@ MAIN CERTIFICATE: VALID
 == NC4 zone end T0 lowered to 3 (D negative on [3,T0]; root isolation must fail)
   PASS base cutoff equals BCK Lean cutoff tc
   PASS correction: K=48 dyadic even-Laguerre modes (self-Fourier)
-  PASS tc <= T0 <= 80 (T0=3.0)
-    root isolation: deg 94, isolated roots 94, real roots >= T0: 3, D(T0) = -2.1680e-04
+  PASS tc <= T0 <= 310 (T0=3.0)
+    root isolation: deg 94, isolated roots 94, real roots >= T0: 3, D(T0) = -1.8636e-04
   FAIL D > 0 on [T0, inf) (FLINT root isolation: no real root >= T0, D(T0)>0, lead>0)
   stopped at first failed requirement
   -> REJECTED as expected
 == NC5 correction with extra mode-dip (D tail negative; root isolation must fail)
   PASS base cutoff equals BCK Lean cutoff tc
   PASS correction: K=48 dyadic even-Laguerre modes (self-Fourier)
-  PASS tc <= T0 <= 80 (T0=40.0)
-    root isolation: deg 94, isolated roots 94, real roots >= T0: 1, D(T0) = -3.0930e+01
-  FAIL D > 0 on [T0, inf) (FLINT root isolation: no real root >= T0, D(T0)>0, lead>0)
+  PASS tc <= T0 <= 310 (T0=300.0)
+    root isolation: deg 94, isolated roots 94, real roots >= T0: 0, D(T0) = 1.9219e+58
+  PASS D > 0 on [T0, inf) (FLINT root isolation: no real root >= T0, D(T0)>0, lead>0)
+  PASS F(0) < 0  (P(0)~-9.6189245928e-06, F(0)~-1.381677e-05)
+  PASS 0 < t1 < T0
+  FAIL F(t1) > 0 exact (F(t1)~-3.133555e-05)
   stopped at first failed requirement
   -> REJECTED as expected
 == NC10 planted dip in ripple zone near t=4 (F(0)<0, F(t1)>0, tail OK; only Arb zone check can catch)
   PASS base cutoff equals BCK Lean cutoff tc
   PASS correction: K=48 dyadic even-Laguerre modes (self-Fourier)
-  PASS tc <= T0 <= 80 (T0=40.0)
-    root isolation: deg 94, isolated roots 94, real roots >= T0: 0, D(T0) = 1.8458e+02
+  PASS tc <= T0 <= 310 (T0=300.0)
+    root isolation: deg 94, isolated roots 94, real roots >= T0: 0, D(T0) = 5.6142e+60
   PASS D > 0 on [T0, inf) (FLINT root isolation: no real root >= T0, D(T0)>0, lead>0)
   PASS F(0) < 0  (P(0)~-9.6189245928e-06, F(0)~-1.923785e-07)
   PASS 0 < t1 < T0
-  FAIL F(t1) > 0 exact (F(t1)~-2.047439e-05)
+  FAIL F(t1) > 0 exact (F(t1)~-3.995233e-04)
   stopped at first failed requirement
   -> REJECTED as expected
 == NC11 planted dip in the EXTENDED zone near t=9 (beyond round-3 zone end 7.3; F(0)<0, F(t1)>0, tail OK; only shift-zone check can catch)
   PASS base cutoff equals BCK Lean cutoff tc
   PASS correction: K=48 dyadic even-Laguerre modes (self-Fourier)
-  PASS tc <= T0 <= 80 (T0=40.0)
-    root isolation: deg 94, isolated roots 94, real roots >= T0: 0, D(T0) = 1.0144e+06
+  PASS tc <= T0 <= 310 (T0=300.0)
+    root isolation: deg 94, isolated roots 94, real roots >= T0: 0, D(T0) = 2.5434e+63
   PASS D > 0 on [T0, inf) (FLINT root isolation: no real root >= T0, D(T0)>0, lead>0)
   PASS F(0) < 0  (P(0)~-9.6189245928e-06, F(0)~-9.621364e-08)
   PASS 0 < t1 < T0
-  FAIL F(t1) > 0 exact (F(t1)~-3.244131e-06)
+  FAIL F(t1) > 0 exact (F(t1)~-3.878469e-04)
   stopped at first failed requirement
+  -> REJECTED as expected
+== NC12 planted dip F - eps (eps=6.4054e-06) at t*=3.61508 inside [3, T0]: exact F_bad(t*)<0, F_bad(3)>0, F_bad(T0)>0: True
+    shift-zone [3.000000000000000, 7.0]: intervals=3 J=300 J2=40 subchecks=19 prec=[975] min certified lower bound of F e^(-t/2)=nan fail_at=[3.387434895833333] (10.3s)
   -> REJECTED as expected
 == NC6 claimed U under-rounded by 2e-18
   PASS base cutoff equals BCK Lean cutoff tc
   PASS correction: K=48 dyadic even-Laguerre modes (self-Fourier)
-  PASS tc <= T0 <= 80 (T0=40.0)
-    root isolation: deg 94, isolated roots 94, real roots >= T0: 0, D(T0) = 1.0144e+02
+  PASS tc <= T0 <= 310 (T0=300.0)
+    root isolation: deg 94, isolated roots 94, real roots >= T0: 0, D(T0) = 1.9219e+58
   PASS D > 0 on [T0, inf) (FLINT root isolation: no real root >= T0, D(T0)>0, lead>0)
-  PASS F(0) < 0  (P(0)~-9.6189245928e-06, F(0)~-9.618925e-08)
+  PASS F(0) < 0  (P(0)~-9.6189245928e-06, F(0)~-4.809462e-08)
   PASS 0 < t1 < T0
-  PASS F(t1) > 0 exact (F(t1)~5.224750e-12)
-  FAIL U >= t1/(2*pi_lo)  (U=0.303489385320355187)
+  PASS F(t1) > 0 exact (F(t1)~5.226381e-12)
+  FAIL U >= t1/(2*pi_lo)  (U=0.303488230873391274)
   stopped at first failed requirement
   -> REJECTED as expected
 == NC7 sub-SOTA baseline: t1=tc, U=BCK SOTA
   PASS base cutoff equals BCK Lean cutoff tc
   PASS correction: K=48 dyadic even-Laguerre modes (self-Fourier)
-  PASS tc <= T0 <= 80 (T0=40.0)
-    root isolation: deg 94, isolated roots 94, real roots >= T0: 0, D(T0) = 1.0144e+02
+  PASS tc <= T0 <= 310 (T0=300.0)
+    root isolation: deg 94, isolated roots 94, real roots >= T0: 0, D(T0) = 1.9219e+58
   PASS D > 0 on [T0, inf) (FLINT root isolation: no real root >= T0, D(T0)>0, lead>0)
-  PASS F(0) < 0  (P(0)~-9.6189245928e-06, F(0)~-9.618925e-08)
+  PASS F(0) < 0  (P(0)~-9.6189245928e-06, F(0)~-4.809462e-08)
   PASS 0 < t1 < T0
-  PASS F(t1) > 0 exact (F(t1)~2.211527e-04)
+  PASS F(t1) > 0 exact (F(t1)~6.001787e-04)
   PASS U >= t1/(2*pi_lo)  (U=0.303490059061597206)
   FAIL U < BCK SOTA 0.303490059061597222  (diff = 0.000000e+00)
   stopped at first failed requirement
@@ -105,18 +111,18 @@ MAIN CERTIFICATE: VALID
 == NC9 tampered BCK c_0 (+2^-13), SHA bypassed: math must fail
   PASS base cutoff equals BCK Lean cutoff tc
   PASS correction: K=48 dyadic even-Laguerre modes (self-Fourier)
-  PASS tc <= T0 <= 80 (T0=40.0)
-    root isolation: deg 94, isolated roots 94, real roots >= T0: 0, D(T0) = 1.0144e+02
+  PASS tc <= T0 <= 310 (T0=300.0)
+    root isolation: deg 94, isolated roots 94, real roots >= T0: 0, D(T0) = 1.9219e+58
   PASS D > 0 on [T0, inf) (FLINT root isolation: no real root >= T0, D(T0)>0, lead>0)
-  FAIL F(0) < 0  (P(0)~1.1245138791e-04, F(0)~1.219741e-04)
+  FAIL F(0) < 0  (P(0)~1.1245138791e-04, F(0)~1.220222e-04)
   stopped at first failed requirement
   -> REJECTED as expected
-controls time 41.9s
+controls time 53.3s
 NEGATIVE CONTROLS: ALL REJECTED
-TOTAL TIME 109.2s
+TOTAL TIME 89.9s
 OVERALL: PASS
 
-real	1m49.221s
-user	4m6.267s
-sys	0m2.293s
- 22:23:26 up 8 days, 17:39,  1 user,  load average: 5.33, 5.82, 6.31
+real	1m30.217s
+user	2m11.074s
+sys	0m6.256s
+ 23:56:07 up 8 days, 19:12,  1 user,  load average: 7.11, 7.91, 7.08

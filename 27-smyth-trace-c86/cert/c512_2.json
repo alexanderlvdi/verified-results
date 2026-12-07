@@ -1,6 +1,6 @@
 {
- "base_commit": "ef957ba2ac41b4e8bc748e711f7b478d972b0166+reweighted",
- "target": "1.80222466721",
+ "base": "round_1 base_new.cert with smooth (tent-basis) re-optimised hat masses and weights",
+ "target": "1.80222467600",
  "added": [
   {
    "coefficients": [
@@ -10,7 +10,7 @@
     -11,
     1
    ],
-   "weight": "7/200000000000"
+   "weight": "7/12800000000000"
   },
   {
    "coefficients": [
@@ -19,7 +19,7 @@
     8,
     -1
    ],
-   "weight": "323/50000000000000"
+   "weight": "323/3200000000000000"
   },
   {
    "coefficients": [
@@ -28,14 +28,14 @@
     10,
     -2
    ],
-   "weight": "501/500000000000000"
+   "weight": "501/32000000000000000"
   },
   {
    "coefficients": [
     1,
     -3
    ],
-   "weight": "309/200000000000000"
+   "weight": "309/12800000000000000"
   },
   {
    "coefficients": [
@@ -44,7 +44,7 @@
     7,
     -1
    ],
-   "weight": "11/31250000000000"
+   "weight": "11/2000000000000000"
   }
  ],
  "witness_x": "0.1313211"

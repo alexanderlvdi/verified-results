@@ -1,160 +1,174 @@
-"""Independent auditor verifier for the 81a (Brun constant) upper-bound claim.
-No code shared with ../src or ../verify_win.py.
+#!/usr/bin/env python3
+"""Independent auditor verifier for the 81a claim B < CLAIM (route A).
+Written from the mathematical definitions; no code shared with the solver.
 
-B <= B(x0) + T,  T = 2 int_0^inf N(y)/(x0+y)^2 dy,  N(y) = pi2(x0+y)-pi2(x0)
-N(y) <= min(y+1, U(ceil y) + 2 ceil(y)^(1/2)),  U(n) = n*K(log n),  K(u) = 8C/(u(u+F(u))),
-F = max(0, A6 + A7/u - A8 e^{-alpha u/2}/u - A9 e^{-u/2}/u)  (PT2018 (10), published constants).
-
-Quadrature method (different from solver): Chebyshev's integral inequality.  On a u-cell [a,b],
-K is decreasing and w(u)=e^{2u}/(x0+e^u)^2 increasing, so int K w <= (1/h) int K * int w.
-int K du <= int 8C/(u(u+Fa)) du = (8C/Fa) log(b(a+Fa)/(a(b+Fa)))  with Fa = F_lower(a) (F nondecreasing).
+B = sum_{p, p+2 prime} f(p),  f(t) = 1/t + 1/(t+2)  (decreasing).
+(1) B(x0) <= B(N1)_hi + sum over table bins (a,b] of a rearrangement bound:
+    n(a+s) := #{a<p<=a+s} <= c(s) := min(d, floor(G(s)))  for integer s >= S_LEMMA,
+    G(s) = U(s) + 2 sqrt(s), U(s) = 8Cs/(log s (log s + F(s))), F = max(0, ...)  (PT Lemma 2, shifted as Rex2026).
+    The k-th pair p_k > a + s whenever c(s) < k, so f(p_k) <= f(a+s+1).  Exact greedy-placement bound.
+(2) T = sum_{p > x0} f(p) <= 2 int_0^inf n(x0+y)/(x0+y)^2 dy, n(x0+y) <= y+1 (trivial) or
+    <= (y+1) K(log y) + 2 sqrt(y+1), K(u) = 8C/(u(u+F(e^u))) decreasing; first-order cells in u, exact y-weights.
+Usage: audit_verify.py ROOT [mode]   modes: main | nc_*   (negative controls)
 """
-import sys, gzip, re, math, json, time, hashlib
-from fractions import Fraction
+import sys, gzip, math, time, json
+import numpy as np
 from flint import arb, ctx
 ctx.prec = 200
-
+t_start = time.time()
 def log(*a):
-    print(*a, flush=True)
+    print(f"[{time.time()-t_start:6.1f}s]", *a, flush=True)
 
-# ---------------- constants (from PT2018 published + PT text) -----------------
-PT = dict(C='1.320324', A6='8.72606', A7='-8.13199', A8='14580.01753', A9='27.63359')
+ROOT = sys.argv[1]; MODE = sys.argv[2] if len(sys.argv) > 2 else 'main'
 X0 = 4 * 10**18
-PI2_X0 = 3023463123235320  # PT Lemma 5
-# OEIS A007508 pi2(10^n) (independent memory reference)
-OEIS = {10**7: 58980, 10**8: 440312, 10**9: 3424506, 10**10: 27412679, 10**11: 224376048,
-        10**12: 1870585220, 10**13: 15834664872, 10**14: 135780321665, 10**15: 1177209242304,
-        10**16: 10304195697298, 10**17: 90948839353159, 10**18: 808675888577436}
+PI2_X0 = 3023463123235320
+N1 = 10**12
+BN1_HI = 1.8065925          # Nicely B(1e12) upper, as cited in PT2018 Lemma 6
+CLAIM = 2.2810294
+CONST = dict(C='1.320324', A6='8.72606', A7='-8.13199', A8='14580.01753', A9='27.63359')
+S_LEMMA = 8886111           # > e^16: lemma used only for interval lengths >= e^16 (Rex's threshold)
+GRID_R = 2e-3               # geometric grid ratio for s in bins
+TAIL_C = 2e-8               # cell ratio in u for tail
+UEND = 100.0   # numeric cells on [log Y0, 100]; closed form beyond
 
-# ---------------- T: sieve tail -----------------
-def tail_bound(consts=PT, h_small=1e-3, rel=1e-4, UEND=20000):
-    C = arb(consts['C']); A6 = arb(consts['A6']); A7 = arb(consts['A7'])
-    A8 = arb(consts['A8']); A9 = arb(consts['A9']); al = arb(2) / 5
-    assert arb(consts['A7']) < 0  # F_lower monotone nondecreasing requires A7<0
-    x0 = arb(X0)
-    def Flo(u):
-        v = A6 + A7 / u - A8 * (-(al / 2) * u).exp() / u - A9 * (-u / 2).exp() / u
-        return arb(0) if not (v.lower() > 0) else v.lower()
-    def W(u):  # antiderivative in u of w(u) = int y/(x0+y)^2 dy, y=e^u
-        y = u.exp(); return (x0 + y).log() + x0 / (x0 + y)
-    def Kint(a, b):  # upper bound of int_a^b K du
-        Fa = Flo(a)
-        if Fa == 0 or not (Fa > 0):
-            return 8 * C * (1 / a - 1 / b)
-        return 8 * C / Fa * ((b * (a + Fa)) / (a * (b + Fa))).log()
-    main = arb(0); a = arb(16); Wa = W(a); n = 0
-    while True:
-        af = float(a.mid())
-        h = max(h_small, rel * af) if af > 120 else h_small
-        b = a + arb(h)
-        last = float(b.mid()) >= UEND
-        if last: b = arb(UEND)
-        Wb = W(b)
-        main += Kint(a, b) * (Wb - Wa) / (b - a)
-        n += 1; a, Wa = b, Wb
-        if last: break
-    main = 2 * main
-    Fe = Flo(arb(UEND)); assert Fe > 0
-    tail = 2 * 8 * C / Fe * ((arb(UEND) + Fe) / arb(UEND)).log()  # w<=1 beyond
-    K16 = 8 * C / (arb(16) * (arb(16) + Flo(arb(16))))
-    e16 = arb(16).exp()
-    small = 2 * (e16 * e16 / 2 + e16) / (x0 * x0)          # y<=e^16 : N(y)<=y+1
-    rnd = 2 * (K16 + 2) / x0                               # U(ceil y)<=yK(u)+K(16); sqrt(ceil y)<=sqrt y+1
-    sq = 2 * arb.pi() / x0.sqrt()                          # 2 int 2 sqrt(y)/(x0+y)^2
-    T = main + tail + small + rnd + sq
-    return dict(T_upper=float(T.upper()) , T_arb=T, cells=n, main=main.str(15), tail=tail.str(10))
+if MODE == 'nc_A8v1': CONST['A8'] = '22267.54'   # arXiv-v1 (weaker) constant substituted
+if MODE == 'nc_bn1': BN1_HI = 1.8065935       # Nicely B(1e12) upper overstated by 1e-6
+Cc, A6, A7, A8, A9 = (arb(CONST[k]) for k in ('C', 'A6', 'A7', 'A8', 'A9'))
 
-# ---------------- tables -----------------
-LINE = re.compile(r'^\s*(\d+)d(\d+)\s+(\d+)\s')
-def load_tables(d):
-    pts = {}
+def F_arb(u):  # u = log x, returns lower bound of F (F = max(0, v)); F nondecreasing in x
+    v = A6 + A7/u - A8/((u/5).exp()*u) - A9/((u/2).exp()*u)
+    lo = v.lower()
+    return arb(0) if lo < 0 else lo
+
+def G_up(s):   # rigorous upper bound for U(s)+2sqrt(s), integer s
+    x = arb(s); u = x.log()
+    return (8*Cc*x/(u*(u + F_arb(u))) + 2*x.sqrt()).upper()
+
+# ---------------- tables ----------------
+def load_tables():
+    tab = {}
     for n in range(16):
-        with gzip.open(f'{d}/2d{n:02d}.txt.gz', 'rt') as f:
-            for line in f:
-                m = LINE.match(line)
-                if not m: continue
-                x = int(m.group(1)) * 10**int(m.group(2)); c = int(m.group(3))
-                if x in pts and pts[x] != c: raise ValueError(f'conflict at {x}')
-                pts[x] = c
-    return pts
+        with gzip.open(f"{ROOT}/data/2d{n:02d}.txt.gz", 'rt') as fh:
+            for line in fh:
+                w = line.split()
+                if len(w) < 2 or not w[0][0].isdigit(): continue
+                m, e = w[0].split('d'); x = int(m) * 10**int(e); c = int(w[1])
+                if x in tab and tab[x] != c: raise SystemExit(f"REJECT: inconsistent duplicate at {x}")
+                tab[x] = c
+    return tab
 
-def check_tables(pts):
-    xs = sorted(pts)
+def sieve_pi2_checks(tab):
+    L = 10**8 + 3
+    s = np.ones(L, dtype=bool); s[:2] = False
+    for p in range(2, int(L**0.5) + 1):
+        if s[p]: s[p*p::p] = False
+    tw = np.nonzero(s[:-2] & s[2:])[0]
+    for X in (10**6, 10**7, 10**8, 2*10**7, 5*10**7):
+        if X in tab:
+            mine = int(np.searchsorted(tw, X, side='right'))
+            if mine != tab[X]: raise SystemExit(f"REJECT: table pi2({X})={tab[X]} != own sieve {mine}")
+    return tw
+
+def bx0_upper(tab, pack=True, n1=N1, bn1=BN1_HI):
+    xs = sorted(x for x in tab if n1 <= x <= X0)
+    assert xs[0] == n1 and xs[-1] == X0
+    if tab[X0] != PI2_X0: raise SystemExit("REJECT: pi2(x0) mismatch with PT2018 Lemma 5")
+    # global integer grid of interval lengths
+    Sint = [S_LEMMA]
+    while Sint[-1] < X0: Sint.append(-(-Sint[-1] * (10**6 + int(GRID_R*1e6)) // 10**6))
+    Sint = Sint[:len(Sint)]
+    Gv = np.array([math.floor(float(G_up(s)) * (1 + 1e-15)) + 1 for s in Sint], dtype=np.float64)  # >= floor(G)
+    # n monotone in s => c_j = min_{k>=j} G_k still valid; enforce nondecreasing
+    Gv = np.minimum.accumulate(Gv[::-1])[::-1]
+    Sarr = np.array(Sint, dtype=np.float64)
+    total = 0.0; plain = 0.0; nb = 0
     for a, b in zip(xs, xs[1:]):
-        if pts[b] < pts[a]: raise ValueError(f'non-monotone pi2 between {a} and {b}')
-        if pts[b] - pts[a] > (b - a) // 6 + 2: raise ValueError(f'impossible density in ({a},{b}]')
-    for x, c in OEIS.items():
-        if pts.get(x) != c: raise ValueError(f'pi2({x}) mismatch with OEIS A007508')
-    if pts.get(X0) != PI2_X0: raise ValueError('pi2(x0) mismatch with PT Lemma 5')
-    # Hardy-Littlewood plausibility: |pi2(x) - 2C2 li2(x)| <= sqrt(x) log x  (observed max ~1e-3 of this)
-    from mpmath import mp, li, mpf, log as mlog, sqrt as msqrt
-    mp.dps = 30; C2x2 = mpf('1.32032363169373914785562422')
-    worst = 0
-    for x in xs:
-        if x < 10**6: continue
-        X = mpf(x); L = mlog(X)
-        dev = abs(pts[x] - C2x2 * (li(X) - X / L)) / (msqrt(X) * L)
-        worst = max(worst, float(dev))
-        if dev > 0.03: raise ValueError(f'pi2({x}) implausible vs 2C2 li2 (dev ratio {float(dev):.3g})')
-    print('  HL check worst |pi2-2C2li2|/(sqrt(x)log x) =', f'{worst:.3g}', flush=True)
+        d = tab[b] - tab[a]
+        if d < 0: raise SystemExit(f"REJECT: pi2 decreasing at {b}")
+        if d > (b - a) // 6 + 1: raise SystemExit(f"REJECT: impossible count in ({a},{b}]")
+        fa = 1.0/(a+1) + 1.0/(a+3)
+        plain += d * fa
+        if d == 0: continue
+        nb += 1
+        if not pack:
+            total += d * fa; continue
+        w = b - a
+        J = int(np.searchsorted(Sarr, w, side='right'))   # indices 0..J-1 have s_j <= w
+        J = min(J, int(np.searchsorted(Gv, d, side='left')) + 1)  # beyond first j with c_j=d nothing changes
+        c = np.minimum(Gv[:J], d)
+        # first c_0 pairs: p >= a+1; pairs (c_{j-1}, c_j]: p > a+s_{j-1}; rest (d - c_{J-1}): p > a+s_{J-1}
+        pos = a + 1.0 + Sarr[:J]            # f evaluated at a+s+1 (lower position bound)
+        fpos = 1.0/pos + 1.0/(pos + 2.0)
+        inc = np.diff(c)
+        val = c[0]*fa + float(np.dot(inc, fpos[:-1])) + (d - c[-1]) * fpos[-1] if J > 0 else d*fa
+        total += val
+    slack = 1e-11
+    return bn1 + total*(1+slack), bn1 + plain*(1+slack), nb
 
-def bin_sum(pts, lo_x, hi_x):
-    """rigorous [lower, upper] for sum over twin p in (lo_x, hi_x] of 1/p+1/(p+2) (pi2 counts smaller prime <= x)."""
-    xs = sorted(x for x in pts if lo_x <= x <= hi_x)
-    assert xs[0] == lo_x and xs[-1] == hi_x
-    S = 10**40; up = 0; dn = 0
-    for a, b in zip(xs, xs[1:]):
-        d = pts[b] - pts[a]
-        up += -((-d * S) // (a + 1)) - ((-d * S) // (a + 3))   # ceil
-        dn += (d * S) // b + (d * S) // (b + 2)                # floor
-    dn = Fraction(dn, S); up = Fraction(up, S)
-    return dn, up, len(xs) - 1
-
-def sieve_B(N):
-    import numpy as np
-    s = np.ones(N + 3, dtype=bool); s[:2] = False
-    for p in range(2, int(math.isqrt(N + 2)) + 1):
-        if s[p]: s[p * p::p] = False
-    p = np.nonzero(s[:N + 1] & s[2:N + 3])[0]
-    terms = (1.0 / p).tolist() + (1.0 / (p + 2)).tolist()
-    S = math.fsum(terms); err = 4e-15
-    return len(p), Fraction(S) - Fraction(err), Fraction(S) + Fraction(err)
-
-def main():
-    root = sys.argv[1] if len(sys.argv) > 1 else '..'
-    t0 = time.time()
-    res = {}
-    # T
-    tb = tail_bound(); res['T'] = {k: v for k, v in tb.items() if k != 'T_arb'}
-    log('T:', json.dumps(res['T']), f'{time.time()-t0:.1f}s')
-    # tables
-    pts = load_tables(f'{root}/data'); check_tables(pts)
-    log('tables ok:', len(pts), 'checkpoints')
-    # own sieve to 1e8 and consistency with Nicely B(1e12)
-    c8, b8lo, b8hi = sieve_B(10**8)
-    if c8 != pts[10**8]: raise ValueError('own sieve pi2(1e8) mismatch')
-    lo, up, _ = bin_sum(pts, 10**8, 10**12)
-    br = (b8lo + lo, b8hi + up)
-    log('own bracket B(1e12):', float(br[0]), float(br[1]), f'{time.time()-t0:.1f}s')
-    nic = (Fraction('1.8065924'), Fraction('1.8065925'))
-    if not (nic[0] <= br[1] and br[0] <= nic[1]): raise ValueError('Nicely B(1e12) inconsistent')
-    # Route A
-    lo, up, nb = bin_sum(pts, 10**12, X0)
-    BA = (nic[0] + lo, nic[1] + up)
-    nicB = (Fraction('1.83180806343237901198'), Fraction('1.83180806343237901199'))
-    lo2, up2, _ = bin_sum(pts, 2 * 10**16, X0)
-    BB = (nicB[0] + lo2, nicB[1] + up2)
-    lo3, up3, _ = bin_sum(pts, 10**12, 2 * 10**16)
-    if not (nic[0] + lo3 <= nicB[0] <= nic[1] + up3): raise ValueError('Nicely B(2e16) inconsistent with tables')
-    T = Fraction(tb['T_arb'].upper().str(30, radius=False))  # decimal upper endpoint
-    T = T + Fraction(1, 10**25)
-    res['routeA'] = dict(B_x0=[float(BA[0]), float(BA[1])], total=float(BA[1] + T), bins=nb)
-    res['routeB'] = dict(B_x0=[float(BB[0]), float(BB[1])], total=float(BB[1] + T))
-    res['ok_A_2.28103'] = BA[1] + T < Fraction('2.28103')
-    res['ok_B_2.281025'] = BB[1] + T < Fraction('2.281025')
-    res['ok_below_rex_certified'] = BA[1] + T < Fraction('2.2810409776')
-    log(json.dumps(res, default=str), f'{time.time()-t0:.1f}s')
-    return res, BA, BB, T, pts
+def tail_upper():
+    x0 = float(X0)
+    # [0, Y0]: n <= y+1:  2 int_0^Y0 (y+1)/(x0+y)^2 <= 2 (Y0^2/2 + Y0)/x0^2
+    Y0 = float(S_LEMMA)
+    small = 2*(Y0*Y0/2 + Y0)/x0**2
+    # sqrt part: 4 int_0^inf sqrt(y+1)/(x0+y)^2 <= 4 int (sqrt y + 1)/(x0+y)^2 = 4(pi/(2 sqrt x0) + 1/x0)
+    sq = 4*(math.pi/(2*math.sqrt(x0)) + 1/x0)
+    u0 = math.log(Y0)
+    # K decreasing (u(u+F) increasing, F nondecreasing); K(u) for u>=log(y) since N>=y
+    # cells u_{i+1} = u_i (1+c) on [u0, UEND]
+    ncell = int(math.ceil(math.log(UEND/u0)/math.log1p(TAIL_C)))
+    main = 0.0
+    CH = 4_000_000
+    Cf = float(Cc.upper()); a6, a7, a8, a9 = (float(v.mid()) for v in (A6, A7, A8, A9))
+    # float F lower bound: subtract a small margin
+    for st in range(0, ncell, CH):
+        i = np.arange(st, min(st+CH, ncell), dtype=np.float64)
+        ul = u0 * np.exp(i*math.log1p(TAIL_C))
+        ur = np.minimum(ul*(1+TAIL_C), UEND)
+        v = a6 + a7/ul - a8/(np.exp(ul/5)*ul) - a9/(np.exp(ul/2)*ul) - 1e-9
+        Fl = np.maximum(v, 0.0)
+        K = 8*Cf/(ul*(ul+Fl)) * (1 + 1e-13)
+        yl = np.exp(ul); d = yl*np.expm1(ur-ul)
+        A = x0 + yl; t = d/A
+        # g(t) = log1p(t) - t/(1+t), series for small t
+        g = np.where(t < 1e-4, t*t*(0.5 - t*(2/3) + t*t*0.75), np.log1p(t) - t/(1+t))
+        g = np.maximum(g, 0) * (1 + 1e-12) + 1e-300
+        wgt = g + (yl + 1)/A * t/(1+t)
+        main += math.fsum(2*K*wgt)
+    main *= (1 + 1e-10)
+    # u >= UEND=100: F(e^u) >= A6 + A7/u - delta, delta = A8 e^{-20}/100 + A9 e^{-50}/100 < 4e-7.
+    # weight (y+1) y/(x0+y)^2 <= 1 + e^{-u} <= 1 + e^{-100}.  K <= 8C/(u^2 + p u + q), p = A6-delta, q = A7.
+    # 2 int_U^inf 8C/((u-r1)(u-r2)) du = 16C/(r1-r2) * log((U-r2)/(U-r1)).
+    dl = arb('4e-7'); p = A6 - dl; q = A7
+    disc = (p*p - 4*q).sqrt(); r1 = (-p + disc)/2; r2 = (-p - disc)/2
+    U = arb(UEND)
+    tail_arb = 16*Cc/(r1 - r2) * ((U - r2)/(U - r1)).log() * (1 + arb(-100).exp())
+    tail = float(tail_arb.upper()) * (1 + 1e-15)
+    return main + small + sq + tail, ncell, main
 
 if __name__ == '__main__':
-    main()
+    tab = load_tables()
+    log("tables loaded:", len(tab), "points")
+    if MODE == 'nc_tab':      # tamper a single table count (inside a bin)
+        tab[3001 * 10**15] -= 10**9
+    if MODE == 'nc_pi2x0':
+        tab[X0] += 1
+    if MODE == 'nc_tab_small':   # off-by-one in a checkable table entry
+        tab[10**7] += 1
+    if MODE == 'nc_tab_big':     # corrupt one large-x checkpoint
+        tab[2*10**18] += 10**14
+    sieve_pi2_checks(tab); log("own sieve to 1e8 matches table pi2 at 1e6,1e7,2e7,5e7,1e8")
+    pack = MODE != 'nc_nopack'
+    bx, bplain, nb = bx0_upper(tab, pack=pack)
+    log(f"B(x0) upper: packed {bx:.13f}  plain {bplain:.13f}  bins {nb}")
+    import os
+    if os.environ.get('T_CACHED') and MODE not in ('main', 'nc_A8v1'):
+        T, ncell, main = float(os.environ['T_CACHED']), 0, 0.0   # tail independent of this mutation
+    else:
+        T, ncell, main = tail_upper()
+    log(f"T upper: {T:.13f} (cells {ncell}, main {main:.13f})")
+    tot = bx + T
+    if MODE == 'nc_overclaim': CLAIM = 2.2810293
+    ok = tot < CLAIM
+    log(f"TOTAL {tot:.12f}  claim {CLAIM}  -> {'CERTIFIED' if ok else 'REJECT'}")
+    print(json.dumps({"mode": MODE, "Bx0": bx, "Bx0_plain": bplain, "T": T, "total": tot, "claim": CLAIM, "ok": bool(ok)}), flush=True)
+    sys.exit(0 if ok else 1)

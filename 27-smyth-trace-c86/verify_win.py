@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C86 lower bound 1.80222466721 > live SOTA 1.80222466706 [FS2026].
+"""C86 lower bound (round 3: smooth tent-basis re-optimised hat masses + weights) > live SOTA 1.80222466706 [FS2026] and > round-1 1.80222466721.
 Layer A (written here): exact certificate checks (parsing, primitivity, irreducibility,
 real-rootedness, root brackets, masses, SOTA comparison).
 Layer B: rigorous Arb interval proof of F(x) >= target on (0,inf), run with the
@@ -11,6 +11,7 @@ from math import gcd
 from flint import fmpz_poly
 HERE=os.path.dirname(os.path.abspath(__file__)); CD=os.path.join(HERE,'cert')
 SOTA=Fr(90111233353,50000000000)
+R1=Fr(180222466721,100000000000)
 def die(m): raise ValueError(m)
 def peval(co,x):
     v=0
@@ -68,25 +69,27 @@ def write(tag,base_text,spec):
     b=os.path.join(d,tag+'.cert'); j=os.path.join(d,tag+'.json')
     open(b,'w').write(base_text); json.dump(spec,open(j,'w')); return b,j
 def engine(b,j):
-    return subprocess.Popen([sys.executable,'-B',os.path.join(CD,'fs_engine.py'),b,j],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+    return subprocess.Popen([sys.executable,'-B',os.path.join(CD,'run_engine.py'),b,j],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+NC1T=open(os.path.join(CD,'nc1_target.txt')).read().strip()
 def main():
     t0=time.time()
-    base=open(os.path.join(CD,'base_new.cert')).read(); spec=json.load(open(os.path.join(CD,'certificate.json')))
-    print('sha256 base_new.cert',hashlib.sha256(base.encode()).hexdigest())
-    print('sha256 certificate.json',hashlib.sha256(open(os.path.join(CD,'certificate.json'),'rb').read()).hexdigest())
+    base=open(os.path.join(CD,'final.cert')).read(); spec=json.load(open(os.path.join(CD,'final.json')))
+    print('sha256 final.cert',hashlib.sha256(base.encode()).hexdigest())
+    print('sha256 final.json',hashlib.sha256(open(os.path.join(CD,'final.json'),'rb').read()).hexdigest())
     T,np_,ne,n=layerA(base,spec)
+    print('target - round1 claim =',float(T-R1)); assert T>R1, 'does not beat round 1'
     print(f'LAYER A PASS: {np_} base polys, {ne} extra polys, {n} nodes; target {T} = {float(T):.12f} > SOTA {SOTA} by {float(T-SOTA):.3e}')
     # negative controls
     ctrls={}
-    s1=copy.deepcopy(spec); s1['target']='1.80222466730'; ctrls['NC1 target raised to 1.80222466730 (interval)']=('I',base,s1)
-    ctrls['NC2 base weights reverted to unmodified K2026 record (interval)']=('I',open(os.path.join(CD,'k2026_record.cert')).read(),spec)
+    s1=copy.deepcopy(spec); s1['target']=NC1T; ctrls['NC1 target raised to '+NC1T+' (interval)']=('I',base,s1)
+    r1s=json.load(open(os.path.join(CD,'cand_joint256.json'))); r1s['target']='1.80222467'; ctrls['NC2 round-2 joint-density candidate at 1.80222467 (interval)']=('I',open(os.path.join(CD,'cand_joint256.cert')).read(),r1s)
     s3=copy.deepcopy(spec); s3['added'][1]['weight']='-'+s3['added'][1]['weight']; ctrls['NC3 negative weight']=('A',base,s3)
     s4=copy.deepcopy(spec); s4['added'][1]['coefficients']=[2,-12,16,-2]; ctrls['NC4 non-primitive extra']=('A',base,s4)
     s5=copy.deepcopy(spec); s5['target']='90111233353/50000000000'; ctrls['NC5 sub/equal-SOTA target']=('A',base,s5)
     lines=base.split('\n'); lines[6]='3/2 5/2'; ctrls['NC6 corrupted root bracket']=('A','\n'.join(lines),spec)
     lines=base.split('\n'); lines[-2]='1/1000'; ctrls['NC7 tampered hat mass']=('A','\n'.join(lines),spec)
     s8=copy.deepcopy(spec); s8['added'][2]['coefficients']=[2,-9,10,-2,0][:4]; s8['added'][2]['coefficients']=[1,-5,6]; ctrls['NC8 reducible extra (x-2)(x-3)']=('A',base,s8)
-    procs={'MAIN':engine(os.path.join(CD,'base_new.cert'),os.path.join(CD,'certificate.json'))}
+    procs={'MAIN':engine(os.path.join(CD,'final.cert'),os.path.join(CD,'final.json'))}
     results={}
     for k,(kind,b,sp) in ctrls.items():
         try:

@@ -2,6 +2,7 @@
 """Standalone verifier (shares no code with src/).  Arb (python-flint) at 320 bits + exact integers.
 Checks:  B <= B(x0) + T  with  B(x0) bounded from pi2 tables and  T the shifted sieve tail."""
 import sys, json, gzip, hashlib, math, time
+import numpy as np
 from fractions import Fraction as Q
 from flint import arb, ctx
 ctx.prec = 320
@@ -29,19 +30,44 @@ def load_tables(root, mutate=None):
     if mutate: mutate(tab)
     return tab
 
-def Bx_interval(tab, N1, lo1, hi1, X):
-    """exact rational interval for B(X) given B(N1) in [lo1,hi1]"""
+def Bx_interval(tab, N1, lo1, hi1, X, pack=True, Mscale=1):
+    """exact-rational lower bound and rigorous upper bound for B(X) given B(N1) in [lo1,hi1].
+    Upper bound (pack=True): inside each bin (a,b] with d pairs, n(t)=#{a<p<=t} <= min(d, M(s)),
+    M(s)=8Cs/(log s(log s+F(s)))+2s^(1/2) (PT Lemma 2 on the interval (a,a+s], a>z; s>=e^16),
+    M(s)=s for s<e^16 (trivial).  Grid s_j=j*w/500; Abel summation, all terms nonnegative:
+    sum f(p) <= m_1 f(a) + sum_{j<J} (m_{j+1}-m_j) f(a+s_j),  f(t)=1/t+1/(t+2),  m_J=d."""
     grid = [x for x in sorted(tab) if N1 <= x <= X]
     need(grid[0] == N1 and grid[-1] == X, 'grid endpoints')
-    up = Q(0); dn = Q(0)
-    # group bins by left endpoint denominators: accumulate exactly with Fractions per decade to keep it fast
-    SC = 10**50; UP = 0; DN = 0
+    SC = 10**50; UP = 0; DN = 0; PK = 0.0; Mtab = {}
+    C, A6, A7, A8, A9 = PT
+    def Mup(s):
+        if s < 8886111: return float(s)
+        x = arb(s); u = x.log(); v = (A6 + A7/u - A8/((u/5).exp()*u) - A9/((u/2).exp()*u)).lower()
+        F = arb(0) if v < 0 else v
+        return math.nextafter(float((8*C*x/(u*(u+F)) + 2*x.sqrt()).upper()*Mscale), math.inf)
     for a, b in zip(grid, grid[1:]):
         d = tab[b] - tab[a]; need(d >= 0, f'non-monotone pi2 at {b}')
         need(d <= (b - a) // 6 + 2, f'impossible count in ({a},{b}]')   # twins p>3 have p=5 mod 6
-        # every pair p in (a,b] has a < p <= b:  2/(b+2) < 1/p+1/(p+2) < 2/a
         UP += -((-2 * d * SC) // a); DN += (2 * d * SC) // (b + 2)
-    return lo1 + Q(DN, SC), hi1 + Q(UP, SC)
+        if not pack or d == 0: PK += 2*d/a*(1+1e-15); continue
+        w = b - a
+        if w not in Mtab:
+            need(w % 500 == 0, 'grid width'); S = np.array([j*(w//500) for j in range(1, 501)], dtype=object)
+            Mv = np.array([Mup(int(s)) for s in S])
+            Mv = np.minimum.accumulate(Mv[::-1])[::-1]   # count(a,a+s_i] <= count(a,a+s_k] for k>=i
+            need(np.all(np.diff(Mv) >= 0), 'M not monotone')
+            Mtab[w] = (S, Mv)
+        S, Mv = Mtab[w]
+        J = int(np.searchsorted(Mv, d))          # first j (0-based) with M>=d
+        if J >= len(Mv): PK += 2*d/a*(1+1e-15); continue
+        m = np.minimum(Mv[:J+1], float(d)); m[J] = float(d)
+        t = np.array([float(a + int(s)) for s in S[:J]])
+        fa = 1.0/a + 1.0/(a+2)
+        val = m[0]*fa + float(np.sum(np.diff(m) * (1.0/t + 1.0/(t+2))))
+        PK += val*(1+1e-12)
+    hi_plain = hi1 + Q(UP, SC)
+    hi_pack = hi1 + Q(PK) + Q(1, 10**12)    # float slack (>> accumulated rounding of ~1e6 positive terms)
+    return lo1 + Q(DN, SC), (min(hi_plain, hi_pack) if pack else hi_plain)
 
 def exact_B_small(N):
     """exact sieve: pi2(N) and an enclosure of B(N)"""
@@ -124,10 +150,10 @@ tab = load_tables(ROOT)
 print('== sanity / consistency checks')
 c7, l7, h7 = exact_B_small(10**7)
 need(c7 == tab[10**7] == 58980, 'own sieve pi2(1e7) != table'); print(f'  own sieve pi2(1e7)={c7} matches table; B(1e7) in [{float(l7):.15f},{float(h7):.15f}]')
-lA, hA = Bx_interval(tab, 10**7, l7, h7, 10**12)
+lA, hA = Bx_interval(tab, 10**7, l7, h7, 10**12, pack=False)
 need(lA <= Q('1.8065925') and Q('1.8065924') <= hA, 'Nicely B(1e12) inconsistent with tables')
 print(f'  B(1e12) from own sieve+tables in [{float(lA):.10f},{float(hA):.10f}] contains Nicely [1.8065924,1.8065925]')
-lB, hB = Bx_interval(tab, 10**12, Q('1.8065924'), Q('1.8065925'), 2*10**16)
+lB, hB = Bx_interval(tab, 10**12, Q('1.8065924'), Q('1.8065925'), 2*10**16, pack=False)
 need(lB <= Q('1.83180806343237901198') <= hB, 'Nicely B(2e16) inconsistent')
 print(f'  B(2e16) from B(1e12)+tables in [{float(lB):.10f},{float(hB):.10f}] contains Nicely 1.83180806343...')
 TL = tail_lower(*PT)
@@ -146,8 +172,8 @@ def nc(name, fn):
     except Reject as e:
         print(f'  REJECTED [{name}]: {e}'); return True
 ok = []
-def c_over(): c = copy.deepcopy(cert); c['claim_upper_bound_routeA'] = '2.28102'; run(c, tab, PT)
-ok.append(nc('overclaim 2.28102', c_over))
+def c_over(): c = copy.deepcopy(cert); c['claim_upper_bound_routeA'] = '2.2810293'; run(c, tab, PT)
+ok.append(nc('overclaim 2.2810293', c_over))
 def c_bx0(): c = copy.deepcopy(cert); c['route_A']['B_x0_upper'] = '1.840503'; run(c, tab, PT)
 ok.append(nc('B(x0) upper replaced by PT lower bound 1.840503', c_bx0))
 def c_T(): c = copy.deepcopy(cert); c['T_upper'] = TL.lower().str(12, radius=False); run(c, tab, PT)
@@ -179,6 +205,12 @@ def c_rex():
 ok.append(nc('sub-SOTA baseline: Rex2026 numbers, claim = live certified value', c_rex))
 def c_routeB_wrong(): c = copy.deepcopy(cert); c['route_B']['B_N1_interval'] = ['1.8318', '1.8318']; c['route_B']['B_x0_upper'] = '1.8405'; run(c, tab, PT, route='route_B', claim_key='claim_upper_bound_routeB')
 ok.append(nc('route B with understated B(2e16)/B(x0)', c_routeB_wrong))
+def c_justbelow(): c = copy.deepcopy(cert); c['route_A']['B_x0_upper'] = '1.8405171030'; run(c, tab, PT)
+ok.append(nc('B(x0) upper 1.8405171030, just below the recomputed packed bound', c_justbelow))
+def c_nopack():
+    blo, bhi = Bx_interval(tab, 10**12, Q('1.8065924'), Q('1.8065925'), X0, pack=False)
+    need(bhi + Q(cert['T_upper']) < Q(cert['claim_upper_bound_routeA']), f'without in-bin sieve packing B(x0)<={float(bhi):.12f}, total {float(bhi+Q(cert["T_upper"])):.10f} does not certify claim')
+ok.append(nc('drop the in-bin shifted-sieve packing (round-1 plain bins)', c_nopack))
 print(f'== {sum(ok)}/{len(ok)} negative controls rejected; total {time.time()-T0:.1f}s')
 need(all(ok), 'some negative control was not rejected')
 print(f'VERIFIED: B < {resA["claim"]} (route A, PT2018 data dependencies); B < {resB["claim"]} (route B, + Nicely B(2e16)).')

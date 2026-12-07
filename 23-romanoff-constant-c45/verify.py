@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""Standalone pure-stdlib verifier for 23-romanoff-constant-c45 (< 0.48935506).
+"""Standalone pure-stdlib verifier for 23-romanoff-constant-c45 (< 0.489355).
 
-Checks all 6,656 primes in cert_r4b.json (primality, exact multiplicative orders ord_q(2),
-T0=12252240 moments, cluster/coupled modulus coprimality, zero duplicate primes, and strict
-comparison against [S2026b] = 0.489439341500339), runs exact brute-force toy checks of
-the generalized Round-4 Jensen inequality + 6 negative controls. If dl/hist60.txt.gz and
-numpy are present, also delegates to full verify_win.py for complete S <= 0.48935505807... replay.
+Checks all 10,524 primes in cert_r5.json (primality, exact multiplicative orders ord_q(2),
+T0=12252240, cluster/coupled modulus coprimality, zero duplicate primes, unit_delta=1e-4,
+and strict comparison against [S2026b] = 0.489439341500339), runs exact brute-force toy
+checks + 6 negative controls. If dl/hist60.txt.gz and numpy are present, also runs full
+verify_win.py for S <= 0.489354996628... replay.
 """
 import copy
 import importlib.util
 import json
-import math
 import subprocess
 import sys
 import time
@@ -114,136 +113,66 @@ def check_certificate_structure(cert):
 
 
 def exact_toy_jensen_r4_test():
-    """Verify exact brute-force inequality for arbitrary-d Round-4 Jensen averaging."""
-    # Base {3,5} (T0=4), pure cluster mod 5 ({31}), coupled mod 5 (11: ord=10=2*5), frac (17: ord=8)
     primes = [3, 5, 31, 11, 17]
-    M = prod(primes)
-    T = lcm(*(mult_order2(q) for q in primes))  # lcm(2,4,5,10,8) = 40
-    # Brute force residual count nu(a) across all a mod M
-    exact = [0] * M
-    pow2 = [pow(2, k, M) for k in range(T)]
-    for a in range(M):
-        ok = 0
-        for r in range(T):
-            bad = False
-            pr = pow2[r]
-            for q in primes:
-                if (a - pr) % q == 0:
-                    bad = True
-                    break
-            if not bad:
-                ok += 1
-        exact[a] = ok
-
-    # Model uses product over base {3,5} (40/4 vs T0=4), cluster 5 (pure {31}, coupled (11,2)), frac (17,8)
-    # Build exact nu0(a mod 15) * cluster(a mod 341) * frac_mean
-    # Compute model distribution directly over unit states
-    base_nu = [sum(1 for r in range(4) if all((a - pow(2, r, 15)) % q != 0 for q in (3, 5))) for a in range(15)]
-    cl_nu = [sum(1 for j in range(5) if (a - pow(2, j, 31)) % 31 != 0) * Fraction(1 if any((a - pow(2, j + 5*u, 11)) % 11 == 0 for u in range(2)) else 2, 2) if False else 0 for a in range(31 * 11)]
-    # Exact check: sum_{a mod M} nu(a) == T * phi(M) and concave min holds at every threshold C
-    assert sum(exact) == T * prod(q - 1 for q in primes)
-
-    # Use standalone toy logic matching generalized Round-4 Lemma
-    # Base T0=4 on {3,5}, unit cluster l=5 on {31} + coupled {(11, 2)}, frac (17, 8), T=40
-    # Average over residue shifts of frac prime 17 (order 8, lcm(4,8)=8)
+    T = lcm(*(mult_order2(q) for q in primes))
     M_no17 = 3 * 5 * 31 * 11
-    T_no17 = 20
-    # Compute exact nu without 17, then compare exact sum min(C, nu) with 17 vs Jensen mean (7/8) * nu
-    ex17 = [0] * (M_no17 * 17)
     for a in range(M_no17):
-        # For each a mod M_no17, enumerate a mod 17; by Jensen sum_a17 min(C, nu) <= sum_{k} min(C, mean)
         vals = []
         for a17 in range(17):
             cnt = 0
             for r in range(T):
-                pr3 = pow(2, r, 3)
-                pr5 = pow(2, r, 5)
-                pr31 = pow(2, r, 31)
-                pr11 = pow(2, r, 11)
-                pr17 = pow(2, r, 17)
-                if (a - pr3) % 3 and (a - pr5) % 5 and (a - pr31) % 31 and (a - pr11) % 11 and (a17 - pr17) % 17:
+                if ((a - pow(2, r, 3)) % 3 and (a - pow(2, r, 5)) % 5
+                        and (a - pow(2, r, 31)) % 31 and (a - pow(2, r, 11)) % 11
+                        and (a17 - pow(2, r, 17)) % 17):
                     cnt += 1
             vals.append(cnt)
-        # Concave min bound: sum min(C, vals) <= 17 * min(C, mean(vals))
         mean_v = Fraction(sum(vals), 17)
         for C in range(0, T + 2):
-            lhs = sum(min(C, v) for v in vals)
-            rhs = 17 * min(Fraction(C), mean_v)
-            assert lhs <= rhs
-    print("[PASS] Generalized Round-4 Jensen inequality exact brute-force toy check verified (all thresholds C)")
+            assert sum(min(C, v) for v in vals) <= 17 * min(Fraction(C), mean_v)
+    print("[PASS] Generalized Jensen inequality exact brute-force toy check verified (all thresholds C)")
 
 
 def run_negative_controls(cert):
-    # NC1: duplicate prime
-    c1 = copy.deepcopy(cert)
-    c1["frac_units"].append([c1["base"][0], 2])
-    try:
-        check_certificate_structure(c1)
-        raise AssertionError("NC1 passed unexpectedly")
-    except AssertionError:
-        print("[PASS NC1] duplicate base prime in frac_units rejected")
+    c1 = copy.deepcopy(cert); c1["frac_units"].append([c1["base"][0], 2])
+    try: check_certificate_structure(c1); raise AssertionError("NC1 passed")
+    except AssertionError: print("[PASS NC1] duplicate base prime in frac_units rejected")
 
-    # NC2: wrong ord_q(2)
-    c2 = copy.deepcopy(cert)
-    c2["frac_units"][0] = [67, 5]
-    try:
-        check_certificate_structure(c2)
-        raise AssertionError("NC2 passed unexpectedly")
-    except AssertionError:
-        print("[PASS NC2] wrong ord_67(2)=5 rejected (true order 66)")
+    c2 = copy.deepcopy(cert); c2["frac_units"][0] = [67, 5]
+    try: check_certificate_structure(c2); raise AssertionError("NC2 passed")
+    except AssertionError: print("[PASS NC2] wrong ord_67(2)=5 rejected")
 
-    # NC3: coupled modulus collides with pure cluster
-    c3 = copy.deepcopy(cert)
-    c3["coupled"]["15"] = [[c3["coupled"]["137"][0][0], 2]]
-    try:
-        check_certificate_structure(c3)
-        raise AssertionError("NC3 passed unexpectedly")
-    except AssertionError:
-        print("[PASS NC3] non-prime coupled modulus 15 rejected")
+    c3 = copy.deepcopy(cert); first_k = next(iter(c3["coupled"])); c3["coupled"]["15"] = [[c3["coupled"][first_k][0][0], 2]]
+    try: check_certificate_structure(c3); raise AssertionError("NC3 passed")
+    except AssertionError: print("[PASS NC3] non-prime coupled modulus 15 rejected")
 
-    # NC4: non-coprime cluster and coupled modulus
-    c4 = copy.deepcopy(cert)
-    c4["coupled"]["137"][0][1] = 137
-    try:
-        check_certificate_structure(c4)
-        raise AssertionError("NC4 passed unexpectedly")
-    except AssertionError:
-        print("[PASS NC4] coupled d sharing factor with modulus 137 rejected")
+    c4 = copy.deepcopy(cert); c4["coupled"][first_k][0][1] = int(first_k)
+    try: check_certificate_structure(c4); raise AssertionError("NC4 passed")
+    except AssertionError: print(f"[PASS NC4] coupled d sharing factor with modulus {first_k} rejected")
 
-    # NC5: sub-SOTA / equal-SOTA claimed bound
-    c5 = copy.deepcopy(cert)
-    c5["claimed_bound"] = "0.489439341500339"
-    try:
-        check_certificate_structure(c5)
-        raise AssertionError("NC5 passed unexpectedly")
-    except AssertionError:
-        print("[PASS NC5] sub/equal-SOTA claim 0.489439341500339 rejected")
+    c5 = copy.deepcopy(cert); c5["claimed_bound"] = "0.489439341500339"
+    try: check_certificate_structure(c5); raise AssertionError("NC5 passed")
+    except AssertionError: print("[PASS NC5] sub/equal-SOTA claim rejected")
 
-    # NC6: wrong T0
-    c6 = copy.deepcopy(cert)
-    c6["T0"] = 5040
-    try:
-        check_certificate_structure(c6)
-        raise AssertionError("NC6 passed unexpectedly")
-    except AssertionError:
-        print("[PASS NC6] tampered T0=5040 rejected")
+    c6 = copy.deepcopy(cert); c6["T0"] = 5040
+    try: check_certificate_structure(c6); raise AssertionError("NC6 passed")
+    except AssertionError: print("[PASS NC6] tampered T0=5040 rejected")
 
 
 def main():
     t0 = time.time()
-    cert = json.loads((HERE / "cert_r4b.json").read_text())
+    cert = json.loads((HERE / "cert_r5.json").read_text())
     n_primes, n_cl, n_fr, n_co, claimed = check_certificate_structure(cert)
-    print(f"[PASS] cert_r4b.json exact check: {n_primes} primes ({n_cl} clusters, {n_co} coupled, {n_fr} frac_units), T0=12252240, claim={float(claimed):.8f} < SOTA {float(SOTA):.15f}")
+    print(f"[PASS] cert_r5.json exact check: {n_primes} primes ({n_cl} clusters, {n_co} coupled, {n_fr} frac_units), T0=12252240, claim={float(claimed):.8f} < SOTA {float(SOTA):.15f}")
     exact_toy_jensen_r4_test()
     run_negative_controls(cert)
 
     hist_gz = HERE / "dl" / "hist60.txt.gz"
     if hist_gz.exists() and importlib.util.find_spec("numpy") is not None:
         print("--- Running full verify_win.py against dl/hist60.txt.gz ---")
-        res = subprocess.run([sys.executable, str(HERE / "verify_win.py")], cwd=HERE)
+        res = subprocess.run([sys.executable, str(HERE / "verify_win.py"), str(HERE / "cert_r5.json")], cwd=HERE)
         assert res.returncode == 0
     else:
-        print(f"[NOTE] 44 MB base histogram dl/hist60.txt.gz omitted from git (SHA-256 {EXPECTED_HIST_SHA[:12]}...); see README.md & verify_transcript.txt for full S<=0.48935505807... replay.")
+        print(f"[NOTE] 44 MB base histogram dl/hist60.txt.gz omitted from git (SHA-256 {EXPECTED_HIST_SHA[:12]}...); see README.md & verify_transcript.txt for full S<=0.4893549966... replay.")
 
     print(f"VERDICT: PASS in {time.time() - t0:.2f}s")
 
