@@ -2,6 +2,20 @@
 
 Seventy-one self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`, `41`, `42`, `43`, `47`, `51`, `52`, `55`, `56`, `57`, `62`, `64`, `65`, `66`, `70`, `71`; `python-sat` for `32`, `35`, `37`, `40`, `42`, `45`, `46`, `47`, `49`, `50`, `54`, `56`, `57`, `58`, `61`, `65`, `66`, `71`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`, `42`, `47`, `48`, `49`, `53`, `55`, `56`, `57`, `59`, `60`, `63`, `65`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
 
+## Selected Highlights
+
+| Area | Record / Result | Prior Baseline | Package & Preprint |
+|---|---|---|---|
+| Quantum LDPC (`w=6`) | `[[360, 20, 20]]` ($`kd^2/n = 22.22`$, exact `CaDiCaL` $`d=20`$) | `[[372, 14, 20]]` (`15.05`), IBM `[[288, 12, 18]]` (`13.50`) | [`57-qldpc-weight6-360-20-20/`](57-qldpc-weight6-360-20-20/) · [paper.pdf](57-qldpc-weight6-360-20-20/paper.pdf) |
+| Quantum LDPC (`k >= 24`) | `[[448, 24, 20]]` ($`kd^2/n = 21.43`$, exact `CaDiCaL` $`d=20`$) | `[[372, 14, 20]]` (`PRX Quantum` '25) | [`65-qldpc-weight6-448-24-20/`](65-qldpc-weight6-448-24-20/) · [paper.pdf](65-qldpc-weight6-448-24-20/paper.pdf) |
+| Magic-State Distillation | `[[371, 41, 5]]` ($`\gamma = 1.3686`$) + 8 non-dominated `d=4,5` pure-$`T`$ codes | `[[208, 16, 5]]` (`1.5937`, Jain–Wills–Singh) | [`71-magic-distill-371-41-5/`](71-magic-distill-371-41-5/) · [paper.pdf](71-magic-distill-371-41-5/paper.pdf) |
+| Cryptographic Circuits | `GF(2^8)` AES multiplier in `111` gates at depth `6` (`36` AND + `75` XOR) | `112` gates at depth `6` (Jain Oct 2026) | [`68-gf256-aes-mul-111-d6/`](68-gf256-aes-mul-111-d6/) · [paper.pdf](68-gf256-aes-mul-111-d6/paper.pdf) |
+| Zarankiewicz Numbers | `z(23,23;3,4) >= 265`, `z(n,n;3,4)` (`24..32`), & 7 `z(m,n;3,3)` beats | `253` (Ye Zenodo `24671075`); R23 table (`148..169`) | [`69-zarankiewicz-records/`](69-zarankiewicz-records/) · [paper.pdf](69-zarankiewicz-records/paper.pdf) |
+| Constant-Weight Codes | `A(30, 10, 15) >= 1,504` (`+46` codewords) | `1,458` (Brouwer `Andw.html`) | [`70-constant-weight-a30-10-15/`](70-constant-weight-a30-10-15/) · [paper.pdf](70-constant-weight-a30-10-15/paper.pdf) |
+| Boolean Circuits | Exact `B_2` `MULT_3`–`MULT_8` (`26, 55, 102, 155, 221, 297` gates) | `30, 61, 105, 158, 224, 299` (Sergeev Table 1) | [`67-boolean-mult-circuit/`](67-boolean-mult-circuit/) · [paper.pdf](67-boolean-mult-circuit/paper.pdf) |
+| Tensor Rank (`Z` & `ZT`) | `477/399` (`Z`), 15 `ZT` Matmul beats, 12 `SYRK` `Z` beats | `480/401` (`Z`), `ranks.md` (`429..1862`), DP `39..94` | [`43-matmul-syrk-integer-rank/`](43-matmul-syrk-integer-rank/) · [paper.pdf](43-matmul-syrk-integer-rank/paper.pdf) |
+| Hypercube Turán | `ex(Q_7, C_4) = 304` (exact SAT closure, Erdős #86) | `>= 304` (Minamoto `arXiv:2603.29127`; UB open) | [`28-ex-q7-c4-304/`](28-ex-q7-c4-304/) · [paper.pdf](28-ex-q7-c4-304/paper.pdf) |
+
 ## Results
 
 | # | Problem | Prior Published Bound | Result | Status | Folder |
