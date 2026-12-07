@@ -1,0 +1,169 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.78in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+
+\title{Exact Minimum AND-Depth (Depth 3) Boolean Circuits for the SKINNY-128 Forward and Inverse S-Boxes}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct the first Boolean straight-line circuits of multiplicative depth (\textsc{AND}-depth) $3$ for both the $8$-bit forward S-box $S_8$ and inverse S-box $S_8^{-1}$ of the lightweight tweakable block cipher \textsc{SKINNY-128}. Exact M\"obius algebraic normal form (ANF) computation shows that both $S_8$ and $S_8^{-1}$ have algebraic degree $6 > 2^2$, so \textsc{AND}-depth $\le 2$ is mathematically impossible over $\{\mathrm{AND},\mathrm{XOR},\mathrm{NOT}\}$ and \textsc{AND}-depth $3$ is globally minimal. Using layered SAT synthesis combined with multi-start Paar linear optimization, we realize both $S_8$ and $S_8^{-1}$ at \textsc{AND}-depth $3$ using $10$ \textsc{AND} gates, $31$ \textsc{XOR} gates, and $4$ \textsc{NOT} gates (overall gate depths $15$ and $10$, respectively). Relative to the native $4$-round NOR/XOR specification of Beierle et al.~(CRYPTO~2016, Sec.~2.2), which has \textsc{AND}-depth $4$, and the arithmetic MPC decomposition of Abidin, Pohle, and Preneel (IACR ePrint 2023/1426) at multiplicative depth $5$, our circuits strictly reduce S-box multiplicative depth by $25\%$ and $40\%$, respectively---cutting full-cipher \textsc{AND}-depth from $160 \to 120$ on \textsc{SKINNY-128-128}, $192 \to 144$ on \textsc{SKINNY-128-256}, and $224 \to 168$ on \textsc{SKINNY-128-384}.
+\end{abstract}
+
+\section{Introduction and Optimality Lower Bound}
+In masked hardware implementations, multi-party computation (MPC), and fully homomorphic encryption (FHE), the online latency, fresh randomness, or noise budget of evaluating a block cipher scales directly with its \emph{multiplicative depth} (\textsc{AND}-depth): the maximum number of sequential non-linear $\mathrm{AND}$ gates along any input-to-output path. For \textsc{SKINNY-128}~\cite{beierle2016}, the $8$-bit S-box $S_8 : \F_2^8 \to \F_2^8$ is natively defined by four Feistel-like NOR/XOR rounds ($8$ $\mathrm{NOR}$ gates and $8$ $\mathrm{XOR}$ gates), which incur \textsc{AND}-depth $4$ in both the forward direction $S_8$ and the inverse direction $S_8^{-1}$.
+
+\begin{proposition}[Exact \textsc{AND}-Depth Lower Bound for $S_8$ and $S_8^{-1}$]\label{prop:lower}
+Every Boolean circuit over $\{\mathrm{AND},\mathrm{XOR},\mathrm{NOT}\}$ computing $S_8$ or $S_8^{-1}$ has \textsc{AND}-depth at least $3$.
+\end{proposition}
+\begin{proof}
+Each input wire $x_i$ has algebraic degree $1$, linear $\mathrm{XOR}$ and $\mathrm{NOT}$ gates preserve maximum degree, and an $\mathrm{AND}$ gate taking operands at multiplicative depth $\le d-1$ produces a polynomial of degree at most $2^{d-1} + 2^{d-1} = 2^d$. By induction on $d$, any output at \textsc{AND}-depth $D$ has ANF degree $\le 2^D$. Computing the exact binary M\"obius transform across all $256$ inputs gives coordinate degrees
+\[
+\deg(S_8) = (6, 5, 2, 2, 4, 2, 2, 4), \qquad \deg(S_8^{-1}) = (4, 3, 2, 2, 6, 2, 5, 2),
+\]
+where $\deg(y_0) = 6$ in $S_8$ and $\deg(y_4) = 6$ in $S_8^{-1}$. Because $2^2 = 4 < 6$, no circuit of \textsc{AND}-depth $\le 2$ can realize either $S_8$ or $S_8^{-1}$.
+\end{proof}
+
+Table~\ref{tab:sota} compares our verified circuits against the native construction and prior MPC/S-box circuit literature.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Multiplicative depth and gate counts for \textsc{SKINNY-128} $S_8$ and $S_8^{-1}$ and full-cipher \textsc{AND}-depth.}
+\label{tab:sota}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Construction & \textsc{AND}-Depth & \textsc{AND} & \textsc{XOR} & \textsc{NOT} & Gate Depth & Cipher Depth (40r / 48r / 56r) \\
+\midrule
+Native $S_8$ (\cite{beierle2016} Sec.~2.2) & $4$ & $8$ & $8$ & $2$ & $10$ & $160 \;/\; 192 \;/\; 224$ \\
+Arithmetic MPC $S_8$ (\cite{abidin2023}) & $5$ & --- & --- & --- & --- & $200 \;/\; 240 \;/\; 280$ \\
+\textbf{This work: $S_8$ (\texttt{d3\_a10})} & $\mathbf{3}$ (opt.) & $10$ & $31$ & $4$ & $15$ & $\mathbf{120 \;/\; 144 \;/\; 168}$ \\
+\midrule
+Native $S_8^{-1}$ (\cite{beierle2016} Sec.~2.2) & $4$ & $8$ & $8$ & $2$ & $10$ & $160 \;/\; 192 \;/\; 224$ \\
+\textbf{This work: $S_8^{-1}$ (\texttt{d3\_a10})} & $\mathbf{3}$ (opt.) & $10$ & $31$ & $4$ & $10$ & $\mathbf{120 \;/\; 144 \;/\; 168}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Layered SAT Synthesis and Linear Compression}
+To synthesize an \textsc{AND}-depth $3$ realization of an $8$-bit Boolean map $F : \F_2^8 \to \F_2^8$ with layer profile $(k_0, k_1, k_2)$ and $k = k_0 + k_1 + k_2$ non-linear gates, we assign each gate $z_t$ ($0 \le t < k$) to layer $\ell(t) \in \{0,1,2\}$. Gate $z_t$ computes $z_t = L_t \land R_t$, where
+\[
+L_t = \bigoplus_{i=0}^{7} a_{t,i} x_i \oplus \bigoplus_{\ell(j) < \ell(t)} b_{t,j} z_j, \qquad
+R_t = \bigoplus_{i=0}^{7} c_{t,i} x_i \oplus \bigoplus_{\ell(j) < \ell(t)} d_{t,j} z_j,
+\]
+and each output coordinate $y_u$ ($0 \le u < 8$) is synthesized as an affine combination $y_u = o_{u,\mathrm{const}} \oplus \bigoplus_{i=0}^7 o_{u,i} x_i \oplus \bigoplus_{j=0}^{k-1} q_{u,j} z_j$.
+
+For $S_8$, the four quadratic output bits $(y_2, y_3, y_5, y_6)$ alone require at least $4$ quadratic forms over $\F_2^8$; pinning them to layer $0$ yielded \textsc{UNSAT} for $k_0 = 3$ and \textsc{SAT} at $k_0 = 4$. Solving the full $256$-input Tseitin/XOR-chained CNF instance with \texttt{CaDiCaL}~1.5.3 produced exact $(4,4,2)$ layer solutions ($k = 10$ \textsc{AND} gates at \textsc{AND}-depth $3$) for both $S_8$ and $S_8^{-1}$. We then minimized the linear $\mathrm{XOR}/\mathrm{NOT}$ subnetwork stage-by-stage across layers $1,2,3$ and the output stage using $300$ randomized restarts of a common-subexpression Paar heuristic (with exact $1$-, $2$-, and $3$-term basis lookup), compressing the linear overhead to $31$ $\mathrm{XOR}$ gates and $4$ $\mathrm{NOT}$ gates in both directions while keeping $0$ dead wires.
+
+\begin{remark}[Literature Context]
+Recent work has studied SIMD $4$-bit decompositions of \textsc{SKINNY-128}~\cite{adomnicai2022}, arithmetic polynomial decompositions reducing multiplicative depth from $9$ to $5$~\cite{abidin2023}, latency-aware synthesis of smaller $4$-bit S-boxes including \textsc{SKINNY-64}~\cite{sun2025}, and evolutionary co-synthesis of alternative $8$-bit S-boxes~\cite{hanhan2026}. To our knowledge, no prior work establishes an \textsc{AND}-depth $3$ Boolean circuit for either $S_8$ or $S_8^{-1}$ of \textsc{SKINNY-128}.
+\end{remark}
+
+\section{Explicit Depth-3 Circuits}
+Both circuits take inputs $x_0,\dots,x_7$ (LSB-to-MSB, $x = \sum_{i=0}^7 x_i 2^i$) and emit outputs $y_0,\dots,y_7$ ($S(x) = \sum_{u=0}^7 y_u 2^u$). Table~\ref{tab:slps} lists the exact verified straight-line programs gate-for-gate. Notice that in $S_8^{-1}$, gate $z_5 = x_1 \land (x_2 \oplus x_3)$ is actually at \textsc{AND}-depth $1$, so the layer distribution realized in \texttt{skinny128\_invsbox\_d3\_a10.slp} is $(5, 3, 2)$ with overall gate depth $10$.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Exact verified \textsc{AND}-depth $3$ straight-line programs for $S_8$ (left) and $S_8^{-1}$ (right).}
+\label{tab:slps}
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\textbf{Forward $S_8$ (\texttt{skinny128\_sbox\_d3\_a10.slp})}\\[3pt]
+\begin{verbatim}
+t0  = x1 ^ x2      t18 = t17 ^ z7
+t1  = t0 ^ x3      t19 = t15 ^ x5
+t2  = x0 ^ x3      t20 = x1 ^ z6
+z0  = x2 & t1      t21 = t19 ^ t20
+z1  = x2 & t0      t22 = t18 ^ t21
+z2  = x0 & t2      t23 = t17 ^ t21
+z3  = x6 & x7      z8  = t23 & t18
+t3  = z0 ^ z1      z9  = t22 & t17
+t4  = x7 ^ z3      t24 = x7 ^ z9
+t5  = x4 ^ x6      t25 = t19 ^ z4
+t6  = t3 ^ x2      t26 = t21 ^ t9
+t7  = t4 ^ t5      t27 = t4 ^ z5
+t8  = x1 ^ z2      t28 = t27 ^ z8
+t9  = t6 ^ t8      t29 = t9 ^ x2
+t10 = t2 ^ t6      t30 = t28 ^ t29
+t11 = t10 ^ x5     y0  = ~t30
+t12 = t11 ^ t7     y1  = t24
+t13 = t7 ^ x3      y2  = ~t17
+t14 = t9 ^ x6      y3  = t9
+t15 = t10 ^ t13    y4  = t25
+t16 = x1 ^ x6      y5  = ~t10
+t17 = t16 ^ z1     y6  = ~t7
+z4  = t12 & t11    y7  = t26
+z5  = x7 & t14
+z6  = t15 & t13
+z7  = t9 & t17
+\end{verbatim}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\textbf{Inverse $S_8^{-1}$ (\texttt{skinny128\_invsbox\_d3\_a10.slp})}\\[3pt]
+\begin{verbatim}
+t0  = x1 ^ x3      t16 = t14 ^ t7
+t1  = x2 ^ x3      t17 = t10 ^ t13
+t2  = x2 ^ x7      t18 = t14 ^ t17
+t3  = x2 ^ x6      z8  = t14 & t16
+t4  = x6 ^ x7      z9  = t15 & t18
+t5  = t4 ^ x5      t19 = x5 ^ z4
+z0  = t2 & x7      t20 = t9 ^ z3
+z1  = t3 & x7      t21 = t16 ^ z8
+z2  = t5 & x6      t22 = t21 ^ x2
+z3  = t0 & x3      t23 = t20 ^ z5
+z5  = x1 & t1      t24 = t0 ^ t23
+t6  = x0 ^ x1      t25 = t24 ^ z9
+t7  = t6 ^ z3      t26 = t10 ^ t14
+t8  = x4 ^ z1      t27 = t26 ^ z4
+t9  = x6 ^ z0      t28 = x5 ^ z0
+t10 = t8 ^ t9      t29 = z1 ^ z2
+t11 = t7 ^ x5      t30 = t28 ^ t29
+t12 = t8 ^ x1      y0  = t19
+t13 = t12 ^ t3     y1  = t27
+z4  = t7 & t10     y2  = ~t7
+z6  = t11 & t10    y3  = ~t10
+z7  = t13 & t7     y4  = t25
+t14 = x3 ^ z6      y5  = ~t30
+t15 = z4 ^ z7      y6  = t22
+                   y7  = ~t17
+\end{verbatim}
+\end{minipage}
+\end{table}
+
+\section{Computational Verification}
+The standalone verifier \texttt{verify.py} checks all packaged files in \texttt{33-skinny128-and-depth3-sbox/} from first principles in under $1\,\mathrm{s}$:
+\begin{itemize}
+\item \textbf{Cryptographic integrity:} Verifies all SHA-256 digests listed in \texttt{SHA256SUMS}.
+\item \textbf{Reference \& lower-bound checks:} Confirms exact $256/256$ agreement between the $4$-round bitwise NOR/XOR specification of~\cite{beierle2016} and the official $256$-entry lookup table, verifies bijectivity, and recomputes all coordinate ANF degrees via binary M\"obius transform ($\max = 6 > 2^2$).
+\item \textbf{Exhaustive circuit verification:} Evaluates both \texttt{skinny128\_sbox\_d3\_a10.slp} and \texttt{skinny128\_invsbox\_d3\_a10.slp} across all $256$ inputs $x \in \{0,\dots,255\}$, confirming $0$ mismatches, exact gate counts ($10\,\mathrm{AND}$, $31\,\mathrm{XOR}$, $4\,\mathrm{NOT}$, $4\,\mathrm{EQ}$), \textsc{AND}-depth $3$, and $0$ dead wires.
+\item \textbf{Planted negative controls:} Rejects all $7$ planted fault modes (flipped output polarity, corrupted \textsc{AND} wire, \textsc{AND}-to-\textsc{XOR} substitution, \textsc{AND}-depth $4$ violation, hidden $11$th \textsc{AND} gate, forward-vs-inverse mismatch, and dead-gate injection).
+\end{itemize}
+\noindent\emph{Prepared with AI assistance and independently verified.}
+
+\begin{thebibliography}{9}
+\bibitem{beierle2016} C.~Beierle, J.~Jean, S.~K\"olbl, G.~Leander, A.~Moradi, T.~Peyrin, Y.~Sasaki, P.~Sasdrich, and S.~M.~Sim, ``The SKINNY Family of Block Ciphers and its Low-Latency Variant MANTIS,'' \emph{CRYPTO~2016}, LNCS~9815, pp.~123--153 (Sec.~2.2); IACR ePrint 2016/660.
+\bibitem{abidin2023} A.~Abidin, E.~Pohle, and B.~Preneel, ``Arithmetic Circuit Implementations of S-boxes for SKINNY and PHOTON in MPC,'' IACR ePrint 2023/1426 (2023).
+\bibitem{adomnicai2022} A.~Adomnicai, K.~Minematsu, and M.~Shigeri, ``Fast Skinny-128 SIMD Implementations for Sequential Modes of Operation,'' IACR ePrint 2022/578 (2022).
+\bibitem{sun2025} Y.~Sun, L.~Wu, C.~Jia, T.~Cui, K.~Hu, and M.~Wang, ``Addendum to How Small Can S-boxes Be?,'' IACR ePrint 2025/961 (2025).
+\bibitem{hanhan2026} R.~Hanhan, B.~Alony, and I.~Levi, ``Yoshan: Algebraic-Circuit Co-Synthesis and Search Methodology of Hardware-Efficient S-Boxes,'' IACR ePrint 2026/2488 (2026).
+\end{thebibliography}
+
+\end{document}
