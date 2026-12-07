@@ -1,0 +1,9 @@
+SHA256SUMS: OK (7 files)
+REAL certs/A_30_10_15_1504.txt: True | OK: A(30,10,15) >= 1504 > LB=1458, exact min_dist=10
+  NEG duplicate_word: REJECTED (pass) -- duplicate codeword
+  NEG wrong_weight: REJECTED (pass) -- wrong weight
+  NEG close_pair_bitflip: REJECTED (pass) -- wrong weight
+  NEG sub_sota_tie_1458: REJECTED (pass) -- size 1458 not strictly > LB 1458
+  NEG truncated_length: REJECTED (pass) -- bad format or length
+  NEG bad_char: REJECTED (pass) -- bad format or length
+ALL_PASS=True elapsed=0.18s

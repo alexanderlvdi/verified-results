@@ -1,0 +1,43 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\title{\vspace{-1.2em}\textbf{A 111-Gate Depth-6 Circuit for AES-Field $\mathrm{GF}(2^8)$ Multiplication}}
+\author{Alexander LaVerdi\thanks{Prepared with AI assistance and independently verified.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present explicit combinational circuits over $\{\mathrm{AND}, \mathrm{XOR}, \mathrm{XNOR}\}$ computing polynomial-basis multiplication in the AES finite field $\mathrm{GF}(2^8) = \mathbb{F}_2[x]/(x^8 + x^4 + x^3 + x + 1)$ using \textbf{111 gates} ($36$ $\mathrm{AND}$ and $75$ $\mathrm{XOR}$) at \textbf{circuit depth 6}. This strictly improves upon the prior depth-6 record of $112$ gates (Jain, October 2026) and the long-standing $2010$ baseline of $117$ gates. Exhaustive bit-parallel verification confirms exactness across all $2^{16} = 65{,}536$ input pairs, and all $7/7$ planted negative controls are rejected.
+\end{abstract}
+
+\section{Result and Comparison}
+Let $C_{\{\mathrm{AND},\mathrm{XOR},\mathrm{XNOR}\}}(f)$ denote the total $2$-input gate count over $\{\mathrm{AND}, \mathrm{XOR}, \mathrm{XNOR}\}$. For multiplication in $\mathbb{F}_2[x]/(x^8+x^4+x^3+x+1)$ with $16$ input bits $a_0,\dots,a_7, b_0,\dots,b_7$ and $8$ output bits, our circuits achieve total size \textbf{111} at depth \textbf{6} (with $36$ nonlinear $\mathrm{AND}$ gates and $75$ linear $\mathrm{XOR}$ gates), strictly below the $112$-gate depth-$6$ benchmark in \texttt{gf2m-circuits} (\texttt{aes112\_d6.slp})~\cite{jain2026}.
+
+\begin{table}[h]
+\centering
+\caption{AES-field $\mathrm{GF}(2^8)$ multiplication at depth $\le 6$.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Source & AND & XOR & Total (Depth) \\
+\midrule
+2010 baseline (see~\cite{jain2026}) & -- & -- & 117 (6) \\
+Jain (Oct 2026)~\cite{jain2026} & 36 & 76 & 112 (6) \\
+\textbf{This work} & \textbf{36} & \textbf{75} & \textbf{111 (6)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Structure and Verification}
+The circuit preserves the classic $3$-stage bilinear structure: (1) a depth-$2$ linear preparation layer of $20$ $\mathrm{XOR}$ gates over $a$ and $b$; (2) a parallel layer of $36$ $\mathrm{AND}$ gates at depth $\le 3$; and (3) a depth-$3$ linear reduction and recombination tree of $55$ $\mathrm{XOR}$ gates computing the $8$ reduced product bits mod $x^8+x^4+x^3+x+1$.
+
+Running \texttt{python3 verify.py} checks \texttt{SHA256SUMS}, validates DAG topology and depth $\le 6$, bit-parallel evaluates all $65{,}536$ pairs $(a,b)$ against direct polynomial multiplication mod \texttt{0x11B}, confirms size $< 112$, and rejects $7/7$ planted negative controls.
+
+\begin{thebibliography}{9}
+\bibitem{jain2026} S.~Jain, \texttt{gf2m-circuits}: Formalized minimum-gate $\mathrm{GF}(2^m)$ arithmetic circuits, GitHub repository (\texttt{aes112\_d6.slp}), October 2026.
+\end{thebibliography}
+
+\end{document}

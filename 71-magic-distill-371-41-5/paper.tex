@@ -1,0 +1,48 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\title{\vspace{-1.2em}\textbf{A $[[371, 41, 5]]$ Pure-$T$ Magic-State Distillation Factory ($\gamma = 1.3686$) via $P$-Anchored Parent Walks}}
+\author{Alexander LaVerdi\thanks{Prepared with AI assistance and independently verified.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct an explicit generalized triorthogonal pure-$T$ magic-state distillation code with parameters \textbf{$[[371, 41, 5]]$}, achieving distillation overhead $\gamma = \log(371/41)/\log(5) = \mathbf{1.3686}$ ($9.05$ $T$-gates per distilled logical magic state). This strictly dominates our prior $[[388, 40, 5]]$ ($\gamma = 1.4118$) record by using $17$ fewer physical qubits while producing one more logical qubit. We also report eight additional non-dominated $d_Z \in \{4,5\}$ factories, including $[[273,23,5]]$, $[[262,22,5]]$, $[[366,36,5]]$, $[[523,61,5]]$, $[[336,54,4]]$, $[[406,72,4]]$, $[[404,70,4]]$, and $[[425,79,4]]$. All nine certificates pass independent triorthogonality, $\mathbb{Z}_8$ phase-polynomial, exact meet-in-the-middle distance, and $12/12$ planted negative-control checks.
+\end{abstract}
+
+\section{Method and Results}
+Starting from generalized triorthogonal parent codes $[N, R]$ paired with a known puncture set $P$ ($|P| = k$, $n = N - k$), a $P$-anchored shorten-and-re-extend step removes $s$ coordinates \emph{outside} $P$, greedily re-extends the code inside the Clifford-corrected triorthogonal class, and performs survival-screened puncturing seeded from $P$. Iterating this walk yields the nine factories in Table~\ref{tab:msd}.
+
+\begin{table}[h]
+\centering
+\caption{Nine new non-dominated pure-$T$ factories ($d_Z \in \{4,5\}$).}
+\label{tab:msd}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Code $[[n, k, d_Z]]$ & $\gamma = \log(n/k)/\log(d_Z)$ & $n/k$ \\
+\midrule
+\textbf{$[[371, 41, 5]]$} & \textbf{1.3686} & 9.05 \\
+$[[273, 23, 5]]$ & 1.5372 & 11.87 \\
+$[[262, 22, 5]]$ & 1.5393 & 11.91 \\
+$[[366, 36, 5]]$ & 1.4411 & 10.17 \\
+$[[523, 61, 5]]$ & 1.3350 & 8.57 \\
+$[[336, 54, 4]]$ & 1.3187 & 6.22 \\
+$[[406, 72, 4]]$ & 1.2478 & 5.64 \\
+$[[404, 70, 4]]$ & 1.2643 & 5.77 \\
+$[[425, 79, 4]]$ & 1.2138 & 5.38 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Independent Verification}
+Running \texttt{python3 verify.py} checks \texttt{SHA256SUMS}, triorthogonality, CSS commutativity, rank $k$, the $\mathbb{Z}_8$ phase identity, exact meet-in-the-middle distance $d_Z$ (plus \texttt{Cadical153} SAT UNSAT for $n \le 300$), SOTA dominance against~\cite{jws2026}, and $12/12$ planted negative controls.
+
+\begin{thebibliography}{9}
+\bibitem{jws2026} S.~Jain, A.~Wills, and M.~Singh, ``Magic State Distillation with Generalized Triorthogonal Codes,'' \texttt{arXiv:2610.06535v1}, 2026.
+\end{thebibliography}
+
+\end{document}

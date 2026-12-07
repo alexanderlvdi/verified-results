@@ -1,0 +1,63 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\title{\vspace{-1.2em}\textbf{New Zarankiewicz Lower Bounds for $z(m,n;3,3)$ and $z(n,n;3,4)$}}
+\author{Alexander LaVerdi\thanks{Prepared with AI assistance and independently verified.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present $17$ explicit $K_{s,t}$-free binary matrix witnesses establishing new Zarankiewicz lower bounds. For $(s,t) = (3,4)$, we obtain \textbf{$z(23,23;3,4) \ge 265$}, improving Fan Ye's November 2026 record ($253$) by $+12$, together with explicit witnesses for the open diagonal cells $n = 24 \dots 32$ reaching $288$ at $n=24$ and $416$ at $n=32$. For $(s,t) = (3,3)$, we strictly improve seven open rectangular cells in \texttt{iscottyd/zarankiewicz} (\texttt{MASTER\_TABLE\_R23.csv}): $z(13,25) \ge 150$, $z(13,26) \ge 156$, $z(13,27) \ge 159$, $z(13,28) \ge 162$, $z(14,26) \ge 162$, $z(14,27) \ge 166$, and $z(14,28) \ge 170$. All $17$ matrices pass dual row/column $K_{s,t}$-freeness verification and $6/6$ planted negative controls.
+\end{abstract}
+
+\section{Summary of Bounds}
+Following OEIS A006615 and~\cite{ye2026}, $z(m,n;s,t)$ denotes the maximum number of $1$s in an $m \times n$ binary matrix containing no $s \times t$ all-ones submatrix. Using cyclic and semidirect-product CP-SAT models (\texttt{OR-Tools}) paired with penalty simulated annealing, we obtain the bounds in Tables~\ref{tab:z34} and~\ref{tab:z33}.
+
+\begin{table}[h]
+\centering
+\caption{New $z(n,n;3,4)$ witnesses vs.\ Ye~\cite{ye2026} / implied step.}
+\label{tab:z34}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & Baseline & \textbf{Ours} & Gain \\
+\midrule
+23 & 253~\cite{ye2026} & \textbf{265} & $+12$ \\
+24 & 258 (implied) & \textbf{288} & $+30$ \\
+25--28 & 293--308 & \textbf{294, 316, 339, 364} & $+1 \dots +56$ \\
+29--32 & 313--328 & \textbf{370, 390, 403, 416} & $+57 \dots +88$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Seven strict $z(m,n;3,3)$ beats vs.\ \texttt{MASTER\_TABLE\_R23}~\cite{iscottyd}.}
+\label{tab:z33}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Cell $(m,n)$ & Prior R23 & \textbf{Ours} & Gain \\
+\midrule
+$(13,25)$ & 148 & \textbf{150} & $+2$ \\
+$(13,26)$ & 152 & \textbf{156} & $+4$ \\
+$(13,27)$ & 156 & \textbf{159} & $+3$ \\
+$(13,28)$ & 160 & \textbf{162} & $+2$ \\
+$(14,26)$ & 159 & \textbf{162} & $+3$ \\
+$(14,27)$ & 164 & \textbf{166} & $+2$ \\
+$(14,28)$ & 169 & \textbf{170} & $+1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Verification}
+Running \texttt{python3 verify.py} checks \texttt{SHA256SUMS}, confirms exact dimensions and weights, exhaustively checks every $s$-row and $t$-column tuple for all $17$ matrices, and rejects $6/6$ planted negative controls.
+
+\begin{thebibliography}{9}
+\bibitem{ye2026} F.~Ye, ``Zarankiewicz $z(n,n;3,4)$ witnesses,'' Zenodo \texttt{10.5281/zenodo.24671075}, Nov.\ 2026.
+\bibitem{iscottyd} \texttt{iscottyd/zarankiewicz}, \texttt{MASTER\_TABLE\_R23.csv}, Dec.\ 2026.
+\end{thebibliography}
+
+\end{document}

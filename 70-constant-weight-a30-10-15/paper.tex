@@ -1,0 +1,29 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\title{\vspace{-1.2em}\textbf{An Explicit $A(30, 10, 15) \ge 1{,}504$ Binary Constant-Weight Code}}
+\author{Alexander LaVerdi\thanks{Prepared with AI assistance and independently verified.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct an explicit binary constant-weight code of length $n = 30$, minimum Hamming distance $d = 10$, and constant weight $w = 15$ with \textbf{1,504 codewords}, improving Brouwer's lower bound $A(30, 10, 15) \ge 1{,}458$ by \textbf{+46 codewords} (and exceeding $A(30, 10, 14) = 1{,}467$). The code is $\mathbb{Z}_{28}$-invariant under a Singer cycle of $\mathrm{PGL}(2, 27)$ on $28$ coordinates plus $2$ fixed tail bits. Dual independent verification across all $1{,}130{,}256$ codeword pairs confirms minimum distance $10$ and rejects $6/6$ planted negative controls.
+\end{abstract}
+
+\section{Construction and SOTA Comparison}
+Let $A(n, d, w)$ denote the maximum size of a binary code of length $n$, constant weight $w$, and minimum Hamming distance $d$. Brouwer's live table~\cite{brouwer} lists $1458 \le A(30, 10, 15) \le 8948$, where $1458$ is the Johnson/extension bound from $A(29, 10, 14) = 1458$.
+
+We fix a cyclic subgroup $G \cong \mathbb{Z}_{28} < S_{30}$ acting as a Singer cycle of $\mathrm{PGL}(2,27)$ on $\mathrm{PG}(1,27) = \{0, \dots, 27\}$ and fixing $\{28, 29\}$. Packing $G$-orbits of weight $15$ and pairwise distance $\ge 10$ yields $56$ orbits ($53$ of size $28$, one of size $14$, one of size $4$, and one of size $2$) totaling \textbf{1,504 codewords}.
+
+\section{Verification}
+Running \texttt{python3 verify.py} verifies \texttt{SHA256SUMS}, checks weight $15$ and uniqueness, computes all $1{,}130{,}256$ pairwise Hamming distances both via NumPy inner products and pure-Python XOR \texttt{bit\_count()}, confirms $M = 1{,}504 > 1{,}458$, and rejects $6/6$ planted negative controls.
+
+\begin{thebibliography}{9}
+\bibitem{brouwer} A.~E.~Brouwer, ``Bounds for binary constant weight codes,'' \url{https://www.win.tue.nl/~aeb/codes/Andw.html}.
+\end{thebibliography}
+
+\end{document}

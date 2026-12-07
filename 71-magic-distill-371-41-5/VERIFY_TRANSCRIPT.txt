@@ -1,0 +1,23 @@
+SHA256SUMS: OK (13 files)
+MAIN B.b10i0s31 [[366,36,5]] ok=True sota=True | non-dominated and gamma=1.4409 < prior best 1.5396 (d=5, n'<=366) | {'triorthogonal': True, 'css_commute': True, 'k': 36, 'phase_checked': 4000, 'mitm_no_weight<=d-1': True}
+MAIN C429.b8i0s1 [[425,79,4]] ok=True sota=True | non-dominated and gamma=1.2138 < prior best 1.2395 (d=4, n'<=425) | {'triorthogonal': True, 'css_commute': True, 'k': 79, 'phase_checked': 4000, 'mitm_no_weight<=d-1': True}
+MAIN C524.b2i0s1 [[523,61,5]] ok=True sota=True | non-dominated and gamma=1.3351 < prior best 1.4118 (d=5, n'<=523) | {'triorthogonal': True, 'css_commute': True, 'k': 61, 'phase_checked': 4000, 'mitm_no_weight<=d-1': True}
+MAIN L1x.b4i0s51 [[404,70,4]] ok=True sota=True | non-dominated and gamma=1.2645 < prior best 1.3230 (d=4, n'<=404) | {'triorthogonal': True, 'css_commute': True, 'k': 70, 'phase_checked': 4000, 'mitm_no_weight<=d-1': True}
+MAIN a_B0.a2s7.a2s1027 [[371,41,5]] ok=True sota=True | non-dominated and gamma=1.3686 < prior best 1.5396 (d=5, n'<=371) | {'triorthogonal': True, 'css_commute': True, 'k': 41, 'phase_checked': 4000, 'mitm_no_weight<=d-1': True}
+MAIN a_C0.a2s19.a2s102.a2s201 [[273,23,5]] ok=True sota=True | non-dominated and gamma=1.5372 < prior best 1.5937 (d=5, n'<=273) | {'triorthogonal': True, 'css_commute': True, 'k': 23, 'phase_checked': 4000, 'mitm_no_weight<=d-1': True, 'sat_weight<=d-1': 'unsat'}
+MAIN a_D0.a2s7.a2s313 [[262,22,5]] ok=True sota=True | non-dominated and gamma=1.5392 < prior best 1.5937 (d=5, n'<=262) | {'triorthogonal': True, 'css_commute': True, 'k': 22, 'phase_checked': 4000, 'mitm_no_weight<=d-1': True, 'sat_weight<=d-1': 'unsat'}
+MAIN a_E1 [[336,54,4]] ok=True sota=True | non-dominated and gamma=1.3187 < prior best 1.3282 (d=4, n'<=336) | {'triorthogonal': True, 'css_commute': True, 'k': 54, 'phase_checked': 4000, 'mitm_no_weight<=d-1': True}
+MAIN a_L1x [[406,72,4]] ok=True sota=True | non-dominated and gamma=1.2477 < prior best 1.3230 (d=4, n'<=406) | {'triorthogonal': True, 'css_commute': True, 'k': 72, 'phase_checked': 4000, 'mitm_no_weight<=d-1': True}
+  NEG broken_pair_overlap: REJECTED (pass) -- triorthogonality: pair 0,26
+  NEG css_non_commuting: REJECTED (pass) -- H_X H_Z^T != 0
+  NEG rank_shift_k_plus_1: REJECTED (pass) -- k mismatch computed 36 claimed 37
+  NEG unproved_d_plus_1: REJECTED (pass) -- weight-5 logical [0, 1, 19, 306, 325]
+  NEG fake_witness: REJECTED (pass) -- bad weight-d witness
+  NEG triple_only_break: REJECTED (pass) -- triorthogonality: triple 0,1,2
+  NEG tie_388_40_5: REJECTED (pass) -- dominated/tied by prior [[388,40,5]]
+  NEG tie_285_23_5: REJECTED (pass) -- dominated/tied by prior [[285,23,5]]
+  NEG tie_274_22_5: REJECTED (pass) -- dominated/tied by prior [[274,22,5]]
+  NEG tie_338_54_4: REJECTED (pass) -- dominated/tied by prior [[338,54,4]]
+  NEG tie_429_83_4: REJECTED (pass) -- dominated/tied by prior [[429,83,4]]
+  NEG tie_524_62_5: REJECTED (pass) -- dominated/tied by prior [[524,62,5]]
+ALL_PASS=True neg=12/12 elapsed=84.06s

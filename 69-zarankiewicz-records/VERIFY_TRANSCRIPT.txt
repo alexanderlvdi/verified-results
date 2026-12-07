@@ -1,0 +1,25 @@
+SHA256SUMS: OK (21 files)
+REAL certs/z_13_25_3_3_k150.txt: True | OK: z(13,25;3,3) >= 150 > 148 (iscottyd/zarankiewicz MASTER_TABLE_R23)
+REAL certs/z_13_26_3_3_k156.txt: True | OK: z(13,26;3,3) >= 156 > 152 (iscottyd/zarankiewicz MASTER_TABLE_R23)
+REAL certs/z_13_27_3_3_k159.txt: True | OK: z(13,27;3,3) >= 159 > 156 (iscottyd/zarankiewicz MASTER_TABLE_R23)
+REAL certs/z_13_28_3_3_k162.txt: True | OK: z(13,28;3,3) >= 162 > 160 (iscottyd/zarankiewicz MASTER_TABLE_R23)
+REAL certs/z_14_26_3_3_k162.txt: True | OK: z(14,26;3,3) >= 162 > 159 (iscottyd/zarankiewicz MASTER_TABLE_R23)
+REAL certs/z_14_27_3_3_k166.txt: True | OK: z(14,27;3,3) >= 166 > 164 (iscottyd/zarankiewicz MASTER_TABLE_R23)
+REAL certs/z_14_28_3_3_k170.txt: True | OK: z(14,28;3,3) >= 170 > 169 (iscottyd/zarankiewicz MASTER_TABLE_R23)
+REAL certs/z_23_23_3_4_k265.txt: True | OK: z(23,23;3,4) >= 265 > 253 (Ye Zenodo 24671075 (2026-11-30))
+REAL certs/z_24_24_3_4_k288.txt: True | OK: z(24,24;3,4) >= 288 > 258 (Implied 253+5 from Ye n=23)
+REAL certs/z_25_25_3_4_k294.txt: True | OK: z(25,25;3,4) >= 294 > 293 (Implied 288+5 from n=24)
+REAL certs/z_26_26_3_4_k316.txt: True | OK: z(26,26;3,4) >= 316 > 298 (Implied 288+10 from n=24)
+REAL certs/z_27_27_3_4_k339.txt: True | OK: z(27,27;3,4) >= 339 > 303 (Implied 288+15 from n=24)
+REAL certs/z_28_28_3_4_k364.txt: True | OK: z(28,28;3,4) >= 364 > 308 (Implied 288+20 from n=24)
+REAL certs/z_29_29_3_4_k370.txt: True | OK: z(29,29;3,4) >= 370 > 313 (Implied 288+25 from n=24)
+REAL certs/z_30_30_3_4_k390.txt: True | OK: z(30,30;3,4) >= 390 > 318 (Implied 288+30 from n=24)
+REAL certs/z_31_31_3_4_k403.txt: True | OK: z(31,31;3,4) >= 403 > 323 (Implied 288+35 from n=24)
+REAL certs/z_32_32_3_4_k416.txt: True | OK: z(32,32;3,4) >= 416 > 328 (Implied 288+40 from n=24)
+  NEG planted_K34: REJECTED (pass) -- forbidden K_{3,3} on rows (0, 1, 2)
+  NEG claimed_k_off_by_one: REJECTED (pass) -- ones 150 != claimed 151
+  NEG sub_sota_tie: REJECTED (pass) -- ones 148 not strictly > baseline 148
+  NEG truncated_rows: REJECTED (pass) -- row count 12 != 13
+  NEG non_binary_char: REJECTED (pass) -- bad row 0
+  NEG wrong_col_width: REJECTED (pass) -- bad row 0
+ALL_PASS=True elapsed=0.04s

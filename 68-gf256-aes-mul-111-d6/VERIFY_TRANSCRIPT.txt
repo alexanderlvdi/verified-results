@@ -1,0 +1,11 @@
+SHA256SUMS: OK (7 files)
+REAL certs/gf256mul_111_d6.json: True | OK: GF(2^8) mul mod 0x11B exact on all 65536 pairs, size=111 (36 AND + 75 XOR + 0 XNOR) < 112, depth=6 <= 6
+REAL certs/gf256mul_111_d6_alt.json: True | OK: GF(2^8) mul mod 0x11B exact on all 65536 pairs, size=111 (36 AND + 75 XOR + 0 XNOR) < 112, depth=6 <= 6
+  NEG corrupted_gate: REJECTED (pass) -- output bit 0 wrong
+  NEG disallowed_op: REJECTED (pass) -- disallowed op OR
+  NEG depth_7_exceeded: REJECTED (pass) -- depth 7 > max_depth 6
+  NEG tie_with_112_rejected: REJECTED (pass) -- size 112 not strictly below baseline 112
+  NEG claimed_off_by_one: REJECTED (pass) -- claimed_size 110 != 111
+  NEG non_topological: REJECTED (pass) -- non-topological wire at gate 0
+  NEG swapped_outputs: REJECTED (pass) -- output bit 0 wrong
+ALL_PASS=True elapsed=0.47s
