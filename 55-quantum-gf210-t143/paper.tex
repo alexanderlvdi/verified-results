@@ -1,0 +1,62 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.8in}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Ancilla-Free Multiplication in $\mathrm{GF}(2^{10})$ with $143$ $T$-Gates via Free-Orbit Quotient Completion}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+
+\begin{abstract}
+We construct an ancilla-free ($30$-qubit) Clifford+$T$ phase-polynomial certificate for finite-field multiplication $|x, y, z\rangle \mapsto (-1)^{z \cdot (xy \bmod P)} |x, y, z\rangle$ in $\mathrm{GF}(2^{10})$ ($P(t) = t^{10} + t^3 + 1$, \texttt{0x409}) with **`T = 143`**. First, via exact free-orbit quotient completion under the order-$90$ symmetry group $\langle F^2, C, S, \mu_3 \rangle$ across all $11{,}895{,}512$ free $90$-orbits over the rank-$48$ cubic equation space $W'$, we prove that **`T = 150`** is the exact minimum over all $\langle F^2, C, S, \mu_3 \rangle$-invariant certificates. Kicked TODD optimization from $150$ then yields $T = 143$, improving the best published $\mathrm{GF}(2^{10})$ baseline ($157$ in \href{https://arxiv.org/abs/2603.29894}{arXiv:2603.29894v2}) by $-14\,T$ ($-8.9\%$) and our prior $153$-$T$ record by $-10\,T$. An independent OpenMP C++ verifier checks exact mod-$8$ phase equivalence across all $2^{30} = 1{,}073{,}741{,}824$ computational basis states with $0$ mismatches.
+\end{abstract}
+
+\noindent\textit{Disclosure:} Prepared with AI assistance and independently verified.
+
+\section{Main Result and Literature Comparison}
+Because any two irreducible degree-$10$ polynomials over $\F_2$ are related by a CNOT-only basis change on each $10$-qubit register, the ancilla-free $T$-count of $\mathrm{GF}(2^{10})$ multiplication is invariant across moduli. Table~\ref{tab:gf210} summarizes all published $2024$--$2026$ benchmarks and our two new certificates.
+
+\begin{table}[h]
+\centering
+\caption{Ancilla-free ($30$-qubit) $T$-counts for $\mathrm{GF}(2^{10})$ multiplication.}
+\label{tab:gf210}
+\begin{tabular}{@{}lcrl@{}}
+\toprule
+Method / Source & $T$-Count & Margin of $143$ & Reference / File \\
+\midrule
+\texttt{AlphaTensor-Quantum}~\cite{ruiz2024,fisher2026} & $334$ & $-191\,T$ & \cite{fisher2026} Table~1 \\
+\texttt{FastTODD} (Vandaele / Khoruzhii init)~\cite{vandaele2025,fisher2026} & $227$ / $173$ & $-84\,T$ / $-30\,T$ & \cite{fisher2026} Table~1 \\
+\texttt{Auto + MC} & $173$ & $-30\,T$ & \href{https://arxiv.org/abs/2602.15285}{arXiv:2602.15285v2} Table~1 \\
+\texttt{VarTODD + GigaEvo}~\cite{fisher2026} & $157$ & $-14\,T$ ($-8.9\%$) & \cite{fisher2026} Table~1 ($K$ col.) \\
+Prior repo \texttt{44-quantum-atq-suite-gf210} & $153$ & $-10\,T$ ($-6.5\%$) & \texttt{gf\_2pow10\_mult\_comp1\_T153.qasm} \\
+Exact $\langle F^2, C, S, \mu_3 \rangle$-invariant min (this work) & $150$ & $-7\,T$ via TODD & \texttt{gf2\_10\_T150\_sym.txt} \\
+\textbf{Kicked TODD from $150$ (this work, \texttt{0x409})} & \textbf{143} & \textbf{New record} & \texttt{gf2\_10\_T143.txt} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Free-Orbit Quotient Completion and Exact $2^{30}$-State Verification}
+Under the order-$90$ symmetry group $G = \langle F^2, C, S, \mu_3 \rangle$ acting on $\F_2^{30}$, non-free orbits alone have exact minimum $T = 165$, whereas any $G$-invariant certificate of weight $< 180$ using a free $90$-orbit contains exactly one free orbit, at most one size-$45$ orbit, and small orbits spanning a rank-$20$ subspace of the rank-$48$ cubic equation space $W'$. Hashing size-$45$ orbits modulo the rank-$20$ small-orbit span and completing all $11{,}895{,}512$ free $90$-orbits via an exact $2^{20}$ Dijkstra table over small orbits proves **`T = 150`** is the exact minimum over all $G$-invariant certificates (\texttt{gf2\_10\_T150\_sym.txt}). Kicked TODD from $150$ yields **`T = 143`** (\texttt{gf2\_10\_T143.txt}).
+
+The standalone verifier \texttt{verify.py} checks \texttt{SHA256SUMS}, irreducibility of \texttt{0x409}, exact $\F_2$ degree-$1$, degree-$2$, and degree-$3$ phase signatures and $65{,}536$ sampled mod-$8$ states for both \texttt{gf2\_10\_T143.txt} and \texttt{gf2\_10\_T150\_sym.txt}, compiles \texttt{exh10.cpp} from scratch to verify exact mod-$8$ phase equivalence against $z \cdot (xy \bmod P)$ up to an $S/\mathrm{CZ}$ Clifford residual ($+1$ global phase) across all $2^{30} = 1{,}073{,}741{,}824$ computational basis states on both certificates ($0$ mismatches), and rejects all $11/11$ planted negative controls ($8$ Python + $3$ C++).
+
+\begin{thebibliography}{9}
+\bibitem{ruiz2024} F.~J.~R. Ruiz et al., ``Quantum Circuit Optimization with AlphaTensor,'' \href{https://arxiv.org/abs/2402.14396}{arXiv:2402.14396} (2024).
+\bibitem{vandaele2025} V.~Vandaele, ``Lower T-count with faster algorithms,'' \emph{Quantum} \textbf{9}, 1860 (2025), \href{https://arxiv.org/abs/2407.08695}{arXiv:2407.08695v2}.
+\bibitem{fisher2026} D.~Fisher, V.~Khrulkov, M.~Saygin, I.~Oseledets, and S.~Straupe, ``LLM-Guided Evolutionary Search for Algebraic T-Count Optimization,'' \href{https://arxiv.org/abs/2603.29894}{arXiv:2603.29894v2} (2026), Table~1.
+\end{thebibliography}
+
+\end{document}

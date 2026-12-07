@@ -1,6 +1,8 @@
 # Strict T-Count Records on the AlphaTensor-Quantum 60-Circuit Suite & $`\mathrm{GF}(2^{10})`$
 
 > **Preprint:** [paper.tex](paper.tex), [paper.pdf](paper.pdf)
+>
+> **Subsequent $`\mathrm{GF}(2^{10})`$ Record:** See [`55-quantum-gf210-t143`](../55-quantum-gf210-t143/) for our **`T = 143`** full-multiplier record (`0x409`, $-10\,T$ below `153` and $-14\,T$ below SOTA `157`, exhaustively verified across all $2^{30}$ basis states; keep `44` intact for all three executable ATQ OpenQASM 2.0 circuits).
 
 We establish three strict new upper bounds on the canonical `AlphaTensor-Quantum` 60-circuit `no_gadgets` phase-polynomial suite (`arXiv:2402.14396`, `google-deepmind/alphatensor_quantum`: `benchmarks_no_gadgets.npz` (48), `multiplication_finite_fields_no_gadgets.npz` (9), `unary_iteration_no_gadgets.npz` (3)), strictly beating all published 2024–2026 post-optimization baselines (`AlphaTensor-Quantum`, `FastTODD`/`TOHPE` in `arXiv:2407.08695v2`, `arXiv:2612.03497v1`, `arXiv:2602.15285v2`, and `arXiv:2603.29894v2` `VarTODD + GigaEvo`) with explicit executable OpenQASM 2.0 Clifford+T circuits (`{cx, cz, s, sdg, z, t}`, zero ancillas, zero $T^\dagger$, exact `+1` global phase).
 

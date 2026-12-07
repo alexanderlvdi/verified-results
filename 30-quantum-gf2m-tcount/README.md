@@ -1,6 +1,6 @@
 # 30 — Record Ancilla-Free Clifford+T Counts and Executable Circuits for $\mathrm{GF}(2^m)$ Multipliers
 
-> **Update:** The $`\mathrm{GF}(2^8)`$ record below ($T = 113$) has since been superseded by **`T = 107`** in [`51-quantum-gf28-t107`](../51-quantum-gf28-t107/) (keep `30` intact for all nine benchmark polynomials and executable circuits).
+> **Update:** The $`\mathrm{GF}(2^8)`$ record below ($T = 113$) has since been superseded by **`T = 107`** in [`51-quantum-gf28-t107`](../51-quantum-gf28-t107/), and we subsequently established **`T = 143`** for $`\mathrm{GF}(2^{10})`$ in [`55-quantum-gf210-t143`](../55-quantum-gf210-t143/) (keep `30` intact for all nine benchmark polynomials and executable circuits).
 
 ## Results
 

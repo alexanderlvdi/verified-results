@@ -1,0 +1,17 @@
+SHA256SUMS: OK (7 files)
+MAIN gf2_10_T143.txt vs SOTA 157              T=143 P=0x409 ACCEPT T=143 < sota 157; signature exact; residual S/CZ Clifford (+65536 sampled states) [PASS] 0.3s
+POS_SYM gf2_10_T150_sym.txt vs SOTA 157       T=150 P=0x409 ACCEPT T=150 < sota 157; signature exact; residual S/CZ Clifford (+65536 sampled states) [PASS] 0.3s
+NC1 parity bitflip                            T=143 P=0x409 REJECT signature mismatch (deg1) [PASS] 0.0s
+NC2 dropped T row                             T=142 P=0x409 REJECT signature mismatch (deg1) [PASS] 0.0s
+NC3 duplicated row                            T=144 P=0x409 REJECT signature mismatch (deg1) [PASS] 0.0s
+NC4 wrong irreducible 0x40f                   T=143 P=0x40f REJECT signature mismatch (deg3) [PASS] 0.0s
+NC5 reducible P 0x401                         T=143 P=0x401 REJECT P reducible [PASS] 0.0s
+NC6 x0<->z0 swap                              T=143 P=0x409 REJECT signature mismatch (deg3) [PASS] 0.0s
+NC7 replaced row                              T=143 P=0x409 REJECT signature mismatch (deg1) [PASS] 0.0s
+NC8 sub-SOTA threshold: T vs 143              T=143 P=0x409 REJECT T=143 not < sota 143 [PASS] 0.3s
+EXH MAIN T=143 all 2^30 states                rows 143 states 1073741824 mismatches 0 -> EXACT_ALL_2^30_OK [PASS] 1.3s
+EXH SYM  T=150 all 2^30 states                rows 150 states 1073741824 mismatches 0 -> EXACT_ALL_2^30_OK [PASS] 1.3s
+EXH NC parity bitflip                         rows 143 states 1073741824 mismatches 268435456 -> FAIL [PASS] 1.3s
+EXH NC dropped row                            rows 142 states 1073741824 mismatches 268697600 -> FAIL [PASS] 1.3s
+EXH NC wrong P 0x40f                          rows 143 states 1073741824 mismatches 531103744 -> FAIL [PASS] 1.3s
+ALL_CONTROLS_AS_EXPECTED total 8.7s
