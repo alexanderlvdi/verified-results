@@ -1,6 +1,8 @@
 # `[[249, 39, 4]]` Triorthogonal Magic-State Distillation Code ($`\gamma = 1.3373`$)
 
 > **Preprint:** [paper.tex](paper.tex), [paper.pdf](paper.pdf)
+>
+> **Subsequent $`d_Z = 4`$ Record:** See [`61-magic-distill-non-triply-even`](../61-magic-distill-non-triply-even/) for **`[[338, 54, 4]]`** ($`\gamma = 1.3230 < 1.3373`$, $+4\,k$ vs $n \le 338$ closure; `58` remains best for $n \le 249$).
 
 **Author:** Alexander LaVerdi
 

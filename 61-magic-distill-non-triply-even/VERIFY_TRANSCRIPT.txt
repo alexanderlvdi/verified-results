@@ -1,0 +1,35 @@
+SHA256SUMS: OK (11 files)
+MAIN p188_d3_k31 [[157,31,3]] exact_checks_pass= True {'triorthogonal': True, 'css_commute': True, 'k': 31, 'phase_identity_exact': True, 'phase_identity_checked': 4000, 'logical_T_powers': [7, 3, 7, 7, 3, 3, 7, 7, 7, 3, 3, 7, 7, 7, 3, 7, 7, 3, 3, 3, 3, 7, 3, 7, 3, 7, 3, 7, 3, 3, 7], 'witness_ok': True, 'enum_no_weight<=d-1': True, 'z3_weight<=d-1': 'unsat'}
+SOTA_GATE strict_improvement= True | non-dominated and gamma=1.4766 < best known gamma 1.5373 among d=3, n'<=157
+MAIN cert_p224_d3_k37 [[187,37,3]] exact_checks_pass= True {'triorthogonal': True, 'css_commute': True, 'k': 37, 'phase_identity_exact': True, 'phase_identity_checked': 4000, 'logical_T_powers': [3, 7, 7, 3, 7, 3, 7, 3, 3, 7, 7, 7, 3, 7, 7, 7, 7, 3, 7, 7, 7, 7, 3, 7, 3, 3, 3, 7, 7, 7, 7, 7, 7, 7, 3, 7, 3], 'witness_ok': True, 'enum_no_weight<=d-1': True, 'z3_weight<=d-1': 'unsat'}
+SOTA_GATE strict_improvement= True | non-dominated and gamma=1.4748 < best known gamma 1.4995 among d=3, n'<=187
+MAIN cert_p298_d5_k22 [[276,22,5]] exact_checks_pass= True {'triorthogonal': True, 'css_commute': True, 'k': 22, 'phase_identity_exact': True, 'phase_identity_checked': 4000, 'logical_T_powers': [1, 3, 1, 7, 3, 5, 7, 7, 7, 1, 1, 1, 3, 7, 1, 5, 1, 3, 7, 1, 3, 7], 'witness_ok': True, 'enum_no_weight<=d-1': True, 'z3_weight<=d-1': 'unsat'}
+SOTA_GATE strict_improvement= True | non-dominated and gamma=1.5716 < best known gamma 1.5937 among d=5, n'<=276
+MAIN p310_d5_k24 [[286,24,5]] exact_checks_pass= True {'triorthogonal': True, 'css_commute': True, 'k': 24, 'phase_identity_exact': True, 'phase_identity_checked': 4000, 'logical_T_powers': [3, 3, 5, 1, 3, 5, 7, 1, 3, 7, 7, 1, 1, 1, 7, 5, 1, 3, 1, 5, 5, 1, 3, 7], 'witness_ok': True, 'enum_no_weight<=d-1': True, 'z3_weight<=d-1': 'unsat'}
+SOTA_GATE strict_improvement= True | non-dominated and gamma=1.5396 < best known gamma 1.5937 among d=5, n'<=286
+MAIN p376_d5_k27 [[349,27,5]] exact_checks_pass= True {'triorthogonal': True, 'css_commute': True, 'k': 27, 'phase_identity_exact': True, 'phase_identity_checked': 4000, 'logical_T_powers': [7, 7, 1, 7, 7, 7, 5, 3, 5, 3, 1, 1, 5, 3, 5, 7, 7, 7, 3, 5, 5, 7, 7, 5, 7, 7, 7], 'witness_ok': True, 'enum_no_weight<=d-1': True, 'z3_weight<=d-1': 'not_run(n>300: CaDiCaL/HiGHS exceed budget; exact MITM enumeration above is the proof)'}
+SOTA_GATE strict_improvement= True | non-dominated and gamma=1.5901 < best known gamma 1.5937 among d=5, n'<=349
+MAIN p392_d4_k54 [[338,54,4]] exact_checks_pass= True {'triorthogonal': True, 'css_commute': True, 'k': 54, 'phase_identity_exact': True, 'phase_identity_checked': 4000, 'logical_T_powers': [7, 3, 7, 7, 7, 7, 7, 3, 7, 3, 3, 3, 7, 3, 7, 3, 3, 3, 3, 3, 3, 7, 7, 3, 7, 3, 7, 3, 7, 7, 3, 7, 3, 7, 7, 7, 7, 3, 7, 3, 7, 7, 3, 3, 7, 7, 7, 7, 7, 3, 3, 3, 3, 3], 'witness_ok': True, 'enum_no_weight<=d-1': True, 'z3_weight<=d-1': 'not_run(n>300: CaDiCaL/HiGHS exceed budget; exact MITM enumeration above is the proof)'}
+SOTA_GATE strict_improvement= True | non-dominated and gamma=1.3230 < best known gamma 1.3373 among d=4, n'<=338
+MAIN p394_d5_k29 [[365,29,5]] exact_checks_pass= True {'triorthogonal': True, 'css_commute': True, 'k': 29, 'phase_identity_exact': True, 'phase_identity_checked': 4000, 'logical_T_powers': [7, 1, 7, 3, 1, 1, 5, 3, 1, 1, 5, 7, 1, 3, 5, 7, 3, 1, 7, 3, 7, 7, 1, 5, 7, 7, 3, 5, 1], 'witness_ok': True, 'enum_no_weight<=d-1': True, 'z3_weight<=d-1': 'not_run(n>300: CaDiCaL/HiGHS exceed budget; exact MITM enumeration above is the proof)'}
+SOTA_GATE strict_improvement= True | non-dominated and gamma=1.5736 < best known gamma 1.5937 among d=5, n'<=365
+NEG 1 broken triple/pair overlap (2-bit flip in G1 row): verify_ok=False -> control PASS | triorthogonality: pair 0,9
+NEG 2 CSS non-commuting X stabilizer added: verify_ok=False -> control PASS | H_X H_Z^T != 0
+NEG 3 rank/logical-count shift (k+1 claim): verify_ok=False -> control PASS | k mismatch computed 31 claimed 32
+NEG 4 unproved d+1 distance claim (witness check skipped; distance search must reject): verify_ok=False -> control PASS | weight-3 logical [0, 1, 80]
+NEG 5 planted fake weight-d witness: verify_ok=False -> control PASS | bad weight-d witness
+NEG 6 [[14,2,2]] planted weight-2 logical, claimed d=3 (witness check skipped): verify_ok=False -> control PASS | weight-2 logical [0, 1]
+POS-CONTROL [[14,2,2]] d=2 exact verify: True 
+NEG 7 sub-SOTA tie [[14,2,2]] rejected by SOTA gate: PASS | dominated/tied by known [[14,2,2]]
+NEG 8 tie [[15,1,3]] rejected: PASS | dominated/tied by known [[15,1,3]]
+NEG 9 triple-only overlap break (pairs/weights intact): verify_ok=False -> control PASS | triorthogonality: triple 0,1,2
+NEG 10 direct-sum [[126,22,3]]=2x[[63,11,3]] rejected: PASS | dominated/tied by known [[124,22,3]]
+NEG 11 direct-sum [[232,24,4]]=2x[[116,12,4]] rejected: PASS | dominated/tied by known [[224,32,4]]
+NEG 12 direct-sum [[254,10,5]]=2x[[127,5,5]] rejected: PASS | dominated/tied by known [[244,12,5]]
+NEG 13 tie with round-5 record [[224,32,4]] rejected: PASS | dominated/tied by known [[224,32,4]]
+NEG 14 direct-sum [[488,24,5]]=2x[[244,12,5]] (round-6 record) rejected: PASS | dominated/tied by known [[393,39,5]]
+NEG 15 tie [[430,82,4]] (2610.06535 Table 5) rejected: PASS | dominated/tied by known [[428,82,4]]
+NEG 16 tie [[476,36,5]] = 2x[[238,18,5]] (catalogue) rejected: PASS | dominated/tied by known [[393,39,5]]
+NEG_CONTROLS passed 16/16
+TOTAL_RUNTIME_S 65.16
+ALL_PASS

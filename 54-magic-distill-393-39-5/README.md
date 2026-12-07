@@ -1,6 +1,8 @@
 # `[[393, 39, 5]]` Triorthogonal Magic-State Distillation Code (`γ = 1.4354`)
 
 > **Preprint:** [paper.tex](paper.tex), [paper.pdf](paper.pdf)
+>
+> **Companion $`d_Z = 5`$ Non-Triply-Even Factories ($`n \le 365`$):** See [`61-magic-distill-non-triply-even`](../61-magic-distill-non-triply-even/) for `[[286, 24, 5]]` ($`\gamma=1.5396`$), `[[276, 22, 5]]`, `[[365, 29, 5]]`, and `[[349, 27, 5]]` (`54` remains global $`d_Z = 5`$ $\gamma$ leader at $1.4354$).
 
 **Author:** Alexander LaVerdi
 
