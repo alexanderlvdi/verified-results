@@ -479,11 +479,13 @@ afb50cfd78ed35ead8c05f494063014f093f621762a2d85a692551494ed6d503  ./42-qldpc-wei
 496f6f877b8e328e4bef35d81e7b970a61164a9ab59c731a71bfe93010d4e072  ./42-qldpc-weight6-280-12-20/SHA256SUMS
 9ce08f5ea9a9f79db5be09ff1a68afe64f0633395299e18e6feb5dc1da5b3c6b  ./42-qldpc-weight6-280-12-20/verify.py
 ffdfb3c6ce3bed5f4d1c6e2d6fa373b3d7063ccd1b54bcae0cd7967d51353255  ./42-qldpc-weight6-280-12-20/VERIFY_TRANSCRIPT.txt
-4ccb1338367cc388f5a833fbfb5f3d4f1c5aefa1d27ce2b6c815c81b705403a1  ./43-matmul-syrk-integer-rank/paper.pdf
-f437c1c9e7af79e9bbdf20685a284021a52311632072f491f19660419fe55bc9  ./43-matmul-syrk-integer-rank/paper.tex
-6890d19655d582e8f91fb92959f01bc3d845c4513268a823402639a74b21f3fd  ./43-matmul-syrk-integer-rank/README.md
+822c37d22751c8821df374a349e5e62d881af640a9a70521b26a837a5a8b8bcc  ./43-matmul-syrk-integer-rank/paper.pdf
+aecb4a6105cd010da3c183abe07e1875da1e142d93f86bac25869d99479ff961  ./43-matmul-syrk-integer-rank/paper.tex
+ec2976c7282c0a4bc670dcef6f322409909ba0f0fd44739d991db88bd131c436  ./43-matmul-syrk-integer-rank/README.md
 bd313458b1bf35015959f3b6c49a2ea31a48ee3176eada8e4f0caeca66c37150  ./43-matmul-syrk-integer-rank/schemes/4x11x13_m399_Z.json
+c8271bcef65df25492d25cd89deac2762a0398b10aa5e5abd5c717ab4d14a929  ./43-matmul-syrk-integer-rank/schemes/4x11x14_m428_ZT.brent.txt
 1f764010275f94429b4d4a44a9fb6b9da1e7b639bf0b63f9d0a01a1cd7d01bd4  ./43-matmul-syrk-integer-rank/schemes/4x11x16_m477_Z.json
+95c9d22c9842efc705f5ead075464b054b6d35964f42592bcc7d4df280ef6aa0  ./43-matmul-syrk-integer-rank/schemes/4x11x16_m478_ZT.brent.txt
 2e08619b68004c410b8c766657b6e35f712520a7b7cf61e1e0e9e0b397cf3ce3  ./43-matmul-syrk-integer-rank/schemes/Z_gt5_4_r51.txt
 d77f55cbccc9184a64b7185baebc33da2c4b5fe12d48c76d2e39f46779630e5b  ./43-matmul-syrk-integer-rank/schemes/Z_gt6_2_r36.txt
 6d03e8a0a85c738dacc38bf07d1c964d44e4d3187badb5a2e3825cf96c934d78  ./43-matmul-syrk-integer-rank/schemes/Z_gt6_3_r54.txt
@@ -496,9 +498,9 @@ eb9b26aa484e0bfec9e9dd9c26dd321862e98a313214c605ef84c8e8c5e60408  ./43-matmul-sy
 868e0d9eee5be2ce436dc43f5be44ed1d06aab22c816aace84c541bacb8574a2  ./43-matmul-syrk-integer-rank/schemes/Z_gt7_2_r48.txt
 bd9da107ff07f73ef771aa54173fb1a08cccd9ccf9acd839de5a86c2816ad640  ./43-matmul-syrk-integer-rank/schemes/Z_gt7_3_r71.txt
 f753824c4db69ef181420c4c4d805306d10d8d7a55918695929ec7c0b62523e9  ./43-matmul-syrk-integer-rank/schemes/Z_gt8_3_r90.txt
-bac306d6d6e2743c3599f829d0aca2b8ea1c4891b987ee56b805b3fc27709a5c  ./43-matmul-syrk-integer-rank/SHA256SUMS
-de66190d3a7120733d6912d86fbf0420adf2a7d5a14c6d0dbd9adfe7223ee917  ./43-matmul-syrk-integer-rank/verify.py
-e8fc859eca589fcfba54817127ff99820f4b6b2642f232dd7583fe1e530cb2f6  ./43-matmul-syrk-integer-rank/VERIFY_TRANSCRIPT.txt
+ed98717608add4540f6ee41f094ad9715f3f20bc5ef3be53e3ede6b609b4f1de  ./43-matmul-syrk-integer-rank/SHA256SUMS
+bfbd3ee0643501c2e48104cfbaaeb932e9372629424f2221091eee8cdf289ec7  ./43-matmul-syrk-integer-rank/verify.py
+b1f195ea35a4dc7940ea5059156f01106be9c315002d9342859800164129b566  ./43-matmul-syrk-integer-rank/VERIFY_TRANSCRIPT.txt
 8ce83c5e63ceaa26d0046f39de52a3bbd9bc0e578d80a1cf14083fb35ba80a5e  ./44-quantum-atq-suite-gf210/certs/gf_2pow10_mult_comp1.json
 b707be72f28df67b0bf22fd7f3797498b5dfb5755a47329207f6df2b97670be0  ./44-quantum-atq-suite-gf210/certs/hamming_15_high_block8.json
 a2bcceaddff350eb0bc6a4da5c81fa710920e1cc21cfbc845092441203cb5eb2  ./44-quantum-atq-suite-gf210/certs/qcla_mod_7_block2.json
@@ -642,6 +644,6 @@ c002f61b6bb016136801e187a95cabae69c7b533c291518d39ba0ef3dc22951f  ./57-qldpc-wei
 0124ba1e018dbcc55f08917958da0e53a93e0661d4b152fea4187f55913105c1  ./58-magic-distill-249-39-4/verify.py
 3a2d8db13d10374ea448f3480348aabd2107036a5d85df4a9dfd02dc2d46decd  ./58-magic-distill-249-39-4/VERIFY_TRANSCRIPT.txt
 e0a227f71f02b6d830dc60424e31d641ba7f07ecfe25919a09270e0be676c583  ./.gitignore
-c01c7555c7d277c00492563596fb74b3d830bbd1a9caaf4741ea1943edfc2a76  ./README.md
+d75979bdf90ad282d6273e7ee487b4fbf8affb953497bd414755caa572e583d9  ./README.md
 8cbda80601f91e3d8da7e8bc94b83ea509ecc5c928066f30d956bed09de4a0ab  ./requirements.txt
 c8872030355e18c8db0acd9c0b4ae3182a41e0fda3d7baa3b439dcdc7da919f5  ./verify_all.sh

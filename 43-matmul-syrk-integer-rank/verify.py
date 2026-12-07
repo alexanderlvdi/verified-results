@@ -42,6 +42,23 @@ def load_gt_txt(path, exp_n, exp_k):
         U.append(vals[:da]); V.append(vals[da:da+db]); W.append(vals[da+db:])
     return (da, db, dc), r, np.array(U, dtype=np.int64), np.array(V, dtype=np.int64), np.array(W, dtype=np.int64)
 
+def load_brent_zt_txt(path, n1, n2, n3):
+    lines = [l.strip() for l in open(path) if l.strip()]
+    r = int(lines[0])
+    da, db, dc = n1 * n2, n2 * n3, n1 * n3
+    assert len(lines) == 1 + r, f"Expected {1+r} lines, got {len(lines)}"
+    U, V, W_row = [], [], []
+    for row in lines[1:]:
+        toks = row.split()
+        assert len(toks) == da + db + dc
+        vals = [int(t) for t in toks]
+        for x in vals:
+            assert x in (-1, 0, 1), f"Non-ternary ZT coefficient {x!r} in {path}"
+        U.append(vals[:da]); V.append(vals[da:da+db]); W_row.append(vals[da+db:])
+    # brent.txt stores C in row-major c[i*n3 + k]; transpose to FMM c[k*n1 + i]
+    W = np.array(W_row, dtype=np.int64).reshape(r, n1, n3).transpose(0, 2, 1).reshape(r, dc)
+    return (n1, n2, n3), r, np.array(U, dtype=np.int64), np.array(V, dtype=np.int64), W
+
 def verify_mm(dims, U, V, W):
     n1, n2, n3 = dims
     da, db, dc = n1 * n2, n2 * n3, n1 * n3
@@ -101,6 +118,18 @@ def main():
         mc = int(max(np.max(np.abs(U)), np.max(np.abs(V)), np.max(np.abs(W))))
         loaded_mm[rel] = (dims, r, U, V, W)
         print(f"PASS MATMUL {rel}: dims={dims} Z_rank={r} (beats SOTA {sota_r}) max_coeff={mc}", flush=True)
+
+    zt_specs = [
+        ("schemes/4x11x16_m478_ZT.brent.txt", (4, 11, 16), 478, 480),
+        ("schemes/4x11x14_m428_ZT.brent.txt", (4, 11, 14), 428, 429),
+    ]
+    for rel, dims, exp_r, sota_zt in zt_specs:
+        d2, r, U, V, W = load_brent_zt_txt(os.path.join(ROOT, rel), *dims)
+        assert d2 == dims and r == exp_r and r < sota_zt
+        verify_mm(dims, U, V, W)
+        mc = int(max(np.max(np.abs(U)), np.max(np.abs(V)), np.max(np.abs(W))))
+        assert mc == 1
+        print(f"PASS MATMUL_ZT {rel}: dims={dims} ZT_rank={r} (beats ZT SOTA {sota_zt}) max_coeff={mc}", flush=True)
 
     gt_specs = [
         ("schemes/Z_gt5_4_r51.txt", 5, 4, 51),
@@ -170,9 +199,14 @@ def main():
         finally:
             os.remove(tmp)
 
+    def nc8():
+        # Non-ternary Z scheme (max_coeff=2) must fail ZT ternary check
+        mc = int(max(np.max(np.abs(U16)), np.max(np.abs(V16)), np.max(np.abs(W16))))
+        assert mc <= 1, f"Non-ternary ZT max_coeff={mc}"
+
     for nm, f in [("NC1_perturb_entry", nc1), ("NC2_float_coeff", nc2), ("NC3_drop_term", nc3),
                   ("NC4_wrong_C_layout", nc4), ("NC5_overclaim_rank", nc5), ("NC6_corrupt_syrk", nc6),
-                  ("NC7_non_integer_syrk", nc7)]:
+                  ("NC7_non_integer_syrk", nc7), ("NC8_non_ternary_zt", nc8)]:
         expect_fail(nm, f)
 
     print(f"ALL_PASS elapsed={time.time()-t0:.2f}s", flush=True)

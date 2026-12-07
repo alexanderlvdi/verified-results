@@ -1,6 +1,8 @@
 SHA256SUMS: OK
 PASS MATMUL schemes/4x11x16_m477_Z.json: dims=(4, 11, 16) Z_rank=477 (beats SOTA 480) max_coeff=2
 PASS MATMUL schemes/4x11x13_m399_Z.json: dims=(4, 11, 13) Z_rank=399 (beats SOTA 401) max_coeff=4
+PASS MATMUL_ZT schemes/4x11x16_m478_ZT.brent.txt: dims=(4, 11, 16) ZT_rank=478 (beats ZT SOTA 480) max_coeff=1
+PASS MATMUL_ZT schemes/4x11x14_m428_ZT.brent.txt: dims=(4, 11, 14) ZT_rank=428 (beats ZT SOTA 429) max_coeff=1
 PASS SYRK schemes/Z_gt5_4_r51.txt: gt(5,4) Z_rank=51 max_coeff=4
 PASS SYRK schemes/Z_gt6_2_r36.txt: gt(6,2) Z_rank=36 max_coeff=8
 PASS SYRK schemes/Z_gt6_3_r54.txt: gt(6,3) Z_rank=54 max_coeff=3
@@ -20,4 +22,5 @@ PASS NEGATIVE NC4_wrong_C_layout: rejected (Matmul tensor mismatch for (4, 11, 1
 PASS NEGATIVE NC5_overclaim_rank: rejected (Overclaimed SOTA rank 477)
 PASS NEGATIVE NC6_corrupt_syrk: rejected (SYRK gt(6,3) tensor mismatch)
 PASS NEGATIVE NC7_non_integer_syrk: rejected (invalid literal for int() with base 10: '1/2')
-ALL_PASS elapsed=1.06s
+PASS NEGATIVE NC8_non_ternary_zt: rejected (Non-ternary ZT max_coeff=2)
+ALL_PASS elapsed=1.49s
