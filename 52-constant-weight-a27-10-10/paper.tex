@@ -1,0 +1,56 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.78in}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{An Explicit Binary Constant-Weight Code Establishing $A(27, 10, 10) \ge 169$}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+
+\begin{abstract}
+We construct an explicit binary constant-weight code of length $n = 27$, constant Hamming weight $w = 10$, minimum Hamming distance $d = 10$, and size $M = 169$ codewords, establishing $A(27, 10, 10) \ge 169$. Against the prior lower bound $162$ tabulated in Brouwer's live constant-weight code tables (\texttt{https://aeb.win.tue.nl/codes/Andw.html}, entry \texttt{162\^{}Nu -- 555\^{}Po}), our code adds $+7$ codewords ($+4.3\%$). The code is constructed as a union of compatible orbits under the order-$39$ group $\Z_{13} \rtimes \Z_3$ acting simultaneously on two blocks of $13$ coordinates with one fixed coordinate. Exact length, weight, distinctness, and pairwise minimum distance $10$ across all $\binom{169}{2} = 14{,}196$ pairs are certified by a standalone verifier.
+\end{abstract}
+
+\noindent\textit{Disclosure:} Prepared with AI assistance and independently verified.
+
+\section{Main Result and Literature Comparison}
+Let $A(n, d, w)$ denote the maximum number of binary vectors in $\F_2^n$ of constant Hamming weight $w$ with pairwise Hamming distance at least $d$. In Brouwer's live reference table~\cite{brouwer}, the cell $(n=27, d=10, w=10)$ lists $162 \le A(27, 10, 10) \le 555$, where the lower bound $162$ stems from group-invariant constructions by Nurmela, Kaikkonen, and \"Osterg\aa rd~\cite{nurmela1997}. Table~\ref{tab:cw} summarizes our new bound.
+
+\begin{table}[h]
+\centering
+\caption{Improvement on $A(27, 10, 10)$ against Brouwer's live constant-weight code table.}
+\label{tab:cw}
+\begin{tabular}{@{}ccccl@{}}
+\toprule
+Parameters $(n, d, w)$ & Prior Lower Bound & Upper Bound & \textbf{New Lower Bound} & Certificate \\
+\midrule
+$(27, 10, 10)$ & $162$~\cite{brouwer,nurmela1997} & $555$~\cite{brouwer} & $\mathbf{169}$ ($+7$) & \texttt{cert/A\_27\_10\_10\_169.txt} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Group-Invariant Orbit Clique Construction}
+Partition the $27$ coordinate positions into two $13$-coordinate blocks $\{0,\dots,12\}$ and $\{13,\dots,25\}$ together with one fixed coordinate $\{26\}$. Let $G = \Z_{13} \rtimes \Z_3$ of order $39$ act simultaneously on both blocks via the shift $x \mapsto x + 1 \pmod{13}$ and the order-$3$ multiplier $x \mapsto 3x \pmod{13}$ (since $3^3 \equiv 1 \pmod{13}$), leaving coordinate $26$ fixed. Enumerating all $G$-orbits of weight-$10$ vectors whose internal pairwise Hamming distance is at least $10$, constructing the orbit-compatibility graph (connecting two orbits whenever every cross-pair has Hamming distance $\ge 10$), and running tabu maximum-weight clique search yields a union of compatible orbits of total size $M = 169$ (independently reproduced across four random seeds).
+
+\section{Exact Verification}
+The standalone verifier (\texttt{verify.py}, runtime $< 0.1\,\mathrm{s}$) checks \texttt{SHA256SUMS}, parses all $169$ lines of \texttt{cert/A\_27\_10\_10\_169.txt}, verifies exact string length $27$, binary alphabet $\{0, 1\}$, uniqueness of all $169$ codewords, and constant Hamming weight $w = 10$, and confirms exact minimum pairwise distance $d = 10$ across all $\binom{169}{2} = 14{,}196$ pairs via two independent checks (the \texttt{numpy} Gram matrix identity $d(x,y) = 2w - 2\langle x, y \rangle$ and pure-Python integer \texttt{xor}-popcount). All $6$ planted negative controls (close pair at distance $2$, wrong weight, duplicate codeword, sub-SOTA tie $M = 162$, truncated length, and single bitflip) are rejected.
+
+\begin{thebibliography}{9}
+\bibitem{brouwer} A.~E.~Brouwer, ``Bounds for binary constant weight codes,'' \url{https://aeb.win.tue.nl/codes/Andw.html}, entry $A(27,10,10)$: \texttt{162\^{}Nu -- 555\^{}Po} (accessed December 2026).
+\bibitem{nurmela1997} K.~J.~Nurmela, M.~K.~Kaikkonen, and P.~R.~J.~\"Osterg\aa rd, ``New constant weight codes from linear permutation groups,'' \emph{IEEE Trans.\ Inf.\ Theory} \textbf{43}(5), 1623--1630 (1997).
+\end{thebibliography}
+
+\end{document}

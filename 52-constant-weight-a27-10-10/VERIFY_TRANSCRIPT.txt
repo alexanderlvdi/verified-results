@@ -1,0 +1,11 @@
+SHA256SUMS OK (5 files)
+MAIN: True OK M=169 > LB=162, min dist 10
+NEG close pair (dist 2): rejected=True (min distance 2 < 10)
+NEG wrong weight: rejected=True (wrong weight)
+NEG duplicate codeword: rejected=True (duplicate codeword)
+NEG sub-SOTA tie (M=LB): rejected=True (size 162 not > LB 162)
+NEG truncated length: rejected=True (bad format/length)
+NEG single bitflip weight w-1: rejected=True (wrong weight)
+NEG_ALL_REJECTED: True
+time 0.02s
+VERDICT: PASS
