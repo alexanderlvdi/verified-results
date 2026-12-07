@@ -1,6 +1,6 @@
 # Verified Math & Quantum Compilation Results
 
-Twenty-nine self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
+Thirty-three self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`; `python-sat` for `32`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
 
 ## Results
 
@@ -35,10 +35,14 @@ Twenty-nine self-contained folders of explicit constructions, counterexamples, i
 | 27 | Schur–Siegel–Smyth trace `C_86a` (Tao row 86a) | `1.80222466706*` (`[FS2026]`) | **`C_86 >= 3604449361/2000000000 = 1.8022246805`** (`+1.344e-8`) | Independently audited Smyth certificate (`r5`) | `27-smyth-trace-c86/` |
 | 28 | Hypercube Turán `ex(Q_7, C_4)` (Erdős #86, `n = 7`) | `ex(Q_7, C_4) >= 304` (Minamoto `arXiv:2603.29127`; exact upper bound open) | **`ex(Q_7, C_4) = 304`** (`Q_2..Q_6` completeness, `c<=42` + `(131,131)` + `45,388/45,388` SAT closure) | 4-page PDF preprint & zero-shared-code adversarial audit | `28-ex-q7-c4-304/` |
 | 29 | Generalized Romanoff `{p + b^k}` (`b = 2, 3, 5, 6, 7, 10`) | Elementary sieve ceilings (`b >= 3`: no prior explicit UBs known) | **`b=2 < 0.48935474`**, **`b=3 < 0.333249`**, **`b=5 < 0.373518`**, **`b=6 < 0.262469`**, **`b=7 < 0.284773`**, **`b=10 < 0.257057`** | 3-page PDF preprint & zero-shared-code adversarial audit (`7/7` certs, `58/58` controls) | `29-generalized-romanoff-multi-base/` |
+| 30 | Ancilla-free `GF(2^m)` quantum multipliers (`m = 8, 11..16, 32, 64`) | `123..3,729` T (`arXiv:2603.29894v2` Table 1 / ATQ / FastTODD) | **`113`** (`m=8`), **`183`** (`11`), **`195`** (`12`), **`221`** (`13`), **`239`** (`14`), **`253`** (`15`), **`273`** (`16`), **`585`** (`32`), **`1,454`** (`64`) + `F_2[x]/(x^2)=15` | 5-page PDF preprint, OpenQASM circuits & `13/13` controls | `30-quantum-gf2m-tcount/` |
+| 31 | Quantum crypto T-count (`GF(2^128)`, `GF(2^163)`, unitary AES S-box) | `11,545` / `4,704` (`2^128`); `14,420+` (`2^163`); `256` / `364` (unitary AES S-box) | **`GF(2^128) = 3,223` T**, **`GF(2^163) = 4,252` T**, **0-meas unitary AES S-box `30q = 187` T / `25q = 193` T** | 4-page PDF preprint, OpenQASM circuits & `9/9` controls | `31-quantum-aes-and-nist-crypto/` |
+| 32 | Weight-8 CSS qLDPC codes (`w = 8`, col wt `4`) | `2BGA-codes` / `bicycle-race` / ATB (`arXiv:2606.17268`) Pareto frontier | **`[[108, 16, 9]]`** (`12.00`), **`[[112, 18, 10]]`** (`16.07`), **`[[128, 22, 10]]`** (`17.19`) globally Pareto-undominated for `w<=8` | 4-page PDF preprint, exact SAT distance proofs & `7/7` controls | `32-qldpc-weight8-bb-2bga/` |
+| 33 | SKINNY-128 `S_8` & `S_8^{-1}` AND-depth | `4` AND-depth (Beierle et al., CRYPTO 2016); `5` (ePrint 2023/1426) | **Optimal AND-depth `3`** (`10` AND, `31` XOR, `4` NOT) for both `S_8` and `S_8^{-1}` (`-25%` depth) | 3-page PDF preprint, `.slp` circuits & `7/7` controls | `33-skinny128-and-depth3-sbox/` |
 
 ## Usage
 
-Run all twenty-nine verifiers from the repository root:
+Run standalone verifiers from the repository root (`01`–`27` via `verify_all.sh`, or per-folder `python3 verify.py`):
 
 ```bash
 bash verify_all.sh
@@ -54,7 +58,7 @@ sha256sum -c SHA256.txt
 ## Verification Notes
 
 - All verifiers use relative paths and require zero network access.
-- Folders `04` through `29` include negative controls (corrupted witnesses/claims that must fail loudly).
+- Folders `04` through `33` include negative controls (corrupted witnesses/claims that must fail loudly).
 - Folders `23` and `29` omit the 44 MB third-party `[S2026b]` base histogram (`hist60.txt.gz`, SHA-256 `faeb3840...`) from git; `verify.py` verifies all primes, exact multiplicative orders, and negative controls offline, and automatically triggers full histogram replay if `dl/hist60.txt.gz` + `numpy` are present.
 - Folders `22` and `24`–`27` run exact rational/`Fraction`/schema/rank checks + negative controls cleanly without `python-flint`, and automatically run full Arb/FLINT interval verification (`verify_win.py`) when `python-flint` is installed.
 - Note: results, proofs, and verification scripts were developed with AI assistance.
@@ -92,3 +96,7 @@ sha256sum -c SHA256.txt
 | `27-smyth-trace-c86/` | Smyth trace `C_86 >= 1.8022246805` (Layer A exact Fraction + `5/5` controls) | ~0.3 s |
 | `28-ex-q7-c4-304/` | Exact `ex(Q_7, C_4) = 304` (`304`-edge witnesses, `45,388/45,388` shards, `paper.pdf` + `5/5` controls) | < 0.5 s |
 | `29-generalized-romanoff-multi-base/` | Multi-base `{p + b^k}` (`b = 2, 3, 5, 6, 7, 10`, `7` certs, `paper.pdf` + `5/5` controls) | < 1.5 s |
+| `30-quantum-gf2m-tcount/` | 9 ancilla-free `GF(2^m)` T-count records (`m=8..64`, OpenQASM + `paper.pdf` + `13/13` controls) | < 60 s |
+| `31-quantum-aes-and-nist-crypto/` | `GF(2^128)=3223`, `GF(2^163)=4252`, unitary AES S-box `30q=187` / `25q=193` (`paper.pdf` + `9/9` controls) | < 60 s |
+| `32-qldpc-weight8-bb-2bga/` | Weight-8 CSS qLDPC `[[108,16,9]]`, `[[112,18,10]]`, `[[128,22,10]]` (`Cadical195` + `paper.pdf` + `7/7` controls) | < 60 s |
+| `33-skinny128-and-depth3-sbox/` | SKINNY-128 `S_8` & `S_8^{-1}` optimal AND-depth 3 (`10` AND, `31` XOR, `4` NOT + `paper.pdf` + `7/7` controls) | < 5 s |
