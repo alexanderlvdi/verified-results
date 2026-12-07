@@ -15,7 +15,7 @@ We establish three strict new upper bounds on the canonical `AlphaTensor-Quantum
 | `qcla_mod_7_block2` | 59 | 54 | 104 | 104 | 104 | 102 | — (full circuit Table 2) | **100** | **$-2$ vs 102** ($-4$ vs ATQ/FastTODD/TOHPE) | `circuits/qcla_mod_7_block2_T100.qasm` (`2,333`) |
 
 ### Coverage Across All 60 `AlphaTensor-Quantum` (`no_gadgets`) Circuits
-- **3 strict new global SOTA records** reported and packaged here (`gf_2pow10_mult_comp1 = 153`, `hamming_15_high_block8 = 95`, `qcla_mod_7_block2 = 100`).
+- **3 strict improvements over prior SOTA** reported and packaged here (`gf_2pow10_mult_comp1 = 153`, `hamming_15_high_block8 = 95`, `qcla_mod_7_block2 = 100`).
 - **Prior separately shipped field records (not re-claimed here):** `gf_2pow6_mult_comp1` (`ATQ = 77`) and `gf_2pow8_mult_comp1` (`ATQ = 123`) are $`\mathbb{F}_2`$-linearly isomorphic to $\mathrm{GF}(2^6) = 71$ (already shipped in [`41-quantum-gf26-t71`](../41-quantum-gf26-t71/)) and $\mathrm{GF}(2^8) = 113$ (already shipped in [`30-quantum-gf2m-tcount`](../30-quantum-gf2m-tcount/)).
 - **Ties & zero regressions:** `gf_2pow7_mult_comp1` achieves `103` (beating `ATQ = 104` and `arXiv:2612.03497v1 = 104`, tying `FastTODD`/`TOHPE` `103` in `all59_comparison.json`; `VarTODD+GigaEvo` Table 1 reports `101` on $\mathrm{GF}(2^7)$), and all remaining `54` circuits match published best bounds (`0` regressions, including `unary_iteration_n5` at `m=72, T=127`).
 

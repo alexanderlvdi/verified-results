@@ -13,7 +13,7 @@ We establish a strict new ancilla-free ($24$-qubit) Clifford+T upper bound **`T 
 | `VarTODD + GigaEvo` (`arXiv:2603.29894v2`) | iso | `123` | **$-16$ T** (`-13.0%`) | `arXiv:2603.29894v2` Table 1 |
 | Prior record ([`30-quantum-gf2m-tcount`](../30-quantum-gf2m-tcount/)) | `0x11d` (iso) | `113` | **$-6$ T** (`-5.3%`) | `WIN_gf2_8.txt` |
 | Symmetric orbit MITM (`⟨F⁴, C, S, μ₃⟩`) | `0x11b` | **108** | — | [gf2_8_T108_sym.txt](gf2_8_T108_sym.txt) |
-| **Kicked TODD from `108` (`this work`)** | `0x11b` | **107** | **New global record** | [gf2_8_T107.txt](gf2_8_T107.txt) |
+| **Kicked TODD from `108` (`this work`)** | `0x11b` | **107** | **Best known** | [gf2_8_T107.txt](gf2_8_T107.txt) |
 
 ## Method
 1. **Subfield-Symmetry Quotient Orbit Meet-in-the-Middle (`T = 108`):** Under the order-36 symmetry group $`\langle F^4, C, S, \mu_3 \rangle`$ acting on the $24$-bit parity space (`471,995` orbits, `428` distinct cubic equations of rank `64`), exact meet-in-the-middle search (`mitm5`) over $2$–$4$ size-18 orbits plus a small-orbit quotient component (`<= 39`) proves `108` is achievable (and exact minimum within that sub-class) in [gf2_8_T108_sym.txt](gf2_8_T108_sym.txt).

@@ -4,11 +4,13 @@
 
 > **Preprint:** [paper.tex](paper.tex), [paper.pdf](paper.pdf)
 >
+> **Status Note:** Live `shubhamj810/magic-state-factory-repo` (commit `7f738166`) already contains exact `[[205, 3, 7]]` and `[[217, 7, 7]]` codes that dominate `[[207, 3, 7]]` and `[[248, 4, 7]]`. This folder is retained as an archival verified construction.
+>
 > **Companion Distance-7/8 CCZ Factories:** See [`59-magic-distill-d7-ccz`](../59-magic-distill-d7-ccz/) for `[[162, 2, 7]]` ($\mathrm{CCZ}$, `T=162`), `[[242, 6, 6]]` ($\mathrm{CCZ}^{\otimes 2}$, `T=242`), and `[[256, 3, 8]]` ($\mathrm{CCZ}$, `T=256`).
 
 ## Summary
 
-We construct two pure-$T^{\otimes k}$ triorthogonal CSS magic-state distillation factories at $Z$-distance $`d_Z = 7`$ that cut both physical qubits $N$ and $T$-gate count $n$ far below all prior 2024–2026 constructions and composite baselines:
+We construct two pure-$T^{\otimes k}$ triorthogonal CSS magic-state distillation factories at $Z$-distance $`d_Z = 7`$ below the published 2024–2026 paper baselines listed below (subsequently superseded by newer entries in the live catalog):
 
 | Factory | Output | Physical Qubits $N$ | $T$-count $n$ | $`d_Z`$ | $T/\text{state}$ | Exponent $`\gamma = \frac{\log(n/k)}{\log d_Z}`$ | Witness Weight | Artifacts | Reference / Baseline Comparison |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

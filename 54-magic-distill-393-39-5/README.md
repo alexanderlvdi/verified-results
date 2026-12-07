@@ -2,7 +2,7 @@
 
 > **Preprint:** [paper.tex](paper.tex), [paper.pdf](paper.pdf)
 >
-> **Superseded by Global $`d_Z = 5`$ Record (`[[388, 40, 5]]`):** See [`66-magic-distill-388-40-5`](../66-magic-distill-388-40-5/) for **`[[388, 40, 5]]`** (`N = 75`, $`9.70\,T/\text{state}`$, $`\gamma = 1.4118`$), strictly dominating `54` by `-5 T`, `+1 k`, and `-2` physical qubits (`54` remains intact for its triply-even `[[432, 77]]` parent construction).
+> **Superseded by [`71-magic-distill-371-41-5`](../71-magic-distill-371-41-5/) (`[[371, 41, 5]]`, $`\gamma = 1.3686`$) and [`66-magic-distill-388-40-5`](../66-magic-distill-388-40-5/) (`[[388, 40, 5]]`):** See [`71-magic-distill-371-41-5`](../71-magic-distill-371-41-5/) (`[[371, 41, 5]]`, $`9.05\,T/\text{state}`$, $`\gamma = 1.3686`$) and [`66-magic-distill-388-40-5`](../66-magic-distill-388-40-5/) (`[[388, 40, 5]]`, `N = 75`, $`9.70\,T/\text{state}`$, $`\gamma = 1.4118`$) for strictly dominating parameters; this folder preserves the triply-even `[[432, 77]]` parent construction.
 >
 > **Companion $`d_Z = 5`$ Non-Triply-Even Factories ($`n \le 365`$):** See [`61-magic-distill-non-triply-even`](../61-magic-distill-non-triply-even/) for `[[286, 24, 5]]` ($`\gamma=1.5396`$), `[[276, 22, 5]]`, `[[365, 29, 5]]`, and `[[349, 27, 5]]`.
 

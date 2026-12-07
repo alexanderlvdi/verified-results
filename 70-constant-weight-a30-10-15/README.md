@@ -23,4 +23,4 @@ python3 verify.py
 sha256sum -c SHA256SUMS --quiet
 ```
 
-`verify.py` validates `SHA256SUMS`, checks exact length `30`, constant weight `15`, uniqueness, and all $`\binom{1504}{2} = 1{,}130{,}256`$ pairwise Hamming distances $`\ge 10`$ via both a NumPy Gram matrix and an independent pure-Python `bit_count()` loop, confirms strict beat `> 1458`, and rejects `6/6` planted negative controls.
+`verify.py` validates `SHA256SUMS`, checks exact length `30`, constant weight `15`, uniqueness, and all $`\binom{1504}{2} = 1{,}130{,}256`$ pairwise Hamming distances $`\ge 10`$ via both a NumPy Gram matrix and an independent pure-Python `bit_count()` loop, confirms strict beat `> 1458`, and rejects `6/6` negative controls.

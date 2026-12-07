@@ -15,7 +15,7 @@ We establish a strict new ancilla-free ($36$-qubit) Clifford+$T$ upper bound **`
 | `FastTODD` (`gf2^12_126410`) | `0x1053` | `281` | **$-92$ T** (`-32.7%`) | `VarTodd gf_comparison.csv` |
 | `VarTODD + GigaEvo V` | `0x1053` / iso | `243` | **$-54$ T** (`-22.2%`) | `arXiv:2603.29894v2` Table 1 |
 | Prior record ([`30-quantum-gf2m-tcount`](../30-quantum-gf2m-tcount/)) | `0x1053` | `195` | **$-6$ T** (`-3.1%`) | `circuits/gf2_12_T195.qasm` |
-| **Kicked TODD from `195` (`this work`)** | `0x1053` | **189** | **New global record** | [gf2_12_T189.txt](gf2_12_T189.txt) |
+| **Kicked TODD from `195` (`this work`)** | `0x1053` | **189** | **Best known** | [gf2_12_T189.txt](gf2_12_T189.txt) |
 
 ## Method
 

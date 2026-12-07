@@ -18,7 +18,7 @@ We establish a strict new ancilla-free ($30$-qubit) Clifford+$T$ upper bound **`
 | `VarTODD + GigaEvo` (`arXiv:2603.29894v2`) | iso | `157` | **$-14$ T** (`-8.9%`) | `arXiv:2603.29894v2` Table 1 |
 | Prior record ([`44-quantum-atq-suite-gf210`](../44-quantum-atq-suite-gf210/)) | `comp1` (iso) | `153` | **$-10$ T** (`-6.5%`) | `gf_2pow10_mult_comp1_T153.qasm` |
 | Exact $`\langle F^2, C, S, \mu_3 \rangle`$ minimum (`this work`) | `0x409` | **150** | **$-7$ T** via TODD | [gf2_10_T150_sym.txt](gf2_10_T150_sym.txt) |
-| **Kicked TODD from `150` (`this work`)** | `0x409` | **143** | **New global record** | [gf2_10_T143.txt](gf2_10_T143.txt) |
+| **Kicked TODD from `150` (`this work`)** | `0x409` | **143** | **Best known** | [gf2_10_T143.txt](gf2_10_T143.txt) |
 
 ## Method
 

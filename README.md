@@ -1,6 +1,6 @@
 # Verified Math & Quantum Compilation Results
 
-Seventy-one self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`, `41`, `42`, `43`, `47`, `51`, `52`, `55`, `56`, `57`, `62`, `64`, `65`, `66`, `70`, `71`; `python-sat` for `32`, `35`, `37`, `40`, `42`, `45`, `46`, `47`, `49`, `50`, `54`, `56`, `57`, `58`, `61`, `65`, `66`, `71`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`, `42`, `47`, `48`, `49`, `53`, `55`, `56`, `57`, `59`, `60`, `63`, `65`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
+Explicit constructions, counterexamples, proofs, and certificates across combinatorics, coding theory, quantum LDPC codes, magic-state distillation, and Boolean/quantum circuit synthesis. Each folder is self-contained with its witnesses, writeup (`paper.pdf` where applicable), and a local verifier (`verify.py`) using Python 3 (plus `numpy`, `python-sat`, `gcc`/`g++`, or optional `python-flint` where noted in the folder).
 
 ## Selected Highlights
 
@@ -61,12 +61,12 @@ Seventy-one self-contained folders of explicit constructions, counterexamples, i
 | 39 | Exact MC of inverse PRIMATEs 5-bit S-box | `MC in [7, 8]` (Zhang & Huang, ePrint 2023/1721 Table 9); `[6, 10]` (Stoffelen, FSE 2016) | **Exact `MC(PRIMATEs^{-1}) = 8`** (new exhaustive `K=7` span-BFS LB `>= 8` across `66,341` spans) | 2-page PDF preprint, 8-AND circuits (`40` XOR Paar) & `10/10` controls | `39-primates-inv-exact-mc8/` |
 | 40 | IBM-beating weight-6 CSS qLDPC codes (`w = 6`, col wt `3`) | IBM `[[288,12,18]]` (`13.50`, *Nature* 2024); Lee `[[288,16,16]]` (`14.22`); Liang `[[254,14,16]]` (`14.11`); ATB `[[224,12,16]]` (`13.71`) | **`[[252, 12, 18]]`** (`15.43`), **`[[270, 12, 18]]`** (`14.40`), **`[[280, 12, 18]]`** (`13.89`), **`[[288, 16, 16]]`** (`LP-33`) | 2-page PDF preprint, cluster-SAT exact proofs & `7/7` controls | `40-qldpc-ibm-beating-weight6/` |
 | 41 | Ancilla-free `GF(2^6)` quantum multiplier (`T = 71`) | `77` T (AlphaTensor-Quantum & VarTodd+GigaEvo, `arXiv:2603.29894v2` Table 1 K col.); `81` T (FastTODD) | **`T = 71`** (`18` qubits, `P=0x43`, `-6` T / `-7.8%`) | 2-page PDF preprint, $`2^{18}`$-state phase proof & `8/8` controls | `41-quantum-gf26-t71/` |
-| 42 | Global weight-6 CSS qLDPC record `[[280, 12, 20]]` | IBM `[[288,12,18]]` (`13.50`, *Nature* 2024); Lee `[[288,16,16]]` (`14.22`); ATB `[[280,12,16]]` (`10.97`) | **`[[280, 12, 20]]`** (`17.14`, beats IBM in all 3 params: `-8q`, `k=12`, `+2d`, `+27.0%` $`kd^2/n`$) | 2-page PDF preprint, `32,906`-leaf SAT UNSAT proof & `7/7` controls | `42-qldpc-weight6-280-12-20/` |
+| 42 | Weight-6 CSS qLDPC code `[[280, 12, 20]]` | IBM `[[288,12,18]]` (`13.50`, *Nature* 2024); Lee `[[288,16,16]]` (`14.22`); ATB `[[280,12,16]]` (`10.97`) | **`[[280, 12, 20]]`** (`17.14`, beats IBM in all 3 params: `-8q`, `k=12`, `+2d`, `+27.0%` $`kd^2/n`$) | 2-page PDF preprint, `32,906`-leaf SAT UNSAT proof & `7/7` controls | `42-qldpc-weight6-280-12-20/` |
 | 43 | Integer ($\mathbb{Z}$) & ternary (`ZT`) rank records for 17 Matmul & 12 `SYRK` cells | `ranks.md` `ZT` (`429..1862`) & $\mathbb{Z}$ (`480, 401`); DP `39..94` | **`477/399` ($\mathbb{Z}$)**, **15 `ZT` beats** (`478, 428, 533, 571, 688, 857, 657, 814, 756, 1040, 1257, 1540, 1320, 1449, 1839`), **12 `SYRK` $\mathbb{Z}$** (`36..160`) | 2-page PDF preprint, exact `int64` tensor checks & `8/8` controls | `43-matmul-syrk-integer-rank/` |
 | 44 | `AlphaTensor-Quantum` 60-circuit suite & $`\mathrm{GF}(2^{10})`$ T-count records | `157` (`VarTODD`, `arXiv:2603.29894v2`); `97` & `102` (`arXiv:2612.03497v1`); `196, 100, 104` (`ATQ`) | **`gf_2pow10_mult_comp1 = 153`** (`-4`), **`hamming_15_high_block8 = 95`** (`-2`), **`qcla_mod_7_block2 = 100`** (`-2`) | 3-page PDF preprint, OpenQASM 2.0 circuits & `7/7` controls | `44-quantum-atq-suite-gf210/` |
 | 45 | SAT refutation of `PrefixGPT` Table 1 `(48,7)` & overlapping-DAG optimality | `PrefixGPT` Table 1 claims `94` (`Ko.`) & `98` (`Br.`) (`arXiv:2511.19472v2`); `cell_map` only (`ArithTree`) | **`cell_map(48,7) >= 102`** (UNSAT `<= 101`, **refutes `94/98`**); **`overlap_dag` `(16,5)=31`, `(24,6)=45`** | 2-page PDF preprint, `Cadical195`/`Kissat404` proofs & `6/6` controls | `45-prefixgpt-exact-sat-refutation/` |
 | 46 | Triorthogonal magic-state distillation code `[[224, 32, 4]]` ($`\gamma = 1.4037`$) | `[[116, 12, 4]]` / `[[232, 24, 4]]` ($`\gamma = 1.6365`$, `arXiv:2610.06535v1` Table V pure-$`T^{\otimes k}`$, $n < 407$) | **`[[224, 32, 4]]`** ($`\gamma = 1.4037`$, **`-8q, +8k, -14.2%` $`\gamma`$**), `[[227, 29, 4]]`, `[[231, 25, 4]]` | 2-page PDF preprint, $`\binom{224}{\le 3}`$ + `Cadical153` $`d_Z=4`$ proof & `11/11` controls | `46-magic-distill-224-32-4/` |
-| 47 | Global weight-6 CSS qLDPC record `[[340, 16, 20]]` | Liang `[[340,16,18]]` (`15.25`); Qian–Li `w=6` `[[336,12,20]]` (`14.29`) & `w=7` `[[288,16,18]]` (`18.00`); IBM `[[288,12,18]]` (`13.50`) | **`[[340, 16, 20]]`** ($`kd^2/n = 18.82`$, `+23.4%` vs `[[340,16,18]]`, `+39.4%` vs IBM) | 2-page PDF preprint, `16,900`-leaf `Cadical195` UNSAT proof & `7/7` controls | `47-qldpc-weight6-340-16-20/` |
+| 47 | Weight-6 CSS qLDPC code `[[340, 16, 20]]` | Liang `[[340,16,18]]` (`15.25`); Qian–Li `w=6` `[[336,12,20]]` (`14.29`) & `w=7` `[[288,16,18]]` (`18.00`); IBM `[[288,12,18]]` (`13.50`) | **`[[340, 16, 20]]`** ($`kd^2/n = 18.82`$, `+23.4%` vs `[[340,16,18]]`, `+39.4%` vs IBM) | 2-page PDF preprint, `16,900`-leaf `Cadical195` UNSAT proof & `7/7` controls | `47-qldpc-weight6-340-16-20/` |
 | 48 | Ancilla-free NIST B-409 & B-571 quantum multipliers | `15,093`–`17,101` Tof (`>=60,372`–`68,404` T) & `26,208`–`31,171` Tof (`>=104,832` T) (`arXiv:2511.20618v3`, `ePrint 2025/017`) | **B-409 `T = 11,649`** (`-80.7%`/`-83.0%`), **B-571 `T = 16,617`** (`-84.1%`/`-90.9%`) | 2-page PDF preprint, OpenQASM 2.0 circuits & `8/8` controls | `48-quantum-nist-b409-b571-tcount/` |
 | 49 | Generalized triorthogonal MSD codes at $`d_Z \in \{5, 6\}`$ | `[[102,2,5]]` / `2x[[49,1,5]]`; Haah–Hastings `[[125,3,5]]`; `[[127,5,5]]`; `[[138,2,6]]` | **`[[66,2,5]]`** (`-32T`, strongly triorth.), **`[[97,3,5]]`** (`-28T`), **`[[110,4,5]]`** (`-17T`), **`[[134,2,6]]`** (`-4T`) | 2-page PDF preprint, MITM+`Cadical195` $`d_Z`$ proofs & `7/7` controls | `49-magic-distill-d5-d6/` |
 | 50 | Triorthogonal MSD code `[[244, 12, 5]]` ($`\gamma = 1.8716 < 2`$) | `[[127,5,5]]` (`2.0099`), `[[255,9,5]]` (`2.078`), `[[511,17,5]]` (`2.115`) (`arXiv:2610.06535v1` Table V) | **`[[244, 12, 5]]`** ($`\gamma = 1.8716`$, **`-11T, +3k` vs `[[255,9,5]]`**, **`-10T, +2k` vs `2x[[127,5,5]]`**) | 2-page PDF preprint, MITM+`Cadical153` $`d_Z=5`$ proof & `13/13` controls | `50-magic-distill-244-12-5/` |
@@ -82,19 +82,19 @@ Seventy-one self-contained folders of explicit constructions, counterexamples, i
 | 60 | Compact $`d_Z = 6`$ $\mathrm{CCZ}^{\otimes 3}$ & $\mathrm{CCZ}^{\otimes 4}$ MSD factories | $3\times[[128,3,6]]$ (`384`), $2\times[[256,6,6]]$ (`512`, `arXiv:2610.06535v1` Table VI) | **`[[346,9,6]]`** ($N=35$, `115.3 T/CCZ`), **`[[446,12,6]]`** ($N=39$, `111.5 T/CCZ`) | 2-page PDF preprint, OpenQASM 2.0, C MITM UNSAT & `7/7` controls | `60-magic-distill-ccz-d6/` |
 | 61 | Non-triply-even pure-$T$ MSD factories ($`d_Z \in \{3, 4, 5\}`$) | `[[249,39,4]]`, `[[208,16,5]]`, `[[406,102,3]]`, `[[157,29,3]]` | **15 records**: **`[[338,54,4]]`** ($`\gamma=1.3230`$), `[[290,46,4]]`, **`[[286,24,5]]`** (`1.5396`), `[[407,103,3]]` (`1.2507`), `[[307,71,3]]`, `[[209,47,3]]`, + 9 more | 2-page PDF preprint, 15 JSON certs, MITM + `Cadical153` & `16/16` controls | `61-magic-distill-non-triply-even/` |
 | 62 | $`\mathrm{GF}(2^{12})`$ ancilla-free multiplication at $T = 189$ (`0x1053`) | `243` (`arXiv:2603.29894v2`), `195` (`30`) | **`189`** (`-54` vs `243`; `-6` vs `195`) | 1-page PDF preprint, exact $`\mathbb{F}_2`$ signatures, $2^{16}$ mod-8 checks & `8/8` controls | `62-quantum-gf212-t189/` |
-| 63 | Distance-7 $T^{\otimes 3}$ & $T^{\otimes 4}$ pure-$T$ MSD factories ($`d_Z = 7`$) | `[[285,3,7]]` (`2408.12752`), `[[368,4,7]]` (`2611.41321`), `[[324,4,7]]` (`59`) | **`[[207, 3, 7]]`** (`N=39, 69.00 T/st.`), **`[[248, 4, 7]]`** (`N=38, 62.00 T/st.`) | 2-page PDF preprint, MITM C proofs, OpenQASM 2.0 $`\mathbb{Z}_8`$ checks & `7/7` controls | `63-magic-distill-d7-t3-t4/` |
+| 63 | Distance-7 $T^{\otimes 3}$ & $T^{\otimes 4}$ pure-$T$ MSD factories ($`d_Z = 7`$) | `[[285,3,7]]` (`2408.12752`), `[[368,4,7]]` (`2611.41321`), `[[324,4,7]]` (`59`) | **`[[207, 3, 7]]`** (`N=39, 69.00 T/st.`), **`[[248, 4, 7]]`** (`N=38, 62.00 T/st.`) | Superseded by live catalog (`[[205,3,7]]`, `[[217,7,7]]`); 2-page PDF preprint, MITM C proofs, OpenQASM 2.0 $`\mathbb{Z}_8`$ checks & `7/7` controls | `63-magic-distill-d7-t3-t4/` |
 | 64 | Ancilla-free $`\mathrm{GF}(2^m)`$ multipliers ($`m \in \{11,13,16,32,64,128,163\}`$) | `215..4704` (`2603.29894v2`, `2602.15285v2`); `183..4252` (`30`/prior) | **`181, 219, 267, 571, 1396, 3102, 4108`** (`-15.8%..-51.5%` vs pub.) | 2-page PDF preprint, exact $`\mathbb{F}_2`$ signatures, mod-8 checks & `56/56` controls | `64-quantum-gf216-gf232-t267-t571/` |
 | 65 | Weight-6 `(k >= 24, d = 20)` CSS qLDPC `[[448, 24, 20]]` ($`C_4\times C_{28}`$) | `[[360,20,20]]` (`57`), `[[372,14,20]]` (`2503.03827`), `[[288,12,18]]` (`2308.07915`) | **`[[448, 24, 20]]`** ($`kd^2/n = 21.43`$, **`+4 k` at `d=20`**) | 2-page PDF preprint, `cluster_split` (`14,751` leaves) + `Cadical195` & `7/7` controls | `65-qldpc-weight6-448-24-20/` |
-| 66 | Global $`d_Z = 5`$ pure-$T$ record `[[388, 40, 5]]` + 3 shorter $`d_Z \in \{4,5\}`$ factories | `[[393,39,5]]` (`54`, $`\gamma=1.4354`$), `[[276,22,5]]` (`61`), `[[249,39,4]]` (`58`) | **`[[388, 40, 5]]`** ($`\gamma=1.4118`$, `9.70 T/st.`), `[[285,23,5]]`, `[[274,22,5]]`, `[[248,38,4]]` | 1-page PDF preprint, 4 JSON certs, NumPy MITM + `Cadical153` & `19/19` controls | `66-magic-distill-388-40-5/` |
+| 66 | Compact $`d_Z = 5`$ pure-$T$ code `[[388, 40, 5]]` + 3 shorter $`d_Z \in \{4,5\}`$ factories | `[[393,39,5]]` (`54`, $`\gamma=1.4354`$), `[[276,22,5]]` (`61`), `[[249,39,4]]` (`58`) | **`[[388, 40, 5]]`** ($`\gamma=1.4118`$, `9.70 T/st.`), `[[285,23,5]]`, `[[274,22,5]]`, `[[248,38,4]]` | 1-page PDF preprint, 4 JSON certs, NumPy MITM + `Cadical153` & `19/19` controls | `66-magic-distill-388-40-5/` |
 | 67 | Exact $`B_2`$ circuits for $`n`$-bit multiplication ($`\mathrm{MULT}_3`$–$`\mathrm{MULT}_8`$) | `30, 61, 105, 158, 224, 299` (Sergeev `1602.02362` Table 1) | **`26, 55, 102, 155, 221, 297`** (`-2` to `-6` gates) | 2-page PDF preprint, 6 JSON DAGs, exhaustive $`2^{2n}`$ sim & `54/54` controls | `67-boolean-mult-circuit/` |
 | 68 | Minimum-depth-6 $`\mathrm{GF}(2^8)`$ AES-field multiplier | `112` gates at depth `6` (Jain Oct 2026 `gf2m-circuits`); `117` (2010) | **`111` gates at depth `6`** (`36` AND + `75` XOR) | 1-page PDF preprint, 2 JSON DAGs + `.slp`, exhaustive $`2^{16}`$ check & `7/7` controls | `68-gf256-aes-mul-111-d6/` |
 | 69 | Zarankiewicz $`z(23,23;3,4)`$, open $`z(n,n;3,4)`$ (`24..32`), & 7 $`z(m,n;3,3)`$ cells | `253` (Ye Zenodo `24671075`); `iscottyd/zarankiewicz` R23 (`148..169`) | **`z(23,23;3,4) >= 265`** (`+12`), **`n=24..32`** (`288..416`), **7 `(3,3)` beats** (`+1..+4`) | 1-page PDF preprint, 17 matrices, dual row/col check & `6/6` controls | `69-zarankiewicz-records/` |
 | 70 | Binary constant-weight code $`A(30, 10, 15)`$ | `1,458` (Brouwer `Andw.html` LB; `A(30,10,14)=1,467`) | **`A(30, 10, 15) >= 1,504`** (**`+46` codewords**, $`\mathbb{Z}_{28}`$ Singer cycle) | 1-page PDF preprint, dual `1,130,256`-pair exact check & `6/6` controls | `70-constant-weight-a30-10-15/` |
-| 71 | Global $`d_Z = 5`$ pure-$T$ MSD record `[[371, 41, 5]]` + 8 $`d_Z \in \{4, 5\}`$ factories | `[[388,40,5]]` (`66`, $`\gamma=1.4118`$), `[[285,23,5]]`, `[[338,54,4]]`, `[[407,73,4]]` | **`[[371, 41, 5]]`** ($`\gamma=1.3686`$, `9.05 T/st.`), `[[273,23,5]]`, `[[262,22,5]]`, + 6 more | 1-page PDF preprint, 9 JSON certs, MITM + `Cadical153` & `12/12` controls | `71-magic-distill-371-41-5/` |
+| 71 | Compact $`d_Z = 5`$ pure-$T$ MSD code `[[371, 41, 5]]` + 8 $`d_Z \in \{4, 5\}`$ factories | `[[388,40,5]]` (`66`, $`\gamma=1.4118`$), `[[285,23,5]]`, `[[338,54,4]]`, `[[407,73,4]]` | **`[[371, 41, 5]]`** ($`\gamma=1.3686`$, `9.05 T/st.`), `[[273,23,5]]`, `[[262,22,5]]`, + 6 more | 1-page PDF preprint, 9 JSON certs, MITM + `Cadical153` & `12/12` controls | `71-magic-distill-371-41-5/` |
 
 ## Usage
 
-Run standalone verifiers from the repository root (`01`–`27` via `verify_all.sh`, or per-folder `python3 verify.py`):
+Run `python3 verify.py` inside any folder, or `bash verify_all.sh` for folders `01`–`27`:
 
 ```bash
 bash verify_all.sh
@@ -110,45 +110,7 @@ sha256sum -c SHA256.txt
 ## Verification Notes
 
 - All verifiers use relative paths and require zero network access.
-- Folders `04` through `33` include negative controls (corrupted witnesses/claims that must fail loudly).
+- Folders `04` through `71` include negative controls (corrupted witnesses or claims that must fail verification).
 - Folders `23` and `29` omit the 44 MB third-party `[S2026b]` base histogram (`hist60.txt.gz`, SHA-256 `faeb3840...`) from git; `verify.py` verifies all primes, exact multiplicative orders, and negative controls offline, and automatically triggers full histogram replay if `dl/hist60.txt.gz` + `numpy` are present.
 - Folders `22` and `24`–`27` run exact rational/`Fraction`/schema/rank checks + negative controls cleanly without `python-flint`, and automatically run full Arb/FLINT interval verification (`verify_win.py`) when `python-flint` is installed.
 - Note: results, proofs, and verification scripts were developed with AI assistance.
-
-## Folder Index
-
-| Folder | Claim | Approx. Runtime |
-|---|---|---|
-| `01-capset-capacity/` | `Λ > 2.2296357841` via 3-link exact certificate chain | ~6 min |
-| `02-erdos-gyarfas-f6/` | Cubic graph on 8,692 vertices with no 4/8/16/32/64-cycle | ~20 s |
-| `03-erdos-11-counterexamples/` | 27 primes refuting bounded-exponent Conjecture 2 (`a <= 5`) | < 0.1 s |
-| `04-quantum-gf25-tcount/` | 47-T phase-polynomial matrix matching Vandaele `GF(2^5)` tensor | < 1 s |
-| `05-schur-S8/` | 8-colouring of `[1, 5382]` with no monochromatic `x + y = z` | < 0.1 s |
-| `06-hales-jewett/` | Three Rabung coset certificates for `HJ(16,2)`, `HJ(17,2)`, `HJ(18,2)` | ~4 s |
-| `07-bgw-constant-tao16/` | Certified bracket for `C_16` (lower sums + 55-box dual cover) | ~40 s |
-| `08-mseq-degree-discrepancy/` | Exact `k=13, 15` binary m-sequence witnesses with `Delta(r) > 2^(k/2)` | ~1 s |
-| `09-behrend-3ap-constant/` | Depth-1 side-tower certificate for `C <= 2.589051945` | ~4 s |
-| `10-vdw-3ap-colorings/` | Seven explicit `r`-colourings with `W(r,3) > N` (`r = 13..17, 19, 20`) | ~0.3 s |
-| `11-graham-rearrangement-p61/` | `FL(p)` certificates for every odd prime `p <= 61` | ~10 s |
-| `12-fp-reducible-lifting-sets/` | Reducible sets `F_7^3 = 86` (rate `4.414005`), `F_11^2 = 44` (rate `6.633250`) | ~0.25 s |
-| `13-no-three-in-line-3d/` | No-three-in-line witnesses for `n = 12..18, 20` (up to `452` points) | ~0.2 s |
-| `14-berkovich-dhar-counterexample/` | `d_41(2) = d_43(2) = +1`, refuting Conjecture 1.5 as printed | ~0.03 s |
-| `15-stanley-jucys-murphy-snf/` | All-lattice odd-`n` `(n-2,2)`, hook, and 2-corner SNF refutations (`arXiv:1602.00166`) | ~7 s |
-| `16-no-three-in-line-2d-c98/` | 2D no-three-in-line `C_98 >= 22100911/14400000 = 1.534785486...` (`24x24` `int128` cover) | ~40 s |
-| `17-behrend-apex-notch-25857/` | Behrend `C <= 2.5857265253` (`25` Lean 4 theorems, exact Fraction replay + `17/17` controls) | ~6 s |
-| `18-fourier-extremal-c97/` | Reciprocal Fourier constant `C_97 >= 250000/293791 = 0.850945059583...` (`N=2^21` cover) | ~4 s |
-| `19-shannon-capacity-c7/` | Shannon capacity `Theta(C_7) >= 3.258840745092082977342885526311` (`700D` DAG) | ~3 s |
-| `20-erdos-discrepancy-c3/` | Erdős discrepancy `C = 3` sequence `a(3) >= 169,650` (dual verifier + `5/5` controls) | ~0.25 s |
-| `21-lonely-runner-p37-m703/` | Lonely Runner `K=18, p=37, l=19` complete `|Z| <= 3` orbit closure (`46/46, 9/9, 1/1`) | ~0.1 s |
-| `22-stanley-snf-theorem-r-and-grinberg-gt/` | Stanley `Theorem R, P, R2, R-(2p-1)`, Grinberg `Z`-GT `n=7,8,9` (`paper.pdf` + `12/12` controls) | ~18 s |
-| `23-romanoff-constant-c45/` | Romanoff `C_45 < 0.48935468` (`21,270` primes, translation-orbit Jensen + `6/6` controls) | ~3 s |
-| `24-sign-uncertainty-c93/` | Sign uncertainty `C_93a <= 0.303487806321338135` (`56` Laguerre modes, `T0=440` + `5/5` controls) | < 0.1 s |
-| `25-brun-constant-c81/` | Brun's constant `B < 2.2810294` (Route A) / `< 2.2810243` (Route B) (`16` slices + `5/5` controls) | < 0.1 s |
-| `26-zhang-zagier-c82/` | Zhang–Zagier `0.249832329 <= C_82a <= 0.2518728823720683` (Smyth LB `K=2000` + Doche UB + `5/5` controls) | < 0.1 s |
-| `27-smyth-trace-c86/` | Smyth trace `C_86 >= 1.8022246805` (Layer A exact Fraction + `5/5` controls) | ~0.3 s |
-| `28-ex-q7-c4-304/` | Exact `ex(Q_7, C_4) = 304` (`304`-edge witnesses, `45,388/45,388` shards, `paper.pdf` + `5/5` controls) | < 0.5 s |
-| `29-generalized-romanoff-multi-base/` | Multi-base `{p + b^k}` (`b = 2, 3, 5, 6, 7, 10`, `7` certs, `paper.pdf` + `5/5` controls) | < 1.5 s |
-| `30-quantum-gf2m-tcount/` | 9 ancilla-free `GF(2^m)` T-count records (`m=8..64`, OpenQASM + `paper.pdf` + `13/13` controls) | < 60 s |
-| `31-quantum-aes-and-nist-crypto/` | `GF(2^128)=3223`, `GF(2^163)=4252`, unitary AES S-box `30q=187` / `25q=193` (`paper.pdf` + `9/9` controls) | < 60 s |
-| `32-qldpc-weight8-bb-2bga/` | Weight-8 CSS qLDPC `[[108,16,9]]`, `[[112,18,10]]`, `[[128,22,10]]` (`Cadical195` + `paper.pdf` + `7/7` controls) | < 60 s |
-| `33-skinny128-and-depth3-sbox/` | SKINNY-128 `S_8` & `S_8^{-1}` optimal AND-depth 3 (`10` AND, `31` XOR, `4` NOT + `paper.pdf` + `7/7` controls) | < 5 s |

@@ -1,4 +1,4 @@
-# Weight-6 Non-Abelian `LP-22` qLDPC Breakthrough: `[[360, 20, 20]]` ($`kd^2/n = 22.22`$)
+# Weight-6 Non-Abelian `LP-22` qLDPC Code `[[360, 20, 20]]` ($`kd^2/n = 22.22`$)
 
 > **Preprint:** [paper.tex](paper.tex), [paper.pdf](paper.pdf)
 >

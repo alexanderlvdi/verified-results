@@ -1,4 +1,4 @@
-# Pure-$T$ Magic-State Distillation Breakthrough: $`[[371, 41, 5]]`$ ($`\gamma = 1.3686`$) and Eight $`d_Z \in \{4, 5\}`$ Factories
+# Compact Pure-$T$ Magic-State Distillation Factories: `[[371, 41, 5]]` ($`\gamma = 1.3686`$) and Eight $`d_Z \in \{4, 5\}`$ Codes
 
 > **Preprint:** [paper.tex](paper.tex), [paper.pdf](paper.pdf)
 
@@ -6,7 +6,7 @@
 
 ## Summary
 
-Using $`P`$-anchored shorten-and-re-extend walks on generalized triorthogonal parent codes paired with survival-screened greedy puncturing, we push the global pure-$T$ distance-$5$ magic-state distillation frontier far past our prior `[[388, 40, 5]]` ($`\gamma = 1.4118`$) record in `66-magic-distill-388-40-5/` down to **`[[371, 41, 5]]` ($`\gamma = 1.3686`$, `9.05` $T$-gates per output)** — using `17` fewer physical qubits while distilling `+1` additional logical qubit. Eight additional non-dominated $`d_Z \in \{4, 5\}`$ pure-$T$ factories are included, strictly improving on both the Jain–Wills–Singh catalogue (`arXiv:2610.06535v1`) and our prior packages.
+Using $`P`$-anchored shorten-and-re-extend walks on generalized triorthogonal parent codes paired with survival-screened greedy puncturing, we improve the compact ($`n \le 523`$) pure-$T$ distance-$5$ magic-state distillation frontier over our prior `[[388, 40, 5]]` ($`\gamma = 1.4118`$) code in `66-magic-distill-388-40-5/` to **`[[371, 41, 5]]`** ($`\gamma = 1.3686`$, `9.05` $T$-gates per output), using `17` fewer physical qubits and `+1` additional logical qubit. Eight additional non-dominated $`d_Z \in \{4, 5\}`$ pure-$T$ factories at $`n \le 523`$ are included, improving on the Jain–Wills–Singh catalogue (`arXiv:2610.06535v1`, `magic-state-factory-repo` commit `7f738166`) and our prior packages.
 
 | Code $`[[n, k, d_Z]]`$ | Overhead $`\gamma = \log(n/k)/\log(d_Z)`$ | $T$-gates / logical | Prior Best in Regime | Certificate |
 |---|---:|---:|---|---|
@@ -29,4 +29,4 @@ python3 verify.py
 sha256sum -c SHA256SUMS --quiet
 ```
 
-`verify.py` validates `SHA256SUMS`, checks triorthogonality, CSS commutativity, exact logical count $k$, exact $`\mathbb{Z}_8`$ phase-polynomial identity, exact meet-in-the-middle distance $`d_Z`$ (plus `Cadical153` SAT UNSAT for $`n \le 300`$), strict Pareto/`\gamma` dominance over the catalogue + prior packages, and rejects `12/12` planted negative controls.
+`verify.py` validates `SHA256SUMS`, checks triorthogonality, CSS commutativity, exact logical count $k$, exact $`\mathbb{Z}_8`$ phase-polynomial identity, exact meet-in-the-middle distance $`d_Z`$ (plus `Cadical153` SAT UNSAT for $`n \le 300`$), strict Pareto/$`\gamma`$ dominance over the catalogue + prior packages, and rejects `12/12` negative controls.

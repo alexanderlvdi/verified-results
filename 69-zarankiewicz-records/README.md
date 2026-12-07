@@ -22,4 +22,4 @@ python3 verify.py
 sha256sum -c SHA256SUMS --quiet
 ```
 
-`verify.py` validates `SHA256SUMS`, checks exact dimensions and `1`-counts for all `17` matrices, exhaustively verifies $`K_{s,t}`$-freeness from **both** the row side and the column side, checks strict improvement over live baselines, and rejects `6/6` planted negative controls.
+`verify.py` validates `SHA256SUMS`, checks exact dimensions and `1`-counts for all `17` matrices, exhaustively verifies $`K_{s,t}`$-freeness from **both** the row side and the column side, checks strict improvement over live baselines, and rejects `6/6` negative controls.

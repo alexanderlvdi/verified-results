@@ -26,7 +26,7 @@ Puncturing **non-triply-even** (triorthogonal-even, Clifford-corrected $S/\mathr
 | **`[[157, 31, 3]]`** | 40 ($r=9$) | **`1.4766`** | `3` (`[0,1,80]`) | 29 | `1.5373` (`[[157,29,3]]`) | **`+2 k` at identical `n=157`** | [cert_p188_d3_k31.json](certs/cert_p188_d3_k31.json) |
 | **`[[156, 30, 3]]`** | 39 ($r=9$) | **`1.5007`** | `3` (`[0,7,22]`) | 28 | `1.5517` (`[[154,28,3]]`) | **`+2 k` vs closure, `-0.0510 γ`** | [cert_p186_d3_k30.json](certs/cert_p186_d3_k30.json) |
 
-*(Scope notes: `d_Z` is certified while `d_X` is not claimed; for `d_Z = 3`, larger blocks such as `[[750, 210, 3]]` achieve lower global $\gamma$, so each `d_Z = 3` claim governs its $`n' \le n`$ window; for `d_Z = 5`, [`66-magic-distill-388-40-5`](../66-magic-distill-388-40-5/) now holds the global $`d_Z = 5`$ record **`[[388, 40, 5]]`** ($`\gamma = 1.4118`$) as well as **`[[274, 22, 5]]`** (strictly beating `[[276, 22, 5]]`), **`[[285, 23, 5]]`**, and **`[[248, 38, 4]]`**.)*
+*(Scope notes: `d_Z` is certified while `d_X` is not claimed; for `d_Z = 3`, larger blocks such as `[[750, 210, 3]]` achieve lower global $\gamma$, so each `d_Z = 3` claim governs its $`n' \le n`$ window; for `d_Z = 5`, [`66-magic-distill-388-40-5`](../66-magic-distill-388-40-5/) and [`71-magic-distill-371-41-5`](../71-magic-distill-371-41-5/) (`[[371, 41, 5]]`, $`\gamma = 1.3686`$) supersede these $`d_Z = 5`$ compact codes, including **`[[388, 40, 5]]`** ($`\gamma = 1.4118`$) as well as **`[[274, 22, 5]]`** (strictly beating `[[276, 22, 5]]`), **`[[285, 23, 5]]`**, and **`[[248, 38, 4]]`**.)*
 
 ## Construction
 

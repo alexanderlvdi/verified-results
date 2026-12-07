@@ -26,4 +26,4 @@ python3 verify.py
 sha256sum -c SHA256SUMS --quiet
 ```
 
-`verify.py` validates `SHA256SUMS`, checks topological ordering, basis `{AND, XOR, XNOR}`, exact depth `6`, exhaustively simulates all $`2^{16} = 65{,}536`$ input pairs $`(a, b) \in \mathbb{F}_2^8 \times \mathbb{F}_2^8`$ against exact polynomial multiplication mod `0x11B`, confirms strict beat `< 112`, and rejects `7/7` planted negative controls.
+`verify.py` validates `SHA256SUMS`, checks topological ordering, basis `{AND, XOR, XNOR}`, exact depth `6`, exhaustively simulates all $`2^{16} = 65{,}536`$ input pairs $`(a, b) \in \mathbb{F}_2^8 \times \mathbb{F}_2^8`$ against exact polynomial multiplication mod `0x11B`, confirms strict beat `< 112`, and rejects `7/7` negative controls.

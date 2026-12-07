@@ -1,8 +1,8 @@
-# New Global $`d_Z = 5`$ Pure-$T$ MSD Record: `[[388, 40, 5]]` ($`\gamma = 1.4118`$) + Shorter $`d_Z \in \{4, 5\}`$ Factories
+# Compact Pure-$T$ Magic-State Distillation Codes: `[[388, 40, 5]]` ($`\gamma = 1.4118`$) and Three $`d_Z \in \{4, 5\}`$ Factories
 
 > **Preprint:** [paper.tex](paper.tex), [paper.pdf](paper.pdf)
 >
-> **Companion Packages:** Supersedes [`54-magic-distill-393-39-5`](../54-magic-distill-393-39-5/) (`[[393, 39, 5]]`, $\gamma = 1.4354$) with **`[[388, 40, 5]]`** ($`-5\,T, +1\,k, -2` physical qubits, $`\gamma = 1.4118`$), and extends [`61-magic-distill-non-triply-even`](../61-magic-distill-non-triply-even/) (`[[276, 22, 5]]` $\to$ `[[274, 22, 5]]`, `[[285, 23, 5]]`, `[[248, 38, 4]]`).
+> **Companion Packages:** Supersedes [`54-magic-distill-393-39-5`](../54-magic-distill-393-39-5/) (`[[393, 39, 5]]`, $\gamma = 1.4354$) with **`[[388, 40, 5]]`** ($`-5\,T, +1\,k, -2`$ physical qubits, $`\gamma = 1.4118`$), and extends [`61-magic-distill-non-triply-even`](../61-magic-distill-non-triply-even/) (`[[276, 22, 5]]` $\to$ `[[274, 22, 5]]`, `[[285, 23, 5]]`, `[[248, 38, 4]]`). [`71-magic-distill-371-41-5`](../71-magic-distill-371-41-5/) (`[[371, 41, 5]]`, `[[273, 23, 5]]`, `[[262, 22, 5]]`) subsequently supersedes the three $`d_Z = 5`$ codes here.
 
 **Author:** Alexander LaVerdi
 

@@ -1,8 +1,8 @@
-# New Global Weight-6 CSS qLDPC Record: `[[340, 16, 20]]` (`kd^2/n = 18.82`)
+# Weight-6 CSS qLDPC Code `[[340, 16, 20]]` ($`kd^2/n = 18.82`$)
 
 > **Preprint:** [paper.tex](paper.tex), [paper.pdf](paper.pdf)
 >
-> **Subsequent Weight-6 Breakthrough (`kd^2/n = 21.51`):** See [`56-qldpc-weight6-372-20-20`](../56-qldpc-weight6-372-20-20/) for our commuting $2 \times 2$ adjugate **`[[372, 20, 20]]`** code (`+4` logicals at $d = 20$ over `[[340, 16, 20]]`, $+6$ logicals over `[[372, 14, 20]]`).
+> **Subsequent Weight-6 Codes:** See [`56-qldpc-weight6-372-20-20`](../56-qldpc-weight6-372-20-20/) (`[[372, 20, 20]]`, $`kd^2/n = 21.51`$) and [`57-qldpc-weight6-360-20-20`](../57-qldpc-weight6-360-20-20/) (`[[360, 20, 20]]`, $`kd^2/n = 22.22`$).
 
 This package presents an exactly proved `(3, 6)`-regular weight-6 CSS quantum LDPC code **`[[340, 16, 20]]`** ($`kd^2/n = 18.82`$) constructed as a cyclic Lifted Product (**`LP-22`**) over $`C_{85}`$ (`SmallGroup(85, 1)`):
 
@@ -22,7 +22,7 @@ Every X and Z stabilizer generator has uniform weight **$w = 6$**, every physica
 2. **Qian and Li (*arXiv:2608.08996v1*, Table 1):** Reports `[[336, 12, 20]]` ($14.29$) as their exact-distance $w=6$ code (explicitly noting `[[340, 16, 18]]` at $15.25$ as the leading exact-distance $w=6$ benchmark) and `[[288, 16, 18]]` ($18.00$) at weight $w=7$. **`[[340, 16, 20]]`** ($18.82$) beats `[[336, 12, 20]]` by `+4` logicals at $d = 20$ and even exceeds their $w=7$ leader `[[288, 16, 18]]` in $`kd^2/n`$ while maintaining strict weight **$w = 6$**.
 3. **Bravyi et al. (*Nature* 627, 778–782 (2024), *arXiv:2308.07915*):** The largest exact-distance code in **Table 1** is IBM's weight-6 two-Gross code **`[[288, 12, 18]]`** ($`kd^2/n = 13.50`$), which **`[[340, 16, 20]]`** (`18.82`) beats by `+4` logicals, `+2` distance, and **`+39.4%`** $`kd^2/n`$. Table 1 also lists `[[360, 12, <=24]]` and `[[756, 16, <=34]]`, and **Section 4 / Methods** (below Lemma 4) lists `[[784, 24, <=24]]` ($`kd^2/n \le 17.63`$), all carrying **unproved distance upper bounds (`<= d`)**; **`[[340, 16, 20]]`** has exact proved distance $d = 20$ and exceeds $17.63$ even under the `<= 24` upper bound with `< 44%` as many physical qubits.
 4. **Lee (*arXiv:2610.13880v1*, `bicycle-race`, Abstract, Sec. 3.3, & Table 4):** Exhaustive 2BGA census for $n \le 300, w=6$ tops out at `[[288, 16, 16]]` ($14.22$) and `[[294, 10, 20]]` ($13.61$); **`[[340, 16, 20]]`** improves $`kd^2/n`$ by **`+32.4%`**.
-5. **Prior `[[280, 12, 20]]` (`LP-22`, $17.14$, [`42-qldpc-weight6-280-12-20`](../42-qldpc-weight6-280-12-20/)):** **`[[340, 16, 20]]`** (`18.82`) extends our global weight-6 $`kd^2/n`$ record by `+9.8%` (`+4` logicals at $d=20$).
+5. **Prior `[[280, 12, 20]]` (`LP-22`, $17.14$, [`42-qldpc-weight6-280-12-20`](../42-qldpc-weight6-280-12-20/)):** **`[[340, 16, 20]]`** (`18.82`) improves weight-6 $`kd^2/n`$ by `+9.8%` (`+4` logicals at $d=20$).
 6. **General Unbounded-Weight Stabilizer Codes (`codetables.de`):** This record holds specifically within **weight-6 ($w = 6$, column weight $3$) CSS qLDPC** codes; general unbounded-weight `[[n, k, d]]` stabilizer codes (`q = 4` on `codetables.de`) do not enforce sparsity and achieve higher distances.
 
 ## Exact Verification Protocol (`verify.py`)
