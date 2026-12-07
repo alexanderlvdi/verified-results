@@ -479,9 +479,9 @@ afb50cfd78ed35ead8c05f494063014f093f621762a2d85a692551494ed6d503  ./42-qldpc-wei
 496f6f877b8e328e4bef35d81e7b970a61164a9ab59c731a71bfe93010d4e072  ./42-qldpc-weight6-280-12-20/SHA256SUMS
 9ce08f5ea9a9f79db5be09ff1a68afe64f0633395299e18e6feb5dc1da5b3c6b  ./42-qldpc-weight6-280-12-20/verify.py
 ffdfb3c6ce3bed5f4d1c6e2d6fa373b3d7063ccd1b54bcae0cd7967d51353255  ./42-qldpc-weight6-280-12-20/VERIFY_TRANSCRIPT.txt
-341bf0a5f33edeea0be657d6d4dbc95d8bd6928c341d354a9bd29d2913c2d318  ./43-matmul-syrk-integer-rank/paper.pdf
-25f5a53478247269f3422baffc8ca97a27e387be82399cbae32d05bbe8f381c8  ./43-matmul-syrk-integer-rank/paper.tex
-09c826c409d598b778f724db4124d940c0c135de628ca0d6edd37a13eb223565  ./43-matmul-syrk-integer-rank/README.md
+a3c7e26a5310b3cbc79b90ae2bd29009881543f5956e9494634f3e9e2321a13f  ./43-matmul-syrk-integer-rank/paper.pdf
+82a154dda978ad103da2bf703d526a631b92bc488b7cef616eda73b1c2679d4d  ./43-matmul-syrk-integer-rank/paper.tex
+2327d68da1d51068f2a64c96ceda36cc9b1ecdab693465f30208ebce83538d6e  ./43-matmul-syrk-integer-rank/README.md
 bd313458b1bf35015959f3b6c49a2ea31a48ee3176eada8e4f0caeca66c37150  ./43-matmul-syrk-integer-rank/schemes/4x11x13_m399_Z.json
 1f764010275f94429b4d4a44a9fb6b9da1e7b639bf0b63f9d0a01a1cd7d01bd4  ./43-matmul-syrk-integer-rank/schemes/4x11x16_m477_Z.json
 2e08619b68004c410b8c766657b6e35f712520a7b7cf61e1e0e9e0b397cf3ce3  ./43-matmul-syrk-integer-rank/schemes/Z_gt5_4_r51.txt
@@ -494,9 +494,10 @@ c77a51dcf629a6745c7000c8d267eb9679c86cffbff3f938e60a7b4b3e3bc35b  ./43-matmul-sy
 a53698f1a6850fa987c468ee3bb1b1c3f0f2ca22d0a85074d136b718a3b28d0f  ./43-matmul-syrk-integer-rank/schemes/Z_gt6_8_r142.txt
 868e0d9eee5be2ce436dc43f5be44ed1d06aab22c816aace84c541bacb8574a2  ./43-matmul-syrk-integer-rank/schemes/Z_gt7_2_r48.txt
 bd9da107ff07f73ef771aa54173fb1a08cccd9ccf9acd839de5a86c2816ad640  ./43-matmul-syrk-integer-rank/schemes/Z_gt7_3_r71.txt
-4bf8c00048fa1a53920f5ac2933693b590a7b2ddd42ef9a772e3e2a93e3142c8  ./43-matmul-syrk-integer-rank/SHA256SUMS
-ac3ecb9ee4193b9f7c36b9102a34d7c907cd35dd8bdff22d31e30b84a0952688  ./43-matmul-syrk-integer-rank/verify.py
-9b66d9f32bece7eb2751cf06415ba499d7c2f0f751619792bce3466de182afd6  ./43-matmul-syrk-integer-rank/VERIFY_TRANSCRIPT.txt
+f753824c4db69ef181420c4c4d805306d10d8d7a55918695929ec7c0b62523e9  ./43-matmul-syrk-integer-rank/schemes/Z_gt8_3_r90.txt
+2cf57e8c24f15a895f3f7256d1a6d34ed4b6843337362fa333469f32bef287a3  ./43-matmul-syrk-integer-rank/SHA256SUMS
+b822a93a598321a6f2ab3b839cbb2ade769e9098b6872f26ec0ce9728e8e783c  ./43-matmul-syrk-integer-rank/verify.py
+21107f0f18ebe8a112661b35bc56e8bc015526f69cddfb0dc4125db668d2b9bf  ./43-matmul-syrk-integer-rank/VERIFY_TRANSCRIPT.txt
 8ce83c5e63ceaa26d0046f39de52a3bbd9bc0e578d80a1cf14083fb35ba80a5e  ./44-quantum-atq-suite-gf210/certs/gf_2pow10_mult_comp1.json
 b707be72f28df67b0bf22fd7f3797498b5dfb5755a47329207f6df2b97670be0  ./44-quantum-atq-suite-gf210/certs/hamming_15_high_block8.json
 a2bcceaddff350eb0bc6a4da5c81fa710920e1cc21cfbc845092441203cb5eb2  ./44-quantum-atq-suite-gf210/certs/qcla_mod_7_block2.json
@@ -633,6 +634,6 @@ acc121d33df2de831f835ed8bdbebbb15c4c82d2ca52b7ef74bdcde83d52114a  ./57-qldpc-wei
 c002f61b6bb016136801e187a95cabae69c7b533c291518d39ba0ef3dc22951f  ./57-qldpc-weight6-360-20-20/verify.py
 8881b66abafe481dd86fa8fc777448204e71b487a955f15d8d814a91adc16000  ./57-qldpc-weight6-360-20-20/VERIFY_TRANSCRIPT.txt
 e0a227f71f02b6d830dc60424e31d641ba7f07ecfe25919a09270e0be676c583  ./.gitignore
-e10e55cbc9e2288913c2c5250899b2f67c3f9ce369da22ee5d0a25a0f7ac90f8  ./README.md
+2d35be719f85e9fbd7a28493acc70e4f422a74e1272888187b9d0cc9471ad94e  ./README.md
 8cbda80601f91e3d8da7e8bc94b83ea509ecc5c928066f30d956bed09de4a0ab  ./requirements.txt
 c8872030355e18c8db0acd9c0b4ae3182a41e0fda3d7baa3b439dcdc7da919f5  ./verify_all.sh

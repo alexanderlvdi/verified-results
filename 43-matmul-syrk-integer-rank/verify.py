@@ -113,6 +113,7 @@ def main():
         ("schemes/Z_gt6_8_r142.txt", 6, 8, 142),
         ("schemes/Z_gt7_2_r48.txt", 7, 2, 48),
         ("schemes/Z_gt7_3_r71.txt", 7, 3, 71),
+        ("schemes/Z_gt8_3_r90.txt", 8, 3, 90),
     ]
     loaded_gt = {}
     for rel, n, kk, exp_r in gt_specs:

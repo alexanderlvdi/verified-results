@@ -1,6 +1,6 @@
 # Exact Integer ($\mathbb{Z}$) Tensor Rank Records for Rectangular Matmul & `SYRK` ($XX^\top$)
 
-We present twelve exact integer ($\mathbb{Z}$, zero floating-point or rational denominators) bilinear algorithms improving published $\mathbb{Z}$-ranks and DP composition bounds for rectangular matrix multiplication (`<4, 11, 16>` and `<4, 11, 13>`) and structured symmetric rank-$k$ updates (`SYRK(n,k)` = lower triangle of $XX^\top$ for $`X \in \mathbb{Z}^{n \times k}`$).
+We present thirteen exact integer ($\mathbb{Z}$, zero floating-point or rational denominators) bilinear algorithms improving published $\mathbb{Z}$-ranks and DP composition bounds for rectangular matrix multiplication (`<4, 11, 16>` and `<4, 11, 13>`) and structured symmetric rank-$k$ updates (`SYRK(n,k)` = lower triangle of $XX^\top$ for $`X \in \mathbb{Z}^{n \times k}`$).
 
 ## Verified Results & Live SOTA Comparison
 
@@ -18,6 +18,7 @@ We present twelve exact integer ($\mathbb{Z}$, zero floating-point or rational d
 | `SYRK(6,8)` | $XX^\top$, $`X \in \mathbb{Z}^{6 \times 8}`$ | `143` pub. & tighter DP | **142** (`-1`) | `3` | $\mathbb{Z}$-composition of two `SYRK(6,4)=71` $\mathbb{Z}$-schemes |
 | `SYRK(7,2)` | $XX^\top$, $`X \in \mathbb{Z}^{7 \times 2}`$ | `51` pub. DP (`50` / `49` DP) | **48** (`-3` / `-1`) | `4` | Gauge-fixed 2-adic Hensel $\mathbb{Z}$-lift from $`\mathbb{F}_2`$ rank-48 scheme |
 | `SYRK(7,3)` | $XX^\top$, $`X \in \mathbb{Z}^{7 \times 3}`$ | `75` pub. DP (`72` tighter DP) | **71** (`-4` / `-1`) | `2` | Gauge-fixed 2-adic `--full` Hensel $\mathbb{Z}$-lift from $`\mathbb{F}_2`$ rank-71 scheme |
+| `SYRK(8,3)` | $XX^\top$, $`X \in \mathbb{Z}^{8 \times 3}`$ | `94` pub. DP (`93` shipped DP / `91` int. DP) | **90** (`-4` / `-3` / `-1`) | `1` | Support-structured 2-adic Hensel $\mathbb{Z}$-lift (`{-1,0,+1}`, `nnz=1055`) |
 
 ### Literature Context & Transparent Scope
 - **Rectangular Matmul (`arXiv:2606.02480` Perminov, June 2026; `arXiv:2606.13408` Lacelle, June 2026):** In `FastMatrixMultiplication/docs/ranks.md`, `<4,11,16>` has `ZT=480, Z=480, Q=477` and `<4,11,13>` has `ZT=401, Z=401, Q=397` (sourced from `gsidebottom` rational schemes). Our [4x11x16_m477_Z.json](schemes/4x11x16_m477_Z.json) and [4x11x13_m399_Z.json](schemes/4x11x13_m399_Z.json) strictly drop the exact $\mathbb{Z}$-rank from `480 -> 477` (`-3`) and `401 -> 399` (`-2`, upgrading our prior `400` with smaller `max_coeff = 4`), respectively, without using rational denominators (note `max_coeff > 1`, so they improve $\mathbb{Z}$-rank rather than ternary `ZT`-rank).
@@ -31,12 +32,13 @@ We present twelve exact integer ($\mathbb{Z}$, zero floating-point or rational d
   - `SYRK(6,7)` ([Z_gt6_7_r125.txt](schemes/Z_gt6_7_r125.txt)): pub. DP `129` (`gt(2,7)[21]+gt(4,7)[63]+MM(2,7,4)[45]`, or `126` via `90+36`) vs **`125`** (`71+54`);
   - `SYRK(6,8)` ([Z_gt6_8_r142.txt](schemes/Z_gt6_8_r142.txt)): pub. & tighter DP `143` (`gt(2,8)[24]+gt(4,8)[68]+MM(2,8,4)[51]`) vs **`142`** (`71+71`);
   - `SYRK(7,2)` ([Z_gt7_2_r48.txt](schemes/Z_gt7_2_r48.txt)): pub. DP `51` (`SYRK(3,2)[12]+SYRK(4,2)[19]+MM(3,2,4)[20]`), `50` (`SYRK(1,2)[2]+SYRK(6,2)[36]+MM(1,2,6)[12]`), and tighter DP `49` (`18+11+20`) vs **`48`**;
-  - `SYRK(7,3)` ([Z_gt7_3_r71.txt](schemes/Z_gt7_3_r71.txt)): pub. DP `75` (`gt(4,3)[29]+gt(3,3)[17]+MM(4,3,3)[29]`, or tighter DP `72` via `SYRK(5,3)[38]+SYRK(2,3)[9]+MM(5,3,2)[25]`) vs **`71`**.
+  - `SYRK(7,3)` ([Z_gt7_3_r71.txt](schemes/Z_gt7_3_r71.txt)): pub. DP `75` (`gt(4,3)[29]+gt(3,3)[17]+MM(4,3,3)[29]`, or internal DP `72` using `SYRK(5,3)=38`) vs **`71`**;
+  - `SYRK(8,3)` ([Z_gt8_3_r90.txt](schemes/Z_gt8_3_r90.txt)): pub. DP `94` (`SYRK(5,3)[41]+SYRK(3,3)[17]+MM(3,3,5)[36]`), shipped-`43` DP `93` (`SYRK(2,3)[9]+SYRK(6,3)[54]+MM(2,3,6)[30]`), and internal DP `91` (`38+17+36`, where `SYRK(5,3)=38` is an internal DP bound) vs **`90`** (pure ternary `{-1,0,+1}`, `max_coeff=1`).
 
 ## Paper & Verification
 - Writeup: [paper.tex](paper.tex), [paper.pdf](paper.pdf)
 - Run `python3 verify.py` (`< 5s`):
   - Verifies `SHA256SUMS` across all files.
-  - Parses all 12 decompositions from scratch, strictly asserting exact integer types (`int`, zero floats/fractions).
-  - Checks exact 3-tensor equality in `int64` over **all** entries of `<4,11,16>`, `<4,11,13>`, `gt(5,4)`, `gt(6,2..8)`, and `gt(7,2..3)`, plus 10 random extreme-integer `[-10^4, 10^4]` matrix evaluations per scheme.
+  - Parses all 13 decompositions from scratch, strictly asserting exact integer types (`int`, zero floats/fractions).
+  - Checks exact 3-tensor equality in `int64` over **all** entries of `<4,11,16>`, `<4,11,13>`, `gt(5,4)`, `gt(6,2..8)`, `gt(7,2..3)`, and `gt(8,3)`, plus 10 random extreme-integer `[-10^4, 10^4]` matrix evaluations per scheme.
   - Rejects `7/7` planted negative controls (`NC1`–`NC7`).
