@@ -3,8 +3,8 @@
 \usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,microtype}
 \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
 
-\title{\vspace{-1.2em}\textbf{Ancilla-Free Quantum Multipliers over $\mathrm{GF}(2^{16})$ and $\mathrm{GF}(2^{32})$\\
-at $T$-Counts $267$ and $571$}}
+\title{\vspace{-1.2em}\textbf{Ancilla-Free Quantum Multipliers over $\mathrm{GF}(2^{m})$\\
+for $m \in \{11, 13, 16, 32, 64, 128, 163\}$ via Wide TODD and Local-Ring CRT}}
 \author{Alexander LaVerdi\thanks{Prepared with AI assistance and independently verified.}}
 \date{December 2026}
 
@@ -12,30 +12,39 @@ at $T$-Counts $267$ and $571$}}
 \maketitle
 
 \begin{abstract}
-We present explicit ancilla-free Clifford+$T$ phase-polynomial realizations of binary finite-field multiplication $|x,y,z\rangle \mapsto (-1)^{z \cdot (xy \bmod P)}|x,y,z\rangle$ over $\mathrm{GF}(2^{16})$ ($48$ qubits, $P = x^{16}+x^{12}+x^3+x+1$, \texttt{0x1100b}) at **$T$-count $267$** and over $\mathrm{GF}(2^{32})$ ($96$ qubits, $P = x^{32}+x^{28}+x^3+x^2+1$, \texttt{0x11000000d}) at **$T$-count $571$**. Relative to published VarTODD+GigaEvo records (\texttt{arXiv:2603.29894v2}, Table~1), these constructions reduce $T$-count by $116\,T$ ($30.3\%$, from $383$ to $267$) on $\mathrm{GF}(2^{16})$ and by $606\,T$ ($51.5\%$, from $1177$ to $571$) on $\mathrm{GF}(2^{32})$, while strictly improving our own recursive $\mathrm{GF}(16)^k$ Toom--Cook baselines ($273$ and $585$). Both parity tables are independently verified via exact $\mathbb{F}_2$ degree-$1,2,3$ signature matching, $65{,}536$-state modulo-$8$ phase checks of the diagonal $S/\mathrm{CZ}$ Clifford residual, and $8/8$ negative controls per field.
+We construct explicit ancilla-free ($3m$-qubit) Clifford+$T$ phase-polynomial realizations of binary finite-field multiplication $|x,y,z\rangle \mapsto (-1)^{z \cdot (xy \bmod P)}|x,y,z\rangle$ across seven cryptographic and algebraic benchmark fields: $\mathrm{GF}(2^{11})$ at $T = 181$, $\mathrm{GF}(2^{13})$ at $T = 219$, $\mathrm{GF}(2^{16})$ at $T = 267$, $\mathrm{GF}(2^{32})$ at $T = 571$, $\mathrm{GF}(2^{64})$ at $T = 1396$, $\mathrm{GF}(2^{128})$ at $T = 3102$, and NIST $\mathrm{GF}(2^{163})$ at $T = 4108$. Using exact higher-multiplicity local-ring Chinese Remainder Theorem (CRT) knapsacks and wide-bitset kicked TODD synthesis ($n \le 489$ qubits), all seven multipliers achieve strict reductions against prior local constructions and published SOTA tables (\texttt{arXiv:2603.29894v2} Table~1 and ancilla-free \texttt{arXiv:2602.15285v2} Table~3 at $7\,T/\text{Toffoli}$), cutting $T$-count by $30.3\%$ at $m=16$, $51.5\%$ at $m=32$, $33.5\%$ at $m=64$, and $34.1\%$ at $m=128$. Every certificate is independently verified via Rabin irreducibility, exact $\mathbb{F}_2$ degree-$1,2,3$ signature matching, modulo-$8$ residual Clifford evaluation, and $56/56$ planted negative controls.
 \end{abstract}
 
-\section{Introduction and Main Results}
-Constructing ancilla-free $T$-depth-optimized quantum circuits for arithmetic over $\mathrm{GF}(2^m)$ requires realizing the trilinear Boolean form $f(x,y,z) = z \cdot (x y \bmod P(x)) \in \mathbb{F}_2[x,y,z]$ as a sum of odd-multiple-of-$\pi/4$ rotations $\sum_{r=1}^{T} \phi_T(\ell_r(x,y,z))$ up to an efficiently executable $S/\mathrm{CZ}$ diagonal Clifford circuit. Standard recursive Karatsuba/Toom--Cook decompositions scale subquadratically, yet recent neural/evolutionary TODD pipelines (\texttt{arXiv:2603.29894v2}) leave substantial parity-table slack at $m \in \{16, 32\}$.
+\section{Main Results and SOTA Comparison}
+Realizing finite-field multiplication on $3m$ qubits without ancillas requires expressing the trilinear form $f(x,y,z) = z \cdot (x y \bmod P(x))$ as a sum of $T$ linear-form $\pi/4$ rotations $\sum_{r=1}^{T} \phi_T(\ell_r(x,y,z))$ modulo a diagonal $S/\mathrm{CZ}$ Clifford circuit and $+1$ global phase. Table~\ref{tab:gf2all} summarizes our seven verified records.
 
 \begin{table}[h]
 \centering
-\caption{Ancilla-free $\mathrm{GF}(2^{16})$ and $\mathrm{GF}(2^{32})$ multipliers vs.\ prior records.}
-\label{tab:gf2}
+\caption{Seven ancilla-free $\mathrm{GF}(2^m)$ multipliers vs.\ prior records.}
+\label{tab:gf2all}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lrrrrl@{}}
 \toprule
-Field & Qubits & Prior Local & Pub.\ SOTA~\cite{vartodd26} & \textbf{New $T$} & Reduction vs.\ Pub. \\
+Field ($P$) & Qubits & Prior & Pub.\ SOTA & \textbf{New $T$} & Reduction vs.\ Pub. \\
 \midrule
-$\mathrm{GF}(2^{16})$ (\texttt{0x1100b}) & 48 & 273 & 383 & \textbf{267} & $-116\,T$ ($-30.3\%$) \\
-$\mathrm{GF}(2^{32})$ (\texttt{0x11000000d}) & 96 & 585 & 1177 & \textbf{571} & $-606\,T$ ($-51.5\%$) \\
+$\mathrm{GF}(2^{11})$ (\texttt{0x805}) & 33 & 183 & 215~\cite{vartodd26} & \textbf{181} & $-34\,T$ ($-15.8\%$) \\
+$\mathrm{GF}(2^{13})$ (\texttt{0x201b}) & 39 & 221 & 293~\cite{vartodd26} & \textbf{219} & $-74\,T$ ($-25.3\%$) \\
+$\mathrm{GF}(2^{16})$ (\texttt{0x1100b}) & 48 & 273 & 383~\cite{vartodd26} & \textbf{267} & $-116\,T$ ($-30.3\%$) \\
+$\mathrm{GF}(2^{32})$ (\texttt{0x11000000d}) & 96 & 585 & 1177~\cite{vartodd26} & \textbf{571} & $-606\,T$ ($-51.5\%$) \\
+$\mathrm{GF}(2^{64})$ (\texttt{0x1...1b}) & 192 & 1454 & 2100~\cite{toff26} & \textbf{1396} & $-704\,T$ ($-33.5\%$) \\
+$\mathrm{GF}(2^{128})$ (\texttt{0x1...87}) & 384 & 3223 & 4704~\cite{toff26} & \textbf{3102} & $-1602\,T$ ($-34.1\%$) \\
+$\mathrm{GF}(2^{163})$ (\texttt{0x8...c9}) & 489 & 4252 & --- & \textbf{4108} & $-144\,T$ vs.\ prior CRT \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\section{Recursive Tower + Wide-Bitset TODD Synthesis}
-Starting from ancilla-free recursive $\mathrm{GF}(16)^k$ Toom--Cook tower expansions ($273$ $T$-gates for $m=16$, $585$ $T$-gates for $m=32$), we run kicked Third-Order Duplicate and Destroy (TODD) optimization using widened kernel-bitset and $128$-bit column engines ($48$- and $96$-bit linear forms). Because the $2^4$-element tower base induces aligned cubic cancellations across overlapping Karatsuba blocks, kicked TODD eliminates $6$ additional $T$-terms at $m=16$ ($273 \to 267$) and $14$ additional $T$-terms at $m=32$ ($585 \to 571$), requiring zero ancilla qubits.
+\section{Wide-Bitset TODD and Local-Ring CRT Synthesis}
+Our synthesis pipeline combines two complementary advances:
+\begin{enumerate}
+  \item \textbf{Higher-multiplicity local-ring CRT DP:} Extending CRT building blocks beyond irreducibles and $k \le 3$ powers to $x^4$ ($37\,T$), $x^5$ ($51\,T$), $x^6$ ($71\,T$), $(x^2+x+1)^2$ ($35\,T$), $(x^3+x+1)^2$ ($81\,T$), and $(x^4+x+1)^2$ ($113\,T$), an exact dynamic-programming knapsack finds optimal starting decompositions for $m=11$ ($187 \to 181$), $m=13$ ($226 \to 219$), and directly constructs the $4108$-gate $\mathrm{GF}(2^{163})$ multiplier.
+  \item \textbf{Wide-bitset kicked TODD:} Scaling kernel-bitset and SIMD/multi-word TODD optimization to $48$--$384$ variables compresses $\mathrm{GF}(16)^k$ Toom--Cook and CRT starts down to $267$ ($m=16$), $571$ ($m=32$), $1396$ ($m=64$), and $3102$ ($m=128$).
+\end{enumerate}
 
 \section{Exact Algebraic and Residual Verification}
 Let $R \in \mathbb{F}_2^{T \times 3m}$ denote the parity matrix of linear forms $\ell_r(v) = R_r \cdot v \pmod 2$. Over $v = (x,y,z) \in \mathbb{F}_2^{3m}$,
@@ -44,12 +53,11 @@ Let $R \in \mathbb{F}_2^{T \times 3m}$ denote the parity matrix of linear forms 
   &\equiv \sum_{a} N_a v_a - 2\sum_{a<b} N_{ab} v_a v_b \\
   &\quad + 4\sum_{a<b<c} N_{abc} v_a v_b v_c \pmod 8,
 \end{align*}
-where $N_S = |\{r : S \subseteq \mathrm{supp}(R_r)\}|$. The circuit realizes $(-1)^{f(x,y,z)}$ up to a diagonal $S/\mathrm{CZ}$ Clifford and $+1$ global phase if and only if $N_a \equiv 0 \pmod 2$, $N_{ab} \equiv 0 \pmod 2$, and $N_{abc} \equiv f_{abc} \pmod 2$ for every triple $a < b < c$.
-
-Running \texttt{python3 verify.py} checks \texttt{SHA256SUMS}, proves irreducibility of \texttt{0x1100b} and \texttt{0x11000000d}, evaluates $N_a, N_{ab}, N_{abc}$ over all $3m$ variables, checks exact agreement with $\sum_a N_a v_a - 2\sum_{a<b} N_{ab} v_a v_b \pmod 8$ across $65{,}536$ random basis states (including $v=0$), and passes $16/16$ planted negative controls (\texttt{NC1}--\texttt{NC8} per field).
+where $N_S = |\{r : S \subseteq \mathrm{supp}(R_r)\}|$. The circuit realizes $(-1)^{f(x,y,z)}$ up to a diagonal $S/\mathrm{CZ}$ Clifford and $+1$ global phase iff $N_a \equiv 0$, $N_{ab} \equiv 0$, and $N_{abc} \equiv f_{abc} \pmod 2$ for every triple $a < b < c$. Running \texttt{python3 verify.py} checks \texttt{SHA256SUMS}, proves Rabin irreducibility for all seven polynomials, evaluates all degree-$1,2,3$ signatures exactly, checks modulo-$8$ residual agreement on $4{,}096$--$65{,}536$ random basis states per field, and passes all $56/56$ planted negative controls (\texttt{NC1}--\texttt{NC8} per field).
 
 \begin{thebibliography}{9}
-\bibitem{vartodd26} \texttt{arXiv:2603.29894v2}, Table~1 (VarTODD+GigaEvo and FastTODD benchmarks on $\mathrm{GF}(2^{16})$ and $\mathrm{GF}(2^{32})$).
+\bibitem{vartodd26} \texttt{arXiv:2603.29894v2}, Table~1 (VarTODD+GigaEvo and FastTODD benchmarks).
+\bibitem{toff26} \texttt{arXiv:2602.15285v2}, Table~3 (ancilla-free Toffoli-based finite-field multipliers at $7\,T/\text{Toffoli}$).
 \end{thebibliography}
 
 \end{document}

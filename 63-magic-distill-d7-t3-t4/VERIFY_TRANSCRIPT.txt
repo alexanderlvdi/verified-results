@@ -1,6 +1,6 @@
 SHA256SUMS: OK (8 files)
-  [PASS] triorth_207_3_7: [[207, 3, 7]] N=39 (gamma=2.1759, 69.00 T/state) — rank, triorth, MITM UNSAT<=6, witness, Z8 QASM OK (0.53s)
-  [PASS] triorth_248_4_7: [[248, 4, 7]] N=38 (gamma=2.1209, 62.00 T/state) — rank, triorth, MITM UNSAT<=6, witness, Z8 QASM OK (1.17s)
+  [PASS] triorth_207_3_7: [[207, 3, 7]] N=39 (gamma=2.1759, 69.00 T/state) — rank, triorth, MITM UNSAT<=6, witness, Z8 QASM OK (0.93s)
+  [PASS] triorth_248_4_7: [[248, 4, 7]] N=38 (gamma=2.1209, 62.00 T/state) — rank, triorth, MITM UNSAT<=6, witness, Z8 QASM OK (2.30s)
 Running 7 planted negative controls...
   [NEG OK] NC1_corrupt_sha256: rejected (corrupt SHA256 digest)
   [NEG OK] NC2_flip_G0_bit_breaks_triorth: rejected (triorth_207_3_7: G0[0] odd weight)
@@ -9,4 +9,4 @@ Running 7 planted negative controls...
   [NEG OK] NC5_drop_qasm_t_gate: rejected (T-count mismatch: 206 != 207)
   [NEG OK] NC6_drop_qasm_cz_gate: rejected (Quadratic phase coeff on (0,4): 4 != 0 (mod 8))
   [NEG OK] NC7_xor_G1_gives_even_weight: rejected (triorth_248_4_7: G1[0] even weight)
-ALL_VERIFICATIONS_PASSED in 2.40s
+ALL_VERIFICATIONS_PASSED in 4.57s

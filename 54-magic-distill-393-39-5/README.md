@@ -2,7 +2,9 @@
 
 > **Preprint:** [paper.tex](paper.tex), [paper.pdf](paper.pdf)
 >
-> **Companion $`d_Z = 5`$ Non-Triply-Even Factories ($`n \le 365`$):** See [`61-magic-distill-non-triply-even`](../61-magic-distill-non-triply-even/) for `[[286, 24, 5]]` ($`\gamma=1.5396`$), `[[276, 22, 5]]`, `[[365, 29, 5]]`, and `[[349, 27, 5]]` (`54` remains global $`d_Z = 5`$ $\gamma$ leader at $1.4354$).
+> **Superseded by Global $`d_Z = 5`$ Record (`[[388, 40, 5]]`):** See [`66-magic-distill-388-40-5`](../66-magic-distill-388-40-5/) for **`[[388, 40, 5]]`** (`N = 75`, $`9.70\,T/\text{state}`$, $`\gamma = 1.4118`$), strictly dominating `54` by `-5 T`, `+1 k`, and `-2` physical qubits (`54` remains intact for its triply-even `[[432, 77]]` parent construction).
+>
+> **Companion $`d_Z = 5`$ Non-Triply-Even Factories ($`n \le 365`$):** See [`61-magic-distill-non-triply-even`](../61-magic-distill-non-triply-even/) for `[[286, 24, 5]]` ($`\gamma=1.5396`$), `[[276, 22, 5]]`, `[[365, 29, 5]]`, and `[[349, 27, 5]]`.
 
 **Author:** Alexander LaVerdi
 

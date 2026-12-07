@@ -1,0 +1,50 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\title{\vspace{-1.2em}\textbf{New Global $d_Z = 5$ Pure-$T$ Magic-State Distillation Record:\\
+\texttt{[[388, 40, 5]]} via Shortened-and-Extended Triorthogonal Parents}}
+\author{Alexander LaVerdi\thanks{Prepared with AI assistance and independently verified.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Shortening Bravyi--Haah triorthogonal parents at $s$ coordinates and greedily re-extending inside the linear Clifford-corrected triorthogonal class yields intermediate-length parents whose puncturing sets a new global $d_Z = 5$ pure-$T$ magic-state distillation (MSD) record: \textbf{\texttt{[[388, 40, 5]]}} on $N = 75$ physical qubits ($9.70\,T$/state, $\gamma = \log(388/40)/\log 5 = 1.4118$), strictly dominating our previous record \texttt{[[393, 39, 5]]} ($N = 77$, $\gamma = 1.4354$) by $-5\,T$, $+1$ logical qubit, and $-2$ physical qubits. The same method also yields \textbf{\texttt{[[274, 22, 5]]}} ($\gamma = 1.5671$, strictly dominating \texttt{[[276, 22, 5]]} by $-2\,T, -1\,N$), \textbf{\texttt{[[285, 23, 5]]}} ($\gamma = 1.5639$), and \textbf{\texttt{[[248, 38, 4]]}} ($\gamma = 1.3531$). All four codes pass exact $\binom{N}{3}$ triorthogonality, CSS commutation, weight-$d_Z$ witnesses, exact vectorized meet-in-the-middle $\mathrm{UNSAT}$ proofs, and $19/19$ negative controls.
+\end{abstract}
+
+\section{Shorten-and-Extend Parent Synthesis}
+A binary linear code $P \subseteq \mathbb{F}_2^N$ supports Clifford-corrected ($S/\mathrm{CZ}$) triorthogonal puncturing whenever every generator has even weight and every pair and triple of generators has even intersection ($P^{*3} \subseteq \mathrm{even}$). Shortening $P$ at $s$ coordinates keeps the subcode supported outside those $s$ bits, remaining triorthogonal of length $N - s$ and dimension $\ge R - s$. Extending this subcode with a vector $w \in \mathbb{F}_2^{N-s}$ preserves the class iff $|w| \equiv 0 \pmod 2$ and
+\[
+  w \cdot (p \wedge p') = 0,\quad w \cdot (w_a \wedge p) = 0,\quad w \cdot (w_a \wedge w_b) = 0
+\]
+for all existing generators $p, p' \in P_{\mathrm{short}}$ and previously added vectors $w_a, w_b$. Every constraint is linear in $w$, allowing iterative nullspace re-extension that typically recovers $\approx s/2$ dimensions (e.g., turning $[432, 77]$ with $s=4$ into a $[428, 75]$ parent). Puncturing $k$ linearly independent coordinates via meet-in-the-middle column-sum search then produces new pure-$T^{\otimes k}$ factories at previously unreachable lengths.
+
+\begin{table}[h]
+\centering
+\caption{Four shortened-and-extended pure-$T$ MSD records.}
+\label{tab:r18}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcrrrl@{}}
+\toprule
+Code $[[n, k, d_Z]]$ & $N$ ($r$) & $T/k$ & $\gamma$ & Witness ($d_Z$) & Comparison ($n' \le n$) \\
+\midrule
+\textbf{\texttt{[[388, 40, 5]]}} & \textbf{75} (35) & \textbf{9.70} & \textbf{1.4118} & \texttt{[0,7,119,174,379]} & Beats \texttt{[[393,39,5]]} ($-5\,T,+1\,k,-2\,N$) \\
+\textbf{\texttt{[[285, 23, 5]]}} & 54 (31) & 12.39 & \textbf{1.5639} & \texttt{[0,1,2,10,27]} & $+2\,k$ vs.\ closure, $<1.5716$ \\
+\textbf{\texttt{[[274, 22, 5]]}} & \textbf{53} (31) & 12.45 & \textbf{1.5671} & \texttt{[0,1,2,10,13]} & Beats \texttt{[[276,22,5]]} ($-2\,T,-1\,N$) \\
+\textbf{\texttt{[[248, 38, 4]]}} & \textbf{56} (18) & 6.53 & \textbf{1.3531} & \texttt{[0,2,135,141]} & $<1.3577$ ($n' \le 248$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Independent Verification}
+Running \texttt{python3 -u verify.py} checks \texttt{SHA256SUMS}, all pairwise and triple overlaps, CSS commutation $H_X H_Z^\top = 0$, $\mathbb{F}_2$ rank $k$, $|x| \bmod 8$ phase identity, explicit weight-$d_Z$ witnesses, vectorized \texttt{uint64} NumPy meet-in-the-middle $\mathrm{UNSAT}$ proofs for weight $\le d_Z - 1$ on all four codes (plus \texttt{Cadical153} slot-SAT $\mathrm{UNSAT}$ inside the verifier for $n \le 300$, and external slot-SAT $\mathrm{UNSAT}$ verified for $[[388, 40, 5]]$), the live pure-$T$ direct-sum closure and $\gamma$ gate (\texttt{arXiv:2610.06535v1} Table~V~\cite{jain2026}, live catalogue, and prior folders), and rejects $19/19$ planted negative controls.
+
+\begin{thebibliography}{9}
+\bibitem{jain2026} S.~P.~Jain, A.~Wills, and S.~Singh, ``Symmetry and AI-assisted discovery of magic-state factories,'' \href{https://arxiv.org/abs/2610.06535}{arXiv:2610.06535v1} (2026), Table~V.
+\end{thebibliography}
+
+\end{document}

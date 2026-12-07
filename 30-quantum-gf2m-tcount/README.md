@@ -1,6 +1,6 @@
 # 30 — Record Ancilla-Free Clifford+T Counts and Executable Circuits for $\mathrm{GF}(2^m)$ Multipliers
 
-> **Update:** Records below have since been superseded for $`\mathrm{GF}(2^8)`$ (**`T = 107`** in [`51-quantum-gf28-t107`](../51-quantum-gf28-t107/)), $`\mathrm{GF}(2^{10})`$ (**`T = 143`** in [`55-quantum-gf210-t143`](../55-quantum-gf210-t143/)), and $`\mathrm{GF}(2^{12})`$ (**`T = 189`** in [`62-quantum-gf212-t189`](../62-quantum-gf212-t189/)), and extended to $`\mathrm{GF}(2^{16})`$ (**`T = 267`**) and $`\mathrm{GF}(2^{32})`$ (**`T = 571`**) in [`64-quantum-gf216-gf232-t267-t571`](../64-quantum-gf216-gf232-t267-t571/) (keep `30` intact for all nine benchmark polynomials and executable circuits).
+> **Update:** Records below have since been superseded for $`\mathrm{GF}(2^8)`$ (**`T = 107`** in [`51-quantum-gf28-t107`](../51-quantum-gf28-t107/)), $`\mathrm{GF}(2^{10})`$ (**`T = 143`** in [`55-quantum-gf210-t143`](../55-quantum-gf210-t143/)), $`\mathrm{GF}(2^{12})`$ (**`T = 189`** in [`62-quantum-gf212-t189`](../62-quantum-gf212-t189/)), and $`\mathrm{GF}(2^{11}, 2^{13}, 2^{16}, 2^{32}, 2^{64})`$ (**`T = 181, 219, 267, 571, 1396`**, plus $`\mathrm{GF}(2^{128}) = 3102`$ and $`\mathrm{GF}(2^{163}) = 4108`$) in [`64-quantum-gf216-gf232-t267-t571`](../64-quantum-gf216-gf232-t267-t571/) (keep `30` intact for all nine benchmark polynomials and executable circuits).
 
 ## Results
 

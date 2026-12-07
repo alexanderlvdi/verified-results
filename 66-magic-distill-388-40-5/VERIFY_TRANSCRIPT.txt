@@ -1,0 +1,32 @@
+SHA256SUMS: OK (8 files)
+MAIN cert_sx286_d4_k38 [[248,38,4]] exact_checks_pass= True {'triorthogonal': True, 'css_commute': True, 'k': 38, 'phase_identity_exact': True, 'phase_identity_checked': 4000, 'logical_T_powers': [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], 'witness_ok': True, 'enum_no_weight<=d-1': True, 'z3_weight<=d-1': 'unsat'}
+SOTA_GATE strict_improvement= True | non-dominated and gamma=1.3531 < best known gamma 1.3577 among d=4, n'<=248
+MAIN cert_sx_298_54_s2_r1_d5 [[274,22,5]] exact_checks_pass= True {'triorthogonal': True, 'css_commute': True, 'k': 22, 'phase_identity_exact': True, 'phase_identity_checked': 4000, 'logical_T_powers': [1, 1, 5, 3, 7, 3, 7, 3, 5, 5, 7, 7, 5, 5, 1, 1, 1, 7, 7, 5, 5, 1], 'witness_ok': True, 'enum_no_weight<=d-1': True, 'z3_weight<=d-1': 'unknown(timeout 60s)'}
+SOTA_GATE strict_improvement= True | non-dominated and gamma=1.5671 < best known gamma 1.5937 among d=5, n'<=274
+MAIN cert_sx_310_55_s2_r1_d5 [[285,23,5]] exact_checks_pass= True {'triorthogonal': True, 'css_commute': True, 'k': 23, 'phase_identity_exact': True, 'phase_identity_checked': 4000, 'logical_T_powers': [7, 1, 5, 7, 1, 1, 1, 7, 5, 5, 7, 1, 7, 5, 1, 5, 5, 1, 1, 7, 1, 3, 1], 'witness_ok': True, 'enum_no_weight<=d-1': True, 'z3_weight<=d-1': 'unknown(timeout 60s)'}
+SOTA_GATE strict_improvement= True | non-dominated and gamma=1.5639 < best known gamma 1.5716 among d=5, n'<=285
+MAIN cert_sx_432_77_s4_r5_d5 [[388,40,5]] exact_checks_pass= True {'triorthogonal': True, 'css_commute': True, 'k': 40, 'phase_identity_exact': True, 'phase_identity_checked': 4000, 'logical_T_powers': [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], 'witness_ok': True, 'enum_no_weight<=d-1': True, 'z3_weight<=d-1': 'not_run(n>300: CaDiCaL/HiGHS exceed budget; exact MITM enumeration above is the proof)'}
+SOTA_GATE strict_improvement= True | non-dominated and gamma=1.4118 < best known gamma 1.5396 among d=5, n'<=388
+NEG 1 broken triple/pair overlap (2-bit flip in G1 row): verify_ok=False -> control PASS | triorthogonality: pair 0,18
+NEG 2 CSS non-commuting X stabilizer added: verify_ok=False -> control PASS | H_X H_Z^T != 0
+NEG 3 rank/logical-count shift (k+1 claim): verify_ok=False -> control PASS | k mismatch computed 38 claimed 39
+NEG 4 unproved d+1 distance claim (witness check skipped; distance search must reject): verify_ok=False -> control PASS | weight-4 logical [37, 40, 174, 245]
+NEG 5 planted fake weight-d witness: verify_ok=False -> control PASS | bad weight-d witness
+NEG 6 [[14,2,2]] planted weight-2 logical, claimed d=3 (witness check skipped): verify_ok=False -> control PASS | weight-2 logical [6, 7]
+POS-CONTROL [[14,2,2]] d=2 exact verify: True 
+NEG 7 sub-SOTA tie [[14,2,2]] rejected by SOTA gate: PASS | dominated/tied by known [[14,2,2]]
+NEG 8 tie [[15,1,3]] rejected: PASS | dominated/tied by known [[15,1,3]]
+NEG 9 triple-only overlap break (pairs/weights intact): verify_ok=False -> control PASS | triorthogonality: triple 0,1,2
+NEG 10 direct-sum [[126,22,3]]=2x[[63,11,3]] rejected: PASS | dominated/tied by known [[124,22,3]]
+NEG 11 direct-sum [[232,24,4]]=2x[[116,12,4]] rejected: PASS | dominated/tied by known [[224,32,4]]
+NEG 12 direct-sum [[254,10,5]]=2x[[127,5,5]] rejected: PASS | dominated/tied by known [[244,12,5]]
+NEG 13 tie with round-5 record [[224,32,4]] rejected: PASS | dominated/tied by known [[224,32,4]]
+NEG 14 direct-sum [[488,24,5]]=2x[[244,12,5]] (round-6 record) rejected: PASS | dominated/tied by known [[286,24,5]]
+NEG 15 tie [[430,82,4]] (2610.06535 Table 5) rejected: PASS | dominated/tied by known [[428,82,4]]
+NEG 16 tie [[476,36,5]] = 2x[[238,18,5]] (catalogue) rejected: PASS | dominated/tied by known [[393,39,5]]
+NEG 17 tie [[244,12,6]] (catalogue d=6) rejected: PASS | dominated/tied by known [[244,12,6]]
+NEG 18 tie [[424,22,6]] (catalogue d=6) rejected: PASS | dominated/tied by known [[424,22,6]]
+NEG 19 tie with round-15 record [[209,47,3]] rejected: PASS | dominated/tied by known [[209,47,3]]
+NEG_CONTROLS passed 19/19
+TOTAL_RUNTIME_S 127.19
+ALL_PASS

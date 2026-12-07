@@ -108,7 +108,7 @@ python3 verify.py                  # ~11 s, exit 0
 python3 verify.py --recompute-fl    # adds p = 43 … 61, ~5 min
 ```
 
-One environmental caveat: this laptop runs `baku-laptop-guard`, which sends `SIGTERM` to any
+One environmental caveat: this laptop runs `laptop-guard`, which sends `SIGTERM` to any
 process whose command line contains `/tmp/...` once it has burnt ~120 CPU-seconds. That kills the
 engine during `p = 47` and above, because `verify.py` compiles it into a `TemporaryDirectory`
 (there is deliberately no scope reduction — the full from-scratch recomputation is the point).

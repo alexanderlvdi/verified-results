@@ -1,6 +1,6 @@
 SHA256SUMS OK (6 files)
 SYM  gf2_8_T108_sym.txt vs SOTA 113        T=108 P=0x11b ACCEPT T=108 < sota 113; signature exact; [PASS]
-MAIN /home/alex/baku-verified-results/51-quantum-gf28-t107/gf2_8_T107.txt vs SOTA 113 T=107 P=0x11b ACCEPT T=107 < sota 113; signature exact; exhaustive phase on all 16777216 states = S/CZ Clifford, global phase +1 [PASS] 42.5s
+MAIN ./gf2_8_T107.txt vs SOTA 113 T=107 P=0x11b ACCEPT T=107 < sota 113; signature exact; exhaustive phase on all 16777216 states = S/CZ Clifford, global phase +1 [PASS] 42.5s
 NC1 parity bitflip                         T=107 P=0x11b REJECT signature mismatch (deg1) [PASS] 0.0s
 NC2 dropped T row                          T=106 P=0x11b REJECT signature mismatch (deg1) [PASS] 0.0s
 NC3 duplicated row                         T=108 P=0x11b REJECT signature mismatch (deg1) [PASS] 0.0s

@@ -13,9 +13,9 @@ An exact-distance-proved, $(3,6)$-biregular CSS quantum LDPC code **`[[372, 20, 
 Over the group algebra $`R = \mathbb{F}_2[\mathbb{Z}_{93}]`$ ($m = 93$, $n = 4m = 372$), define
 $$M = \begin{pmatrix} x^2 & x^{75} \\ x^7 & x^{26} \end{pmatrix}, \qquad A = I_2 + M = \begin{pmatrix} 1 + x^2 & x^{75} \\ x^7 & 1 + x^{26} \end{pmatrix},$$
 $$B = x^{38} I_2 + \operatorname{adj}(x^7 M) = \begin{pmatrix} x^{38} + x^{33} & x^{82} \\ x^{14} & x^{38} + x^9 \end{pmatrix},$$
-and set $`H_X = [A \mid B]`$ and $`H_Z = [B^\top \mid A^\top]`$. Since $\operatorname{adj}(M) = \operatorname{tr}(M) I_2 + M$ for any $2 \times 2$ matrix over a commutative ring, $B = (x^{38} + x^9 + x^{33}) I_2 + x^7 M$ is a polynomial in $M$, so $AB = BA$ holds identically and
+and set $`H_X = [A \mid B]`$ and $`H_Z = [B^\top \mid A^\top]`$. Since $`\operatorname{adj}(M) = \operatorname{tr}(M) I_2 + M`$ for any $2 \times 2$ matrix over a commutative ring, $`B = (x^{38} + x^9 + x^{33}) I_2 + x^7 M`$ is a polynomial in $M$, so $AB = BA$ holds identically and
 $$H_X H_Z^\top = A (B^\top)^\top + B (A^\top)^\top = AB + BA = 0 \pmod 2.$$
-Unlike Lifted Product `LP-22` codes (where $B = b I_2$ is scalar-diagonal), $B$ has non-zero off-diagonal blocks ($x^{82}, x^{14}$).
+Unlike Lifted Product `LP-22` codes (where $`B = b I_2`$ is scalar-diagonal), $B$ has non-zero off-diagonal blocks ($x^{82}, x^{14}$).
 
 ## Exact Verification Summary
 
