@@ -1,0 +1,14 @@
+[SHA256SUMS] Verified 6 files OK
+[EXACT VERIFIED] code_448_24_20.json: [[448,24,20]] w=6 col=3 kd2/n=21.43 |Aut|=112 (Z_leaves=7331, X_leaves=7420, Cadical195 UNSAT <= 19 in 12.47s wall / 30.49s SAT)
+
+--- Running 7 Planted Negative Controls ---
+  [PASS neg] neg1_non_commuting_weight_preserving: rejected cleanly (Comm2x2_112_C4xC28_448_24_20: CSS commutation HX @ HZ^T != 0 (mod 2))
+  [PASS neg] neg2_weight_exceeds_6: rejected cleanly (Comm2x2_112_C4xC28_448_24_20: check weight 7 > 6)
+  [PASS neg] neg3_disconnected_tanner: rejected cleanly (Disconnected Tanner graph: visited 448/896 qubits)
+  [PASS neg] neg4_wrong_k: rejected cleanly (Comm2x2_112_C4xC28_448_24_20: GF(2) rank gives k=24 != claimed 25)
+  [PASS neg] neg5_witness_is_stabilizer: rejected cleanly (Comm2x2_112_C4xC28_448_24_20: witness_Z is in rowspace(HX) (trivial stabilizer))
+  [PASS neg] neg6_fake_distance_caught_by_sat: rejected cleanly (Comm2x2_112_C4xC28_fake_d12_actually_10: SAT counterexample found in Comm2x2_112_C4xC28_fake_d12_actually_10_Z with weight 10 <= d-1: [0, 1, 106, 131, 184, 224, 225, 330, 355, 408])
+  [PASS neg] neg7_fake_automorphism: rejected cleanly (HX not invariant under aut_generator 0)
+  All 7 negative controls rejected cleanly!
+
+ALL_VERIFICATIONS_PASSED in 18.98s

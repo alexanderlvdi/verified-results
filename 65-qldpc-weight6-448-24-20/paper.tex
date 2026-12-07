@@ -1,0 +1,62 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\title{\vspace{-1.2em}\textbf{A Weight-6 \texttt{[[448, 24, 20]]} CSS Quantum LDPC Code\\
+over $\mathbb{F}_2[C_4 \times C_{28}]$ with Exact SAT Distance Proof}}
+\author{Alexander LaVerdi\thanks{Prepared with AI assistance and independently verified.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present \textbf{\texttt{[[448, 24, 20]]}}, an exact-distance-verified $(3,6)$-biregular CSS quantum LDPC code over the non-cyclic abelian group algebra $\mathbb{F}_2[C_4 \times C_{28}]$ ($m = 112$, $n = 4m = 448$, check weight $w = 6$, uniform column weight $3$, $kd^2/n = 21.43$). Using a commuting $2 \times 2$ adjugate matrix-polynomial CSS ansatz, connected-cluster orbit branching ($7{,}331$ $Z$-sector and $7{,}420$ $X$-sector leaves) paired with \texttt{Cadical195} certifies $\mathrm{UNSAT}$ for all non-trivial logical operators of weight $\le 19$ in both sectors, while explicit weight-$20$ witnesses establish $d_X = d_Z = 20$. At $w = 6$ and proved $d = 20$, \texttt{[[448, 24, 20]]} advances the $(k \ge 24, d = 20)$ Pareto frontier by $+4$ logical qubits ($+20\%$) over our \texttt{[[360, 20, 20]]} and \texttt{[[372, 20, 20]]} codes, $+10$ qubits ($+71.4\%$) over Liang et al.~\cite{liang2025} (\texttt{[[372, 14, 20]]}), $+12$ qubits over Qian and Li~\cite{qian2026} (\texttt{[[336, 12, 20]]}), and $+12$ qubits and $+2$ distance over Bravyi et al.~\cite{bravyi2024} (\texttt{[[288, 12, 18]]}).
+\end{abstract}
+
+\section{Commuting $2\times 2$ Adjugate Construction}
+Let $R = \mathbb{F}_2[C_4 \times C_{28}]$ ($m = 112$, $n = 4m = 448$). Taking block shift indices $(a, b, c, d, \delta) = (1, 68, 53, 34, 45)$ in the canonical $C_4 \times C_{28}$ indexing, define
+\begin{align*}
+  A &= \begin{pmatrix} 1 + x^{1} & x^{68} \\ x^{53} & 1 + x^{34} \end{pmatrix}, &
+  B &= \begin{pmatrix} x^{45} + x^{34} & x^{68} \\ x^{53} & x^{45} + x^{1} \end{pmatrix},
+\end{align*}
+and form $H_X = [A \mid B]$, $H_Z = [B^\top \mid A^\top] \in \mathbb{F}_2^{224 \times 448}$. Because $B = (x^{45} + x^1 + x^{34})I_2 + A$ in the commutative algebra $R$, $AB = BA$ identically and $H_X H_Z^\top = AB + BA = 0 \pmod 2$.
+
+Each row of $H_X$ and $H_Z$ has exact weight $w = 6$, each column has uniform weight $3$, the Tanner graph is connected over all $448$ qubits, and $\operatorname{rk}_{\mathbb{F}_2}(H_X) = \operatorname{rk}_{\mathbb{F}_2}(H_Z) = 212$, giving $k = 448 - 212 - 212 = 24$. Two explicit block-translation generators induce a stabilizer automorphism subgroup of order $112$ acting in four orbits of $112$ qubits.
+
+\section{SOTA Comparison and Distance Certification}
+Table~\ref{tab:sota} compares \texttt{[[448, 24, 20]]} with prior weight-$6$ CSS qLDPC codes having proved exact distance.
+
+\begin{table}[h]
+\centering
+\caption{Weight-$6$ CSS qLDPC codes with proved exact distance.}
+\label{tab:sota}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcrrrl@{}}
+\toprule
+Code / Source & $w$ & $n$ & $k$ & $d$ & $kd^2/n$ \\
+\midrule
+Bravyi et al.~\cite{bravyi2024} & 6 & 288 & 12 & 18 & 13.50 \\
+Qian \& Li~\cite{qian2026} & 6 & 336 & 12 & 20 & 14.29 \\
+Liang et al.~\cite{liang2025} & 6 & 372 & 14 & 20 & 15.05 \\
+Prior (56, \texttt{comm2x2} $\mathbb{Z}_{93}$) & 6 & 372 & 20 & 20 & 21.51 \\
+Prior (57, \texttt{LP-22} $C_3{\times}C_3{\times}D_{10}$) & 6 & 360 & 20 & 20 & \textbf{22.22} \\
+\textbf{This work (65, $C_4{\times}C_{28}$)} & \textbf{6} & \textbf{448} & \textbf{24} & \textbf{20} & \textbf{21.43} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+To prove $d_Z = d_X = 20$ exactly, \texttt{cluster\_split.cpp} decomposes the search for weight-$\le 19$ logical operators across the four $112$-qubit automorphism orbits using connected-cluster parity-check branching (\texttt{stop\_rem=2}), producing $7{,}331$ $Z$-sector leaves and $7{,}420$ $X$-sector leaves. Parallel \texttt{Cadical195} totalizer cardinality SAT proves every leaf $\mathrm{UNSAT}$, while explicit weight-$20$ witnesses verify $d_X = d_Z = 20$.
+
+\section{Verification}
+Running \texttt{python3 -u verify.py} checks \texttt{SHA256SUMS}, $(3,6)$ regularity, Tanner connectedness, exact $\mathbb{F}_2$ rank $212$, $|\mathrm{Aut}| = 112$, both weight-$20$ logical witnesses, all $14{,}751$ cluster leaves via \texttt{Cadical195}, and rejects $7/7$ planted negative controls (including \texttt{neg6}, a $(3,6)$-regular connected $C_4 \times C_{28}$ mutant falsely claiming $d=12$ and caught at weight $10$).
+
+\begin{thebibliography}{9}
+\bibitem{bravyi2024} S.~Bravyi et al., \emph{High-threshold and low-overhead fault-tolerant quantum memory}, Nature \textbf{627} (2024), \texttt{arXiv:2308.07915}.
+\bibitem{liang2025} Z.~Liang et al., PRX Quantum (2025), \texttt{arXiv:2503.03827}, Table~VIII.
+\bibitem{qian2026} R.~Qian and L.~Li, \texttt{arXiv:2608.08996v1} (2026), Table~1.
+\end{thebibliography}
+
+\end{document}

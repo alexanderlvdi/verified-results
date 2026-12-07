@@ -1,6 +1,8 @@
 # Weight-6 Non-Abelian `LP-22` qLDPC Breakthrough: `[[360, 20, 20]]` ($`kd^2/n = 22.22`$)
 
 > **Preprint:** [paper.tex](paper.tex), [paper.pdf](paper.pdf)
+>
+> **Higher-Rate `d = 20` Frontier (`k = 24`):** See [`65-qldpc-weight6-448-24-20`](../65-qldpc-weight6-448-24-20/) for our commuting $2 \times 2$ adjugate **`[[448, 24, 20]]`** code (`+4` logical qubits at $d=20$; `57` remains our peak $`kd^2/n = 22.22`$ code).
 
 **Author:** Alexander LaVerdi
 
