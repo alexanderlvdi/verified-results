@@ -1,0 +1,16 @@
+[PASS] SHA256SUMS verified
+[PASS] 30q stats: q=30, T=131, T-depth=106, meas=14, gates=3235
+[PASS] 26q stats: q=26, T=128, T-depth=119, meas=36, gates=1319
+[PASS] 30q exhaustive branch check: PASS! Verified ALL 256 inputs + nonzero y-masks across 4325376 projective X-measurement branches in 1.30s! (Exact +1 phase, 0 ancilla leakage)
+[PASS] 26q inductive 2^36 check: EXACT INDUCTIVE 2^36-BRANCH PROOF PASS! tested=768 (x,y) pairs in 0.016s
+[PASS] 26q targeted branch cross-check: PASS! Verified ALL 256 inputs + nonzero y-masks across 13952 projective X-measurement branches in 0.12s! (Exact +1 phase, 0 ancilla leakage)
+[PASS] FIPS-197 derived AES-128 counts: 200 fwd S-boxes -> 25,600 T (26q) / 26,200 T (30q)
+[NEG PASS 1/8] NC1_30q_tamper_T -> REJECTED (rc=3)
+[NEG PASS 2/8] NC2_30q_drop_CZ -> REJECTED (rc=3)
+[NEG PASS 3/8] NC3_30q_wrong_output -> REJECTED (rc=3)
+[NEG PASS 4/8] NC4_30q_ancilla_leak -> REJECTED (rc=3)
+[NEG PASS 5/8] NC5_26q_tamper_T -> REJECTED (rc=11)
+[NEG PASS 6/8] NC6_26q_drop_CZ -> REJECTED (rc=11)
+[NEG PASS 7/8] NC7_26q_drop_Z -> REJECTED (rc=11)
+[NEG PASS 8/8] NC8_26q_nonlocal_cbit -> REJECTED (rc=10)
+ALL_VERIFICATIONS_PASSED in 4.18s
