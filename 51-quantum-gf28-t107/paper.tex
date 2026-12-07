@@ -1,0 +1,62 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.78in}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Ancilla-Free $\mathrm{GF}(2^8)$ Quantum Multiplication at $T = 107$ via Symmetry-Orbit Meet-in-the-Middle and Kicked TODD}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+
+\begin{abstract}
+We lower the ancilla-free ($24$-qubit) Clifford$+T$ $T$-count for $\mathrm{GF}(2^8)$ finite-field multiplication to $\mathbf{107}$ over $P(x) = x^8 + x^4 + x^3 + x + 1$ (\texttt{0x11b}, CNOT-isomorphic to any irreducible degree-$8$ polynomial over $\F_2$). Restricting to orbits of the order-$36$ symmetry group $\langle F^4, C, S, \mu_3 \rangle$ and executing an exact meet-in-the-middle search over $2$--$4$ size-$18$ orbits plus small-orbit components yields a symmetric certificate at $T = 108$, which kicked TODD reduces to $T = 107$. This improves published 2024--2026 baselines (\texttt{FastTODD} and \texttt{VarTODD+GigaEvo} at $123$, \texttt{AlphaTensor-Quantum} at $168$, \texttt{arXiv:2603.29894v2} Table~1) by $16\,T$ ($-13.0\%$) and improves our previous record ($113$) by $6\,T$. Exact cubic signature and mod-$8$ phase equivalence are exhaustively verified over all $2^{24} = 16{,}777{,}216$ basis states.
+\end{abstract}
+
+\noindent\textit{Disclosure:} Prepared with AI assistance and independently verified.
+
+\section{Main Result and Literature Comparison}
+Because any two irreducible degree-$8$ polynomials over $\F_2$ define $\F_2$-isomorphic fields, ancilla-free $3m$-qubit multiplication $|a,b,c\rangle \mapsto |a,b,c \oplus (ab \bmod P)\rangle$ has identical optimal $T$-count up to input/output $\mathrm{CNOT}$ basis conjugation. Table~\ref{tab:gf28} compares our $T = 108$ (symmetric) and $T = 107$ constructions against prior published bounds~\cite{ruiz2024,vandaele2025,fisher2026} and our earlier record.
+
+\begin{table}[h]
+\centering
+\caption{Ancilla-free ($24$-qubit) $T$-count bounds for $\mathrm{GF}(2^8)$ multiplication.}
+\label{tab:gf28}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Method / Reference & $T$-Count & Improvement of $T=107$ & Artifact / Source \\
+\midrule
+\texttt{AlphaTensor-Quantum}~\cite{ruiz2024,fisher2026} & $168$ & $-61\,T$ ($-36.3\%$) & \cite{fisher2026} Table~1 \\
+\texttt{FastTODD}~\cite{vandaele2025,fisher2026} & $123$ & $-16\,T$ ($-13.0\%$) & \cite{fisher2026} Table~1 \\
+\texttt{VarTODD + GigaEvo}~\cite{fisher2026} & $123$ & $-16\,T$ ($-13.0\%$) & \cite{fisher2026} Table~1 \\
+Prior \texttt{30-quantum-gf2m-tcount} (\texttt{0x11d}) & $113$ & $-6\,T$ ($-5.3\%$) & \texttt{WIN\_gf2\_8.txt} \\
+Symmetric orbit MITM ($\langle F^4, C, S, \mu_3 \rangle$) & $108$ & $-1\,T$ via TODD & \texttt{gf2\_8\_T108\_sym.txt} \\
+\textbf{Kicked TODD from $108$ (this work, \texttt{0x11b})} & \textbf{107} & \textbf{New record} & \texttt{gf2\_8\_T107.txt} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Symmetry-Orbit Meet-in-the-Middle and Kicked TODD}
+Under the order-$36$ group $H = \langle F^4, C, S, \mu_3 \rangle$ acting on $\F_2^{24}$ ($471{,}995$ orbits generating $428$ distinct cubic equations of rank $64$), quotienting modulo the rank-$36$ span of small orbits allows an exact meet-in-the-middle search over combinations of $2$--$4$ size-$18$ orbits plus small-orbit subsets ($\le 39$), finding $T = 108$ (\texttt{gf2\_8\_T108\_sym.txt}) and proving $108$ minimal within that sub-class. Applying kicked TODD reduces this symmetric starting point to $T = 107$ (\texttt{gf2\_8\_T107.txt}).
+
+\section{Exhaustive $2^{24}$-State Verification}
+The standalone verifier (\texttt{verify.py}, using \texttt{numpy}) checks \texttt{SHA256SUMS}, Rabin irreducibility of \texttt{0x11b}, exact $\F_2$ degree-$1$, degree-$2$, and degree-$3$ phase signatures on both \texttt{gf2\_8\_T107.txt} and \texttt{gf2\_8\_T108\_sym.txt}, and exhaustively evaluates all $2^{24} = 16{,}777{,}216$ computational basis states on \texttt{gf2\_8\_T107.txt} to verify exact mod-$8$ equivalence with an $S/\mathrm{CZ}$ Clifford residual and $+1$ global phase, rejecting $8/8$ planted negative controls.
+
+\begin{thebibliography}{9}
+\bibitem{ruiz2024} F.~J.~R. Ruiz et al., ``Quantum Circuit Optimization with AlphaTensor,'' \href{https://arxiv.org/abs/2402.14396}{arXiv:2402.14396} (2024).
+\bibitem{vandaele2025} V.~Vandaele, ``Lower T-count with faster algorithms,'' \emph{Quantum} \textbf{9}, 1860 (2025), \href{https://arxiv.org/abs/2407.08695}{arXiv:2407.08695v2}.
+\bibitem{fisher2026} D.~Fisher, V.~Khrulkov, M.~Saygin, I.~Oseledets, and S.~Straupe, ``LLM-Guided Evolutionary Search for Algebraic T-Count Optimization,'' \href{https://arxiv.org/abs/2603.29894}{arXiv:2603.29894v2} (2026), Table~1.
+\end{thebibliography}
+
+\end{document}

@@ -32,4 +32,4 @@ NEG  QASM dropped cz gate (GF(2^11))                  -> REJECTED (Clifford CZ c
 NEG  QASM dropped cx gate (GF(2^12))                  -> REJECTED (non-basis Clifford correction inside diagonal block)
 NEG  QASM dropped cx pair around T (GF(2^13))         -> REJECTED (odd linear column weight at index 1)
 
-VERIFY PASS: all 9 GF(2^m) records, 7 OpenQASM circuits, F_2[x]/(x^2)=15 optimality, and 13 negative controls verified in 1.10s.
+VERIFY PASS: all 9 GF(2^m) records, 7 OpenQASM circuits, F_2[x]/(x^2)=15 optimality, and 13 negative controls verified in 1.02s.

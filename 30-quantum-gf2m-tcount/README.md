@@ -1,5 +1,7 @@
 # 30 — Record Ancilla-Free Clifford+T Counts and Executable Circuits for $\mathrm{GF}(2^m)$ Multipliers
 
+> **Update:** The $`\mathrm{GF}(2^8)`$ record below ($T = 113$) has since been superseded by **`T = 107`** in [`51-quantum-gf28-t107`](../51-quantum-gf28-t107/) (keep `30` intact for all nine benchmark polynomials and executable circuits).
+
 ## Results
 
 We establish new strict upper bounds on the ancilla-free ($3m$-qubit) Clifford+T $T$-count of finite-field multiplication $|a,b,c\rangle \mapsto |a,b,c \oplus (ab \bmod p)\rangle$ across nine benchmark fields, beating the best published results in [arXiv:2603.29894v2](https://arxiv.org/abs/2603.29894) (Table 1), [arXiv:2602.15285v2](https://arxiv.org/abs/2602.15285), [arXiv:2407.08695v2](https://arxiv.org/abs/2407.08695), and [arXiv:2612.03497v1](https://arxiv.org/abs/2612.03497).
