@@ -1,0 +1,13 @@
+SHA256SUMS OK (14 files)
+PASS gf_2pow10_mult_comp1: m=30, T=153 (< pub 157), total_gates=1657
+PASS hamming_15_high_block8: m=58, T=95 (< pub 97), total_gates=2146
+PASS qcla_mod_7_block2: m=59, T=100 (< pub 102), total_gates=2333
+Running 7 planted negative controls...
+  NEG PASS (NC1_bitflip)
+  NEG PASS (NC2_drop_row)
+  NEG PASS (NC3_dup_row)
+  NEG PASS (NC4_zero_row)
+  NEG PASS (NC5_tie_rejected)
+  NEG PASS (NC6_corrupt_qasm_clifford)
+  NEG PASS (NC7_broken_cnot_uncompute)
+ALL_PASS elapsed=1.24s

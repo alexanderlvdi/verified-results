@@ -1,0 +1,41 @@
+[
+  {
+    "circuit": "gf_2pow10_mult_comp1",
+    "npz": "multiplication_finite_fields_no_gadgets.npz",
+    "m": 30,
+    "rank": 30,
+    "atq": 196,
+    "fasttodd": 193,
+    "tohpe": 195,
+    "rm_lns": 194,
+    "best_pub": 157,
+    "new_t": 153,
+    "total_gates": 1657
+  },
+  {
+    "circuit": "hamming_15_high_block8",
+    "npz": "benchmarks_no_gadgets.npz",
+    "m": 58,
+    "rank": 48,
+    "atq": 100,
+    "fasttodd": 100,
+    "tohpe": 100,
+    "rm_lns": 97,
+    "best_pub": 97,
+    "new_t": 95,
+    "total_gates": 2146
+  },
+  {
+    "circuit": "qcla_mod_7_block2",
+    "npz": "benchmarks_no_gadgets.npz",
+    "m": 59,
+    "rank": 54,
+    "atq": 104,
+    "fasttodd": 104,
+    "tohpe": 104,
+    "rm_lns": 102,
+    "best_pub": 102,
+    "new_t": 100,
+    "total_gates": 2333
+  }
+]

@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\title{\textbf{Strict $T$-Count Records on the AlphaTensor-Quantum 60-Circuit Suite and $\mathrm{GF}(2^{10})$ Multiplication}}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+
+\begin{abstract}
+We present three strict new $T$-count upper bounds on the canonical 60-circuit \texttt{no\_gadgets} phase-polynomial suite of \texttt{AlphaTensor-Quantum} (Ruiz et al., 2024): $T = 153$ for \texttt{gf\_2pow10\_mult\_comp1} ($\mathrm{GF}(2^{10})$ multiplication on $m=30$ qubits, improving the prior best $157$ by $4$), $T = 95$ for \texttt{hamming\_15\_high\_block8} ($m=58$, active $\mathbb{F}_2$-rank $48$, improving the prior best $97$ by $2$), and $T = 100$ for \texttt{qcla\_mod\_7\_block2} ($m=59$, active $\mathbb{F}_2$-rank $54$, improving the prior best $102$ by $2$). Across the full 60-circuit suite, these three records strictly improve all published 2024--2026 baselines, two finite-field components (\texttt{gf\_2pow6\_mult\_comp1} and \texttt{gf\_2pow8\_mult\_comp1}) map isomorphically to previously established bounds $71$ and $113$, and all remaining circuits match published best bounds with zero regressions. Each construction is delivered as an explicit parity-matrix certificate and an executable OpenQASM~2.0 Clifford$+T$ circuit over $\{\texttt{cx}, \texttt{cz}, \texttt{s}, \texttt{sdg}, \texttt{z}, \texttt{t}\}$ with zero ancillas, zero $T^\dagger$ gates, and exact $+1$ global phase, verified end-to-end by a standalone Python~3 standard-library checker.
+\end{abstract}
+
+\noindent\textit{Disclosure:} Prepared with AI assistance and independently verified.
+
+\section{Summary of New Records}
+Optimizing the $T$-count of a Hadamard-free Clifford$+T$ phase-polynomial circuit on $m$ qubits reduces to decomposing its symmetric trilinear $\mathbb{Z}_2$ phase signature tensor $S_3 \in \bigwedge^3 \mathbb{F}_2^m$ (together with linear and quadratic $\mathbb{Z}_8$ phase terms $(S_1,S_2)$ corrected afterward by Clifford gates) into a minimal set of parity vectors $P \in \mathbb{F}_2^{T \times m}$ such that
+\[
+S_3(i,j,k) \equiv \sum_{t=1}^{T} P_{t,i} P_{t,j} P_{t,k} \pmod 2 \qquad (0 \le i < j < k < m).
+\]
+Table~\ref{tab:sota} compares our three new constructions against all published baselines on the canonical \texttt{AlphaTensor-Quantum} (\texttt{ATQ}) \texttt{no\_gadgets} suite~\cite{ruiz2024}: \texttt{TOHPE} and \texttt{FastTODD}~\cite{vandaele2025}, tensor-rank and model-reduction optimization~\cite{khoruzhii2026}, Reed--Muller anchored local neighborhood search (\texttt{tcount-rm-lns})~\cite{wang2026}, and evolutionary variable-length TODD (\texttt{VarTODD+GigaEvo})~\cite{fisher2026}.
+
+\begin{table}[h]
+\centering
+\caption{Strict new $T$-count records on the \texttt{AlphaTensor-Quantum} \texttt{no\_gadgets} suite.}
+\label{tab:sota}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Benchmark Circuit & $m$ & Rank & \texttt{ATQ}~\cite{ruiz2024} & \texttt{TOHPE}~\cite{vandaele2025,wang2026} & \texttt{FastTODD}~\cite{vandaele2025,wang2026} & \texttt{rm-lns}~\cite{wang2026} & \texttt{VarTODD}~\cite{fisher2026} & \textbf{New $T$} & Gates \\
+\midrule
+\texttt{gf\_2pow10\_mult\_comp1} & 30 & 30 & 196 & 195 & 193 & 194 & 157 & \textbf{153} & 1,657 \\
+\texttt{hamming\_15\_high\_block8} & 58 & 48 & 100 & 100 & 100 & 97 & --- & \textbf{95} & 2,146 \\
+\texttt{qcla\_mod\_7\_block2} & 59 & 54 & 104 & 104 & 104 & 102 & --- & \textbf{100} & 2,333 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+For \texttt{gf\_2pow10\_mult\_comp1}, Khoruzhii, Gel\ss, and Pokutta~\cite{khoruzhii2026} (Table~1) report $185$ (\texttt{Auto}) and $173$ (\texttt{+MC}), while Fisher et al.~\cite{fisher2026} (Table~1, $K$-branch) report $157$. On the full 60-circuit suite, \texttt{gf\_2pow6\_mult\_comp1} and \texttt{gf\_2pow8\_mult\_comp1} are $\mathbb{F}_2$-linearly isomorphic to $\mathrm{GF}(2^6)$ ($T=71$) and $\mathrm{GF}(2^8)$ ($T=113$), \texttt{gf\_2pow7\_mult\_comp1} reaches $T=103$ (beating \texttt{ATQ} and \cite{wang2026} at $104$ and tying \texttt{FastTODD}/\texttt{TOHPE}, while~\cite{fisher2026} reports $101$ on $\mathrm{GF}(2^7)$), and all remaining $54$ circuits match published best bounds (including \texttt{unary\_iteration\_n5} at $m=72$, $T=127$).
+
+\section{Constructions and Algorithms}
+\subsection{Local-Ring $\mathbb{F}_4[u]/(u^2)$ Mixed-CRT Multiplier for $\mathrm{GF}(2^{10})$}
+Representing $\mathrm{GF}(2^{10}) \cong \mathrm{GF}(2^2)[u]/(p_5(u))$ embeds polynomial multiplication as degree-$4$ multiplication over $\mathbb{F}_4$, whose product has degree at most $8$ ($9$ $\mathbb{F}_4$-coefficients). Evaluating via Chinese Remainder Theorem at four squared points $(u - c)^2$ for $c \in \mathbb{F}_4$—each solved over the local ring $\mathbb{F}_4[u]/(u^2)$ at $T = 35$ (below the naive $39$)—together with $\infty$ ($T = 17$) produces an exact $4 \cdot 35 + 17 = 157$ multiplier prior to global post-optimization. Applying exact $\phi$-projected TODD and anchored Reed--Muller $\mathrm{RM}(m-4, m)$ $4$-cube neighborhood search~\cite{wang2026} compresses this decomposition to $T = 153$, which is mapped via an explicit $\mathbb{F}_2$-linear field isomorphism to match \texttt{gf\_2pow10\_mult\_comp1} bit-for-bit.
+
+\subsection{Rank Compression and Exact $\phi$-Projected TODD + RM LNS}
+For large phase-polynomial blocks with inactive linear directions, we first compress each reference decomposition to its active $\mathbb{F}_2$ column subspace ($48$ of $58$ qubits for \texttt{hamming\_15\_high\_block8}; $54$ of $59$ qubits for \texttt{qcla\_mod\_7\_block2}). Because \texttt{ATQ} releases up to $10$ inequivalent reference decompositions per benchmark, seeding \texttt{hamming\_15\_high\_block8} from its second decomposition (\texttt{atq\_d1}) combined with exact Gaussian-reduced TODD nullspace coset projection (\texttt{solve\_coset\_exact}) and overlapping $2$-cube $\to$ $3$-cube $\to$ $4$-cube moves in $\mathrm{RM}(m-4, m)$ yields $T = 95$; the same pipeline on \texttt{qcla\_mod\_7\_block2} yields $T = 100$.
+
+\subsection{Executable OpenQASM 2.0 Circuit Synthesis}
+Given the final parity matrix $P \in \mathbb{F}_2^{T \times m}$ and reference linear/quadratic phase discrepancies relative to the $\mathbb{Z}_8$ signature $(c_1, c_2, S_3)$ of the \texttt{ATQ} reference matrix, we synthesize a greedy nearest-parity \texttt{cx} network emitting \texttt{t} gates on each target parity, uncompute the linear basis transformation back to the identity qubit map via Gauss--Jordan \texttt{cx} elimination, and cancel all residual $\mathbb{Z}_8$ linear and quadratic phases using exact diagonal Clifford gates $\{\texttt{cz}, \texttt{s}, \texttt{sdg}, \texttt{z}\}$.
+
+\section{Independent Verification}
+The standalone Python~3 standard-library verifier (\texttt{verify.py}) performs four independent checks on all three benchmarks:
+\begin{enumerate}
+  \item Integrity check of \texttt{SHA256SUMS} across all package files;
+  \item Exact $\mathbb{F}_2$ signature equivalence $(S_1, S_2, S_3)$ between every certificate and its \texttt{ATQ} reference via two independent implementations (column bitmask intersection and row-by-row subset accumulation), together with an algebraic check that \texttt{gf\_2pow10\_mult\_comp1} defines a commutative, irreducible degree-$10$ extension field $\mathrm{GF}(2^{10})$ over $\mathbb{F}_2$;
+  \item Exact symbolic $\mathbb{Z}_8$ phase-polynomial tracking and $2{,}000$ concrete computational-basis evaluations per \texttt{.qasm} file confirming identity qubit permutation and exact $+1$ global phase;
+  \item Rejection of $7/7$ planted negative controls (single-bit mask flip, dropped row, duplicate row, zero row, tie threshold, dropped Clifford gate, and broken CNOT uncomputation).
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{ruiz2024}
+F.~J.~R. Ruiz, T.~Laakkonen, J.~Bausch, M.~Balog, M.~Barekatain, F.~J.~H. Heras, A.~Novikov, N.~Fitzpatrick, B.~Romera-Paredes, J.~van~de~Wetering, A.~Fawzi, K.~Meichanetzidis, and P.~Kohli,
+``Quantum Circuit Optimization with AlphaTensor,''
+\href{https://arxiv.org/abs/2402.14396}{arXiv:2402.14396} (2024).
+
+\bibitem{vandaele2025}
+V.~Vandaele,
+``Lower T-count with faster algorithms,''
+\textit{Quantum} \textbf{9}, 1860 (2025), \href{https://arxiv.org/abs/2407.08695}{arXiv:2407.08695v2}.
+
+\bibitem{khoruzhii2026}
+K.~Khoruzhii, P.~Gel\ss, and S.~Pokutta,
+``Tensor decomposition for non-Clifford gate minimization,''
+\href{https://arxiv.org/abs/2602.15285}{arXiv:2602.15285v2} (2026).
+
+\bibitem{fisher2026}
+D.~Fisher, V.~Khrulkov, M.~Saygin, I.~Oseledets, and S.~Straupe,
+``LLM-Guided Evolutionary Search for Algebraic T-Count Optimization,''
+\href{https://arxiv.org/abs/2603.29894}{arXiv:2603.29894v2} (2026).
+
+\bibitem{wang2026}
+H.~Wang,
+``Escaping Local Minima in T-Count Post-Optimization: Full-Signature TODD Nullspace Walks and Anchored Reed-Muller 4-Cube Search,''
+\href{https://arxiv.org/abs/2612.03497}{arXiv:2612.03497v1} (2026).
+\end{thebibliography}
+
+\end{document}
