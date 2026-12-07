@@ -1,6 +1,6 @@
 # Verified Math & Quantum Compilation Results
 
-Forty self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`; `python-sat` for `32`, `35`, `37`, `40`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
+Forty-one self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`, `41`; `python-sat` for `32`, `35`, `37`, `40`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
 
 ## Results
 
@@ -46,6 +46,7 @@ Forty self-contained folders of explicit constructions, counterexamples, infinit
 | 38 | AND-depth-1 quadratic 8-bit & 9-bit S-boxes | Bolzer–Duval–Minier (`arXiv:2601.08368v1` Tables XI–XII): `14` (8b); `19/20/18` (9b) | **8b `x^3, x^9, x^{129} = 13` AND**; **9b `x^3, x^5 = 18` AND**; **9b `x^3+x^5, x^3+x^9, x^3+x^5+x^{17} = 17` AND** | 2-page PDF preprint, 8 JSON circuits & `10/10` controls | `38-and-depth1-quadratic-sboxes/` |
 | 39 | Exact MC of inverse PRIMATEs 5-bit S-box | `MC in [7, 8]` (Zhang & Huang, ePrint 2023/1721 Table 9); `[6, 10]` (Stoffelen, FSE 2016) | **Exact `MC(PRIMATEs^{-1}) = 8`** (new exhaustive `K=7` span-BFS LB `>= 8` across `66,341` spans) | 2-page PDF preprint, 8-AND circuits (`40` XOR Paar) & `10/10` controls | `39-primates-inv-exact-mc8/` |
 | 40 | IBM-beating weight-6 CSS qLDPC codes (`w = 6`, col wt `3`) | IBM `[[288,12,18]]` (`13.50`, *Nature* 2024); Lee `[[288,16,16]]` (`14.22`); Liang `[[254,14,16]]` (`14.11`); ATB `[[224,12,16]]` (`13.71`) | **`[[252, 12, 18]]`** (`15.43`), **`[[270, 12, 18]]`** (`14.40`), **`[[280, 12, 18]]`** (`13.89`), **`[[288, 16, 16]]`** (`LP-33`) | 2-page PDF preprint, cluster-SAT exact proofs & `7/7` controls | `40-qldpc-ibm-beating-weight6/` |
+| 41 | Ancilla-free `GF(2^6)` quantum multiplier (`T = 71`) | `77` T (AlphaTensor-Quantum & VarTodd+GigaEvo, `arXiv:2603.29894v2` Table 1 K col.); `81` T (FastTODD) | **`T = 71`** (`18` qubits, `P=0x43`, `-6` T / `-7.8%`) | 2-page PDF preprint, $`2^{18}`$-state phase proof & `8/8` controls | `41-quantum-gf26-t71/` |
 
 ## Usage
 

@@ -433,7 +433,14 @@ b7e4b747819fb4044730176443373712eba3b4d20aec1458216c983d5b42ca3d  ./40-qldpc-ibm
 4e8a609eda40f15f2b5733de3342696b9117fd341de8d1c5e73e5c9459975057  ./40-qldpc-ibm-beating-weight6/SHA256SUMS
 a1a0b810965001c97bc4387eff1f61a4bd2028424ffa526c4f0138f57aef6b17  ./40-qldpc-ibm-beating-weight6/verify.py
 9a000e2828b102d7a989888018a010e70fee256617e8a8c4960ad7eba155d301  ./40-qldpc-ibm-beating-weight6/VERIFY_TRANSCRIPT.txt
+d75ff1e83c73330876b234977aa06c148af27a00c5fbe06320be6a6d706a7bbc  ./41-quantum-gf26-t71/gf2_6_T71.txt
+1a7d92bd054b5c585c74e13649032bcdf4fdf520fd575ca7121dccdb06a91b07  ./41-quantum-gf26-t71/paper.pdf
+ad3f7483ed08c355ed0e94ffcd0de55b125da3d80473e13869042dbdb1b2bfdb  ./41-quantum-gf26-t71/paper.tex
+30ba87c06ba89eb72604056ca3cfe781ef099f7b1305d118b46550bee09b2f8b  ./41-quantum-gf26-t71/README.md
+db21fee376d4ee70af4d38bfb489ff3770363ccef77f2acf5fc5cbaa41f72b2a  ./41-quantum-gf26-t71/SHA256SUMS
+f9802abdbd912f0c24dfe2acfd4dcca35448e80c68d8d9a3f4a273aa394720b9  ./41-quantum-gf26-t71/verify.py
+a4180d34a79e81f1aad899e9ad423ff55a974930efea94eb1c7ff94aa08f56c2  ./41-quantum-gf26-t71/VERIFY_TRANSCRIPT.txt
 e0a227f71f02b6d830dc60424e31d641ba7f07ecfe25919a09270e0be676c583  ./.gitignore
-870dcd90c53524fffd8afb9e9a76c18b4b767b47805c3c6bf426da16eeb7ccbe  ./README.md
+23cca319ed1e4c145dad67786e70b5d9803f78b33a664f1abe3fe2ba5f4fcae8  ./README.md
 8cbda80601f91e3d8da7e8bc94b83ea509ecc5c928066f30d956bed09de4a0ab  ./requirements.txt
 c8872030355e18c8db0acd9c0b4ae3182a41e0fda3d7baa3b439dcdc7da919f5  ./verify_all.sh

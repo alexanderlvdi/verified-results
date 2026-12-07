@@ -1,0 +1,11 @@
+[PASS] SHA256SUMS verified
+MAIN gf2_6_T71.txt           m=6 P=0x43 T=71 ACCEPT  T=71 < sota 77; signature exact; residual Clifford on all 262144 states  [PASS] 0.5s
+NC1 parity bitflip           m=6 P=0x43 T=71 REJECT  signature mismatch  [PASS] 0.0s
+NC2 dropped T row            m=6 P=0x43 T=70 REJECT  signature mismatch  [PASS] 0.0s
+NC3 duplicated row           m=6 P=0x43 T=72 REJECT  signature mismatch  [PASS] 0.0s
+NC4 wrong irreducible 0x49   m=6 P=0x49 T=71 REJECT  signature mismatch  [PASS] 0.0s
+NC5 sub-SOTA threshold       m=6 P=0x43 T=71 REJECT  T=71 not < sota 71  [PASS] 0.4s
+NC6 x0<->z0 swap (tensor)    m=6 P=0x43 T=71 REJECT  signature mismatch  [PASS] 0.0s
+NC7 replaced row             m=6 P=0x43 T=71 REJECT  signature mismatch  [PASS] 0.0s
+NC8 extra T on qubit0        m=6 P=0x43 T=72 REJECT  signature mismatch  [PASS] 0.0s
+ALL_CONTROLS_AS_EXPECTED total 1.0s
