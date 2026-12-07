@@ -39,10 +39,10 @@ def spec_power(exps, n_field, poly, n_in_bits, out_mask):
     return table
 
 
-def spec_lut(relpath):
+def spec_lut(relpath, n=8):
     txt = open(os.path.join(ROOT, relpath)).read().strip()
-    vals = [int(t) for t in txt.replace("\n", ",").split(",") if t.strip()]
-    assert len(vals) == 256
+    vals = [int(t) for t in txt.replace(",", " ").split() if t.strip()]
+    assert len(vals) == (1 << n), f"{relpath}: expected {1 << n} entries, got {len(vals)}"
     return vals
 
 
@@ -112,10 +112,12 @@ def check_circuit(circ, spec, n, sota, claimed_depth=1, tamper_x=None, pub_xor=N
     stats = {"ANDs": cnt["AND"], "XORs": cnt["XOR"], "NOTs": cnt["NOT"], "AND_depth": depth}
     if depth > 1:
         return False, f"depth {depth} > 1 {stats}"
-    if cnt["AND"] >= sota:
-        return False, f"AND count {cnt['AND']} >= SOTA {sota}"
+    if cnt["AND"] > sota:
+        return False, f"AND count {cnt['AND']} > SOTA {sota}"
     if pub_xor is not None and cnt["XOR"] > pub_xor:
         return False, f"XOR count {cnt['XOR']} > published XOR {pub_xor}"
+    if cnt["AND"] == sota and (pub_xor is None or cnt["XOR"] >= pub_xor):
+        return False, f"non-dominating tie ({cnt['AND']}, {cnt['XOR']}) vs SOTA ({sota}, {pub_xor})"
     return True, stats
 
 
@@ -139,6 +141,13 @@ def main():
     print("[PASS] LUT & spec differential sanity: delta(S_81)=8, delta(X3trunc)=4")
 
     specs = [
+        # 7-bit Table X (5 strict XOR improvements at published min-AND)
+        ("circuits/S71_dom.json", 7, spec_lut("luts/S71.lut", 7), 10, 51),
+        ("circuits/S72_dom.json", 7, spec_lut("luts/S72.lut", 7), 10, 48),
+        ("circuits/S73_dom.json", 7, spec_lut("luts/S73.lut", 7), 11, 50),
+        ("circuits/S74_dom.json", 7, spec_lut("luts/S74.lut", 7), 7, 30),
+        ("circuits/S76_dom.json", 7, spec_lut("luts/S76.lut", 7), 10, 43),
+        # 8-bit Table XI (7 strict-AND + 5 strict-XOR improvements, all Pareto-dominating)
         ("circuits/x3_gf256_dom.json", 8, spec_power((3,), 8, 0x11D, 8, 0xFF), 14, 77),
         ("circuits/x9_gf256_dom.json", 8, spec_power((9,), 8, 0x11D, 8, 0xFF), 14, 75),
         ("circuits/x129_gf256_dom.json", 8, spec_power((129,), 8, 0x11D, 8, 0xFF), 14, 81),
@@ -146,12 +155,18 @@ def main():
         ("circuits/S81_dom.json", 8, s81_spec, 14, 70),
         ("circuits/X3trunc_dom.json", 8, x3trunc_spec, 14, 70),
         ("circuits/x17_gf256_dom.json", 8, spec_power((17,), 8, 0x11D, 8, 0xFF), 10, 48),
+        ("circuits/SA81_dom.json", 8, spec_lut("luts/A81.lut", 8), 14, 68),
+        ("circuits/S82_dom.json", 8, spec_lut("luts/S82.lut", 8), 11, 48),
+        ("circuits/S83_dom.json", 8, spec_lut("luts/S83.lut", 8), 10, 46),
+        ("circuits/x5_gf256_dom.json", 8, spec_power((5,), 8, 0x11D, 8, 0xFF), 12, 71),
+        ("circuits/x65_gf256_dom.json", 8, spec_power((65,), 8, 0x11D, 8, 0xFF), 12, 68),
+        # 9-bit Table XII (7 strict-AND improvements, all Pareto-dominating)
         ("circuits/x3_gf512_dom.json", 9, spec_power((3,), 9, 0x211, 9, 0x1FF), 19, 94),
         ("circuits/x5_gf512_dom.json", 9, spec_power((5,), 9, 0x211, 9, 0x1FF), 20, 109),
         ("circuits/x9_gf512_dom.json", 9, spec_power((9,), 9, 0x211, 9, 0x1FF), 18, 100),
         ("circuits/x65_gf512_dom.json", 9, spec_power((65,), 9, 0x211, 9, 0x1FF), 18, 97),
         ("circuits/x3p5_gf512_dom.json", 9, spec_power((3, 5), 9, 0x211, 9, 0x1FF), 18, 100),
-        ("circuits/x3p9_gf512_17AND.json", 9, spec_power((3, 9), 9, 0x211, 9, 0x1FF), 18, None),
+        ("circuits/x3p9_gf512_dom.json", 9, spec_power((3, 9), 9, 0x211, 9, 0x1FF), 18, 93),
         ("circuits/x3p5p17_gf512_dom.json", 9, spec_power((3, 5, 17), 9, 0x211, 9, 0x1FF), 18, 96),
     ]
 
@@ -164,8 +179,10 @@ def main():
         loaded.append((rel, circ, n, sp, sota, pub_xor, info))
 
     # 11 Planted Negative Controls on representative 8-bit and 9-bit circuits
-    _, C0, n0, sp0, sota0, px0, _ = loaded[0]   # x3_gf256_dom
-    _, C1, n1, sp1, sota1, px1, info1 = loaded[-1]  # x3p5p17_gf512_dom
+    by_name = {os.path.basename(r): (r, c, n, sp, sota, px, info) for (r, c, n, sp, sota, px, info) in loaded}
+    _, C0, n0, sp0, sota0, px0, _ = by_name["x3_gf256_dom.json"]
+    _, Cs81, ns81, sps81, ss81, pxs81, _ = by_name["S81_dom.json"]
+    _, C1, n1, sp1, sota1, px1, info1 = by_name["x3p5p17_gf512_dom.json"]
 
     def first(c, op):
         return next(i for i, g in enumerate(c["gates"]) if g[0] == op)
@@ -182,8 +199,8 @@ def main():
     c = copy.deepcopy(C0); gi = first(c, "AND"); c["gates"][gi][1] = f"g{len(c['gates'])-1}"
     neg_cases.append(("NC4_cycle_forward_edge", c, sp0, n0, sota0, 1, None, px0))
 
-    c = copy.deepcopy(C0); c["gates"].append(["AND", "in_0", "in_0"])
-    neg_cases.append(("NC5_hidden_extra_AND_ties_SOTA", c, sp0, n0, sota0, 1, None, px0))
+    c = copy.deepcopy(Cs81); c["gates"].append(["AND", "in_0", "in_0"])
+    neg_cases.append(("NC5_hidden_extra_AND_ties_SOTA", c, sps81, ns81, ss81, 1, None, pxs81))
 
     neg_cases.append(("NC6_understated_depth_0", copy.deepcopy(C0), sp0, n0, sota0, 0, None, px0))
 
@@ -195,7 +212,7 @@ def main():
 
     neg_cases.append(("NC9_single_input_bitflip_9bit", copy.deepcopy(C1), sp1, n1, sota1, 1, 77, px1))
 
-    neg_cases.append(("NC10_non_improving_SOTA_tie", copy.deepcopy(C1), sp1, n1, info1["ANDs"], 1, None, px1))
+    neg_cases.append(("NC10_non_improving_SOTA_tie", copy.deepcopy(C1), sp1, n1, info1["ANDs"], 1, None, info1["XORs"]))
 
     c = copy.deepcopy(C0)
     for _ in range(4): c["gates"].append(["XOR", "in_0", "in_0"])

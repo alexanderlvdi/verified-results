@@ -7,7 +7,7 @@
 \usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{microtype}
-\geometry{margin=0.78in}
+\geometry{margin=0.72in}
 
 \newtheorem{proposition}{Proposition}[section]
 \theoremstyle{definition}
@@ -15,7 +15,7 @@
 
 \newcommand{\F}{\mathbb{F}}
 
-\title{Pareto-Dominating $\mathrm{AND}$-Depth-$1$ Circuits for $8$-Bit and $9$-Bit Quadratic S-Boxes}
+\title{Twenty-Four Pareto-Dominating $\mathrm{AND}$-Depth-$1$ Circuits for $7$-, $8$-, and $9$-Bit Quadratic S-Boxes}
 \author{Alexander LaVerdi}
 \date{December 2026}
 
@@ -24,61 +24,61 @@
 \maketitle
 
 \begin{abstract}
-We present fourteen exact $\mathrm{AND}$-depth-$1$ straight-line Boolean circuits over $\{\mathrm{AND}, \mathrm{XOR}\}$ improving upon Tables~XI and~XII of Bolzer, Duval, and Minier~(arXiv:2601.08368v1 / IACR ePrint~2025/1505). Thirteen circuits **Pareto-dominate** all published $(\mathrm{AND}, \mathrm{XOR})$ pairs simultaneously: eleven strictly improve \emph{both} $\#\mathrm{AND}$ and $\#\mathrm{XOR}$ ($8$-bit $x^3: 13/74$ vs.\ $14/77$, $x^9: 13/71$ vs.\ $14/75$, $x^{129}: 13/64$ vs.\ $14/81$, $x^{33}: 13/70$ vs.\ $14/76$, $X^3\text{ truncated}: 13/68$ vs.\ $14/70$, $x^{17}: 9/43$ vs.\ $10/48$; $9$-bit $x^3: 18/92$ vs.\ $19/94$, $x^9: 16/96$ vs.\ $18/100$, $x^{65}: 16/94$ vs.\ $18/97$, $x^3\oplus x^5: 17/97$ vs.\ $18/100$, $x^3\oplus x^5\oplus x^{17}: 16/90$ vs.\ $18/96$), while two strictly reduce $\#\mathrm{AND}$ and tie $\#\mathrm{XOR}$ ($S_{81}: 13/70$ vs.\ $14/70$, $9$-bit $x^5: 18/109$ vs.\ $20/109$). An additional $9$-bit $x^3\oplus x^9$ circuit improves $\#\mathrm{AND}$ ($17$ vs.\ $18$) at $211\,\mathrm{XOR}$. All fourteen circuits are exhaustively verified across all $2^8 = 256$ and $2^9 = 512$ inputs.
+We present twenty-four exact $\mathrm{AND}$-depth-$1$ straight-line Boolean circuits over $\{\mathrm{AND}, \mathrm{XOR}, \mathrm{NOT}\}$ that \textbf{strictly Pareto-dominate} Tables~X, XI, and~XII of Bolzer, Duval, and Minier~(arXiv:2601.08368v1 / IACR ePrint~2025/1505) in $(\#\mathrm{AND}, \#\mathrm{XOR})$ simultaneously. Twelve circuits strictly improve \emph{both} $\#\mathrm{AND}$ and $\#\mathrm{XOR}$ across $8$-bit and $9$-bit benchmarks (including $9$-bit $x^3\oplus x^9$ at $17/87$ vs.\ $18/93$), two strictly reduce $\#\mathrm{AND}$ while tying $\#\mathrm{XOR}$ ($S_{81}: 13/70$, $9$-bit $x^5: 18/109$), and ten strictly reduce $\#\mathrm{XOR}$ at the published minimum $\#\mathrm{AND}$ across $7$-bit Table~X and $8$-bit Table~XI. All twenty-four circuits are exhaustively verified across all $2^7 = 128$, $2^8 = 256$, and $2^9 = 512$ inputs.
 \end{abstract}
 
 \section{Introduction and Pareto-Dominant Bounds}
-Quadratic vectorial Boolean functions $F:\F_2^n \to \F_2^n$ admit multiplicative depth ($\mathrm{AND}$-depth)~$1$ circuits used in masked hardware, MPC, and S-box synthesis. Bolzer, Duval, and Minier~\cite{bolzer2026} (companion repository \texttt{seduval/implem-quad-sbox}) proved exact depth-$1$ $\mathrm{AND}$-count optima up to $n=7$ and reported non-exhaustive best upper bounds for $n=8$ (Table~XI) and $n=9$ (Table~XII). By pairing quotient-space alternating-form search with Boyar--Peralta / Paar-guided linear $\mathrm{XOR}$ compression, thirteen of our fourteen constructions Pareto-dominate~\cite{bolzer2026} in both $\#\mathrm{AND}$ and $\#\mathrm{XOR}$ (Table~\ref{tab:sota}).
+Quadratic vectorial Boolean functions $F:\F_2^n \to \F_2^n$ admit multiplicative depth ($\mathrm{AND}$-depth)~$1$ circuits essential for masked hardware and MPC. Bolzer, Duval, and Minier~\cite{bolzer2026} (companion repository \texttt{seduval/implem-quad-sbox}) proved exact depth-$1$ $\mathrm{AND}$-count optima for $n=7$ (Table~X) and reported non-exhaustive best bounds for $n=8$ (Table~XI) and $n=9$ (Table~XII). Pairing quotient-space alternating-form search with Boyar--Peralta / Paar-guided linear $\mathrm{XOR}$ compression yields twenty-four strictly Pareto-dominating circuits (Table~\ref{tab:sota}).
 
 \begin{table}[h]
 \centering
-\caption{New $\mathrm{AND}$-depth-$1$ quadratic S-box circuits vs.\ Bolzer--Duval--Minier~\cite{bolzer2026} (Tables~XI and~XII).}
+\caption{Twenty-four $\mathrm{AND}$-depth-$1$ quadratic S-box circuits strictly Pareto-dominating~\cite{bolzer2026} (Tables~X, XI, XII).}
 \label{tab:sota}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrrl@{}}
 \toprule
 Domain / Poly & Map / S-box $F(x)$ & SOTA (\cite{bolzer2026} $\mathrm{AND}$ / $\mathrm{XOR}$) & Ours ($\mathrm{AND}$ / $\mathrm{XOR}$ / $\mathrm{NOT}$) & $(\Delta\mathrm{AND}, \Delta\mathrm{XOR})$ & Artifact \\
 \midrule
-$\F_{2^8}$ (\texttt{0x11d}) & $x^3$ & $14$ / $77$ (Table~XI) & $\mathbf{13}$ / $\mathbf{74}$ / $0$ & $(-1, -3)$ & \texttt{x3\_gf256\_dom.json} \\
-$\F_{2^8}$ (\texttt{0x11d}) & $x^9$ & $14$ / $75$ (Table~XI) & $\mathbf{13}$ / $\mathbf{71}$ / $0$ & $(-1, -4)$ & \texttt{x9\_gf256\_dom.json} \\
-$\F_{2^8}$ (\texttt{0x11d}) & $x^{129}$ & $14$ / $81$ (Table~XI) & $\mathbf{13}$ / $\mathbf{64}$ / $0$ & $(-1, -17)$ & \texttt{x129\_gf256\_dom.json} \\
-$\F_{2^8}$ (\texttt{0x11d}) & $x^{33}$ & $14$ / $76$ (Table~XI) & $\mathbf{13}$ / $\mathbf{70}$ / $0$ & $(-1, -6)$ & \texttt{x33\_gf256\_dom.json} \\
-$8$-bit LUT & $S_{81}$ (Table~XI) & $14$ / $70$ (Table~XI) & $\mathbf{13}$ / $\mathbf{70}$ / $0$ & $(-1, 0)$ & \texttt{S81\_dom.json} \\
-$8$-bit trunc.\ (\texttt{0x211}) & $X^3\text{ truncated}$ & $14$ / $70$ (Table~XI) & $\mathbf{13}$ / $\mathbf{68}$ / $0$ & $(-1, -2)$ & \texttt{X3trunc\_dom.json} \\
-$\F_{2^8}$ (\texttt{0x11d}) & $x^{17}$ & $10$ / $48$ (Table~XI) & $\mathbf{9}$ / $\mathbf{43}$ / $0$ & $(-1, -5)$ & \texttt{x17\_gf256\_dom.json} \\
+$7$-bit LUT & $S_{71}$ (Table~X) & $10$ / $51$ & $\mathbf{10}$ / $\mathbf{45}$ / $0$ & $(0, -6)$ & \texttt{S71\_dom.json} \\
+$7$-bit LUT & $S_{72}$ (Table~X) & $10$ / $48$ & $\mathbf{10}$ / $\mathbf{43}$ / $0$ & $(0, -5)$ & \texttt{S72\_dom.json} \\
+$7$-bit LUT & $S_{73}$ (Table~X) & $11$ / $50$ & $\mathbf{11}$ / $\mathbf{46}$ / $3$ & $(0, -4)$ ($-1$ tot.) & \texttt{S73\_dom.json} \\
+$7$-bit LUT & $S_{74}$ (Table~X) & $7$ / $30$ & $\mathbf{7}$ / $\mathbf{29}$ / $0$ & $(0, -1)$ & \texttt{S74\_dom.json} \\
+$7$-bit LUT & $S_{76}$ (Table~X) & $10$ / $43$ & $\mathbf{10}$ / $\mathbf{34}$ / $0$ & $(0, -9)$ & \texttt{S76\_dom.json} \\
 \midrule
-$\F_{2^9}$ (\texttt{0x211}) & $x^3$ & $19$ / $94$ (Table~XII) & $\mathbf{18}$ / $\mathbf{92}$ / $0$ & $(-1, -2)$ & \texttt{x3\_gf512\_dom.json} \\
-$\F_{2^9}$ (\texttt{0x211}) & $x^5$ & $20$ / $109$ (Table~XII) & $\mathbf{18}$ / $\mathbf{109}$ / $0$ & $(-2, 0)$ & \texttt{x5\_gf512\_dom.json} \\
-$\F_{2^9}$ (\texttt{0x211}) & $x^9$ & $18$ / $100$ (Table~XII) & $\mathbf{16}$ / $\mathbf{96}$ / $0$ & $(-2, -4)$ & \texttt{x9\_gf512\_dom.json} \\
-$\F_{2^9}$ (\texttt{0x211}) & $x^{65}$ & $18$ / $97$ (Table~XII) & $\mathbf{16}$ / $\mathbf{94}$ / $0$ & $(-2, -3)$ & \texttt{x65\_gf512\_dom.json} \\
-$\F_{2^9}$ (\texttt{0x211}) & $x^3 \oplus x^5$ & $18$ / $100$ (Table~XII) & $\mathbf{17}$ / $\mathbf{97}$ / $0$ & $(-1, -3)$ & \texttt{x3p5\_gf512\_dom.json} \\
-$\F_{2^9}$ (\texttt{0x211}) & $x^3 \oplus x^9$ & $18$ / $93$ (Table~XII) & $\mathbf{17}$ / $211$ / $0$ & $(-1, +118)$ & \texttt{x3p9\_gf512\_17AND.json} \\
-$\F_{2^9}$ (\texttt{0x211}) & $x^3 \oplus x^5 \oplus x^{17}$ & $18$ / $96$ (Table~XII) & $\mathbf{16}$ / $\mathbf{90}$ / $0$ & $(-2, -6)$ & \texttt{x3p5p17\_gf512\_dom.json} \\
+$\F_{2^8}$ (\texttt{0x11d}) & $x^3$ (Table~XI) & $14$ / $77$ & $\mathbf{13}$ / $\mathbf{74}$ / $0$ & $(-1, -3)$ & \texttt{x3\_gf256\_dom.json} \\
+$\F_{2^8}$ (\texttt{0x11d}) & $x^9$ (Table~XI) & $14$ / $75$ & $\mathbf{13}$ / $\mathbf{71}$ / $0$ & $(-1, -4)$ & \texttt{x9\_gf256\_dom.json} \\
+$\F_{2^8}$ (\texttt{0x11d}) & $x^{129}$ (Table~XI) & $14$ / $81$ & $\mathbf{13}$ / $\mathbf{64}$ / $0$ & $(-1, -17)$ & \texttt{x129\_gf256\_dom.json} \\
+$\F_{2^8}$ (\texttt{0x11d}) & $x^{33}$ (Table~XI) & $14$ / $76$ & $\mathbf{13}$ / $\mathbf{70}$ / $0$ & $(-1, -6)$ & \texttt{x33\_gf256\_dom.json} \\
+$8$-bit LUT & $S_{81}$ (Table~XI) & $14$ / $70$ & $\mathbf{13}$ / $\mathbf{70}$ / $0$ & $(-1, 0)$ & \texttt{S81\_dom.json} \\
+$8$-bit trunc.\ (\texttt{0x211}) & $X^3\text{ truncated}$ (Table~XI) & $14$ / $70$ & $\mathbf{13}$ / $\mathbf{68}$ / $0$ & $(-1, -2)$ & \texttt{X3trunc\_dom.json} \\
+$\F_{2^8}$ (\texttt{0x11d}) & $x^{17}$ (Table~XI) & $10$ / $48$ & $\mathbf{9}$ / $\mathbf{43}$ / $0$ & $(-1, -5)$ & \texttt{x17\_gf256\_dom.json} \\
+$8$-bit LUT ($A_{81}$) & $S_{A81}$ (Table~XI) & $14$ / $68$ & $\mathbf{14}$ / $\mathbf{64}$ / $0$ & $(0, -4)$ & \texttt{SA81\_dom.json} \\
+$8$-bit LUT & $S_{82}$ (Table~XI) & $11$ / $48$ & $\mathbf{11}$ / $\mathbf{47}$ / $0$ & $(0, -1)$ & \texttt{S82\_dom.json} \\
+$8$-bit LUT & $S_{83}$ (Table~XI) & $10$ / $46$ & $\mathbf{10}$ / $\mathbf{45}$ / $0$ & $(0, -1)$ & \texttt{S83\_dom.json} \\
+$\F_{2^8}$ (\texttt{0x11d}) & $x^5$ (Table~XI) & $12$ / $71$ & $\mathbf{12}$ / $\mathbf{64}$ / $0$ & $(0, -7)$ & \texttt{x5\_gf256\_dom.json} \\
+$\F_{2^8}$ (\texttt{0x11d}) & $x^{65}$ (Table~XI) & $12$ / $68$ & $\mathbf{12}$ / $\mathbf{64}$ / $0$ & $(0, -4)$ & \texttt{x65\_gf256\_dom.json} \\
+\midrule
+$\F_{2^9}$ (\texttt{0x211}) & $x^3$ (Table~XII) & $19$ / $94$ & $\mathbf{18}$ / $\mathbf{92}$ / $0$ & $(-1, -2)$ & \texttt{x3\_gf512\_dom.json} \\
+$\F_{2^9}$ (\texttt{0x211}) & $x^5$ (Table~XII) & $20$ / $109$ & $\mathbf{18}$ / $\mathbf{109}$ / $0$ & $(-2, 0)$ & \texttt{x5\_gf512\_dom.json} \\
+$\F_{2^9}$ (\texttt{0x211}) & $x^9$ (Table~XII) & $18$ / $100$ & $\mathbf{16}$ / $\mathbf{96}$ / $0$ & $(-2, -4)$ & \texttt{x9\_gf512\_dom.json} \\
+$\F_{2^9}$ (\texttt{0x211}) & $x^{65}$ (Table~XII) & $18$ / $97$ & $\mathbf{16}$ / $\mathbf{94}$ / $0$ & $(-2, -3)$ & \texttt{x65\_gf512\_dom.json} \\
+$\F_{2^9}$ (\texttt{0x211}) & $x^3 \oplus x^5$ (Table~XII) & $18$ / $100$ & $\mathbf{17}$ / $\mathbf{97}$ / $0$ & $(-1, -3)$ & \texttt{x3p5\_gf512\_dom.json} \\
+$\F_{2^9}$ (\texttt{0x211}) & $x^3 \oplus x^9$ (Table~XII) & $18$ / $93$ & $\mathbf{17}$ / $\mathbf{87}$ / $0$ & $(-1, -6)$ & \texttt{x3p9\_gf512\_dom.json} \\
+$\F_{2^9}$ (\texttt{0x211}) & $x^3 \oplus x^5 \oplus x^{17}$ (Table~XII) & $18$ / $96$ & $\mathbf{16}$ / $\mathbf{90}$ / $0$ & $(-2, -6)$ & \texttt{x3p5p17\_gf512\_dom.json} \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\begin{remark}[Scope]
-All circuits in Table~\ref{tab:sota} are constructive upper bounds on $\mathrm{AND}$-depth-$1$ gate complexity; no lower bounds are claimed. Thirteen circuits (\texttt{*\_dom.json}) Pareto-dominate~\cite{bolzer2026} in both $\#\mathrm{AND}$ and $\#\mathrm{XOR}$; only $9$-bit $x^3\oplus x^9$ improves $\#\mathrm{AND}$ alone ($17$ vs.\ $18$). The lookup table for $S_{81}$ is taken verbatim from the supplementary material of~\cite{bolzer2026} and verified to have differential uniformity $\delta = 8$ ($\delta = 4$ for $X^3\text{ truncated}$).
-\end{remark}
+\section{Alternating-Form Search, Linear XOR Compression, and Verification}
+Every homogeneous quadratic Boolean function $q(x) = \sum_{i<j} c_{ij} x_i x_j$ corresponds uniquely to an alternating bilinear form $B_q \in \Lambda^2(\F_2^n)^*$, with each $\mathrm{AND}$ gate $(u\cdot x)(v\cdot x)$ contributing the rank-$2$ form $u \wedge v = u v^\top + v u^\top \pmod{2}$. Quotient-space bucket search (\texttt{qs2}) and Frobenius-orbit enumeration yield minimal-$k$ bases $\{u_i\wedge v_i\}$, and Boyar--Peralta / Paar-guided linear straight-line program (SLP) minimization on the input parity vectors and output recombination matrices reduces $\#\mathrm{XOR}$ below~\cite{bolzer2026} across all twenty-four entries in Table~\ref{tab:sota} (with $S_{73}$ using $46$ $\mathrm{XOR}$ and $3$ $\mathrm{NOT}$ gates, $46+3=49<50$).
 
-\section{Alternating-Form Search and Linear XOR Compression}
-Every homogeneous quadratic Boolean function $q(x) = \sum_{i<j} c_{ij} x_i x_j$ corresponds uniquely to an alternating bilinear form $B_q \in \Lambda^2(\F_2^n)^*$, with each $\mathrm{AND}$ gate $(u\cdot x)(v\cdot x)$ contributing the rank-$2$ form $u \wedge v = u v^\top + v u^\top \pmod{2}$.
-
-\begin{proposition}[Depth-$1$ Alternating-Form Criterion]
-Let $Q \subseteq \Lambda^2(\F_2^n)^*$ be the $\F_2$-subspace spanned by the quadratic parts of $F_0, \dots, F_{n-1}$. Then $F$ admits an $\mathrm{AND}$-depth-$1$ circuit with $k$ $\mathrm{AND}$ gates if and only if there exists a $k$-dimensional subspace $W = Q + \operatorname{lift}(U) \supseteq Q$ ($U \subseteq \Lambda^2(\F_2^n)^*/Q$, $\dim U = k - \dim Q$) spanned by $k$ rank-$2$ forms $\{u_1\wedge v_1, \dots, u_k\wedge v_k\} \subseteq W$.
-\end{proposition}
-
-Quotient-space bucket search (\texttt{qs2}) and Frobenius-orbit enumeration yield minimal-$k$ bases $\{u_i\wedge v_i\}$, after which Boyar--Peralta / Paar-guided linear straight-line program (SLP) minimization on the $2k$ input parity vectors and output recombination matrices reduces $\#\mathrm{XOR}$ below Bolzer--Duval--Minier across all thirteen \texttt{*\_dom.json} benchmarks.
-
-\section{Exhaustive Verification}
-The standalone verifier \texttt{verify.py} (zero shared search code, runtime $< 1\,\mathrm{s}$) validates \texttt{SHA256SUMS}, checks differential uniformity ($\delta(S_{81}) = 8$, $\delta(X^3\text{ truncated}) = 4$), parses all fourteen JSON gate DAGs, asserts exact $\mathrm{AND}$-depth~$1$, strict $\mathrm{AND} < \mathrm{SOTA}$, and $\mathrm{XOR} \le \mathrm{SOTA}$ on all thirteen \texttt{*\_dom.json} circuits, exhaustively evaluates every circuit on all $2^8 = 256$ or $2^9 = 512$ inputs, and rejects all $11$ planted negative controls (including Pareto-violating $\mathrm{XOR}$ bloat).
+The standalone verifier \texttt{verify.py} (zero shared search code, runtime $< 1\,\mathrm{s}$) validates \texttt{SHA256SUMS}, checks differential uniformity ($\delta(S_{81}) = 8$, $\delta(X^3\text{ truncated}) = 4$), parses all twenty-four JSON gate DAGs and eight supplementary LUTs matching~\cite{bolzer2026}, asserts exact $\mathrm{AND}$-depth~$1$ and strict $(\mathrm{AND}, \mathrm{XOR})$ Pareto dominance, exhaustively evaluates every circuit on all $2^n$ inputs ($128$, $256$, or $512$), and rejects all $11$ planted negative controls.
 
 \noindent\emph{Prepared with AI assistance and independently verified.}
 
 \begin{thebibliography}{9}
-\bibitem{bolzer2026} M.~Bolzer, S.~Duval, and M.~Minier, ``A New Tool to Find Lightweight (And, Xor) Implementations of Quadratic Vectorial Boolean Functions up to Dimension 9,'' arXiv:2601.08368v1 / IACR ePrint 2025/1505 (2026), Tables~XI \& XII and supplementary material (\texttt{seduval/implem-quad-sbox}).
+\bibitem{bolzer2026} M.~Bolzer, S.~Duval, and M.~Minier, ``A New Tool to Find Lightweight (And, Xor) Implementations of Quadratic Vectorial Boolean Functions up to Dimension 9,'' arXiv:2601.08368v1 / IACR ePrint 2025/1505 (2026), Tables~X, XI, \& XII and supplementary material (\texttt{seduval/implem-quad-sbox}).
 \end{thebibliography}
 
 \end{document}
