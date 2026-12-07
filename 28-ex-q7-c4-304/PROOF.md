@@ -2,7 +2,7 @@
 
 **Theorem.** The Turán number of the 4-cycle $C_4$ in the 7-dimensional hypercube $Q_7$ is
 $$\operatorname{ex}(Q_7, C_4) = 304,$$
-tightening the previous bounds $304 \le \operatorname{ex}(Q_7, C_4) \le 308$ (Minamoto 2026, `arXiv:2603.29127`).
+resolving the gap between the lower bound $\operatorname{ex}(Q_7, C_4) \ge 304$ (Minamoto 2026, `arXiv:2603.29127`, who also proved $g(7) = 304$ in the odd-square subclass) and the elementary subcube-averaging upper bound $\operatorname{ex}(Q_7, C_4) \le \frac{14}{6}\operatorname{ex}(Q_6, C_4) = 308$ derived from $\operatorname{ex}(Q_6, C_4) = 132$ (Harborth--Nienborg 1994).
 
 ---
 

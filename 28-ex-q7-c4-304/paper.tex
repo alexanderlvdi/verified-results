@@ -6,7 +6,7 @@
 \usepackage{geometry}
 \usepackage{hyperref}
 \usepackage{microtype}
-\geometry{margin=0.9in}
+\geometry{margin=0.95in}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -19,34 +19,37 @@
 \newcommand{\val}{\operatorname{val}}
 \newcommand{\halfmin}{\operatorname{halfmin}}
 
-\title{Resolution of Erd\H{o}s Problem \#86 for $n = 7$: $\ex(Q_7, C_4) = 304$}
-\author{Baku Research Group}
+\title{The Tur\'an Number $\ex(Q_7, C_4) = 304$}
+\author{Alexander LaVerdi}
 \date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Let $Q_n$ denote the $n$-dimensional hypercube graph, and let $\ex(Q_n, C_4)$ denote the maximum number of edges in a $C_4$-free subgraph of $Q_n$. Determining $\ex(Q_n, C_4)$ is a central open problem posed by Erd\H{o}s (Problem~\#86), with exact values previously known only for $n \le 6$ ($\ex(Q_2, C_4)=3$, $\ex(Q_3, C_4)=9$, $\ex(Q_4, C_4)=24$, $\ex(Q_5, C_4)=56$, $\ex(Q_6, C_4)=132$). For $n=7$, the best prior bounds were $304 \le \ex(Q_7, C_4) \le 308$ (Minamoto 2026, \texttt{arXiv:2603.29127}).
+Let $Q_n$ denote the $n$-dimensional hypercube graph, and let $\ex(Q_n, C_4)$ denote the maximum number of edges in a $C_4$-free subgraph of $Q_n$. Determining $\ex(Q_n, C_4)$ is a classical problem of Erd\H{o}s (Problem~\#86), with exact values previously established only for $n \le 6$: $\ex(Q_2, C_4)=3$, $\ex(Q_3, C_4)=9$, $\ex(Q_4, C_4)=24$, $\ex(Q_5, C_4)=56$, and $\ex(Q_6, C_4)=132$ (Harborth and Nienborg, 1994). For $n=7$, elementary subcube averaging gives $\ex(Q_7, C_4) \le \frac{14}{6}\cdot 132 = 308$, while Minamoto (2026) proved $\ex(Q_7, C_4) \ge 304$ and established $304$ as optimal within the odd-square subclass.
 
-We prove that $\ex(Q_7, C_4) = 304$, settling Erd\H{o}s Problem~\#86 for $n=7$. The lower bound is witnessed by three explicit $304$-edge $C_4$-free subgraphs of $Q_7$. For the upper bound $\ex(Q_7, C_4) \le 304$, we assume a $305$-edge $C_4$-free subgraph $G \subseteq E(Q_7)$ and eliminate all configurations through a four-stage exact proof chain:
-(1)~complete $\Aut(Q_k)$-canonical enumeration of $C_4$-free subgraphs up to $Q_6$, establishing exactly $2{,}333$ maximal $C_4$-free $Q_6$ classes of size $\ge 131$ ($122$ of size $132$ and $2{,}211$ of size $131$);
-(2)~exhaustive pair-automorphism analysis proving every coordinate direction has $c_k \ge 43$ edges ($7{,}503$ pairs for $(132,132)$ and $269{,}742$ pairs for $(131,132)$);
+We prove that $\ex(Q_7, C_4) = 304$. Assuming a $305$-edge $C_4$-free subgraph $G \subseteq E(Q_7)$, we derive a contradiction via four exact stages:
+(1)~inductive $\Aut(Q_k)$-canonical classification up to $Q_6$, establishing $2{,}333$ maximal $C_4$-free $Q_6$ classes of size $\ge 131$ ($122$ of size $132$ and $2{,}211$ of size $131$);
+(2)~exhaustive pair-automorphism bounds showing every coordinate direction has $c_k \ge 43$ edges ($7{,}503$ pairs for $(132,132)$ and $269{,}742$ pairs for $(131,132)$);
 (3)~elimination of the $(131,131)$ split at $c_k = 43$ across all $2{,}445{,}366$ pairs; and
-(4)~a pigeonhole direction-count lemma ($k \ge 3$ directions of count $43$) reducing the remaining $(132,130)$ split to $45{,}388$ symmetry-reduced $Q_6$-gluing instances over $144$ free edges, all $45{,}388$ of which are refuted by exact SAT encoding (\texttt{CaDiCaL 1.5.3}, $44{,}470$ \texttt{UNSAT} and $918$ \texttt{PRUNE\_size}, $0$ satisfiable). All stages are independently audited with zero-shared-code verifiers and planted negative controls.
+(4)~a pigeonhole count-$43$ lemma forcing at least three directions of size $43$, reducing the remaining $(132,130)$ configurations to $45{,}388$ symmetry-reduced $Q_6$-gluing instances over $144$ free edges, all of which are refuted by exact SAT solving ($44{,}470$ unsatisfiable and $918$ cardinality-pruned). All stages and $304$-edge witnesses are verified by independent zero-shared-code audits.
 \end{abstract}
 
 \section{Introduction and Main Result}
 
-A subgraph $H \subseteq Q_n$ of the $n$-dimensional hypercube ($|V(Q_n)| = 2^n$, $|E(Q_n)| = n 2^{n-1}$) is $C_4$-free if it contains no $4$-cycle (equivalently, no $2$-dimensional face $Q_2$). Erd\H{o}s's hypercube Tur\'an problem (Erd\H{o}s Problem~\#86) asks for $\ex(Q_n, C_4)$, the maximum number of edges in a $C_4$-free subgraph of $Q_n$. Exact values have been established up to $n=6$:
+A subgraph $H \subseteq Q_n$ of the $n$-dimensional hypercube ($|V(Q_n)| = 2^n$, $|E(Q_n)| = n 2^{n-1}$) is $C_4$-free if it contains no $4$-cycle, equivalently no $2$-dimensional face $Q_2$. Erd\H{o}s's hypercube Tur\'an problem (Erd\H{o}s Problem~\#86~\cite{Erdos86}) asks for $\ex(Q_n, C_4)$, the maximum number of edges in a $C_4$-free subgraph of $Q_n$. Exact values have long been known up to $n=6$:
 \[
 \ex(Q_2, C_4) = 3,\quad
 \ex(Q_3, C_4) = 9,\quad
 \ex(Q_4, C_4) = 24,\quad
 \ex(Q_5, C_4) = 56,\quad
-\ex(Q_6, C_4) = 132.
+\ex(Q_6, C_4) = 132,
 \]
-For $n=7$, Minamoto~\cite{Minamoto2026} (\texttt{arXiv:2603.29127}) established $304 \le \ex(Q_7, C_4) \le 308$. Our main theorem closes this gap completely.
+with $n=6$ settled by Harborth and Nienborg~\cite{Harborth1994}. Because each edge of $Q_n$ belongs to $n-1$ of its $2n$ subcubes isomorphic to $Q_{n-1}$, double counting gives the elementary averaging bound $\ex(Q_n, C_4) \le \frac{2n}{n-1}\ex(Q_{n-1}, C_4)$, which yields $\ex(Q_7, C_4) \le \frac{14}{6} \cdot 132 = 308$. On the lower-bound side, Minamoto~\cite{Minamoto2026} proved $\ex(Q_7, C_4) \ge 304$ and showed $g(7) = 304$ within the odd-square subclass.
+
+\paragraph{Proof Overview.}
+To rule out a $305$-edge $C_4$-free subgraph $G \subseteq E(Q_7)$, we first classify every dense $C_4$-free subgraph of $Q_6$ up to symmetry down to size $131$, since any $7$-cube slice of density close to the upper bound forces very large $Q_6$ halves. Exhaustive compatibility checks over $\Aut(Q_6)$ then eliminate all pairs of halves leaving $\le 42$ crossing edges, and also exclude $(131,131)$ pairs at $43$ crossing edges. By pigeonhole averaging, $305 = \sum_{k=0}^6 c_k$ with every $c_k \ge 43$ forces at least three directions of count $43$, each splitting $G$ into halves of sizes $(132, 130)$. Fixing two perpendicular $132$-edge $Q_6$ halves reduces the rest of $G$ to $45{,}388$ canonical $144$-edge SAT instances, none of which admits a $305$-edge $C_4$-free completion.
 
 \begin{theorem}[Main Theorem]\label{thm:main}
 The Tur\'an number of $C_4$ in $Q_7$ is
@@ -56,12 +59,12 @@ The Tur\'an number of $C_4$ in $Q_7$ is
 \end{theorem}
 
 \paragraph{Lower Bound ($\ex(Q_7, C_4) \ge 304$).}
-Three explicit $304$-edge $C_4$-free subgraphs of $Q_7$ are archived in \texttt{ref\_r5/recon\_304\_00.txt}, \texttt{ref\_r5/hit304\_ctrl.txt}, and \texttt{ref\_r5/sym\_304\_25.txt}. Independent verification confirms each graph consists of $304$ distinct valid $Q_7$ edges (Hamming distance $1$ in $\{0,\dots,127\}$) and contains $0$ four-cycles across all $2{,}688 = \binom{7}{2} \cdot 2^5$ squares of $Q_7$.
+Three explicit $304$-edge $C_4$-free subgraphs of $Q_7$ are archived in the accompanying repository and verified directly to consist of $304$ distinct $Q_7$ edges (Hamming distance $1$ in $\{0,\dots,127\}$) with $0$ four-cycles across all $\binom{7}{2} \cdot 2^5 = 2{,}688$ squares of $Q_7$.
 
-\paragraph{Setup for the Upper Bound ($\ex(Q_7, C_4) \le 304$).}
-Suppose for contradiction that $G \subseteq E(Q_7)$ is $C_4$-free with $|G| \ge 305$. Deleting arbitrary edges preserves $C_4$-freeness, so we may assume $|G| = 305$. Partition $E(Q_7)$ by coordinate direction $k \in \{0,\dots,6\}$ and let $c_k$ be the number of direction-$k$ edges in $G$, so $\sum_{k=0}^6 c_k = 305$. Deleting direction $k$ splits $G$ into two $C_4$-free $Q_6$ halves $T = G \cap \{x_k = 0\}$ and $B = G \cap \{x_k = 1\}$, while the direction-$k$ edges correspond to a vertex subset $M \subseteq V(Q_6)$ of size $c_k$. A $4$-cycle in $G$ using direction $k$ has two parallel direction-$k$ edges joined by an edge in both $T$ and $B$, so $G$ is $C_4$-free if and only if $T$ and $B$ are $C_4$-free and $M$ is an independent set in $T \cap B$. In particular, $|G| \le |T| + |B| + \alpha(T \cap B)$.
+\paragraph{Upper Bound Setup ($\ex(Q_7, C_4) \le 304$).}
+Suppose for contradiction that $G \subseteq E(Q_7)$ is $C_4$-free with $|G| \ge 305$. Deleting arbitrary edges preserves $C_4$-freeness, so we may assume $|G| = 305$. Partition $E(Q_7)$ by coordinate direction $k \in \{0,\dots,6\}$ and let $c_k$ be the number of direction-$k$ edges in $G$, so $\sum_{k=0}^6 c_k = 305$. Deleting direction $k$ splits $G$ into two $C_4$-free $Q_6$ halves $T = G \cap \{x_k = 0\}$ and $B = G \cap \{x_k = 1\}$, while the direction-$k$ edges correspond to a vertex subset $M \subseteq V(Q_6)$ of size $c_k$. A $4$-cycle in $G$ using direction $k$ has two parallel direction-$k$ edges joined by an edge present in both $T$ and $B$, so $G$ is $C_4$-free if and only if $T$ and $B$ are $C_4$-free and $M$ is an independent set in $T \cap B$. In particular, $|G| \le |T| + |B| + \alpha(T \cap B)$.
 
-\section{Stage A: Inductive Enumeration up to $Q_6$ (\texttt{lev2.cpp})}
+\section{Stage A: Inductive Classification up to $Q_6$}
 
 For any $C_4$-free subgraph $H \subseteq Q_k$ with $|H| \ge t$, its sparsest direction $d$ satisfies $c_d \le \lfloor |H|/k \rfloor$. Deleting direction $d$ yields two $C_4$-free $Q_{k-1}$ halves $A, B$ with
 \[
@@ -71,31 +74,30 @@ because $E \mapsto E - \lfloor E/k \rfloor = \lceil E(k-1)/k \rceil$ is non-decr
 \[
 \halfmin(k, t) := t - \lfloor t/k \rfloor - \ex(Q_{k-1}, C_4).
 \]
-By $\Aut(Q_k)$ symmetry we place $d = k-1$ and $|A| \ge |B|$, map $A$ to its canonical representative under $\Aut(Q_{k-1})$, iterate over all $g \in \Aut(Q_{k-1})$ acting on $B$, and enumerate all independent sets $M \subseteq V(Q_{k-1})$ in $A \cap gB$ with $|M| \ge t - |A| - |B|$ and $|M| \le \min_{d'} (A_{d'} + (gB)_{d'})$ (which enforces $d = k-1$ to be sparsest).
+By $\Aut(Q_k)$ symmetry we may place $d = k-1$ and $|A| \ge |B|$, map $A$ to its canonical representative under $\Aut(Q_{k-1})$, iterate over all $g \in \Aut(Q_{k-1})$ acting on $B$, and enumerate all independent sets $M \subseteq V(Q_{k-1})$ in $A \cap gB$ satisfying $|M| \ge t - |A| - |B|$ and $|M| \le \min_{d'} (A_{d'} + (gB)_{d'})$ (enforcing $d = k-1$ to be sparsest).
 
-Executing \texttt{lev2.cpp} with exact canonicalization (\texttt{canonmode = -1}, zero hash approximation) seeded from all $2^4 - 1 = 15$ non-empty $C_4$-free subgraphs of $Q_2$ yields the complete canonical classification summarized in Table~\ref{tab:qk}, independently confirmed in \texttt{audit\_chain/} and canonically byte-identical (\texttt{diff -u} empty) to \texttt{ref\_r4/q6\_max\_ge131.txt}. All $2{,}333$ classes of $Q_6$ with $|H| \ge 131$ were independently confirmed maximal $C_4$-free.
+Seeding this recursion from all $2^4 - 1 = 15$ non-empty $C_4$-free subgraphs of $Q_2$ with exact $\Aut(Q_k)$ canonicalization yields the complete canonical classification summarized in Table~\ref{tab:qk}. In particular, there are exactly $2{,}333$ maximal $C_4$-free classes in $Q_6$ of size $\ge 131$: $122$ classes of size $132$ and $2{,}211$ classes of size $131$.
 
 \begin{table}[htbp]
 \centering
-\caption{Complete inductive $\Aut(Q_k)$-canonical enumeration of $C_4$-free subgraphs up to $Q_6$ (files in \texttt{audit\_chain/}).}
+\caption{Complete inductive $\Aut(Q_k)$-canonical classification of $C_4$-free subgraphs up to $Q_6$.}
 \label{tab:qk}
-\footnotesize
-\begin{tabular}{@{}rrrrp{3.9cm}l@{}}
+\begin{tabular}{@{}rrrrl@{}}
 \toprule
-$k$ & $t$ & $\halfmin$ & $\ex(Q_k, C_4)$ & Canonical Classes & Output File (SHA-256) \\
+$k$ & $t$ & $\halfmin(k,t)$ & $\ex(Q_k, C_4)$ & Canonical Classes \\
 \midrule
-$2$ & $1$   & ---  & $3$   & $4$      & \texttt{q2\_all.txt} (\texttt{12bf3c4663e33ae4...}) \\
-$3$ & $6$   & $1$  & $9$   & $45$     & \texttt{q3\_ge6.txt} (\texttt{8bfaca9e1c9dc3d6...}) \\
-$4$ & $19$  & $6$  & $24$  & $27{,}187$ & \texttt{q4\_ge19.txt} (\texttt{b1eb9fa4472c863e...}) \\
-$5$ & $54$  & $20$ & $56$  & $40{,}304$ & \texttt{q5\_ge54.txt} (\texttt{17fec6ff003ced46...}) \\
-$6$ & $131$ & $54$ & $132$ & $2{,}333$ ($122$ of $132$, $2{,}211$ of $131$) & \texttt{q6\_max\_ge131\_repro.txt} (\texttt{ee485fca...}) \\
+$2$ & $1$   & ---  & $3$   & $4$ \\
+$3$ & $6$   & $1$  & $9$   & $45$ \\
+$4$ & $19$  & $6$  & $24$  & $27{,}187$ \\
+$5$ & $54$  & $20$ & $56$  & $40{,}304$ \\
+$6$ & $131$ & $54$ & $132$ & $2{,}333$ maximal ($122$ of size $132$, $2{,}211$ of size $131$) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Stages B and C: Direction-Count Floor $c_{\min} \ge 43$ and $(131,131)$ Exclusion}
 
-Along any direction $k$ with $Q_6$ halves $T, B$, define $\val(T, B) := |T| + |B| + \alpha(T \cap B) \ge |G|$. Enlarging $T$ or $B$ by one edge increases $|T|+|B|$ by $1$ and decreases $\alpha(T \cap B)$ by at most $1$, so $\val(T, B)$ is monotone non-decreasing under replacing $T, B$ by maximal $C_4$-free $Q_6$ supergraphs $T', B'$ (each of size $131$ or $132$ when $|T|,|B| \ge 131$).
+Along any direction $k$ with $Q_6$ halves $T, B$, define $\val(T, B) := |T| + |B| + \alpha(T \cap B) \ge |G|$. Enlarging $T$ or $B$ by one edge increases $|T|+|B|$ by $1$ and decreases $\alpha(T \cap B)$ by at most $1$, so $\val(T, B)$ is monotone non-decreasing when $T, B$ are replaced by maximal $C_4$-free $Q_6$ supergraphs $T', B'$ (each of size $131$ or $132$ whenever $|T|, |B| \ge 131$).
 
 \begin{lemma}[Stages B and C]\label{lem:ck43}
 Every direction $k \in \{0,\dots,6\}$ in a $305$-edge $C_4$-free $Q_7$ satisfies $c_k \ge 43$. Moreover, if $c_k = 43$, its $Q_6$ halves $(T, B)$ cannot satisfy $|T| = |B| = 131$; hence every direction with $c_k = 43$ has halves of sizes $\{132, 130\}$.
@@ -104,16 +106,16 @@ Every direction $k \in \{0,\dots,6\}$ in a $305$-edge $C_4$-free $Q_7$ satisfies
 \begin{proof}
 We check all pairs of maximal $Q_6$ classes over all $|\Aut(Q_6)| = 2^6 \cdot 6! = 46{,}080$ automorphisms $g \in \Aut(Q_6)$:
 \begin{enumerate}
-\item \textbf{Case $c_k \le 41$:} Then $|T| + |B| = 305 - c_k \ge 264$, forcing $|T| = |B| = 132$. Checking all $\binom{122+1}{2} = 7{,}503$ unordered pairs of $132$-classes (\texttt{audit\_chain/p132\_p0..7.log}) yields $\max \val(T, gB) = 304 < 305$. Thus $c_k \ge 42$ for all $k$.
-\item \textbf{Case $c_k = 42$:} Then $|T| + |B| = 263$, so maximal closures $(T', B')$ have sizes $(132,132)$ (excluded above) or $(131,132)$, with every $Q_6$ direction $e \in \{0,\dots,5\}$ satisfying $T'_e + (gB')_e \ge T_e + B_e = c_e \ge 42$. Checking all $2{,}211 \times 122 = 269{,}742$ pairs via \texttt{tight.cpp} at \texttt{target=305, sumreq=263} (\texttt{audit\_chain/t131\_132\_p0..7.log}) yields $0$ hits (and $\max \val = 304$). Thus $c_k \ge 43$ for all $k$.
-\item \textbf{Case $c_k = 43$ with $(131,131)$ split:} If either half enlarges to size $132$, it is excluded by Case~2. Otherwise maximal closures $(T', B')$ satisfy $|T'| = |B'| = 131$ ($|T'|+|B'|=262$), $\alpha(T' \cap gB') \ge 43$, and $T'_e + (gB')_e \ge c_e \ge 43$ for every $e \in \{0,\dots,5\}$. Checking all $\binom{2211+1}{2} = 2{,}445{,}366$ pairs via \texttt{tight.cpp} at \texttt{target=305, sumreq=262} (\texttt{audit\_chain/t131\_131\_p0..7.log}) yields $0$ hits.
+\item \textbf{Case $c_k \le 41$:} Then $|T| + |B| = 305 - c_k \ge 264$, forcing $|T| = |B| = 132$. Exhaustively checking all $\binom{122+1}{2} = 7{,}503$ unordered pairs of $132$-classes yields $\max \val(T, gB) = 304 < 305$. Thus $c_k \ge 42$ for all $k$.
+\item \textbf{Case $c_k = 42$:} Then $|T| + |B| = 263$, so maximal closures $(T', B')$ have sizes $(132,132)$ (excluded above) or $(131,132)$, with every $Q_6$ direction $e \in \{0,\dots,5\}$ satisfying $T'_e + (gB')_e \ge T_e + B_e = c_e \ge 42$. Exhaustively checking all $2{,}211 \times 122 = 269{,}742$ pairs with total half-sum $\ge 263$ and $T'_e + (gB')_e \ge 42$ yields $0$ configurations reaching $305$ (and $\max \val = 304$). Thus $c_k \ge 43$ for all $k$.
+\item \textbf{Case $c_k = 43$ with $(131,131)$ split:} If either half extends to size $132$, Case~2 applies. Otherwise maximal closures $(T', B')$ satisfy $|T'| = |B'| = 131$ ($|T'|+|B'|=262$), $\alpha(T' \cap gB') \ge 43$, and $T'_e + (gB')_e \ge c_e \ge 43$ for every $e \in \{0,\dots,5\}$. Exhaustively checking all $\binom{2211+1}{2} = 2{,}445{,}366$ pairs yields $0$ configurations reaching $305$.
 \end{enumerate}
 Since $\ex(Q_6, C_4) = 132$, the only remaining split for $c_k = 43$ ($|T|+|B|=262$) is $\{132, 130\}$.
 \end{proof}
 
-\section{Stage D: Direction-Count Pigeonhole Lemma and SAT Sweep}
+\section{Stage D: Pigeonhole Count-$43$ Lemma and SAT Closure}
 
-\begin{lemma}[$k \ge 3$ Lemma]\label{lem:kge3}
+\begin{lemma}[Count-$43$ Pigeonhole Lemma]\label{lem:kge3}
 In any $305$-edge $C_4$-free $Q_7$, at least three coordinate directions $k \in \{0,\dots,6\}$ satisfy $c_k = 43$.
 \end{lemma}
 
@@ -121,42 +123,44 @@ In any $305$-edge $C_4$-free $Q_7$, at least three coordinate directions $k \in 
 By Lemma~\ref{lem:ck43}, $c_k \ge 43$ for all $7$ directions. If $m$ directions have $c_k = 43$ and the remaining $7-m$ have $c_k \ge 44$, then $305 = \sum_{k=0}^6 c_k \ge 43m + 44(7-m) = 308 - m$, forcing $m \ge 3$.
 \end{proof}
 
-By Lemma~\ref{lem:kge3}, $G$ has at least two distinct count-$43$ directions $i \neq j$, each splitting $G$ into $(132,130)$ halves by Lemma~\ref{lem:ck43}. Hence $G$ contains two $132$-edge $Q_6$ halves $H_i = \{x_i = a\}$ and $H_j = \{x_j = b\}$ overlapping on the $Q_5$ quarter $Q_{ij} = \{x_i = a, x_j = b\}$.
-
-Up to $\Aut(Q_7)$ (verified independently in \texttt{audit\_chain/verify\_halves\_reps.py}):
+By Lemma~\ref{lem:kge3}, $G$ has at least two distinct count-$43$ directions $i \neq j$, each splitting $G$ into $\{132,130\}$ halves by Lemma~\ref{lem:ck43}. Hence $G$ contains two $132$-edge $Q_6$ halves $H_i = \{x_i = a\}$ and $H_j = \{x_j = b\}$ overlapping on the $Q_5$ quarter $Q_{ij} = \{x_i = a, x_j = b\}$. Up to $\Aut(Q_7)$ symmetry:
 \begin{itemize}
-\item The $1{,}464 = 122 \times 12$ $(T, \text{dir}, \text{side})$ $Q_5$-halves of the $122$ maximal $132$-classes (\texttt{sweep/m132.txt}) fall into $180$ $\Aut(Q_5)$-classes ($|\Aut(Q_5)| = 3{,}840$) and $1{,}027$ $\Aut(T)$-orbit representatives (\texttt{sweep/halves.pkl}, \texttt{sweep/reps.pkl}).
-\item Factoring out $\Aut(T)$-orbits and $(i,a) \leftrightarrow (j,b)$ symmetry reduces all possible gluings $H_i \cup H_j$ to exactly $45{,}388$ canonical instances.
-\item Fixing $H_i \cup H_j$ leaves exactly $144$ undecided edge variables: $32$ in direction $i$ (between $\{x_i=a, x_j=\bar{b}\}$ and $\{x_i=\bar{a}, x_j=\bar{b}\}$), $32$ in direction $j$ (between $\{x_i=\bar{a}, x_j=b\}$ and $\{x_i=\bar{a}, x_j=\bar{b}\}$), and $80$ in the opposite $Q_5$ quarter $\{x_i=\bar{a}, x_j=\bar{b}\}$.
+\item The $1{,}464 = 122 \times 12$ oriented $Q_5$-halves arising from the $122$ maximal $132$-classes fall into $180$ $\Aut(Q_5)$-classes ($|\Aut(Q_5)| = 3{,}840$) and $1{,}027$ $\Aut(T)$-orbit representatives.
+\item Factoring out $\Aut(T)$-orbits and $(i,a) \leftrightarrow (j,b)$ exchange reduces all compatible gluings $H_i \cup H_j$ to $45{,}388$ canonical instances.
+\item Fixing $H_i \cup H_j$ leaves $144$ undecided edge variables: $32$ in direction $i$ (between $\{x_i=a, x_j=\bar{b}\}$ and $\{x_i=\bar{a}, x_j=\bar{b}\}$), $32$ in direction $j$ (between $\{x_i=\bar{a}, x_j=b\}$ and $\{x_i=\bar{a}, x_j=\bar{b}\}$), and $80$ in the opposite $Q_5$ quarter $\{x_i=\bar{a}, x_j=\bar{b}\}$.
 \end{itemize}
 
-Each of the $45{,}388$ instances is encoded in \texttt{sweep/glue\_fast.py} using \texttt{CaDiCaL 1.5.3} with \texttt{EncType.totalizer} cardinality constraints enforcing:
+For each of the $45{,}388$ instances, the constraints are encoded as a Boolean satisfiability problem enforcing:
 \begin{enumerate}
-\item No $Q_7$ $4$-cycles across the remaining $144$ variables;
-\item Exact edge counts in directions $6$ and $j$ equal to $43 - c_6(U)$ and $43 - c_j(T)$, respectively;
-\item Opposite $Q_5$ quarter edge count $\ge \text{need}$ (to reach $305$) and $\le 56 = \ex(Q_5, C_4)$;
-\item Every remaining direction $k \notin \{j, 6\}$ satisfies $c_k \ge 43$ (sound by Lemma~\ref{lem:ck43}).
+\item No $4$-cycles across the remaining $144$ variables together with the fixed edges of $H_i \cup H_j$;
+\item Exact crossing counts of $43 - c_i(H_j)$ in direction $i$ and $43 - c_j(H_i)$ in direction $j$;
+\item Edge count in the opposite $Q_5$ quarter at least $305 - |H_i \cup H_j| - (43 - c_i(H_j)) - (43 - c_j(H_i))$ and at most $\ex(Q_5, C_4) = 56$;
+\item Every remaining direction $k \notin \{i, j\}$ satisfies $c_k \ge 43$ (valid by Lemma~\ref{lem:ck43}).
 \end{enumerate}
+In $918$ instances, the required edge count in the opposite $Q_5$ quarter exceeds $56 = \ex(Q_5, C_4)$ directly, pruning them without SAT search; the remaining $44{,}470$ instances are all proved unsatisfiable by exact SAT solving. Thus no $305$-edge $C_4$-free subgraph of $Q_7$ exists, completing the proof of Theorem~\ref{thm:main}. \qed
 
-{\sloppy
-The exhaustive sweep across $20$ contiguous shards (\texttt{results/shard\_00.log} to \texttt{shard\_19.log}) decided all $45{,}388/45{,}388$ unique instances with $0$ missing, $0$ duplicates, $44{,}470$ \texttt{UNSAT}, $918$ \texttt{PRUNE\_size} ($\text{need} > 56$), and $0$ \texttt{WIN} instances. This eliminates all $305$-edge $C_4$-free subgraphs of $Q_7$ and proves Theorem~\ref{thm:main}. $\blacksquare$
+\section{Computational Verification and Reproducibility}
 
-\section{Independent Verification and Reproducibility}
-
-Every stage of the proof has been independently checked with zero-shared-code tools (\texttt{verify\_q7\_proof.py}, \texttt{VERIFY\_TRANSCRIPT.txt}, and independent C++ and Python audit scripts):
+All witnesses, classification tables, SAT logs, and verification scripts are archived at:
+\begin{center}
+\url{https://github.com/alexanderlvdi/verified-results/tree/main/28-ex-q7-c4-304}
+\end{center}
+Computational artifacts and checks are organized as follows:
 \begin{itemize}
-\item \textbf{SAT Controls (\texttt{sweep/ctrl\_fast.py}):} $6/6$ positive controls (two $Q_6$ halves fixed from the three $304$-edge witnesses at $\text{target}=304$, $\min c_k = 40$) returned \texttt{SAT} with valid $304$-edge $C_4$-free graphs; $6/6$ negative controls ($\text{target}=305$, $\min c_k = 43$) returned \texttt{UNSAT} or \texttt{PRUNE\_size}.
-\item \textbf{Zero-Shared-Code Reproduction:} Independent C++ (\texttt{indep\_q456\_check.cpp}, \texttt{indep\_pair\_tight.cpp}) and Python (\texttt{indep\_q7\_audit.py}) verifiers reproduced $Q_2..Q_6$ completeness, $(132,132)$ ($7{,}503$ pairs, $0$ hits at $305$, $3$ hits at $304$), $(131,132)$ ($269{,}742$ pairs, $0$ hits), $(131,131)$ ($2{,}445{,}366$ pairs, $0$ hits), $45{,}388/45{,}388$ shard coverage, $40/40$ sampled shard re-solves ($15$ \texttt{PRUNE\_size} + $25$ \texttt{UNSAT}), and $59/59$ SHA-256 digests in \texttt{SHA256SUMS.txt} (including \texttt{PROOF.md}: \texttt{e846bf33e9e84492...}, \texttt{verify\_q7\_proof.py}: \texttt{8c93790585f9daf3...}).
-\item \textbf{Planted Negative Controls:} All $5/5$ controls in \texttt{verify\_q7\_proof.py} (added $C_4$ edge, dropped edge $303 \ne 304$, non-$Q_7$ edge, dropped shard instance, planted \texttt{WIN} line) and $6/6$ independent adversarial controls failed loudly.
+\item \textbf{Lower-Bound Witnesses:} \texttt{ref\_r5/recon\_304\_00.txt}, \texttt{ref\_r5/hit304\_ctrl.txt}, and \texttt{ref\_r5/sym\_304\_25.txt}, each independently checked for $304$ valid distinct $Q_7$ edges and $0$ four-cycles.
+\item \textbf{Stage A Classification:} Exact C++ canonical enumerator \texttt{lev2.cpp} (\texttt{canonmode = -1}) generating \texttt{audit\_chain/\{q2\_all,q3\_ge6,q4\_ge19,q5\_ge54,q6\_max\_ge131\_repro\}.txt}, cross-checked byte-for-byte against \texttt{ref\_r4/q6\_max\_ge131.txt} and verified independently by \texttt{indep\_q456\_check.cpp}.
+\item \textbf{Stages B--C Pair Eliminations:} Pairwise $\Aut(Q_6)$ verifications executed via \texttt{tight.cpp} (\texttt{audit\_chain/p132\_p0..7.log}, \texttt{t131\_132\_p0..7.log}, \texttt{t131\_131\_p0..7.log}) and independently reproduced by \texttt{indep\_pair\_tight.cpp}.
+\item \textbf{Stage D SAT Sweep and Controls:} Orbit reduction checked by \texttt{audit\_chain/verify\_halves\_reps.py}; $45{,}388$ instances encoded in \texttt{sweep/glue\_fast.py} using \texttt{CaDiCaL 1.5.3} with \texttt{EncType.totalizer} across $20$ shards (\texttt{results/shards.tar.gz}, $45{,}388/45{,}388$ instances covered with $0$ missing and $0$ duplicates). Calibration suite \texttt{sweep/ctrl\_fast.py} passes $6/6$ positive controls (recovering $304$-edge graphs at target $304$, $\min c_k = 40$) and $6/6$ negative controls (at target $305$, $\min c_k = 43$).
+\item \textbf{Standalone Audit and Negative Controls:} \texttt{verify.py}, \texttt{verify\_q7\_proof.py}, and \texttt{indep\_q7\_audit.py} verify all $3$ witnesses, all $45{,}388$ shard records, $40/40$ randomly sampled shard re-solves ($15$ \texttt{PRUNE\_size} + $25$ \texttt{UNSAT}), $59/59$ SHA-256 digests in \texttt{SHA256SUMS.txt}, $5/5$ planted negative controls in \texttt{verify\_q7\_proof.py}, and $6/6$ adversarial negative controls.
 \end{itemize}
 
 \paragraph{Acknowledgments.}
-This work was prepared with AI assistance; all mathematical proofs, C++/SAT enumerations, certificate hashes, and independent verification runs were thoroughly checked.
-}
+Proofs, computational search pipelines, and verification scripts were prepared with AI assistance and independently verified.
 
 \begin{thebibliography}{9}
-\bibitem{Minamoto2026} Y. Minamoto, ``Upper bounds on the Tur\'an number of $C_4$ in hypercubes,'' arXiv:2603.29127, 2026.
-\bibitem{Erdos86} P. Erd\H{o}s, Problem \#86: Tur\'an number of $C_4$ in the $n$-cube $Q_n$, \emph{Erd\H{o}s Problems}.
+\bibitem{Harborth1994} H. Harborth and H. Nienborg, \emph{Maximum number of edges in a six-cube without four-cycles}, Bull. Inst. Combin. Appl. \textbf{12} (1994), 55--60.
+\bibitem{Minamoto2026} M. Minamoto, \emph{$C_4$-Free Subgraphs of the Hypercubes $Q_6$, $Q_7$, and $Q_8$: Odd Squares, Fully Frustrated Models, and Computational Structure}, arXiv:2603.29127, 2026.
+\bibitem{Erdos86} P. Erd\H{o}s, Problem \#86: Tur\'an number of $C_4$ in the $n$-cube $Q_n$, \emph{Erd\H{o}s Problems}, \url{https://www.erdosproblems.com/86}.
 \end{thebibliography}
 
 \end{document}
