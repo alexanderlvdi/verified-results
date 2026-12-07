@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone zero-shared-code verifier for AND-depth-1 8-bit and 9-bit quadratic S-boxes."""
+"""Standalone zero-shared-code verifier for AND-depth-1 7-bit, 8-bit, and 9-bit quadratic S-boxes."""
 import copy
 import hashlib
 import json
@@ -141,12 +141,18 @@ def main():
     print("[PASS] LUT & spec differential sanity: delta(S_81)=8, delta(X3trunc)=4")
 
     specs = [
-        # 7-bit Table X (5 strict XOR improvements at published min-AND)
+        # 7-bit Table X (11 strict XOR improvements at published min-AND: 5 LUTs + 6 GF(2^7) 0x83 power maps)
         ("circuits/S71_dom.json", 7, spec_lut("luts/S71.lut", 7), 10, 51),
         ("circuits/S72_dom.json", 7, spec_lut("luts/S72.lut", 7), 10, 48),
         ("circuits/S73_dom.json", 7, spec_lut("luts/S73.lut", 7), 11, 50),
         ("circuits/S74_dom.json", 7, spec_lut("luts/S74.lut", 7), 7, 30),
         ("circuits/S76_dom.json", 7, spec_lut("luts/S76.lut", 7), 10, 43),
+        ("circuits/x5_gf128_dom.json", 7, spec_power((5,), 7, 0x83, 7, 0x7F), 11, 56),
+        ("circuits/x9_gf128_dom.json", 7, spec_power((9,), 7, 0x83, 7, 0x7F), 11, 53),
+        ("circuits/x17_gf128_dom.json", 7, spec_power((17,), 7, 0x83, 7, 0x7F), 11, 54),
+        ("circuits/x33_gf128_dom.json", 7, spec_power((33,), 7, 0x83, 7, 0x7F), 11, 58),
+        ("circuits/x65_gf128_dom.json", 7, spec_power((65,), 7, 0x83, 7, 0x7F), 11, 52),
+        ("circuits/x3p5_gf128_dom.json", 7, spec_power((3, 5), 7, 0x83, 7, 0x7F), 10, 57),
         # 8-bit Table XI (7 strict-AND + 5 strict-XOR improvements, all Pareto-dominating)
         ("circuits/x3_gf256_dom.json", 8, spec_power((3,), 8, 0x11D, 8, 0xFF), 14, 77),
         ("circuits/x9_gf256_dom.json", 8, spec_power((9,), 8, 0x11D, 8, 0xFF), 14, 75),
@@ -218,10 +224,13 @@ def main():
     for _ in range(4): c["gates"].append(["XOR", "in_0", "in_0"])
     neg_cases.append(("NC11_xor_exceeds_pareto_sota", c, sp0, n0, sota0, 1, None, px0))
 
+    _, C7, n7, _, sota7, px7, _ = by_name["x5_gf128_dom.json"]
+    neg_cases.append(("NC12_wrong_gf128_poly_0x89", copy.deepcopy(C7), spec_power((5,), 7, 0x89, 7, 0x7F), n7, sota7, 1, None, px7))
+
     for idx, (label, circ, sp, n, sota, cd, tx, px) in enumerate(neg_cases, 1):
         ok, inf = check_circuit(circ, sp, n, sota, claimed_depth=cd, tamper_x=tx, pub_xor=px)
         assert not ok, f"NEGATIVE CONTROL FAILED: {label}"
-        print(f"[NEG PASS {idx}/11] {label} -> REJECTED ({str(inf)[:90]})")
+        print(f"[NEG PASS {idx}/{len(neg_cases)}] {label} -> REJECTED ({str(inf)[:90]})")
 
     print(f"ALL_PASS elapsed={time.time() - t0:.2f}s")
 

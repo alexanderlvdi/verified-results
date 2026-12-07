@@ -5,6 +5,12 @@
 [PASS] S73_dom.json (n=7, SOTA=11/50): {'ANDs': 11, 'XORs': 46, 'NOTs': 3, 'AND_depth': 1}
 [PASS] S74_dom.json (n=7, SOTA=7/30): {'ANDs': 7, 'XORs': 29, 'NOTs': 0, 'AND_depth': 1}
 [PASS] S76_dom.json (n=7, SOTA=10/43): {'ANDs': 10, 'XORs': 34, 'NOTs': 0, 'AND_depth': 1}
+[PASS] x5_gf128_dom.json (n=7, SOTA=11/56): {'ANDs': 11, 'XORs': 46, 'NOTs': 0, 'AND_depth': 1}
+[PASS] x9_gf128_dom.json (n=7, SOTA=11/53): {'ANDs': 11, 'XORs': 47, 'NOTs': 0, 'AND_depth': 1}
+[PASS] x17_gf128_dom.json (n=7, SOTA=11/54): {'ANDs': 11, 'XORs': 46, 'NOTs': 0, 'AND_depth': 1}
+[PASS] x33_gf128_dom.json (n=7, SOTA=11/58): {'ANDs': 11, 'XORs': 48, 'NOTs': 0, 'AND_depth': 1}
+[PASS] x65_gf128_dom.json (n=7, SOTA=11/52): {'ANDs': 11, 'XORs': 47, 'NOTs': 0, 'AND_depth': 1}
+[PASS] x3p5_gf128_dom.json (n=7, SOTA=10/57): {'ANDs': 10, 'XORs': 42, 'NOTs': 0, 'AND_depth': 1}
 [PASS] x3_gf256_dom.json (n=8, SOTA=14/77): {'ANDs': 13, 'XORs': 74, 'NOTs': 0, 'AND_depth': 1}
 [PASS] x9_gf256_dom.json (n=8, SOTA=14/75): {'ANDs': 13, 'XORs': 71, 'NOTs': 0, 'AND_depth': 1}
 [PASS] x129_gf256_dom.json (n=8, SOTA=14/81): {'ANDs': 13, 'XORs': 64, 'NOTs': 0, 'AND_depth': 1}
@@ -24,15 +30,16 @@
 [PASS] x3p5_gf512_dom.json (n=9, SOTA=18/100): {'ANDs': 17, 'XORs': 97, 'NOTs': 0, 'AND_depth': 1}
 [PASS] x3p9_gf512_dom.json (n=9, SOTA=18/93): {'ANDs': 17, 'XORs': 87, 'NOTs': 0, 'AND_depth': 1}
 [PASS] x3p5p17_gf512_dom.json (n=9, SOTA=18/96): {'ANDs': 16, 'XORs': 90, 'NOTs': 0, 'AND_depth': 1}
-[NEG PASS 1/11] NC1_AND_to_XOR -> REJECTED (mismatch at x=1 bit 3)
-[NEG PASS 2/11] NC2_XOR_to_AND -> REJECTED (claimed depth 1 != 2)
-[NEG PASS 3/11] NC3_wrong_exponent_spec -> REJECTED (mismatch at x=2 bit 3)
-[NEG PASS 4/11] NC4_cycle_forward_edge -> REJECTED (undefined/forward wire g86 at g34 (cycle or dangling))
-[NEG PASS 5/11] NC5_hidden_extra_AND_ties_SOTA -> REJECTED (non-dominating tie (14, 70) vs SOTA (14, 70))
-[NEG PASS 6/11] NC6_understated_depth_0 -> REJECTED (claimed depth 0 != 1)
-[NEG PASS 7/11] NC7_unknown_op -> REJECTED (unknown op OR3)
-[NEG PASS 8/11] NC8_dangling_output -> REJECTED (dangling output g99999)
-[NEG PASS 9/11] NC9_single_input_bitflip_9bit -> REJECTED (mismatch at x=77 bit 0)
-[NEG PASS 10/11] NC10_non_improving_SOTA_tie -> REJECTED (non-dominating tie (16, 90) vs SOTA (16, 90))
-[NEG PASS 11/11] NC11_xor_exceeds_pareto_sota -> REJECTED (XOR count 78 > published XOR 77)
-ALL_PASS elapsed=0.06s
+[NEG PASS 1/12] NC1_AND_to_XOR -> REJECTED (mismatch at x=1 bit 3)
+[NEG PASS 2/12] NC2_XOR_to_AND -> REJECTED (claimed depth 1 != 2)
+[NEG PASS 3/12] NC3_wrong_exponent_spec -> REJECTED (mismatch at x=2 bit 3)
+[NEG PASS 4/12] NC4_cycle_forward_edge -> REJECTED (undefined/forward wire g86 at g34 (cycle or dangling))
+[NEG PASS 5/12] NC5_hidden_extra_AND_ties_SOTA -> REJECTED (non-dominating tie (14, 70) vs SOTA (14, 70))
+[NEG PASS 6/12] NC6_understated_depth_0 -> REJECTED (claimed depth 0 != 1)
+[NEG PASS 7/12] NC7_unknown_op -> REJECTED (unknown op OR3)
+[NEG PASS 8/12] NC8_dangling_output -> REJECTED (dangling output g99999)
+[NEG PASS 9/12] NC9_single_input_bitflip_9bit -> REJECTED (mismatch at x=77 bit 0)
+[NEG PASS 10/12] NC10_non_improving_SOTA_tie -> REJECTED (non-dominating tie (16, 90) vs SOTA (16, 90))
+[NEG PASS 11/12] NC11_xor_exceeds_pareto_sota -> REJECTED (XOR count 78 > published XOR 77)
+[NEG PASS 12/12] NC12_wrong_gf128_poly_0x89 -> REJECTED (mismatch at x=4 bit 4)
+ALL_PASS elapsed=0.07s
