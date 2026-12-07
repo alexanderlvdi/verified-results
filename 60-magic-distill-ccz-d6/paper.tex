@@ -1,0 +1,57 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.76in}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Compact Distance-$6$ $\mathrm{CCZ}^{\otimes 3}$ ($[[346, 9, 6]]$) and $\mathrm{CCZ}^{\otimes 4}$ ($[[446, 12, 6]]$) Magic-State Distillation Factories}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+
+\begin{abstract}
+We construct two compact distance-$6$ multi-$\mathrm{CCZ}$ generalized triorthogonal CSS magic-state distillation factories strictly dominating all composite constructions from \href{https://arxiv.org/abs/2610.06535}{arXiv:2610.06535v1} Table~VI and our companion $[[242, 6, 6]]$ protocol in the $N < 40, n < 512$ regime: (1) a $[[346, 9, 6]]$ $\mathrm{CCZ}^{\otimes 3}$ factory on $N = 35$ qubits ($115.33\,T/\mathrm{CCZ}$), cutting $-38\,T$ and $-19$ qubits vs.\ $3\times[[128,3,6]]$ and $-24\,T, -12$ qubits vs.\ $[[242,6,6]]+[[128,3,6]]$; and (2) a $[[446, 12, 6]]$ $\mathrm{CCZ}^{\otimes 4}$ factory on $N = 39$ qubits ($111.50\,T/\mathrm{CCZ}$), saving $-66\,T$ vs.\ $2\times[[256,6,6]]$ and $-38\,T, -19$ qubits vs.\ $2\times[[242,6,6]]$. Both factories ship with exact parity certificates, weight-$6$ logical-$Z$ witnesses, ancilla-free OpenQASM~2.0 Clifford+$T$ circuits verified symbolically over $\Z_8$, and exact C meet-in-the-middle $d_Z = 6$ proofs.
+\end{abstract}
+
+\noindent\textit{Disclosure:} Prepared with AI assistance and independently verified.
+
+\section{Main Results and Scope}
+Following standard MSD convention~\cite{jain2026}, $d_Z = \min\{\mathrm{wt}(v) : G_0 v = 0,\; G_1 v \neq 0\}$ certifies phase-error suppression under transversal $T^{\otimes n}$ distillation ($d_X$ is not claimed). Table~\ref{tab:cczv2} summarizes both new protocols. In~\cite{jain2026} (Table~VI), the next entry above $\#277$ ($[[256, 6, 6]]$, $N=23$) is $\#284$ ($[[512, 39, \ge 6]]$, $N=85$); no intermediate $3$- or $4$-$\mathrm{CCZ}$ distance-$6$ entry exists in the $N < 40, n < 512$ regime.
+
+\begin{table}[h]
+\centering
+\caption{Distance-$6$ $\mathrm{CCZ}^{\otimes 3}$ and $\mathrm{CCZ}^{\otimes 4}$ MSD factories vs.\ composite SOTA baselines.}
+\label{tab:cczv2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccrl@{}}
+\toprule
+Factory & Output & $[[n, k, d_Z]]$ & $N$ & $T/\mathrm{CCZ}$ & Prior Baseline & Strict Improvement \\
+\midrule
+\texttt{ccz3\_346\_9\_6} & $\mathrm{CCZ}^{\otimes 3}$ & $\mathbf{[[346, 9, 6]]}$ & $35$ ($r=26$) & $115.33$ & $3\times\#258$ ($[[384,9,6]], N=54$); $[[242,6,6]]+\#258$ ($N=47$) & $-38\,T,-19q$ vs $3\times\#258$; $-24\,T,-12q$ \\
+\texttt{ccz4\_446\_12\_6} & $\mathrm{CCZ}^{\otimes 4}$ & $\mathbf{[[446, 12, 6]]}$ & $39$ ($r=27$) & $111.50$ & $2\times\#277$ ($[[512,12,6]], N=46$); $2\times[[242,6,6]]$ ($N=58$) & $-66\,T$ vs $2\times\#277$; $-38\,T,-19q$ vs $2\times 242$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Construction and Independent Verification}
+Seeding from direct sums of our companion $[[242, 6, 6]]$ block and extended-BCH $[[128, 3, 6]]$ blocks ($r=15$ over $\F_{2^7} \cup \{0\}$), distance-guarded TODD with $4$-cube LNS ($d_Z \ge 6$ checked at every move) and $\F_2$ stabilizer compression produces \texttt{ccz3\_346\_9\_6.json} ($N=35$) and \texttt{ccz4\_446\_12\_6.json} ($N=39$), compiled directly into OpenQASM~2.0 Clifford+$T$ circuits (\texttt{circuits/*.qasm}).
+
+The standalone verifier \texttt{verify.py} (zero shared search code, $< 10\,\mathrm{s}$) checks \texttt{SHA256SUMS}, exact $\F_2$ ranks ($\operatorname{rk}(G_1)=k, \operatorname{rk}(G_0)=r, \operatorname{rk}(G)=N$), generalized triorthogonality ($w_1 \equiv w_2 \equiv 0 \pmod 2$ and $w_3 \equiv 1 \pmod 2$ exclusively on disjoint $\mathrm{CCZ}$ triples $\{3t,3t+1,3t+2\}$), explicit weight-$6$ witnesses (\texttt{[0,1,2,5,8,10]} and \texttt{[0,1,5,61,324,418]}), an exact C meet-in-the-middle \texttt{UNSAT} proof for weight $\le 5$, symbolic $\Z_8$ equivalence across all $2^N$ computational basis states confirming $\sum_{t=0}^{k/3-1} x_{3t}x_{3t+1}x_{3t+2}$, and rejects $7/7$ negative controls.
+
+\begin{thebibliography}{9}
+\bibitem{jain2026} S.~P.~Jain, A.~Wills, and S.~Singh, ``Symmetry and AI-assisted discovery of magic-state factories,'' \href{https://arxiv.org/abs/2610.06535}{arXiv:2610.06535v1} (2026), Table~VI ($\#258$, $\#277$, $\#284$).
+\end{thebibliography}
+
+\end{document}

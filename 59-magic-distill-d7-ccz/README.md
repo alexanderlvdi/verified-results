@@ -1,6 +1,8 @@
 # Distance-7 $T^{\otimes 2}$ and Distance-6/8 $\mathrm{CCZ}$ Magic-State Distillation Factories
 
 > **Preprint:** [paper.tex](paper.tex), [paper.pdf](paper.pdf)
+>
+> **Companion Multi-CCZ Factories:** See [`60-magic-distill-ccz-d6`](../60-magic-distill-ccz-d6/) for our $`d_Z = 6`$ $\mathrm{CCZ}^{\otimes 3}$ (`[[346, 9, 6]]`, $115.33\,T/\mathrm{CCZ}$) and $\mathrm{CCZ}^{\otimes 4}$ (`[[446, 12, 6]]`, $111.50\,T/\mathrm{CCZ}$) factories (`59` remains smallest for $k=6, N=29$ and $`d_Z \in \{7, 8\}`$).
 
 **Author:** Alexander LaVerdi
 
