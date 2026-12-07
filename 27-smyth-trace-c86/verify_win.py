@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C86 lower bound (round 3: smooth tent-basis re-optimised hat masses + weights) > live SOTA 1.80222466706 [FS2026] and > round-1 1.80222466721.
+"""C86 lower bound (round 5: continued smooth tent-basis joint LP; polynomial columns priced against LP dual) > live SOTA 1.80222466706 [FS2026] and > round-4 claim 1.802224679.
 Layer A (written here): exact certificate checks (parsing, primitivity, irreducibility,
 real-rootedness, root brackets, masses, SOTA comparison).
 Layer B: rigorous Arb interval proof of F(x) >= target on (0,inf), run with the
@@ -11,7 +11,7 @@ from math import gcd
 from flint import fmpz_poly
 HERE=os.path.dirname(os.path.abspath(__file__)); CD=os.path.join(HERE,'cert')
 SOTA=Fr(90111233353,50000000000)
-R1=Fr(180222466721,100000000000)
+R1=Fr(1802224679,1000000000)  # round-4 claim
 def die(m): raise ValueError(m)
 def peval(co,x):
     v=0
@@ -77,12 +77,12 @@ def main():
     print('sha256 final.cert',hashlib.sha256(base.encode()).hexdigest())
     print('sha256 final.json',hashlib.sha256(open(os.path.join(CD,'final.json'),'rb').read()).hexdigest())
     T,np_,ne,n=layerA(base,spec)
-    print('target - round1 claim =',float(T-R1)); assert T>R1, 'does not beat round 1'
+    print('target - round4 claim =',float(T-R1)); assert T>R1, 'does not beat round 4'
     print(f'LAYER A PASS: {np_} base polys, {ne} extra polys, {n} nodes; target {T} = {float(T):.12f} > SOTA {SOTA} by {float(T-SOTA):.3e}')
     # negative controls
     ctrls={}
     s1=copy.deepcopy(spec); s1['target']=NC1T; ctrls['NC1 target raised to '+NC1T+' (interval)']=('I',base,s1)
-    r1s=json.load(open(os.path.join(CD,'cand_joint256.json'))); r1s['target']='1.80222467'; ctrls['NC2 round-2 joint-density candidate at 1.80222467 (interval)']=('I',open(os.path.join(CD,'cand_joint256.cert')).read(),r1s)
+    r3s=json.load(open(os.path.join(CD,'r4_final.json'))); r3s['target']=spec['target']; ctrls['NC2 round-4 certificate at the NEW target (interval)']=('I',open(os.path.join(CD,'r4_final.cert')).read(),r3s)
     s3=copy.deepcopy(spec); s3['added'][1]['weight']='-'+s3['added'][1]['weight']; ctrls['NC3 negative weight']=('A',base,s3)
     s4=copy.deepcopy(spec); s4['added'][1]['coefficients']=[2,-12,16,-2]; ctrls['NC4 non-primitive extra']=('A',base,s4)
     s5=copy.deepcopy(spec); s5['target']='90111233353/50000000000'; ctrls['NC5 sub/equal-SOTA target']=('A',base,s5)

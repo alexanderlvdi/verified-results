@@ -1,56 +1,51 @@
-# AUDIT — tao_82a_zhang_zagier round 3 (lower bound claim C_82a >= 390363/1562500)
+# AUDIT — tao_82a_zhang_zagier round 4 (claim C_82a >= 249832329/10^9 = 0.249832329)
 
-Status: complete.
+Status: complete. Certificate `../certificate.json`, SHA-256 2445813cacfeff4d2489b6fd1b1b96c6f060a4a646fcc64c7441db6ad088e4d3 (matches VERDICT.md). K=2000, 5 polynomials, denom 1e16.
 
-## 0. Claim under audit
-- Certificate `../certificate.json` (SHA-256 810aa433...b6e3, the same bytes as candidate_lb3.json). K=1600, 5 polynomials, denom 1e16, target 0.24983232.
-- Live SOTA (teorth 82a table, saved copy `../82a_live.md`): 0.24983225* = 999329/4000000 [Son2026a].
+## 1. What is checked
+`audit_verify.py` was written from scratch by me. It does not import or copy `../verify_win.py` or `../work`. It checks the Smyth/Fuglede energy statement written in its docstring:
 
-## 1. Independent re-derivation of the statement being checked
-I derived the bound myself and did not take it from the solver; the derivation is in the docstring of `audit_verify.py`.
-- Resultant argument: for each j, Res(P, Q_j(z−z²)) is a nonzero integer.
-- Discriminant argument: |Disc(P)| ≥ 1.
-- Fuglede: I(μ − ν/(2L)) ≤ 0 for a signed measure of total mass 0. The ε-smoothing error of μ goes to 0 as the degree d goes to infinity, and this is enough for the essential minimum (by Northcott, d → ∞).
-- Together these give: (1/d)ΣF(α_i) ≤ h(α)+h(1−α) + (2/d)log|a|·(B−1), where F = G − U_ν + I(ν)/(4L) and B = L + Σc_j deg Q_j.
-- Superharmonicity of F off T∪(1−T), plus the symmetries z→1−z and conjugation, reduce inf_C F to t∈[0,π] on |z|=1.
-- My E = I(ν)/(4L) = (−2Σa_k²/k + 2J)/(4L) agrees with the solver's E.
-- I checked the potential formula U_T(x) = −Re p(x) (|x|≤1), L log|x| − Re p(1/x) (|x|≥1) against direct quadrature of ∫log|x−e^{is}|dν_T at 4 off-circle points. The difference was below 1e-11.
+F(e^{it}) = log+|1-z| + Re p(z) - U_T(1-z) - Σ c_j log|Q_j(z-z²)| + E
 
-## 2. Reproduction (own verifier `audit_verify.py`, log in `main_run.log`, 24 s)
-- Exact checks: B = 510205763744129/10^15 = 0.5102057637 < 1; all c_j > 0; L > 0; target 390363/1562500 > 999329/4000000. Each R_j is squarefree (exact gcd over Q).
-- Energy: Gauss–Legendre on [0,π/3] and [π/3,π] with n = 3000, 4500 and 6000 gives a spread of 5e-16. E = 6.9681029e-07, inside the solver's claimed interval [6.968080e-07, 6.968126e-07].
-- Grid: N = 3·2^19 = 1,572,864 panels (h = 2.0e-6), a finer grid than the solver's.
-  - Sampled min F = 0.2498323246368 at t = 0.530699429, which matches the solver's 0.2498323253 float minimum to about 1e-9.
-  - FFT and Horner values agree to 1.1e-16. A 40-digit mpmath evaluation at the argmin agrees to 2.2e-15.
-- Panel bound: on each panel, F ≥ min of the endpoints − M2·h²/8. For M2 I used analytic curvature bounds: 2Σk|a_k| on piece 1; Σk|a_k| + Σ(k−1)|a_k| + 3Σ|a_k| + (1−L) on piece 2; and, for the log terms, c_j·deg·max|ρ|/dist² over the roots of R_j. A Lipschitz/first-order fallback covers panels near singularities. All panels were certified in pass 1.
-- **Result: inf F ≥ 0.2498323238161 (after subtracting 1e-11 float slack) > target 0.24983232. Margin 3.8e-9. PASS.**
-- Caveat: this is IEEE double arithmetic with a 1e-11 slack, justified by the mpmath and FFT cross-checks. It is not ball arithmetic. The margin is about 400× the slack.
-- Extra check on E: a midpoint-trapezoid rule over the full circle (M=2^16) gives J = 0.00135885134998219 and E = 6.96810290e-07. This agrees with the Gauss–Legendre value to 2e-15.
-- Without the energy term, F would bottom out near 0.2498316, below the target, so the claim depends on E. I re-derived E's formula and sign independently (Section 1), and the potential formula was checked numerically.
+where E = (-2Σa_k²/k + 2J)/(4L). If B = L + Σ c_j deg Q_j < 1, every Q_j is primitive, and inf over [0,π] of F ≥ target, then C82 ≥ target.
 
-## 3. Planted negative controls (`controls/`, each runs in ~25 s, 4 in parallel)
+I did not re-derive the analytic bridge here. The round-3 audit re-derived it in sketch form.
+
+## 2. Reproduction (`main_run.log`, 13 s wall)
+- **Exact checks.** The 5 Q_j are primitive and every weight is > 0. B = 0.5102057637441273 < 1, computed exactly with Fraction. The target 0.249832329 is > SOTA 0.24983225.
+- **Energy.** E = 6.96810208e-07, by composite Gauss–Legendre (48 panels × n = 80/120/160, split at the kink at π/3). The spread across the three rules is 1e-18. A first run using a single GL rule with n = 7000 gave 6.96810207e-07. Both values sit inside the solver's interval [6.968073e-07, 6.968131e-07].
+- **On-circle roots.** I found that R1, R2 and R4 have roots exactly on |z|=1, at t = 0, π/5, π/3 and 3π/5. These are +∞ singularities of F. Panels within 1e-4 of them are bounded by splitting F = smooth rest + (−c log|z−ρ|), with the singular part bounded below by −c log(max endpoint chord).
+- **Grid and floor.** The grid has N = 786432 panels, h = 4.0e-6. The sampled min F is 0.2498323299020 at t = 0.484014881. That is the same point as the solver's worst panel, and their sampled value 0.249832329903 agrees.
+- **Panel bound.** Each panel uses F ≥ min(endpoints) − M2·h²/8 − float allowance, with an analytic per-panel |F''| bound. All 786432 panels were certified in pass 1.
+- **Result: certified inf F ≥ 0.249832329179 > target 0.249832329, a margin of 1.8e-10.** The solver claimed a floor of 0.2498323299, which is consistent; my M2 bound is cruder, so my floor is lower.
+- **Cross-check.** A 50-digit mpmath evaluation at the argmin matches the double-precision value to 2.8e-16.
+- **Caveat on rigour.** This is double precision with an a-priori allowance of 2.6e-12 per point (10·K·u·Σ|coef|). It is not ball arithmetic. The margin of 1.8e-10 is about 70× the allowance. That is thin, but well beyond the actual measured float error (~1e-16).
+
+## 3. Negative controls (`controls/`, 8 corrupted certificates, 25 s in total)
 | control | result |
 |---|---|
-| a_5 += 1e-6 (one Fourier moment) | exit=1: sampled F(1.8222) = 0.2498322252 < target |
-| target raised to 0.2498323247, just above the true min | exit=1: sampled F(0.5307) = 0.2498323246368 < target |
-| off-by-one: a_k moved to index k+1 | exit=1: sampled F(0.7862) = 0.21816 < target |
-| Q5 coefficient [4] += 1 | exit=1: sampled F(0.5350) = 0.24696 < target |
-| weight c_1 += 0.5, making B > 1 | exit=1: budget B = 1.0102 ≥ 1 |
-| weight c_4 × 1.01 | exit=1: sampled F(π) = 0.24965 < target |
+| a_10 += 1e-5 | exit=1: sampled F(2.2022) = 0.24983115 < target |
+| a_1800 −= 3e-6 (a new K>1600 mode) | exit=1: sampled F(0.5307) = 0.2498323287 < target |
+| new modes a_1601..a_2000 zeroed | exit=1: F(0.5307) = 0.2498323247 < target, so the new modes are needed |
+| target raised by 1e-9 (0.249832330) | exit=1: F(0.4840) = 0.2498323299 < target |
+| off-by-one shift of a_k | exit=1: F = 0.21816 < target |
+| Q4 coefficient +1 | exit=1: F = 0.23681 < target |
+| a_0 += 0.5 (B ≥ 1) | exit=1: budget 1.0102 ≥ 1 |
+| Q5 multiplied by 2 (non-primitive) | exit=1: content 2 |
 
-All 6 corrupted certificates are REJECTED (summary in `controls/summary.txt`). The "target 0.2498323247" control shows the verifier resolves differences of about 1e-10. Note: my first batch log read exit=0 because of a shell bug (`$?` was read after a `$(...)` substitution had reset it). The logs already said AUDIT FAIL, and the re-run that captured `rc` correctly shows exit=1 for all six.
+All 8 were rejected. The target+1e-9 control shows the verifier resolves the claim to about 1e-9.
 
-## 4. Literature and priority
-- Live teorth table `constants/82a.md`, re-fetched during this audit. The best lower bound is **0.24983225\* = 999329/4000000 [Son2026a]** (Zenodo 10.5281/zenodo.24638084, asterisked/unrefereed). Earlier entries: 0.2498304* [K2026], 0.24874 [F18], 0.24824 [Doc01a], 0.2406 [Zag93].
-- Of the 14 open PRs on teorth/optimizationproblems, none touches 82a (I matched titles on "82"/"agier"; the hits were #573 for 9a and #531 for 71a).
-- WebSearch: arXiv 2601.18978 [BMQS] and 2201.11174 give no numeric lower bound above the table's. BMQS's HTML only contains 0.748622/0.748629 (Faltings height) and refers to the older Smyth-type bounds. I found no published or posted value ≥ 0.24983232.
-- **Conclusion:** the certified 390363/1562500 = 0.24983232 beats the published or posted world record 0.24983225 [Son2026a] by 7.0e-8, not only a local baseline. The gain is tiny. By the solver's own admission, about 3.2e-8 of it was slack in Son's choice of rounded target, and the rest comes from re-optimising Son's own measure (same K, same 5 polynomials). The record being beaten is itself unrefereed (*).
-
-## 5. Caveats
-- The rigour is double-precision arithmetic plus a 1e-11 slack, cross-checked by mpmath and FFT. It is not interval/ball arithmetic. The certified margin is 3.8e-9 (≈380× the slack). An Arb replay would be needed for a table-grade (*) entry.
-- The analytic bridge (Fuglede smoothing, superharmonic reduction) was re-derived by me in sketch form, not written out as a full proof. It matches the framework that the record holder used.
+## 4. Priority
+- **Live table.** I re-fetched teorth `constants/82a.md` on 2026-12-07. The best lower bound is **0.24983225\* = 999329/4000000 [Son2026a]** (Zenodo 10.5281/zenodo.24638084, asterisked).
+- **Open PRs.** The only open PR on 82a is #582, "lower bound 390363/1562500 = 0.24983232*". That is this track's own round-3 claim, still unmerged.
+- **Literature.** WebSearch found arXiv 2601.18978 (BMQS) and 2201.11174, with no larger lower bound. I found no published or posted value ≥ 0.249832329.
+- **Conclusion.** 0.249832329 beats the published/posted world record 0.24983225 by 7.9e-8, not only a local baseline. Over the track's own pending round-3 value (0.24983232) the gain is 9e-9, which is cosmetic. The record being beaten is itself unrefereed (*).
 
 ## Verdict
-I independently reproduced inf F ≥ 0.2498323238 > 0.24983232 > 0.24983225 (the live record). The budget B < 1 is exact. All 6 planted corruptions were rejected. I found no competing record.
+- I reproduced the claim independently: inf F ≥ 0.249832329179 > 0.249832329 > 0.24983225.
+- The budget check is exact.
+- All 8 planted corruptions were rejected, including zeroing the new modes.
+- I found no competing record.
+- Caveats: the margin is thin (1.8e-10), the arithmetic is not interval arithmetic, and I did not re-derive the analytic bridge in this round.
 
 AUDIT_VERDICT: PROMOTE

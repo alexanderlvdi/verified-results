@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Standalone verifier for 26-zhang-zagier-c82 (LB >= 0.24983232 [r3] and UB <= 0.2518728823720683 [r1]).
+"""Standalone verifier for 26-zhang-zagier-c82 (LB >= 0.249832329 [r4] and UB <= 0.2518728823720683 [r1]).
 
 Verifies exact UB Doche hypotheses + 5 negative controls AND runs full standalone
-lb/verify_win.py (certifying inf F >= 0.24983232453 > 390363/1562500 > [Son2026a] 999329/4000000)
-+ negative controls when numpy is available. Runs full UB Arb verify_win.py when python-flint is installed.
+lb/verify_win.py (certifying inf F >= 0.24983232989 > 249832329/1000000000 > [Son2026a] 999329/4000000)
++ negative controls when numpy & mpmath are available. Runs full UB Arb verify_win.py when python-flint is installed.
 """
 import copy
 import importlib.util
@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 SOTA_UB = Fraction(2518731, 10**7)
 CERTIFIED_UB = Fraction("0.2518728823720683")
 SOTA_LB = Fraction(999329, 4000000)
-TARGET_LB = Fraction(390363, 1562500)
+TARGET_LB = Fraction(249832329, 1000000000)
 
 
 def check_ub_certificate(cert):
@@ -49,7 +49,7 @@ def check_lb_certificate(cert):
     denom = int(cert["denom"])
     t = Fraction(cert["target_num"], cert["target_den"])
     assert t == TARGET_LB and t > SOTA_LB
-    assert len(cert["a_nums"]) == cert["K"] + 1 == 1601
+    assert len(cert["a_nums"]) == cert["K"] + 1 == 2001
     L = Fraction(cert["a_nums"][0], denom)
     B = L
     for p in cert["polys"]:
@@ -97,7 +97,7 @@ def main():
         res = subprocess.run([sys.executable, str(HERE / "lb" / "verify_win.py"), str(HERE / "lb" / "certificate.json")], cwd=HERE / "lb")
         assert res.returncode == 0
     else:
-        print("[NOTE] numpy/mpmath not installed locally; full standalone LB panel replay skipped (see lb/checks_transcript3.txt & lb/AUDIT.md).")
+        print("[NOTE] numpy/mpmath not installed locally; full standalone LB panel replay skipped (see lb/checks_transcript_r4.txt & lb/AUDIT.md).")
     if importlib.util.find_spec("flint") is not None and importlib.util.find_spec("numpy") is not None:
         res2 = subprocess.run([sys.executable, str(HERE / "verify_win.py"), str(HERE / "certificate.json"), "2518731/10000000"], cwd=HERE)
         assert res2.returncode == 0

@@ -1,69 +1,76 @@
-# AUDIT — tao_93a_sign_uncertainty, round 6
+# AUDIT — tao_93a_sign_uncertainty, round 7 (upper bound C_93a = A_+(1)^2)
 
-**Claim under audit:** C_93a = A_+(1)^2 <= U = 4742003607396739/15625000000000000 = 0.303488230873391296. The certificate is `../cert.json`.
+**Claim under audit:** C_93a <= U = 60697561264267627/2e17 = 0.303487806321338135. This would beat the BCK2026 record 0.303490059061597222 by 2.2527e-6.
 
-**Bottom line:** I reproduced the claim independently. All 7 planted controls were rejected. The claim beats the best record I could find (BCK2026) by 1.828e-6. I found no published or Tao-table bound below it.
+**Approach:** I wrote my own verifier, `audit_verify.py`, from the mathematical definition. It shares no code with the solver's `verify_win.py`. The planted negative controls are in `audit_controls.py`. Every run used `timeout 180 nice -n 10` with at most 4 workers.
 
-**Auditor tooling:**
-- My verifier is `audit_verify.py`, with cross-checks in `audit_crosscheck.py`.
-- It shares no code with the solver's `verify_win.py`. Every check was re-derived from the definitions.
-- Every run used `timeout 180 nice -n 10`, with at most 3 worker processes.
-- Logs: `main_run.txt`, `crosscheck.txt`, `controls.txt`, `dip2.txt`.
+## Mathematical reduction (checked)
+- The witness is F(x) = Q(2πx²) e^{-πx²}, with Q(t) = Σ_n W_n L_n^{(-1/2)}(t).
+  - W_{2k} = c_k (BCK, 8193 coefficients) + g_k (56 dyadic corrections).
+  - All odd W_n are 0.
+- L_n^{(-1/2)}(2πx²)e^{-πx²} is proportional to H_{2n}(√(2π)x)e^{-πx²}, which has Fourier eigenvalue (-1)^n. Even n gives F̂ = F.
+- Therefore Q(0) < 0 together with Q >= 0 on [t1, ∞) gives A(F)A(F̂) <= t1/(2π) <= U.
 
-## Mathematical argument checked
-- Define f(x) = Q(2πx²)e^{-πx²}, where Q = P + D = Σ_n W_n L_n^{(-1/2)}(t).
-- W is supported on even n only. P is the BCK witness: 8193 coefficients on L_{2k}. D is 48 dyadic corrections on L_{2k}.
-- L_{2k}^{(-1/2)}(2πx²)e^{-πx²} is proportional to H_{4k}(√(2π)x)e^{-πx²}. With the kernel e^{-2πixξ} its Fourier eigenvalue is (-i)^{4k} = 1, so f̂ = f.
-- Numerical check of the self-Fourier property: for k = 1, 2, 3 at two values of ξ, f̂ = f to 12 digits.
-- Therefore, if Q(0) < 0 and Q >= 0 on [t1, ∞), then C <= t1/(2π) <= U.
+## Reproduced independently
+Log: `main_run.txt`, 42.2 s wall. RESULT: VALID.
 
-## Reproduced (main run: 45.7 s wall, VALID — `main_run.txt`)
-1. **BCK witness file.** Its SHA-256 is ae71adf6…13a8. I downloaded `BCK-degree-16384.json` from the upstream repo at tag v1.0.0 (Hallllllll/bck-sign-uncertainty-1d-lean4) and it has the identical hash. The cutoff tc equals BCK's published 1906884279970892581/10^18.
-2. **Q(0) < 0, exact rational.** I used L_n^{(-1/2)}(0) = C(2n,n)/4^n. Result: Q(0) = -4.809462e-08.
-3. **U is a valid upper rounding.** I checked U >= t1/(2π) exactly, using a 50-digit rigorous lower bound for π.
-4. **U beats BCK.** U < 151745029530798611/5e17 exactly, with gap 1.828188e-6.
-5. **D > 0 on [300, ∞), exact rationals.** The shifted coefficients are not all positive. I therefore used my own exact Descartes/Vincent bisection on [300, 600], together with an all-positive Taylor shift at 600. Result: no root ≥ 300, and D(300) = 1.92e58.
-6. **P >= 0 on [300, ∞).** This comes from BCK's Lean theorem, which proves P >= 0 for t >= t* = tc ≈ 1.9069 (README of tag v1.0.0), and tc <= 300.
-   - I checked that the file's coefficients follow BCK's Laguerre convention: my P changes sign exactly at tc, with P(tc ∓ 1e-6) = ∓5.2238e-5.
-   - Spot checks: P(250) > 0 and P(300) > 0.
-7. **Q(t1) > 0.** An independent 21500-bit three-term-recurrence evaluation gives Q(t1) = 5.2264e-12 ± 2e-17.
-8. **Q > 0 on [t1, 300], by Arb.** My own algorithm:
-   - Convert from the Laguerre basis to monomials with one convolution at 7000 bits.
-   - Split the range into 53 contiguous intervals. On each interval:
-     - truncate the monomial polynomial to degree D, with a rigorous tail bound Σ|a_i|(m+r)^i below 2^-200;
-     - shift to the interval centre with FLINT's compose;
-     - bound the Taylor tail rigorously;
-     - prove positivity with adaptive cells, using a 3rd-order Taylor model or a monotonicity test.
-   - All 53 intervals passed. Coverage of [t1, 300] is contiguous.
-   - The conversion matches the independent recurrence at t = 10 and t = 40; the balls overlap.
+- **S1 — witness file and cutoff.**
+  - The BCK file SHA-256 is ae71adf6…13a8.
+  - I re-downloaded `BCK-degree-16384.json` from upstream Hallllllll/bck-sign-uncertainty-1d-lean4 at tag v1.0.0. Its hash is identical.
+  - tc equals BCK's Lean cutoff 1906884279970892581/1e18, and tc <= T0 = 440.
+  - Convention check (`conv.txt`): BCK's P alone changes sign at tc. P(tc - 1e-6) = -5.22384e-5 and P(tc + 1e-6) = +5.22360e-5. So the file uses the same Laguerre convention as the Lean theorem.
+- **S2 — self-Fourier structure.** Only even Laguerre modes appear, and the g_k are dyadic.
+- **S3 — Q(0) < 0.** Q(0) = -4.809462e-08, computed in exact rationals using L_n(0) = C(2n,n)/4^n.
+- **S4 — Q(t1) > 0.** Q(t1) = 5.2267576e-12 ± 3.5e-20, from a 24000-bit Arb three-term recurrence.
+  - This path is independent of the monomial path used in S7.
+  - At 3000 bits the recurrence ball blows up, so high precision is genuinely needed here.
+- **S5 — the bound itself.**
+  - t1/(2π) < U, checked with Arb π.
+  - U < BCK record, by 2.252740e-06 (exact comparison).
+- **S6 — D > 0 on [440, ∞).** I computed D(440 + s) exactly over ℚ. All 111 coefficients are positive, which is sufficient.
+  - Together with BCK's Lean theorem (P >= 0 on [tc, ∞)), this gives F >= 0 on [440, ∞).
+- **S7 — Q > 0 on [t1, 440], rigorous.** My own method:
+  - **Exact monomial conversion.** I used the identity a_m = (-1)^m/γ_m · Σ_n v_n C(n,m), where v_n = W_n C(2n,n)/4^n. This is computed as an exact integer Taylor shift V(1+y), then enclosed in Arb at 8446 bits.
+  - **Cover.** 35 contiguous rational intervals.
+  - **Per-interval bound.** On each interval, a rigorous truncation tail Σ_{i>M}|a_i|hi^i, an Arb compose to the interval centre, and a rigorous Taylor tail.
+  - **Cells.** 3659 adaptive cells, each re-expanded at the cell centre, using a |u| <= h remainder bound or a monotonicity test.
+  - **Result:** no failures. PASS.
+- **Unplanted real negative.** The solver's earlier coarse-grid candidate `cert_T440.json` is rejected by my S7 on [44, 50] (`t440_run.txt`).
+  - Independent recurrence evaluation (`t440_points.txt`) gives Q(47.2586) = -26643.9 ± 0.011 and Q(48.21875) = -15119.2 ± 0.04. The dip is genuine.
+  - This matches the solver's own account of why that candidate was rejected.
 
-## Negative controls (all REJECTED; 74 s + 10 s — `controls.txt`, `dip2.txt`)
-| Control | Planted defect | Rejected by |
+## Negative controls
+Log: `controls.txt`, 66 s. All 10 behaved as expected.
+
+| Control | Defect | Outcome |
 |---|---|---|
-| g0_up | g_0 increased by 2^-10, so Q(0) = +9.77e-4 | exact F(0) check |
-| t1_low | t1 lowered by 1e-9, so Q(t1') = -5.23e-8 | point check |
-| U_low | U under-rounded below t1/(2π) | rigorous π check |
-| g_lead_neg | leading correction mode negated | D-tail check (D(300) < 0) |
-| bck_tamper | one BCK coefficient numerator changed by +1 | SHA pin |
-| dip, dyadic ε = 6.47e-6 | Q - ε on [3.6125, 3.8625]. Endpoints stay positive (1.33e-5 and 1.58e-4). The interior is truly negative: Q_bad(3.7375) = -5.88e-7 ± 1e-13, a rigorous ball. | zone checker only (all other checks PASS) |
-| zone-t1low | zone check run directly on [t1 - 1e-9, 2.769775] | zone checker |
+| NC1 | g_0 += 2^-10, so Q(0) = +9.77e-4 | REJECTED (S3) |
+| NC2 | t1 lowered by 1e-9, so Q(t1') = -5.226e-8 | REJECTED (S4) |
+| NC3 | T0 lowered to 3; D(3) < 0 and 57 shifted coefficients are nonpositive | REJECTED (S6) |
+| NC4 | U under-rounded by 1e-17 | REJECTED (S5) |
+| NC5 | U set equal to the BCK record | REJECTED (S5) |
+| NC6 | tampered BCK file copy (c_100 numerator + 1) | REJECTED (SHA pin) |
+| NC7 | odd mode W_3 planted | REJECTED (S2) |
+| ZC0 | sanity: unmodified Q on [3, 8] | ACCEPTED (correct) |
+| ZC1 | planted interior dip Q - ε on [3, 8] (see below) | REJECTED (S7 zone check only) |
+| ZC2 | zone started 1e-9 below t1 | REJECTED (S7) |
 
-The verifier rejected every corrupted input. The two zone-only controls show that the Arb zone stage itself catches sign violations, both at an interior dip and at the left endpoint.
+ZC1 details:
+- ε = 1.5 × the local minimum.
+- (Q - ε)(3.275) = -2.618e-6 ± 1e-14, rigorously negative.
+- Both endpoints stay positive.
+
+Note on control construction: on its first attempt, NC6 tampered only the parsed coefficients, so the file hash never changed. The ZC1 design step also used a float evaluation that returned garbage. Both were control-construction mistakes, not verifier failures. I fixed them, and the final run is the one reported above. A far-zone dip control ([300, 340]) was skipped because Q has no interior local minimum there.
 
 ## Priority / literature
-- **Live Tao optimization-problems table** (constant 93a, `src/93a.md`, fetched by the solver; I read the file):
-  - best upper bound 0.303490059061597222 [BCK2026, Zenodo + Lean 4];
-  - earlier, 0.30349081 [Tomar 2026, Zenodo v6].
-  - I confirmed BCK's Lean theorem statement (`NextProof.projected_rational_upper : AplusSquared ≤ 151745029530798611/5e17`) in the upstream README.
-- **Published arXiv literature.** My WebSearch found arXiv 2608.15415 ("Positive quasimodular forms and the sign uncertainty principle"). It states the best known bound as A_+(1) <= 0.5671 (AlphaEvolve), i.e. a squared bound of about 0.3216. NeuralCert (arXiv 2609.30296) cites 0.572990. Both are far weaker than BCK.
-- I found no published or tabulated upper bound below 0.303490059061597222.
-- **Our baseline vs the world record:**
-  - The claim beats the world record in the Tao table (BCK2026) by 1.828e-6, not just our own round-5 value (0.303488604789460297).
-  - Caveat: BCK and Tomar are Zenodo/Lean artifacts, not refereed papers. The new bound has not been published or merged upstream.
-- **Dependency:** the result relies on BCK's Lean-proved P >= 0 for t >= tc, which is used only on [300, ∞). Everything else I re-verified independently.
+- **Live Tao table.** I re-fetched constants/93a.md from github teorth/optimizationproblems today. The upper-bound section is identical to the solver's copy. The best upper bound is 0.303490059061597222 [BCK2026, Zenodo + Lean 4]; the earlier one is 0.30349081 [Tom2026].
+- **WebSearch.** My two searches found arXiv 2003.10765, 2003.10771, 2006.00959, 2505.15994, 2606.02299 and 2611.08224. None of these, nor any other source I found, gives a 1D upper bound below BCK.
+- **Our baseline vs. the world record.**
+  - U is below the published world record (BCK2026 in Tao's table) by 2.2527e-6, not merely below our round-6 value.
+  - Caveat: the result is not refereed or merged upstream. It depends on BCK's Lean theorem (P >= 0 on [tc, ∞)), which is used only on [440, ∞), and on the correctness of python-flint/Arb.
 
 ## Caveats
-- The verifier depends on python-flint/Arb ball arithmetic being correct.
-- Total audit wall time exceeded 120 s: about 46 s main + 38 s cross-checks + 84 s controls. Each step stayed within its own 180 s limit.
+- Wall time was 42 s for the main run plus 66 s for the controls, about 108 s in total.
+- The supplementary T440 check and its point evaluations took a further ~35 s.
 
 AUDIT_VERDICT: PROMOTE

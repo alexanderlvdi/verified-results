@@ -1,9 +1,10 @@
-[3.5s] histogram sha/mass/moments OK: 1500762 bins, T0=12252240; 833 clusters, 10524 primes
-[24.8s] merged groups: 10047, dropped 4209259, E=57417
-[25.5s] rigorous evaluation done
-primes = 10524 (fractional units 6854, coupled primes 2583)
-rigorous upper sum S = 489354996628379844350507912414e-30 (ceil, 30 digits)
-PROVED: upper density < 0.489355 < SOTA 0.489439341500339 ; margin vs SOTA = 8.434487e-05
+[3.9s] histogram sha/mass/moments OK: 1500762 bins, T0=12252240; 833 clusters, 21270 primes
+[25.7s] fractional phase done: 24604 atoms
+[78.1s] merged groups: 33115, dropped 94506575, E=136102
+[79.1s] rigorous evaluation done
+primes = 21270 (fractional units 15553, coupled primes 2583)
+rigorous upper sum S = 489354674122702927044887928685e-30 (ceil, 30 digits)
+PROVED: upper density < 0.48935468 < SOTA 0.489439341500339 ; margin vs SOTA = 8.466738e-05
 negative control rejected as expected: tampered histogram, published sha kept: histogram sha256 mismatch
 negative control rejected as expected: class count +1, sha updated (mass check): histogram mass != M0
 negative control rejected as expected: bin nu0 shifted by +1, sha updated (moment check): first moment mismatch
@@ -14,19 +15,27 @@ negative control rejected as expected: duplicate prime 719 (base and cluster): d
 negative control rejected as expected: duplicate prime inside cluster 33149: duplicate prime
 negative control rejected as expected: composite 879 posing as prime: non-(odd prime) in P
 negative control rejected as expected: wrong base period T0: T0 mismatch 12252240
-negative control rejected as expected: overclaimed bound (S floored at 12 digits): claimed bound not > S (S~0.489354996628380)
-negative control rejected as expected: sub-SOTA baseline: 60-prime S2026b set: claimed bound not > S (S~0.489439341520924)
-negative control rejected as expected: dropped terms: only clusters with order <= 300, same claimed bound: claimed bound not > S (S~0.489356021213157)
-negative control rejected as expected: coupled primes dropped, same claimed bound: claimed bound not > S (S~0.489369948807366)
-negative control rejected as expected: fractional unit with wrong order d (67 claimed order 5): ord_67(2) != 5
+negative control rejected as expected: overclaimed bound (S floored at 12 digits): claimed bound not > S (S~0.489354674122703)
+negative control rejected as expected: sub-SOTA baseline: 60-prime S2026b set: claimed bound not > S (S~0.489439341502399)
+negative control rejected as expected: fractional unit with wrong order d (9257 claimed order 5): ord_9257(2) != 5
 negative control rejected as expected: fractional unit 59 claimed order 29 (true order 58): ord_59(2) != 29
 negative control rejected as expected: coupled prime 229 on l=19 with d=76 sharing the factor 19: coupled d=76 not coprime to modulus 19
-negative control rejected as expected: round-4 fractional units with order not dividing T0 dropped, same claimed bound: claimed bound not > S (S~0.489375202229715)
 negative control rejected as expected: coupled prime 191 with wrong d (10 instead of 5): ord_191(2) != 10*19
 negative control rejected as expected: prime 59 (order 58) posing as pure order-29 cluster prime: ord_59(2) != 29
-negative control rejected as expected: round-4 promoted certificate cert_r4b (coupling cap 4), round-5 claimed bound: claimed bound not > S (S~0.489355061160874)
 negative control rejected as expected: fractional unit duplicates base prime 3: duplicate prime (incl. super-clusters)
 negative control rejected as expected: fractional unit listed twice: duplicate prime (incl. super-clusters)
+negative control rejected as expected: last mined fractional unit 410747 with order off by one: ord_410747(2) != 58679
+negative control rejected as expected: composite 39567 = 3*11*11*109 posing as mined fractional prime: order computation failed
+negative control rejected as expected: coupled prime 191 also listed as a fractional unit: duplicate prime (incl. super-clusters)
+negative control rejected as expected: non-positive frac_delta: frac_delta must be > 0
+negative control rejected as expected: prime 2 (order 1, not an obstruction prime) as fractional unit: fractional unit d=1 must be > 1
+negative control rejected as expected: composite 91 inside a mixed group: non-(odd prime) 91 in mixed group
+negative control rejected as expected: mixed-group prime also listed as a fractional unit: duplicate prime (incl. super-clusters)
+negative control rejected as expected: mixed-group prime 3 duplicates a base prime: duplicate prime (incl. super-clusters)
+negative control rejected as expected: mixed group listed twice: duplicate prime (incl. super-clusters)
+negative control rejected as expected: cluster prime 719 (order 359) also inside a mixed group: duplicate prime (incl. super-clusters)
+negative control rejected as expected: same-order group with wrong order (131071, 524287 claimed order 65): ord_131071(2) != 65 (group)
+negative control rejected as expected: singleton 'mixed group' (needs >= 2 primes): mixed group needs >= 2 primes
 ALL NEGATIVE CONTROLS REJECTED
-total runtime 114.1s
-114.70 s 776492 KB
+total runtime 111.8s
+112.36 s 792920 KB

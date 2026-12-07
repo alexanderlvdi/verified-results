@@ -1,0 +1,10 @@
+LOWER_BOUND_OK: 3 independent 304-edge C4-free Q7 witnesses verified
+Q6_CHAIN_OK: {'q2': 4, 'q3': 45, 'q4': 27187, 'q5': 40304, 'q6_131': 2211, 'q6_132': 122}
+PAIR_TIGHT_OK: {'p132_T': 122, 'p132_max': 304, 't131_132_pairs': 269742, 't131_131_pairs': 2445366}
+SHARDS_OK: {'shards': 20, 'total': 45388, 'counts': {'UNSAT': 44470, 'PRUNE_size': 918}}
+NEG_CTRL 1 (added edge forming C4 detected): PASS
+NEG_CTRL 2 (dropped edge 303 != 304 detected): PASS
+NEG_CTRL 3 (non-Q7 edge rejected): PASS
+NEG_CTRL 4 (dropped instance 0 detected): PASS
+NEG_CTRL 5 (planted WIN line detected): PASS
+ALL_VERIFICATIONS_PASSED

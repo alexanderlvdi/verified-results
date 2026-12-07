@@ -1,6 +1,6 @@
 # Verified Math & Quantum Compilation Results
 
-Twenty-seven self-contained folders of explicit constructions, counterexamples, infinite theorems, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
+Twenty-nine self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
 
 ## Results
 
@@ -25,18 +25,20 @@ Twenty-seven self-contained folders of explicit constructions, counterexamples, 
 | 17 | Behrend constant `C` (apex-notch, Tao row 4c) | `2.60685` (`arXiv:2611.40206`); `2.589051945` (`09/`) | `C <= 2.5857265253` (`λ = 28014629/50000000`, `25` Lean 4 theorems, `0 sorry`) | PR `#572` submitted | `17-behrend-apex-notch-25857/` |
 | 18 | Reciprocal Fourier constant `C_97 = 1/C^+(4)` (Tao row 97a) | `10000/11753 = 0.8508465923*` (`[Lin2026]`, 5 Dec 2026) | `C_97 >= 250000/293791 = 0.850945059583...` (`+9.85e-5`) | Standalone certificate | `18-fourier-extremal-c97/` |
 | 19 | Shannon capacity `Theta(C_7)` (Tao row 9a) | `3.258840743626256307481363428131` (`[SparksC72026]`, `PR #562`) | `Theta(C_7) >= 3.258840745092082977342885526311` (`+1.466e-9`) | PR `#573` submitted | `19-shannon-capacity-c7/` |
-| 20 | Erdős discrepancy `C = 3`, `a(3)` (OEIS A237695) | `130,000` (Konev–Lisitsa, AIJ 2015) | **`a(3) >= 168,250`** (`+38,250` / `+29.42%`) | Dual-verified witness | `20-erdos-discrepancy-c3/` |
+| 20 | Erdős discrepancy `C = 3`, `a(3)` (OEIS A237695) | `130,000` (Konev–Lisitsa, AIJ 2015) | **`a(3) >= 169,650`** (`+39,650` / `+30.50%`) | Dual-verified witness | `20-erdos-discrepancy-c3/` |
 | 21 | Lonely Runner `K=18`, `p=37`, `l=19` (`M=703`) | `|Z| <= 3` orbits open (`56` orbits / `987` zero-sets) | Complete `|Z| <= 3` elimination (`46/46`, `9/9`, `1/1`, `0` survivors) | Exhaustive split certificate bundle | `21-lonely-runner-p37-m703/` |
-| 22 | Stanley Conj. 7.4 `Theorem R` & Grinberg `Z`-GT Saturation | `k=3, p=2` (`clank-lab`); Grinberg `Z`-GT `n<=6` (`MO #497831`) | **`Theorem R`:** fails for all odd primes `p`, `k=p+1`, any `mu` (`2 <= mu_1 <= p-1`), `n >= p+2r`; **Grinberg `n=7,8`** proved saturated for every prime | Independently audited theorems & exact certificates | `22-stanley-snf-theorem-r-and-grinberg-gt/` |
-| 23 | Romanoff's constant `C_45` (Tao row 45a) | `0.489439341500339*` (`[S2026b]`, 60 primes) | **`C_45 < 0.489355`** (`10,524` primes, `-8.434e-5`) via generalized Jensen fractional-prime lemma | Independently audited certificate (`r5`) | `23-romanoff-constant-c45/` |
-| 24 | Positive sign uncertainty `C_93a` (Tao row 93a) | `0.303490059061597222*` (`[BCK2026]`) | **`C_93a <= 4742003607396739/15625000000000000 = 0.303488230873391296`** (`-1.8282e-6`) via Arb Taylor-shift LP | Independently audited certificate (`r6`) | `24-sign-uncertainty-c93/` |
+| 22 | Stanley Conj. 7.4 `Theorem R/P/R2/R-(2p-1)` & Grinberg `Z`-GT Saturation | `k=3, p=2` (`clank-lab`); Grinberg `Z`-GT `n<=6` (`MO #497831`) | **Four infinite lattice-independent Conj. 7.4 theorem families** + **Grinberg `n=7,8,9`** (`|d_9|` 565 digits) proved saturated for every prime | 9-page PDF preprint, MO #497831 draft & audited certs | `22-stanley-snf-theorem-r-and-grinberg-gt/` |
+| 23 | Romanoff's constant `C_45` (Tao row 45a) | `0.489439341500339*` (`[S2026b]`, 60 primes) | **`C_45 < 0.48935468`** (`21,270` primes, `999` orbit groups, `-8.467e-5`) via translation-orbit joint Jensen lemma | Independently audited certificate (`r8`) | `23-romanoff-constant-c45/` |
+| 24 | Positive sign uncertainty `C_93a` (Tao row 93a) | `0.303490059061597222*` (`[BCK2026]`) | **`C_93a <= 60697561264267627/200000000000000000 = 0.303487806321338135`** (`-2.2527e-6`) via Arb Taylor-shift LP (`K=56`, `T0=440`) | Independently audited certificate (`r7`) | `24-sign-uncertainty-c93/` |
 | 25 | Brun's constant `C_81a` (Tao row 81a) | `2.28105*` (`[Rex2026]`, certified `2.2810409776`) | **`B < 2.2810294`** (Route A) / **`B < 2.2810243`** (Route B) | Independently audited Arb tail bound (`r2`) | `25-brun-constant-c81/` |
-| 26 | Zhang–Zagier height `C_82a` (Tao row 82a) | `0.24983225*` (`[Son2026a]`) / `0.2518731*` (`[Son2026b]`) | **`0.24983232 <= C_82a <= 0.2518728823720683`** (`+7.0e-8` LB, `-2.18e-7` UB) | Independently audited Smyth LB (`r3`) + Doche UB (`r1`) | `26-zhang-zagier-c82/` |
-| 27 | Schur–Siegel–Smyth trace `C_86a` (Tao row 86a) | `1.80222466706*` (`[FS2026]`) | **`C_86 >= 450556169/250000000 = 1.802224676`** (`+8.94e-9`) | Independently audited Smyth certificate (`r3`) | `27-smyth-trace-c86/` |
+| 26 | Zhang–Zagier height `C_82a` (Tao row 82a) | `0.24983225*` (`[Son2026a]`) / `0.2518731*` (`[Son2026b]`) | **`0.249832329 <= C_82a <= 0.2518728823720683`** (`+7.9e-8` LB, `-2.18e-7` UB) | Independently audited Smyth LB (`r4`) + Doche UB (`r1`) | `26-zhang-zagier-c82/` |
+| 27 | Schur–Siegel–Smyth trace `C_86a` (Tao row 86a) | `1.80222466706*` (`[FS2026]`) | **`C_86 >= 3604449361/2000000000 = 1.8022246805`** (`+1.344e-8`) | Independently audited Smyth certificate (`r5`) | `27-smyth-trace-c86/` |
+| 28 | Hypercube Turán `ex(Q_7, C_4)` (Erdős #86, `n = 7`) | `ex(Q_7, C_4) >= 304` (Minamoto `arXiv:2603.29127`; exact upper bound open) | **`ex(Q_7, C_4) = 304`** (`Q_2..Q_6` completeness, `c<=42` + `(131,131)` + `45,388/45,388` SAT closure) | 4-page PDF preprint & zero-shared-code adversarial audit | `28-ex-q7-c4-304/` |
+| 29 | Generalized Romanoff `{p + b^k}` (`b = 2, 3, 5, 6, 7, 10`) | Elementary sieve ceilings (`b >= 3`: no prior explicit UBs known) | **`b=2 < 0.48935474`**, **`b=3 < 0.333249`**, **`b=5 < 0.373518`**, **`b=6 < 0.262469`**, **`b=7 < 0.284773`**, **`b=10 < 0.257057`** | 3-page PDF preprint & zero-shared-code adversarial audit (`7/7` certs, `58/58` controls) | `29-generalized-romanoff-multi-base/` |
 
 ## Usage
 
-Run all twenty-seven verifiers from the repository root:
+Run all twenty-nine verifiers from the repository root:
 
 ```bash
 bash verify_all.sh
@@ -52,8 +54,8 @@ sha256sum -c SHA256.txt
 ## Verification Notes
 
 - All verifiers use relative paths and require zero network access.
-- Folders `04` through `27` include negative controls (corrupted witnesses/claims that must fail loudly).
-- Folder `23` omits the 44 MB third-party `[S2026b]` base histogram (`hist60.txt.gz`, SHA-256 `faeb3840...`) from git; `verify.py` verifies all 10,524 primes, exact `ord_q(2)` values, brute-force Jensen inequalities, and 6 negative controls offline, and automatically triggers full histogram replay if `dl/hist60.txt.gz` + `numpy` are present.
+- Folders `04` through `29` include negative controls (corrupted witnesses/claims that must fail loudly).
+- Folders `23` and `29` omit the 44 MB third-party `[S2026b]` base histogram (`hist60.txt.gz`, SHA-256 `faeb3840...`) from git; `verify.py` verifies all primes, exact multiplicative orders, and negative controls offline, and automatically triggers full histogram replay if `dl/hist60.txt.gz` + `numpy` are present.
 - Folders `22` and `24`–`27` run exact rational/`Fraction`/schema/rank checks + negative controls cleanly without `python-flint`, and automatically run full Arb/FLINT interval verification (`verify_win.py`) when `python-flint` is installed.
 - Note: results, proofs, and verification scripts were developed with AI assistance.
 
@@ -80,11 +82,13 @@ sha256sum -c SHA256.txt
 | `17-behrend-apex-notch-25857/` | Behrend `C <= 2.5857265253` (`25` Lean 4 theorems, exact Fraction replay + `17/17` controls) | ~6 s |
 | `18-fourier-extremal-c97/` | Reciprocal Fourier constant `C_97 >= 250000/293791 = 0.850945059583...` (`N=2^21` cover) | ~4 s |
 | `19-shannon-capacity-c7/` | Shannon capacity `Theta(C_7) >= 3.258840745092082977342885526311` (`700D` DAG) | ~3 s |
-| `20-erdos-discrepancy-c3/` | Erdős discrepancy `C = 3` sequence `a(3) >= 168,250` (dual verifier + `5/5` controls) | ~0.25 s |
+| `20-erdos-discrepancy-c3/` | Erdős discrepancy `C = 3` sequence `a(3) >= 169,650` (dual verifier + `5/5` controls) | ~0.25 s |
 | `21-lonely-runner-p37-m703/` | Lonely Runner `K=18, p=37, l=19` complete `|Z| <= 3` orbit closure (`46/46, 9/9, 1/1`) | ~0.1 s |
-| `22-stanley-snf-theorem-r-and-grinberg-gt/` | Stanley `Theorem R` (`(m,mu)`, all odd `p`), `Theorem G21`/`N`, Grinberg `Z`-GT `n=7,8` | ~28 s |
-| `23-romanoff-constant-c45/` | Romanoff `C_45 < 0.489355` (`10,524` primes, generalized Jensen lemma + `6/6` controls) | ~3 s |
-| `24-sign-uncertainty-c93/` | Sign uncertainty `C_93a <= 0.303488230873391296` (`48` Laguerre modes + `5/5` controls) | < 0.1 s |
+| `22-stanley-snf-theorem-r-and-grinberg-gt/` | Stanley `Theorem R, P, R2, R-(2p-1)`, Grinberg `Z`-GT `n=7,8,9` (`paper.pdf` + `12/12` controls) | ~18 s |
+| `23-romanoff-constant-c45/` | Romanoff `C_45 < 0.48935468` (`21,270` primes, translation-orbit Jensen + `6/6` controls) | ~3 s |
+| `24-sign-uncertainty-c93/` | Sign uncertainty `C_93a <= 0.303487806321338135` (`56` Laguerre modes, `T0=440` + `5/5` controls) | < 0.1 s |
 | `25-brun-constant-c81/` | Brun's constant `B < 2.2810294` (Route A) / `< 2.2810243` (Route B) (`16` slices + `5/5` controls) | < 0.1 s |
-| `26-zhang-zagier-c82/` | Zhang–Zagier `0.24983232 <= C_82a <= 0.2518728823720683` (Smyth LB + Doche UB + `5/5` controls) | < 0.1 s |
-| `27-smyth-trace-c86/` | Smyth trace `C_86 >= 1.802224676` (Layer A exact Fraction + `5/5` controls) | ~0.3 s |
+| `26-zhang-zagier-c82/` | Zhang–Zagier `0.249832329 <= C_82a <= 0.2518728823720683` (Smyth LB `K=2000` + Doche UB + `5/5` controls) | < 0.1 s |
+| `27-smyth-trace-c86/` | Smyth trace `C_86 >= 1.8022246805` (Layer A exact Fraction + `5/5` controls) | ~0.3 s |
+| `28-ex-q7-c4-304/` | Exact `ex(Q_7, C_4) = 304` (`304`-edge witnesses, `45,388/45,388` shards, `paper.pdf` + `5/5` controls) | < 0.5 s |
+| `29-generalized-romanoff-multi-base/` | Multi-base `{p + b^k}` (`b = 2, 3, 5, 6, 7, 10`, `7` certs, `paper.pdf` + `5/5` controls) | < 1.5 s |

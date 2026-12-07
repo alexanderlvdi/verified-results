@@ -1,0 +1,396 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\SYT}{\mathrm{SYT}}
+\newcommand{\occ}{\mathrm{occ}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\sat}{\operatorname{sat}}
+
+\title[Integral Gelfand--Tsetlin Saturation and Stanley's SNF Conjecture]{Integral Saturation of the Gelfand--Tsetlin Subalgebra for $n \le 9$ and Infinite Lattice-Independent Counterexamples to Stanley's Smith Normal Form Conjecture}
+
+\author{Research Collaboration}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We resolve two open problems concerning the Jucys--Murphy elements $X_k = \sum_{a=1}^{k-1} (a\,k)$ in the symmetric group algebra $\Z[S_n]$. First, we answer Darij Grinberg's integral Gelfand--Tsetlin saturation problem (MathOverflow \#497831) affirmatively for $n = 7, 8, 9$ (extending the previously known range $n \le 6$): the subalgebra $A_n = \Z[X_1, \dots, X_n]$ is a $\Z$-direct addend (saturated $\Z$-submodule) of $\Z[S_n]$ of rank $r_n = \#\{\sigma \in S_n : \sigma^2 = 1\}$ for all $3 \le n \le 9$. At $n = 9$ ($r_9 = 2620$), we exhibit an explicit $2620$-monomial $\Q$-basis $G \subset A_9$ and coordinate subset $S \subset S_9$ whose $565$-digit integer determinant factors completely as
+\[
+\det(G|_S) = -2^{1450} \cdot 3^{65} \cdot 5^{100} \cdot 7^{30} \cdot 41,
+\]
+together with explicit $2620 \times 2620$ minor certificates of nonzero determinant modulo each prime $p \in \{2, 3, 5, 7, 41\}$.
+
+Second, we establish infinite families of lattice-independent counterexamples to Richard Stanley's Conjecture~7.4 on the Smith normal form of $X_k$ acting on integral forms of Specht modules $S^\lambda$ (\texttt{arXiv:1602.00166}). Using a Bézout-splitting and Brauer--Nesbitt composition-factor obstruction (Theorem~\ref{thm:N}) valid on every full $\Z_{(p)}$-lattice $M \subset S^\lambda_{\Q}$ stable under $X_k$ and $S_{k-1}$, we prove failure at $k = p + 1$ for every odd prime $p$ and every shape $\lambda = (m, \mu)$ with $\mu \vdash r$, $2 \le \mu_1 \le p - 1$, and $m \ge p + 1 + y_0(\mu)$ (in particular $n \ge p + 2r$), and at $k = p + 2$ via defect-zero $p$-cores for $2 \le \mu_1 \le p$, $\ell(\mu) \ge 2$, and $m \ge p + 1 + y_1(\mu)$. We further break both the odd-$p$ and $\ell(\mu) \ge 2$ barriers by proving complete refutations at $p = 2, k = 5$ for every $\mu \vdash r \ge 2$ with $\mu_1 \le 4$ and every two-row shape $(m, r)$ ($r \ge 2$) whenever $m \ge r + 4$, as well as for two-row shapes $(m, r)$ at $k = 2p - 1$ for every odd prime $p \ge 5$, $r \ge p - 2$, and $m \ge \max(2p - 2, r + p)$. All theorems, closed forms, exact Specht-lattice ranks, and $n \le 9$ certificates are verified by a standalone script with $13$ planted negative controls.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $S_n$ be the symmetric group on $\{1, \dots, n\}$, and let
+\[
+X_k = \sum_{a=1}^{k-1} (a\,k) \in \Z[S_n] \qquad (1 \le k \le n)
+\]
+be the Jucys--Murphy elements ($X_1 = 0$). Over $\Q$, the commutative subalgebra $A_n \otimes_\Z \Q = \Q[X_1, \dots, X_n] \subset \Q[S_n]$ is the Gelfand--Tsetlin subalgebra, characterized by Jucys and Okounkov--Vershik~\cite{OV} as the algebra of all elements diagonal in Young's seminormal bases; its dimension is $r_n = \sum_{\lambda \vdash n} f^\lambda = \#\{\sigma \in S_n : \sigma^2 = 1\}$, where $f^\lambda = |\SYT(\lambda)|$. In the Specht module $S^\lambda_\Q$, the Gelfand--Tsetlin basis $\{v_T : T \in \SYT(\lambda)\}$ satisfies $X_k v_T = c(T^{-1}(k))\, v_T$, where $c(i,j) = j - i$ is the content of box $(i,j)$ (using $1$-based indexing).
+
+While the rational spectral theory of $X_k$ is classical, two fundamental integral problems remain open in general:
+
+\begin{enumerate}
+\item \textbf{Grinberg's $\Z$-Gelfand--Tsetlin Saturation Problem (MO \#497831~\cite{GrinbergMO}).} Set $A_n = \Z[X_1, \dots, X_n] \subseteq \Z[S_n]$. Grinberg asked in July 2025 whether $A_n$ has a characteristic-free basis, equivalently whether $A_n$ is a $\Z$-direct addend of $\Z[S_n]$, i.e., saturated:
+\[
+A_n = (A_n \otimes_\Z \Q) \cap \Z[S_n].
+\]
+Grinberg noted that the answer is ``yes'' for $n \le 6$, with brute-force computations becoming forbiddingly hard thereafter.
+
+\item \textbf{Stanley's Smith Normal Form Conjecture (Conjecture~7.4 of~\cite{Stanley16}).} Let $\lambda \vdash n$, $1 \le k \le n$, and let $W_{\lambda, k}$ denote the matrix of $X_k$ acting on an integral form of $S^\lambda$ (e.g., the Specht lattice $S^\lambda_\Z$). Writing $(\alpha_1, \dots, \alpha_f)$ for the Smith normal form (SNF) of $W_{\lambda,k}$ ordered by divisibility ($\alpha_1 \mid \alpha_2 \mid \dots \mid \alpha_f$, where $f = f^\lambda$), Stanley conjectured on the basis of data for $n \le 7$ that for each $1 \le r \le f$,
+\begin{equation}\label{eq:conj74}
+\alpha_{f - r + 1} = \pm \prod_{x \in S_r} c(x), \qquad S_r = \{x \in \lambda : \occ_\lambda(k, x) \ge r\},
+\end{equation}
+where $\occ_\lambda(k, x) = \#\{T \in \SYT(\lambda) : T(x) = k\}$. Notice that Stanley's formulation does not specify a single canonical $\Z$-basis of $S^\lambda$, making lattice-independent obstructions particularly desirable. Recently, counterexamples at $k = 3, p = 2$ were completely classified in~\cite{clanklab} (showing that Conjecture~7.4 holds at $k = 3$ if and only if $\lambda_1 \le 2$ or $\ell(\lambda) \le 2$), along with isolated $p = 2$ failures at $(3,1,1)$ ($k=5$) and $(5,2)$ ($k=7$). No infinite families were known for odd primes $p$, intermediate $k \ge 4$, or $p = 2, k \ge 5$.
+\end{enumerate}
+
+\subsection*{Main Contributions}
+In Section~\ref{sec:grinberg}, we settle Grinberg's saturation question for $n = 7, 8, 9$:
+\begin{theorem}\label{thm:gt-sat}
+For every $3 \le n \le 9$, $A_n = \Z[X_1, \dots, X_n]$ is saturated in $\Z[S_n]$ (hence a $\Z$-direct addend of rank $r_n$).
+\end{theorem}
+For $n \le 7$, we also verify $\rank_\Q(G \cup X_k G) = r_n$ directly without invoking the Okounkov--Vershik dimension theorem; for $n = 8, 9$, we invoke $r_n = \#\{\text{involutions of } S_n\}$ and reduce the infinite prime check to an exact integer minor determinant $d_n$ and full-rank mod-$p$ certificates at every prime dividing $d_n$.
+
+In Sections~\ref{sec:thmN}--\ref{sec:p2-tworow}, we prove four infinite, lattice-independent refutation theorems for Stanley's Conjecture~7.4, valid on every full $\Z_{(p)}$-lattice $M \subset S^\lambda_\Q$ stable under $X_k$ and $S_{k-1}$ (which includes $S^\lambda_\Z$, its dual, and every $\Z[S_n]$-invariant lattice):
+\begin{itemize}
+\item \textbf{Odd $p$, $k = p + 1$ (Theorems~\ref{thm:corH} and~\ref{thm:R}):} Conjecture~7.4 fails for hooks $(a, 1^b)$ ($a \ge p+1, b \ge p$) and for every $\lambda = (m, \mu)$ ($\mu \vdash r$, $2 \le \mu_1 \le p - 1$) whenever $m \ge p + 1 + y_0(\mu)$ (in particular $n \ge p + 2r$).
+\item \textbf{Odd $p$, $k = p + 2$ (Theorem~\ref{thm:P}):} Conjecture~7.4 fails for every $\lambda = (m, \mu)$ with $2 \le \mu_1 \le p$, $\ell(\mu) \ge 2$, and $m \ge p + 1 + y_1(\mu)$ (in particular $n \ge p + 2r - 1$).
+\item \textbf{Even prime $p = 2$, $k = 5$ (Theorem~\ref{thm:R2}):} Conjecture~7.4 fails for every $\lambda = (m, \mu)$ with $\mu \vdash r \ge 2$, $\mu_1 \le 4$ and for every two-row shape $\lambda = (m, r)$ ($r \ge 2$) whenever $m \ge r + 4$.
+\item \textbf{Two-row shapes at $k = 2p - 1$, odd $p \ge 5$ (Theorem~\ref{thm:R2pm1}):} Conjecture~7.4 fails for $\lambda = (m, r)$ whenever $r \ge p - 2$ and $m \ge \max(2p - 2, r + p)$.
+\end{itemize}
+Section~\ref{sec:verify} describes our standalone exact verifier and planted negative controls.
+
+
+\section{Integral Saturation of $A_n$ in $\Z[S_n]$ for $n \le 9$}\label{sec:grinberg}
+
+Identify $\Z[S_n] \cong \Z^{n!}$. Because $\Z[S_n]/A_n$ is finitely generated, $A_n$ is a $\Z$-direct summand of $\Z[S_n]$ if and only if $\sat(A_n) / A_n = 0$, where $\sat(A_n) = (A_n \otimes_\Z \Q) \cap \Z[S_n]$.
+
+\begin{lemma}[Finite Saturation Certificate Criterion]\label{lem:sat-cert}
+Let $G = \{g_1, \dots, g_r\} \subset A_n$ with $r = r_n = \dim_\Q(A_n \otimes \Q)$, and let $S \subset S_n$ be an $r$-element subset of coordinates such that $d = \det(G|_S) \neq 0$.
+\begin{enumerate}
+\item For every prime $p \nmid d$, $A_n$ is $p$-saturated, i.e., $p \nmid [\sat(A_n) : A_n]$.
+\item If for every prime $p \mid d$ there exist $r$ elements $h_1, \dots, h_r \in A_n$ and an $r$-element subset $S_p \subset S_n$ with $\det(H|_{S_p}) \not\equiv 0 \pmod p$, then $A_n$ is saturated in $\Z[S_n]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\det(G|_S) = d \neq 0$, the vectors $g_1, \dots, g_r$ are $\Q$-linearly independent, hence form a $\Q$-basis of $A_n \otimes \Q$. For any $x \in \sat(A_n)$, write $x = \sum_{i=1}^r c_i g_i$ with $c \in \Q^r$. Restricting to $S$ gives $c = (G|_S)^{-1} x|_S \in \Z[1/d]^r$ by Cramer's rule, since $x|_S \in \Z^r$. Thus a power of $d$ annihilates $\sat(A_n)/\Z G$, and a fortiori annihilates its quotient $\sat(A_n)/A_n$. This proves (1).
+
+For (2), let $p \mid d$. The vectors $h_1, \dots, h_r \in A_n$ map to $\F_p$-linearly independent vectors in $\F_p[S_n]$ because $\det(H|_{S_p}) \not\equiv 0 \pmod p$. Hence $\dim_{\F_p}\operatorname{im}(A_n \to \F_p[S_n]) \ge r$. Since $A_n$ is free of rank $r$, the map $A_n / pA_n \to \F_p[S_n]$ is injective, so $p \nmid [\sat(A_n) : A_n]$. Combining (1) and (2) covers every prime $p$.
+\end{proof}
+
+\subsection{Lossless Anti-Involution Projection}
+Let $\iota : \Z[S_n] \to \Z[S_n]$ be the $\Z$-linear map induced by $\sigma \mapsto \sigma^{-1}$. Since $\iota$ is an anti-automorphism fixing every transposition $(a\,k)$ and hence every $X_k$, and since $A_n$ is commutative, $\iota$ fixes $A_n$ pointwise. Restricting $\Z[S_n]^\iota$ to one representative per orbit $\{\sigma, \sigma^{-1}\}$ reduces the coordinate dimension from $n!$ to $C_n = (n! + r_n)/2$ without losing injectivity over $\Z$ or over $\F_p$. For $n = 9$, $9! = 362{,}880$, $r_9 = 2620$, and $C_9 = 182{,}750$.
+
+\subsection{Computational Construction and Results for $3 \le n \le 9$}
+We search for a $\Q$-basis $G$ of $r_n$ monomials $X^{w_i}$ by breadth-first search in the generators $X_2, \dots, X_n$ (maintaining an incremental echelon form modulo a large prime $P$, e.g., $P = 65521$ for $n = 9$ with 32 random checksum columns for fast rejection). Once $G$ and pivot columns $S$ are obtained:
+\begin{itemize}
+\item For $3 \le n \le 8$, $d_n = \det(G|_S)$ is computed exactly via FLINT \texttt{fmpz\_mat} (and independently via multi-modular CRT in \texttt{verify\_stanley.py}) and factored completely by trial division.
+\item For $n = 9$, the $2620 \times 2620$ matrix $G|_S$ has maximum entry $2688$ and exact Hadamard bound $\log_2 H = 15240.9$ bits. We compute $d_9 = \det(G|_S)$ exactly by multi-modular CRT over $637$ primes of $24$ bits ($15287.7$ bits $> 1 + \log_2 H$, using deferred-\texttt{int64} Gaussian elimination in C and binary-tree CRT in GMP), yielding a $565$-digit integer verified modulo four independent primes ($10^9+7$, $10^9+9$, $2^{31}-1$, and $1152921504606846883$) via \texttt{flint.nmod\_mat}. Trial division up to $10^5$ factors $d_9$ completely with cofactor $1$:
+\[
+|d_9| = 2^{1450} \cdot 3^{65} \cdot 5^{100} \cdot 7^{30} \cdot 41.
+\]
+\end{itemize}
+For each prime $p \mid d_n$, we extract an explicit $r_n \times r_n$ minor from $G \cup \{X_k g : g \in G, 2 \le k \le n\}$ (at $n = 8, 9$) or check full closure rank $\rank_{\F_p}(G \cup X_k G) = r_n$ (at $n \le 7$). Table~\ref{tab:gt-certs} summarizes all certified data. By Lemma~\ref{lem:sat-cert}, Theorem~\ref{thm:gt-sat} follows.
+
+\begin{table}[h]
+\centering
+\caption{Exact saturation certificates for $A_n = \Z[X_1,\dots,X_n] \subseteq \Z[S_n]$, $3 \le n \le 9$.}
+\label{tab:gt-certs}
+\begin{tabular}{@{}rrrrlr@{}}
+\toprule
+$n$ & $r_n$ & $\max\deg(G)$ & $|d_n| = |\det(G|_S)|$ & Primes $p \mid d_n$ certified & $\rank_{\F_p}$ \\
+\midrule
+$3$ & $4$ & $2$ & $1$ & --- & --- \\
+$4$ & $10$ & $3$ & $1$ & --- & --- \\
+$5$ & $26$ & $4$ & $2^3$ & $2$ & $26$ \\
+$6$ & $76$ & $6$ & $2^{13}$ & $2$ & $76$ \\
+$7$ & $232$ & $7$ & $2^{60} \cdot 5^6$ & $2, 5$ & $232$ \\
+$8$ & $764$ & $9$ & $2^{281} \cdot 3^4 \cdot 5^{24}$ & $2, 3, 5$ & $764$ \\
+$9$ & $2620$ & $11$ & $2^{1450} \cdot 3^{65} \cdot 5^{100} \cdot 7^{30} \cdot 41$ & $2, 3, 5, 7, 41$ & $2620$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}
+At $n = 9$, the full-rank mod-$p$ checks were also verified at $p = 11, 13$ (rank $2620$). Note that for $n \ge 5$, the greedy monomial basis $G$ is not itself a $\Z$-basis of $A_n$: closure products $X_k g$ are required to achieve full rank at primes $p \mid d_n$.
+\end{remark}
+
+
+\section{Composition-Factor Obstructions to Stanley's Conjecture 7.4}\label{sec:thmN}
+
+Fix $\lambda \vdash n$, $2 \le k \le n$, $f = f^\lambda$, and a prime $p$. Let $M \subset S^\lambda_\Q$ be any full-rank $\Z_{(p)}$-lattice stable under $X_k$ and $\Z_{(p)}[S_{k-1}]$ (in particular, any $\Z[S_n]$-invariant lattice such as $S^\lambda_\Z$). Write $W = X_k|_M$.
+
+For a cell $x = (i, j) \in \lambda$ with $1$-based coordinates and content $c(x) = j - i$, recall $\occ(x) = \occ_\lambda(k, x)$. Let $P = \{c \in \Z : p \mid c\}$ be the set of $p$-divisible eigenvalues of $X_k$ on $S^\lambda_\Q$, and set
+\[
+O(\lambda, k, p) = \max\{\occ(x) : x \in \lambda,\; p \mid c(x)\}
+\]
+(with $\max \emptyset = 0$). Let $V_c = \ker(X_k - c) \subset S^\lambda_\Q$ be the $c$-eigenspace of $X_k$ of dimension $m_c = \sum_{c(x) = c} \occ(x)$. By Gelfand--Tsetlin branching, as a $\Q S_{k-1}$-module,
+\begin{equation}\label{eq:branching}
+V_c \cong \bigoplus_{\mu \vdash k-1} (S^\mu_\Q)^{\oplus a_{c,\mu}}, \qquad a_{c,\mu} = \sum_{\substack{\nu \vdash k,\; \mu \subset \nu \subseteq \lambda \\ c(\nu/\mu) = c}} f^{\lambda/\nu}.
+\end{equation}
+
+\begin{lemma}[Modular Rank Prediction of Conjecture~7.4]\label{lem:pred}
+If Stanley's Conjecture~7.4~\eqref{eq:conj74} holds for $W$ on $M$, then $\rank_{\F_p}(W) = f - O(\lambda, k, p)$.
+\end{lemma}
+
+\begin{proof}
+Because $S_r = \{x : \occ(x) \ge r\}$ is decreasing in $r$, $\alpha_{f - r + 1} = \pm \prod_{x \in S_r} c(x)$ is divisible by $p$ if and only if some $x \in S_r$ satisfies $p \mid c(x)$, i.e., if and only if $r \le O(\lambda, k, p)$. The number of SNF entries prime to $p$ is $\rank_{\F_p}(W)$, yielding $f - O(\lambda, k, p)$.
+\end{proof}
+
+\begin{theorem}[Theorem N: Brauer--Nesbitt Rank Bound]\label{thm:N}
+Let $D$ range over the irreducible $\F_p S_{k-1}$-modules, and let $d_{\mu D} = [S^\mu_{\F_p} : D]$ denote the decomposition numbers of $S_{k-1}$ in characteristic $p$. Define $[\bar L_c : D] = \sum_{\mu \vdash k-1} a_{c,\mu}\, d_{\mu D}$ and
+\[
+T(\lambda, k, p) = \sum_{D} \dim D \cdot \max_{c \in P} [\bar L_c : D].
+\]
+Then on every $X_k, S_{k-1}$-stable $\Z_{(p)}$-lattice $M \subset S^\lambda_\Q$,
+\[
+\rank_{\F_p}(W) \le f - T(\lambda, k, p).
+\]
+Consequently, whenever $T(\lambda, k, p) > O(\lambda, k, p)$, Conjecture~7.4 fails for $(\lambda, k)$ on every such lattice $M$.
+\end{theorem}
+
+\begin{proof}
+Since $W$ is $\Q$-diagonalizable with integer eigenvalues, write $g(x) = \prod_{c \in P} (x - c)$ and $h(x) = \prod_{d \notin P} (x - d)$, where the products run over distinct eigenvalues of $X_k$ on $S^\lambda_\Q$. Their resultant $\Res(g, h) = \prod_{c \in P, d \notin P} (c - d)$ is a $p$-adic unit, so $ug + vh = 1$ for some $u, v \in \Z_{(p)}[x]$. Thus $e = (vh)(W)$ is an idempotent in $\Z_{(p)}[W]$ giving a decomposition $M = E \oplus E'$ with $E = eM = M \cap \bigoplus_{c \in P} V_c$ and $E' = (1-e)M = M \cap \bigoplus_{d \notin P} V_d$. Both $E$ and $E'$ are $S_{k-1}$-stable because $X_k$ commutes with $S_{k-1}$.
+
+On $E'$, $\det(W|_{E'}) = \prod_{d \notin P} d^{m_d}$ is a $p$-adic unit, so $\rank_{\F_p}(W) = (f - \dim E) + \rank_{\F_p}(W|_E)$. For each $c \in P$, set $L_c = E \cap V_c$; this is a pure $\Z_{(p)} S_{k-1}$-sublattice of $E$, so $\bar L_c = L_c / pL_c$ embeds into $\bar E = E / pE$. By Brauer--Nesbitt~\cite{JamesLNM} and~\eqref{eq:branching}, the composition multiplicities of $\bar L_c$ as an $\F_p S_{k-1}$-module are $[\bar L_c : D] = \sum_\mu a_{c,\mu} d_{\mu D}$, independent of $M$. Since $Wx = cx \in pE$ for $x \in L_c$, the reduction $\bar W = W \bmod p$ annihilates every $\bar L_c$, and hence annihilates the $\F_p S_{k-1}$-submodule $\Sigma = \sum_{c \in P} \bar L_c \subseteq \bar E$. Therefore
+\[
+\rank_{\F_p}(W|_E) \le \dim E - \dim \Sigma,
+\]
+and since $\Sigma \supseteq \bar L_c$ for each $c \in P$, we have $[\Sigma : D] \ge \max_{c \in P} [\bar L_c : D]$ for every simple $D$. Summing over $D$ gives $\dim \Sigma \ge T(\lambda, k, p)$ and $\rank_{\F_p}(W) \le f - T(\lambda, k, p)$. By Lemma~\ref{lem:pred}, $T > O$ refutes Conjecture~7.4 on every such $M$.
+\end{proof}
+
+
+\section{Infinite Refutation Families at $k = p + 1$ and $k = p + 2$ for Odd Primes}
+
+Throughout this section, let $p$ be an odd prime. All skew-partition counts $f^{\lambda/\nu}$ vanish if $\nu \not\subseteq \lambda$.
+
+\begin{theorem}[Corollary H: Hooks at $k = p + 1$]\label{thm:corH}
+Let $\lambda = (a, 1^b)$ with $a \ge p + 1$ and $b \ge p$ ($n = a + b \ge 2p + 1$). Then Conjecture~7.4 fails at $k = p + 1$ on every $X_{p+1}, S_p$-stable $\Z_{(p)}$-lattice $M \subset S^\lambda_\Q$:
+\[
+\rank_{\F_p}(X_{p+1}|_M) \le f - A - C < f - \max(A, C) = f - O(\lambda, p+1, p),
+\]
+where $A = \binom{a+b-p-1}{b} > 0$ and $C = \binom{a+b-p-1}{a-1} > 0$.
+\end{theorem}
+
+\begin{proof}
+In a hook SYT of shape $(a, 1^b)$, $k = p + 1$ can only occupy $(1, j)$ ($2 \le j \le p+1$, content $j-1$) or $(i, 1)$ ($2 \le i \le p+1$, content $-(i-1)$), so $P = \{p, -p\}$ corresponding to the single cells $(1, p+1)$ and $(p+1, 1)$. Removing these cells gives $V_p \cong (S^{(p)})^A$ and $V_{-p} \cong (S^{(1^p)})^C$, with $A = f^{\lambda/(p+1)} = \binom{a+b-p-1}{b}$ and $C = f^{\lambda/(1^{p+1})} = \binom{a+b-p-1}{a-1}$. Since $p$ is odd, the trivial and sign $\F_p S_p$-modules are non-isomorphic, so Theorem~\ref{thm:N} yields $T = A + C > \max(A, C) = O$.
+\end{proof}
+
+\subsection{Closed Form at $k = p + 1$ via Peel's Theorem}
+For arbitrary $\lambda \vdash n \ge p + 1$, the contents of cell $p + 1$ lie in $[-p, p]$, so $P \subseteq \{-p, 0, p\}$. Set
+\[
+A = f^{\lambda/(p+1)}, \qquad C = f^{\lambda/(1^{p+1})}, \qquad B = \sum_{i \ge 2} \occ(i, i), \qquad t_0 = f^{\lambda/(p-1, 2)}, \qquad s_0 = f^{\lambda/(2, 2, 1^{p-3})}.
+\]
+
+\begin{proposition}[Corollary G]\label{prop:corG}
+For every odd prime $p$ and every $\lambda \vdash n \ge p + 1$,
+\[
+T(\lambda, p+1, p) = B + (A - t_0)^+ + (C - s_0)^+,
+\]
+where $x^+ = \max(x, 0)$.
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:branching}, $V_p \cong (S^{(p)})^A$ is trivial-isotypic, $V_{-p} \cong (S^{(1^p)})^C$ is sign-isotypic, and $V_0 \cong \bigoplus_{\nu} (S^\nu)^{m_\nu}$ over $\nu \vdash p$ obtainable by removing a diagonal cell $(i, i)$ ($i \ge 2$) from a $(p+1)$-box partition. Non-hook $\nu \vdash p$ are $p$-cores (simple projective blocks by Nakayama's conjecture~\cite{JamesLNM}), contributing neither trivial nor sign factors. By Peel's theorem (James~\cite[Theorem~24.1]{JamesLNM}), for $p \ge 5$ the hook $S^{(p-j, 1^j)}_{\F_p}$ has composition factors $D_{j-1}$ and $D_j$ (with $D_0 = \mathrm{triv}$ and $D_{p-2} = \mathrm{sgn}$), and for $p = 3$, $S^{(2,1)}_{\F_3}$ has factors $\mathrm{triv}$ and $\mathrm{sgn}$. Hence $[\bar L_0 : \mathrm{triv}]$ equals the multiplicity of $\nu = (p-1, 1)$ in $V_0$, namely $t_0 = f^{\lambda/(p-1, 2)}$, and symmetrically $[\bar L_0 : \mathrm{sgn}] = s_0$. Evaluating Theorem~\ref{thm:N} gives $\max(A, t_0) + \max(C, s_0) + (B - t_0 - s_0) = B + (A - t_0)^+ + (C - s_0)^+$.
+\end{proof}
+
+\begin{lemma}[Lemma R]\label{lem:R}
+If $A > t_0 \ge 1$ or $C > s_0 \ge 1$, then $T(\lambda, p+1, p) > O(\lambda, p+1, p)$.
+\end{lemma}
+
+\begin{proof}
+Notice $\occ(2, 2)$ contains the term $\nu = (p-1, 2)$ with $p + 1$ at $(2, 2)$, which is $f^{(p-1, 1)} f^{\lambda/(p-1, 2)} = (p-1) t_0$, and symmetrically $\occ(2, 2) \ge (p-1) s_0$. Thus $B \ge (p-1)\max(t_0, s_0) \ge 2 \max(t_0, s_0)$. If $A > t_0 \ge 1$, then: if $O = A$, $T - A \ge B - t_0 > 0$; if $O = C$, either $C > s_0$ gives $T \ge B + (A - t_0) + (C - s_0) > C$, or $C \le s_0$ gives $T \ge B + (A - t_0) > B \ge s_0 \ge C$; and if $O = \occ(i, i) \le B$, then $T \ge B + (A - t_0) > B \ge O$. The case $C > s_0 \ge 1$ is conjugate.
+\end{proof}
+
+\begin{theorem}[Theorem R: General $(m, \mu)$ Family at $k = p + 1$]\label{thm:R}
+Let $p$ be an odd prime and let $\mu \vdash r$ satisfy $2 \le \mu_1 \le p - 1$. Define $y_0(\mu)$ as the least integer $y \ge 0$ such that
+\[
+(y + 1)(y + 2)\, f^\mu > r(r - 1)\, f^{\mu/(2)}.
+\]
+Then $y_0(\mu) \le r - 1$ (and $y_0(\mu) \le r - 2$ if $\ell(\mu) \ge 2$), and Conjecture~7.4 fails for $(\lambda, k = p + 1)$ with $\lambda = (m, \mu)$ on every $X_{p+1}, S_p$-stable $\Z_{(p)}$-lattice for all $m \ge p + 1 + y_0(\mu)$ (in particular, all $n \ge p + 2r$). By conjugation, the same holds for $(m, \mu)'$.
+\end{theorem}
+
+\begin{proof}
+Write $y = m - p - 1 \ge 0$. Since $\mu_1 \le p - 1$, row $2$ of $\lambda$ ends at column $\mu_1 \le p - 1$, so $\lambda/(p + 1)$ is the disjoint union of a first-row segment of $y$ boxes (starting at column $p + 2$) and $\mu$, while $\lambda/(p - 1, 2)$ is the disjoint union of a first-row segment of $y + 2$ boxes (starting at column $p$) and $\mu/(2)$. Because the pieces are not edge-adjacent, $A = \binom{y+r}{r} f^\mu$ and $t_0 = \binom{y+r}{r-2} f^{\mu/(2)} \ge 1$ (as $\mu_1 \ge 2$). Their ratio gives
+\[
+A > t_0 \iff (y + 1)(y + 2) f^\mu > r(r - 1) f^{\mu/(2)} \iff y \ge y_0(\mu).
+\]
+Since $f^{\mu/(2)} \le f^\mu$ (strictly if $\ell(\mu) \ge 2$), the bound on $y_0(\mu)$ follows immediately, and Lemma~\ref{lem:R} concludes the proof.
+\end{proof}
+
+In particular, Theorem~\ref{thm:R} yields $(m, 2, 1)$ for $m \ge p + 2$ (recovering Theorem G21, sharp at $m = p + 1$ for $p = 3, 5, 7, 11$), $(m, 2, 2)$ and $(m, 3, 1)$ for $m \ge p + 3$, and $(m, 3, 2)$ and $(m, 3, 2, 1)$ for $m \ge p + 4$.
+
+\subsection{Extension to $k = p + 2$ via Defect-Zero $p$-Cores}
+At $k = p + 2$ ($k - 1 = p + 1$), the hypothesis $\mu_1 \le p - 1$ can be relaxed to $\mu_1 \le p$ whenever $\ell(\mu) \ge 2$:
+
+\begin{proposition}[Proposition P0]\label{prop:P0}
+Let $p$ be odd, $k = p + 2$, and $\lambda \vdash n \ge p + 2$. Set $A = \occ(1, p+1) = p\, f^{\lambda/(p+1, 1)}$, $C = \occ(p+1, 1) = p\, f^{\lambda/(2, 1^p)}$, $B = \sum_{i \ge 2} \occ(i, i)$, $b = p\, f^{\lambda/(p, 2)}$, and $d = p\, f^{\lambda/(2, 2, 1^{p-2})}$. Then $T(\lambda, p+2, p) \ge B + (A - b)^+ + (C - d)^+$.
+\end{proposition}
+
+\begin{proof}
+The hook lengths of $(p, 1)$ and $(2, 1^{p-1})$ are $\{p+1, p-1, \dots, 2, 1, 1\}$, none divisible by $p$, so both are $p$-cores of size $p + 1$ (and distinct for $p \ge 3$). Their Specht modules are simple projective $\F_p S_{p+1}$-modules of dimension $p$ lying in distinct defect-zero blocks. In $V_p$, $(1, p+1)$ can only come from $\nu = (p+1, 1)$, giving $\bar L_p \cong (D^{(p,1)})^{f^{\lambda/(p+1, 1)}}$; symmetrically $\bar L_{-p} \cong (D^{(2, 1^{p-1})})^{f^{\lambda/(2, 1^p)}}$. Inside $\bar L_0$, $D^{(p,1)}$ occurs only from $\nu = (p, 2)$ (with multiplicity $f^{\lambda/(p, 2)}$) and $D^{(2, 1^{p-1})}$ occurs only from $\nu = (2, 2, 1^{p-2})$. Summing $\dim D \cdot \max_c [\bar L_c : D]$ over $D^{(p,1)}$, $D^{(2,1^{p-1})}$, and all remaining simples in $\bar L_0$ yields $B + (A - b)^+ + (C - d)^+$.
+\end{proof}
+
+\begin{theorem}[Theorem P: $(m, \mu)$ Family at $k = p + 2$]\label{thm:P}
+Let $p$ be odd and $\mu \vdash r$ satisfy $2 \le \mu_1 \le p$ and $\ell(\mu) \ge 2$. Let $y_1(\mu) \le r - 2$ be the least $y \ge 0$ with $(y + 1) f^\mu > (r - 1) f^{\mu/(2)}$. Then Conjecture~7.4 fails for $(\lambda, k = p + 2)$ with $\lambda = (m, \mu)$ on every $X_{p+2}, S_{p+1}$-stable $\Z_{(p)}$-lattice for all $m \ge p + 1 + y_1(\mu)$.
+\end{theorem}
+
+\begin{proof}
+Since $\ell(\mu) \ge 2$ and $\mu_1 \ge 2$, $\lambda \supseteq (p-1, 2, 1)$, so $\nu = (p-1, 2, 1)$ contributes $f^{(p-1,1,1)} f^{\lambda/(p-1,2,1)} \ge p$ to $B$ while disjoint from $(p, 2)$ and $(2, 2, 1^{p-2})$. Hence $B > b$ and $B \ge d$ (or $B > d$ when $d > 0$). When $\mu_1 \le p - 1$, disjointness of row $1$ and $\mu$ gives $A = p\binom{y+r-1}{r-1} f^\mu$ and $b = p\binom{y+r-1}{r-2} f^{\mu/(2)}$ ($y = m - p - 1$), so $A > b \iff y \ge y_1(\mu)$. When $\mu_1 = p$, $A = p\binom{y+r-1}{r-1} f^\mu$ still holds (row~$1$ of $\lambda/(p+1, 1)$ starts at column $p+2$) while $b \le p\binom{y+r-1}{r-2} f^{\mu/(2)}$, so $y \ge y_1(\mu)$ still guarantees $A > b \ge 1$. Proposition~\ref{prop:P0} and $B > b, B \ge d$ then imply $T > O$.
+\end{proof}
+
+\section{Breaking the $p = 2$ and Two-Row Barriers}\label{sec:p2-tworow}
+
+Both Theorem~\ref{thm:R} and Theorem~\ref{thm:P} exclude $p = 2$, and neither detects two-row partitions $\lambda = (m, r)$ (for which $\ell(\mu) = 1$ and $B = t_0$ or $B = b$). We now show that Conjecture~7.4 fails systematically in both regimes.
+
+\subsection{Complete Refutation at $p = 2, k = 5$}
+In characteristic $p = 2$, $S_4$ has two irreducible $\F_2$-modules: $D^{(4)} = \mathrm{triv}$ ($\dim 1$) and $D^{(3,1)}$ ($\dim 2$). By James's decomposition matrix for $S_4$ mod $2$~\cite{JamesLNM},
+\[
+[S^{(4)}] = [S^{(1^4)}] = [D^{(4)}], \qquad [S^{(2,2)}] = [D^{(3,1)}], \qquad [S^{(3,1)}] = [S^{(2,1,1)}] = [D^{(4)}] + [D^{(3,1)}].
+\]
+For $k = 5$, the even-content cells of $5$-box partitions are $(1, 5)$, $(1, 3)$, $(2, 2)$, $(3, 1)$, and $(5, 1)$ (of contents $4, 2, 0, -2, -4$, respectively).
+
+\begin{lemma}[Lemma R2: General $p = 2, k = 5$ Criterion]\label{lem:R2}
+For any $\lambda \vdash n \ge 5$, set $A = f^{\lambda/(5)}$, $C = f^{\lambda/(1^5)}$,
+\begin{align*}
+D_0 &= \max\bigl(f^{\lambda/(3,1,1)},\; f^{\lambda/(3,2)} + f^{\lambda/(2,2,1)},\; f^{\lambda/(2,1,1,1)}\bigr), \\
+D_1 &= \max\bigl(f^{\lambda/(3,2)} + f^{\lambda/(3,1,1)},\; f^{\lambda/(3,2)} + f^{\lambda/(2,2,1)},\; f^{\lambda/(2,2,1)} + f^{\lambda/(2,1,1,1)}\bigr).
+\end{align*}
+If $D_1 \ge 1$ and $\max(A, C) > D_0$, then $T(\lambda, 5, 2) > O(\lambda, 5, 2)$, so Conjecture~7.4 fails at $(\lambda, k=5)$ on every $X_5, S_4$-stable $\Z_{(2)}$-lattice.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:branching} and the $S_4 \bmod 2$ decomposition numbers, $[\bar L_4 : D^{(4)}] = A$, $[\bar L_{-4} : D^{(4)}] = C$, $[\bar L_4 : D^{(3,1)}] = [\bar L_{-4} : D^{(3,1)}] = 0$, and for $c \in \{2, 0, -2\}$ (corresponding to the single cells $(1,3), (2,2), (3,1)$):
+\[
+\occ(x_c) = [\bar L_c : D^{(4)}] + 2 [\bar L_c : D^{(3,1)}],
+\]
+where $\max_{c \in \{2,0,-2\}} [\bar L_c : D^{(4)}] = D_0$ and $\max_{c \in \{2,0,-2\}} [\bar L_c : D^{(3,1)}] = D_1$. Since $\max(A, C) > D_0$ and $D_1 \ge 1$, Theorem~\ref{thm:N} gives $T = \max(A, C) + 2 D_1$: this exceeds $\max(A, C)$ because $D_1 \ge 1$, and exceeds $\occ(x_c)$ for $c \in \{2, 0, -2\}$ because $\max(A, C) > [\bar L_c : D^{(4)}]$ and $D_1 \ge [\bar L_c : D^{(3,1)}]$. Thus $T > O$.
+\end{proof}
+
+\begin{theorem}[Theorem R2: Infinite $p = 2, k = 5$ Families]\label{thm:R2}
+Let $\mu \vdash r$ with $r \ge 2$, and suppose either $\mu_1 \le 4$ or $\mu = (r)$ (two-row shape $\lambda = (m, r)$). For all $m \ge r + 4$, Conjecture~7.4 fails for $(\lambda, k = 5)$ with $\lambda = (m, \mu)$ (and its conjugate) on every $X_5, S_4$-stable $\Z_{(2)}$-lattice.
+\end{theorem}
+
+\begin{proof}
+Since $r \ge 2$, $\lambda$ contains $(3, 2)$ (if $\mu_1 \ge 2$) or $(3, 1, 1)$ (if $\mu = (1^r)$), so $D_1 \ge 1$. Write $y = m - 5 \ge r - 1$.
+
+\emph{Case 1: $\mu_1 \le 4$.} Disjointness gives $A = \binom{y+r}{r} f^\mu$. For any $\nu \vdash 5$ with $\nu_1 \le 3$, an SYT of $\lambda/\nu$ chooses at most $r - (5 - \nu_1)$ labels in rows $\ge 2$, so $f^{\lambda/\nu} \le \binom{y+r}{r - (5-\nu_1)} f^{\mu/\nu_{\ge 2}}$. Since $f^{\mu/(1,1)}, f^{\mu/(1,1,1)}, f^{\mu/(1^4)} \le f^\mu$ and $y \ge r - 1$ implies $\binom{y+r}{r} > \binom{y+r}{r-2} > \binom{y+r}{r-3} \ge \binom{y+r}{r-4}$, we obtain $A > f^{\lambda/(3,1,1)}$, $A > f^{\lambda/(2,1,1,1)}$, and $A > C = f^{\lambda/(1^5)}$. For $c = 0$, every SYT of $\mu/(2,1)$ extends to an SYT of $\mu/(1,1)$ by placing $2$ at $(1,2)$ and shifting larger entries, so $f^{\mu/(2,1)} \le f^{\mu/(1,1)} = f^\mu - f^{\mu/(2)}$. Using $y + 3 \ge r + 2 > r - 2$,
+\[
+f^{\lambda/(3,2)} + f^{\lambda/(2,2,1)} \le \binom{y+r}{r-2}\left(f^{\mu/(2)} + \frac{r-2}{y+3} f^{\mu/(2,1)}\right) \le \binom{y+r}{r-2} f^\mu < A.
+\]
+Hence $A > D_0$, and Lemma~\ref{lem:R2} applies.
+
+\emph{Case 2: Two-row $\lambda = (m, r)$, $r \ge 2$.} Here $D_0 = f^{(m,r)/(3,2)}$ (since $(3,1,1)$ and $(2,2,1)$ have $3$ rows). By the reflection principle, $f^{(m,r)/(a,b)} = \binom{m-a+r-b}{r-b} - \binom{m-a+r-b}{r-a-1}$ (with the second term $0$ if $r \le a$). For $2 \le r \le 4$, Case~1 applies. For $r \ge 5$ and $m \ge r + 4$, $N = m + r - 5 \ge 2r - 1$; comparing $A = \binom{N}{r} - \binom{N}{r-6}$ and $D_0 = \binom{N}{r-2} - \binom{N}{r-4}$ gives
+\[
+A - D_0 = \bigl(\tbinom{N}{r} - \tbinom{N}{r-2}\bigr) + \bigl(\tbinom{N}{r-4} - \tbinom{N}{r-6}\bigr) > 0,
+\]
+because $r \le (N+1)/2$ implies $\binom{N}{j}$ is strictly increasing for $j \le r$. Thus $A > D_0$ and Lemma~\ref{lem:R2} applies.
+\end{proof}
+
+\subsection{Two-Row Counterexamples at $k = 2p - 1$ for Every Odd Prime $p \ge 5$}
+
+\begin{theorem}[Theorem R-$(2p-1)$]\label{thm:R2pm1}
+Let $p \ge 5$ be an odd prime and $k = 2p - 1$. For every $r \ge p - 2$ and every $m \ge \max(2p - 2, r + p)$, Conjecture~7.4 fails for the two-row shape $\lambda = (m, r)$ on every $X_{2p-1}, S_{2p-2}$-stable $\Z_{(p)}$-lattice.
+\end{theorem}
+
+\begin{proof}
+Since $k - 1 = 2p - 2 < 2p$, every block of $\F_p S_{2p-2}$ has $p$-weight $0$ or $1$~\cite{JamesLNM}. Consider the $p$-core $\kappa = (p - 3, 1)$ of size $p - 2$ and its weight-$1$ block $\mathcal{B}_\kappa$. Adding a rim $p$-hook of leg length $0$ yields $\mu_0 = (2p - 3, 1)$ (with $[S^{\mu_0}_{\F_p}] = [D_{\kappa,0}]$), and adding a rim $p$-hook of leg length $1$ yields $\mu_1 = (p, p - 2)$ (with $[S^{\mu_1}_{\F_p}] = [D_{\kappa,0}] + [D_{\kappa,1}]$), where $\dim D_{\kappa,0} = f^{(2p-3, 1)}$ and $\dim D_{\kappa,0} + \dim D_{\kappa,1} = f^{(p, p-2)}$.
+
+For $\lambda = (m, r)$ ($2$ rows), the only $p$-divisible contents at $k = 2p - 1$ are $c = p$ at cell $(1, p+1)$ (from $\nu = (p+1, p-2)$, giving $\mu_1$ with multiplicity $f_A = f^{\lambda/(p+1, p-2)}$) and $c = 0$ at cell $(2, 2)$ (from $\nu = (2p-3, 2)$, giving $\mu_0$ with multiplicity $f_B = f^{\lambda/(2p-3, 2)}$). Thus $A = \occ(1, p+1) = (\dim D_{\kappa,0} + \dim D_{\kappa,1}) f_A$, $B = \occ(2, 2) = \dim D_{\kappa,0} f_B$, $O = \max(A, B)$, and Theorem~\ref{thm:N} gives
+\[
+T(\lambda, 2p-1, p) = \dim D_{\kappa,0} \max(f_A, f_B) + \dim D_{\kappa,1}\, f_A.
+\]
+Hence $T > \max(A, B)$ whenever $f_B > f_A > 0$. By the ballot formula with $N = m + r - 2p + 1$,
+\[
+f_B = \binom{N}{r - 2} - \binom{N}{r - 2p + 2}, \qquad f_A = \binom{N}{r - p + 2} - \binom{N}{r - p - 2}.
+\]
+Note $f_A > 0$ since $m \ge 2p - 2 \ge p + 1$ and $r \ge p - 2$. For $r = p - 2$, $f_A = 1$ and $f_B = \binom{m-p-1}{p-4} > 1$ for $m \ge 2p - 2$ (since $p \ge 5$). For $r \ge p - 1$ and $m \ge r + p$, set $a = r - p + 2 \ge 1$ and $b = r - 2 \ge a + 1$. Then $N - b = m - 2p + 3 \ge r - p + 3 = a + 1$, so $a < \min(b, N - b)$ and unimodality of $\binom{N}{\cdot}$ gives $\binom{N}{b} > \binom{N}{a}$. Moreover, since $p \ge 5$ and $N \ge 2r - p + 1$, we have $r - 2p + 2 < r - p - 2 < N/2$, whence $\binom{N}{r-2p+2} \le \binom{N}{r-p-2}$. Subtracting yields $f_B > f_A > 0$.
+\end{proof}
+
+
+\section{Verification and Negative Controls}\label{sec:verify}
+
+All results are verified by the standalone script \texttt{verify\_stanley.py} (zero shared code with the C search/CRT programs). Table~\ref{tab:specht} lists exact Specht-lattice ranks computed independently over $\F_p$ (with unimodularity mod $p$ and rational-spectrum integrity checks over $\F_{2147483629}$).
+
+\begin{table}[h]
+\centering
+\caption{Exact Specht-lattice verification of $\rank_{\F_p}(W_{\lambda, k})$ vs.\ Theorem~\ref{thm:N} bound $f - T$ and Conjecture~7.4 prediction $f - O$.}
+\label{tab:specht}
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+$\lambda$ & $k$ & $p$ & $f^\lambda$ & $\rank_{\F_p} W$ & $f - T$ & $f - O$ & Regime \\
+\midrule
+$(4, 1^3)$ & $4$ & $3$ & $20$ & $18$ & $18$ & $19$ & Theorem~\ref{thm:corH} (fails) \\
+$(6, 2, 2)$ & $4$ & $3$ & $225$ & $174$ & $180$ & $195$ & Theorem~\ref{thm:R} (fails) \\
+$(7, 3, 1)$ & $6$ & $5$ & $550$ & $440$ & $440$ & $440$ & Theorem~\ref{thm:R} boundary (holds) \\
+$(6, 3, 1)$ & $5$ & $3$ & $315$ & $213$ & $213$ & $225$ & Theorem~\ref{thm:P} (fails) \\
+$(5, 3, 1)$ & $5$ & $3$ & $162$ & $117$ & $117$ & $117$ & Theorem~\ref{thm:P} boundary (holds) \\
+$(7, 2, 1)$ & $7$ & $5$ & $160$ & $120$ & $120$ & $130$ & Theorem~\ref{thm:P} (fails) \\
+$(6, 2)$ & $5$ & $2$ & $20$ & $14$ & $15$ & $17$ & Theorem~\ref{thm:R2} two-row (fails) \\
+$(4, 2, 1)$ & $5$ & $2$ & $35$ & $23$ & $24$ & $25$ & Theorem~\ref{thm:R2} $3$-corner (fails) \\
+$(5, 2, 1)$ & $5$ & $2$ & $64$ & $46$ & $48$ & $49$ & Theorem~\ref{thm:R2} $3$-corner (fails) \\
+$(4, 3, 1)$ & $5$ & $2$ & $70$ & $43$ & $44$ & $46$ & Theorem~\ref{thm:R2} $3$-corner (fails) \\
+$(9, 3)$ & $9$ & $5$ & $154$ & $112$ & $112$ & $126$ & Theorem~\ref{thm:R2pm1} two-row (fails) \\
+$(8, 3)$ & $9$ & $5$ & $110$ & $75$ & $75$ & $82$ & Theorem~\ref{thm:R2pm1} two-row (fails) \\
+$(7, 2, 1)$ & $9$ & $5$ & $160$ & $89$ & $89$ & $96$ & Theorem~\ref{thm:R2pm1} $3$-corner (fails) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Negative Controls}
+To validate the verifier itself, $13$ planted corruptions were tested and all rejected:
+(1) non-saturated subalgebra $\Z[X_1,\dots,X_5, 2X_6]$ ($n=6$, rejected at $p=2$ with rank $26 < 76$);
+(2) mutated label in $n=8$ mod-$3$ minor certificate (singular mod $3$);
+(3) dropped $p=5$ minor certificate at $n=8$;
+(4) $d_9 + 1$ at $n=9$ (unfactored $565$-digit cofactor);
+(5) dropped $p=41$ minor certificate at $n=9$;
+(6) duplicated column in $n=9$ mod-$41$ minor;
+(7) swapped pivot columns $S_0 \leftrightarrow S_1$ in $n=9$ full DFS replay (sign flip caught modulo $10^9+7$);
+(8) $X_k + 2I$ on $S^{(6,2)}$ (invisible mod $2$, caught modulo $2147483629$);
+(9) $X_4$ presented as $X_5$;
+(10) Theorem~\ref{thm:R} hypothesis $\mu_1 \le p-1$ violated at $(7, 3, 1), p=3$;
+(11) Theorem~\ref{thm:P} hypothesis $\mu_1 \le p$ violated at $(8, 4, 1), p=3$;
+(12) Theorem~\ref{thm:R2} outside $r \ge 2$ at $(7, 1)$;
+(13) Theorem~\ref{thm:R2pm1} boundary $(7, 3), k=9, p=5$ ($m=7 < 2p-2$).
+
+\subsection*{Acknowledgements}
+Portions of the certificate search, exact multi-modular arithmetic, and verification scripts were developed with AI coding assistance and audited against independent exact-arithmetic implementations.
+
+\begin{thebibliography}{9}
+\bibitem{GrinbergMO}
+D.~Grinberg, \emph{Does the Gelfand--Tsetlin subalgebra have a characteristic-free basis?}, MathOverflow Question \#497831 (2025).
+
+\bibitem{JamesLNM}
+G.~D.~James, \emph{The Representation Theory of the Symmetric Groups}, Lecture Notes in Mathematics, vol.~682, Springer, 1978.
+
+\bibitem{OV}
+A.~Okounkov and A.~Vershik, \emph{A new approach to representation theory of symmetric groups}, Selecta Math.\ (N.S.) \textbf{2} (1996), 581--605.
+
+\bibitem{Stanley16}
+R.~P.~Stanley, \emph{Smith normal form in combinatorics}, J.\ Combin.\ Theory Ser.\ A \textbf{144} (2016), 476--495, \texttt{arXiv:1602.00166}.
+
+\bibitem{clanklab}
+clank-lab, \emph{A counterexample to Stanley's conjecture on Smith forms of Jucys--Murphy elements}, GitHub PR \#138 (2026).
+\end{thebibliography}
+
+\end{document}

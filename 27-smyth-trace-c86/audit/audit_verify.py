@@ -1,340 +1,263 @@
 #!/usr/bin/env python3
-"""Independent auditor verifier for the C86 (Schur-Siegel-Smyth trace) lower-bound certificate.
-
-Written from the mathematical definition only; shares no code with the solver's verify_win.py /
-fs_engine.py / run_engine.py. Criterion (derived in AUDIT.md):
-   F(x) = x + I(g)/s - 2 U_g(x) - sum_Q w_Q log|Q(x)| >= target  for all x >= 0
-with g the piecewise-linear density defined by hat masses, s = int g, U_g(x) = int log|x-t| g(t) dt,
-I(g) = int int log|x-y| g g.  Since g'' = sum_k c_k delta_{e_k}:  U_g(x) = sum_k c_k G(x-e_k),
-G(t) = t^2(log|t|/2 - 3/4), and I(g) = sum_{k,l} c_k c_l H(e_k-e_l), H(t) = t^4(log|t| - 25/12)/24.
-
-Arithmetic: numpy float128 (IEEE binary128 on this aarch64 host, eps ~1.9e-34), with an explicit
-additive slack (SLACK) subtracted from every lower bound that dwarfs worst-case rounding.
-Roots of every polynomial are computed independently with python-flint (acb, 300 bits).
-"""
-import sys, json, time, argparse
+"""Independent auditor verifier for C86 >= T certificates (SSSH1 + json extras).
+Own implementation: exact Fraction static checks, mpmath roots with exact sign brackets,
+binary128 energy, own hierarchical Taylor cover of [0,8] with rigorous remainders + rounding slack,
+analytic tail for x>=8.  Criterion: F(x)=x+I(g)/s-2U_g(x)-sum w log|Q(x)| >= T on (0,inf)."""
+import sys, json, time
 from fractions import Fraction as Fr
-from math import gcd
-import numpy as np
+import numpy as np, mpmath
 from multiprocessing import Pool
 
-Q = np.longdouble
-assert np.finfo(Q).eps < 1e-32, "need binary128 long double"
-SLACK = Q("1e-16")          # rounding slack per panel lower bound (covers I/s error <1e-18 and F sums)
+Ld = np.longdouble
+assert np.finfo(Ld).nmant == 112, "need binary128"
 SOTA = Fr(90111233353, 50000000000)
+P = 30          # Taylor order
+KFAR = 6.0      # far if |d| > KFAR*h
+HMIN = Ld(2.0) ** -44
+NEARLIM = 80
+SLACK_REL = Ld(1e-30)
 
-def q(fr):  # exact-ish Fraction -> binary128 (rel err <= eps)
-    return Q(fr.numerator) / Q(fr.denominator) if abs(fr.numerator) < 2**112 else Q(str(float(fr)))
 
-def qfr(fr):
-    # high-accuracy conversion for big numerators/denominators
-    num, den = fr.numerator, fr.denominator
-    sh = max(0, max(num.bit_length(), den.bit_length()) - 110)
-    return Q(num >> sh) / Q(den >> sh) if sh else Q(num) / Q(den)
+def q128(x):
+    x = Fr(x); r = Ld(0)
+    for _ in range(4):
+        f = float(x); r += Ld(f); x -= Fr(f)
+        if x == 0: break
+    return r
 
-def parse(cert_path, json_path):
-    t = open(cert_path).read().split()
-    assert t[0] == "SSSH1"
-    polys = []
-    p = 5
-    for _ in range(int(t[4])):
-        w = Fr(t[p]); d = int(t[p + 1]); co = [int(x) for x in t[p + 2:p + 3 + d]]
-        p += 3 + d + 2 * d       # skip the solver's root brackets entirely (we compute our own)
-        polys.append((co, w, "base"))
-    n = int(t[p]); decl = Fr(t[p + 1]); p += 2
-    nodes = [Fr(x) for x in t[p:p + n]]; p += n
-    masses = [Fr(x) for x in t[p:p + n - 2]]; p += n - 2
-    assert p == len(t), "trailing tokens"
-    spec = json.load(open(json_path))
-    for a in spec["added"]:
-        polys.append(([int(x) for x in a["coefficients"]], Fr(a["weight"]), "extra"))
-    return polys, nodes, masses, decl, Fr(spec["target"])
 
-def static_checks(polys, nodes, masses, decl, target, log):
-    import flint
-    ok = True
-    def fail(msg):
-        nonlocal ok; ok = False; log("STATIC FAIL: " + msg)
-    if not all(w > 0 for _, w, _ in polys): fail("nonpositive weight")
-    seen = set()
-    for co, w, kind in polys:
-        if co[0] <= 0 and kind == "base": fail("base lead")
-        if gcd(*co) != 1: fail(f"non-primitive {co}")
-        f = flint.fmpz_poly(list(reversed(co)))
-        fac = f.factor()
-        if not (len(fac[1]) == 1 and fac[1][0][1] == 1 and abs(fac[0]) == 1): fail(f"reducible {co}")
-        if tuple(co) in seen: fail(f"repeated {co}")
-        seen.add(tuple(co))
-    if any(m < 0 for m in masses): fail("negative mass")
-    if sum(masses) != decl: fail("declared mass sum mismatch")
-    if not all(b > a for a, b in zip(nodes, nodes[1:])): fail("nodes not increasing")
-    if not (nodes[0] >= 0 and nodes[-1] <= 8): fail("hat support outside [0,8]")
-    if not target > SOTA: fail(f"target {target} does not beat SOTA {SOTA}")
-    return ok
+def fail(msg):
+    print("RESULT: REJECT --", msg, flush=True); sys.exit(1)
 
-def roots_of(co):
-    import flint
-    flint.ctx.prec = 300
-    f = flint.fmpz_poly(list(reversed(co)))
-    rs = f.complex_roots()
+
+def parse(cp, jp):
+    tok = open(cp).read().split(); i = [0]
+    def nx():
+        i[0] += 1; return tok[i[0] - 1]
+    if nx() != "SSSH1": fail("format")
+    Fr(nx()); Fr(nx()); Fr(nx())
+    base = []
+    for _ in range(int(nx())):
+        w = Fr(nx()); d = int(nx()); co = [int(nx()) for _ in range(d + 1)]
+        for _ in range(2 * d): nx()      # solver's root brackets: ignored, recomputed below
+        base.append((co, w))
+    n = int(nx()); declared = Fr(nx())
+    nodes = [Fr(nx()) for _ in range(n)]; masses = [Fr(nx()) for _ in range(n - 2)]
+    if i[0] != len(tok): fail("trailing tokens")
+    spec = json.load(open(jp))
+    T = Fr(spec["target"])
+    extras = [(list(q["coefficients"]), Fr(q["weight"])) for q in spec["added"]]
+    return base, extras, nodes, masses, declared, T
+
+
+def real_roots(co):
+    """all roots, verified real & simple by exact rational sign changes on disjoint brackets"""
+    mpmath.mp.dps = 80
+    rs = mpmath.polyroots(co, maxsteps=500, extraprec=800)
     out = []
-    for r, mult in rs:
-        assert mult == 1
-        x = flint.acb(r)
-        im = Fr(0) if x.imag.contains(0) and _realroot(f, x) else _arb_to_fr(x.imag)
-        out.append((qfr(_arb_to_fr(x.real)), qfr(im), float(x.real.rad()) + float(x.imag.rad())))
+    ev = lambda q: sum(c * q ** (len(co) - 1 - k) for k, c in enumerate(co))
+    for r in rs:
+        if abs(mpmath.im(r)) > mpmath.mpf(10) ** -40: return None
+        x = Fr(str(mpmath.nstr(mpmath.re(r), 70)))
+        lo, hi = x - Fr(1, 10 ** 45), x + Fr(1, 10 ** 45)
+        if not (ev(lo) * ev(hi) < 0): return None
+        out.append((lo, hi, x))
+    out.sort()
+    for a, b in zip(out, out[1:]):
+        if not a[1] < b[0]: return None
+    if len(out) != len(co) - 1: return None
     return out
 
-def _realroot(f, x):
-    # a root ball touching the real axis is real iff the number of real roots (Sturm via flint) says so;
-    # we confirm with a sign change of f on [re - rad - 1e-60, re + rad + 1e-60]
-    lo = _arb_to_fr(x.real) - Fr(1, 10**60); hi = _arb_to_fr(x.real) + Fr(1, 10**60)
-    ev = lambda v: sum(int(cf) * v**i for i, cf in enumerate(f.coeffs()))
-    return ev(lo) * ev(hi) < 0
 
-def _arb_to_fr(a):
-    m, e = a.mid().man_exp()
-    m, e = int(m), int(e)
-    return Fr(m * 2**e) if e >= 0 else Fr(m, 2**(-e))
+def G(t):  # G'' = log|t|
+    t = np.asarray(t, dtype=Ld); r = np.zeros_like(t); nz = t != 0
+    tt = t[nz]; r[nz] = tt * tt * (np.log(np.abs(tt)) / 2 - Ld(0.75)); return r
 
-def build(polys, nodes, masses):
-    """Return model: list of (re,im,w) roots; constant from leading coefs; knots e, coeffs a=-2c."""
-    roots = []; const = Q(0); maxrad = 0.0
-    for co, w, kind in polys:
-        rs = roots_of(co)
-        assert len(rs) == len(co) - 1
-        for re, im, rad in rs:
-            roots.append((re, im, q(w))); maxrad = max(maxrad, rad)
-        const -= q(w) * Q(np.log(Q(abs(co[0])))) if abs(co[0]) != 1 else Q(0)
-    n = len(nodes)
-    H = [Fr(0)] + [2 * m / (b - a) for m, a, b in zip(masses, nodes, nodes[2:])] + [Fr(0)]
-    S = [(H[i + 1] - H[i]) / (nodes[i + 1] - nodes[i]) for i in range(n - 1)]
-    c = [S[0]] + [S[i] - S[i - 1] for i in range(1, n - 1)] + [-S[-1]]
-    assert sum(c) == 0
-    s = sum(masses)
-    # sanity: total mass of the piecewise linear g equals s (trapezoid rule, exact)
-    assert sum((H[i] + H[i + 1]) * (nodes[i + 1] - nodes[i]) / 2 for i in range(n - 1)) == s
-    keep = [k for k in range(n) if c[k] != 0]
-    e = np.array([q(nodes[k]) for k in keep], dtype=Q)
-    cq = np.array([qfr(c[k]) for k in keep], dtype=Q)
-    rr = np.array([r[0] for r in roots], dtype=Q); ri = np.array([r[1] for r in roots], dtype=Q)
-    rw = np.array([r[2] for r in roots], dtype=Q)
-    return dict(e=e, c=cq, rr=rr, ri=ri, rw=rw, const=const, s=s, H=H, maxrad=maxrad,
-                beta=2 * s + sum(w * (len(co) - 1) for co, w, _ in polys))
 
-def Hk(t):
-    at = np.abs(t)
-    out = np.zeros_like(t)
-    nz = at > 0
-    tt = at[nz]
-    out[nz] = tt**4 * (np.log(tt) - Q(25) / 12) / 24
-    return out
+def G1(t):
+    t = np.asarray(t, dtype=Ld); r = np.zeros_like(t); nz = t != 0
+    tt = t[nz]; r[nz] = tt * np.log(np.abs(tt)) - tt; return r
 
-def _energy_rows(args):
-    # strict upper triangle: knots sorted increasing, so d = e[l]-e[k] > 0 for l > k
-    e, c, lo, hi = args
-    tot = Q(0); absum = Q(0)
-    for k in range(lo, hi):
-        d = e[k + 1:] - e[k]
-        d2 = d * d
-        v = (c[k + 1:] * (d2 * d2 * (np.log(d) - Q(25) / 12))) * c[k]
-        tot += np.sum(v); absum += np.sum(np.abs(v))
-    return tot, absum
 
-def energy(M, pool):
-    # I(g) = sum_{k,l} c_k c_l H(e_k - e_l), H even with H(0)=0  ->  2 * sum_{k<l}; H(t)=t^4(log|t|-25/12)/24
-    e, c = M["e"], M["c"]; n = len(e)
-    assert np.all(np.diff(e) > 0)
-    cuts = [0]
-    # balance work: rows near the start have more pairs
-    tot = n * (n - 1) // 2; acc = 0
-    for k in range(n):
-        acc += n - 1 - k
-        if acc >= tot / 48 * len(cuts): cuts.append(k + 1)
-    cuts.append(n); cuts = sorted(set(cuts))
-    res = pool.map(_energy_rows, [(e, c, a, b) for a, b in zip(cuts, cuts[1:])])
-    return 2 * sum(r[0] for r in res) / 24, 2 * sum(r[1] for r in res) / 24
-
-def G(t):
-    at = np.abs(t)
-    out = np.zeros_like(t)
-    nz = at > 0
-    out[nz] = t[nz] ** 2 * (np.log(at[nz]) / 2 - Q(3) / 4)
-    return out
-
-def Fpoint(M, x):
-    x = Q(x)
-    d = x - M["e"]
-    val = x + M["C"] - 2 * np.sum(M["c"] * G(d))
-    val -= np.sum(M["rw"] * np.log(np.hypot(x - M["rr"], M["ri"])))
-    return val + M["const"]
-
-DEG = 40
-_ks = np.arange(DEG + 1)
-_KK = np.array([Q(1)] * 3 + [Q(k * (k - 1) * (k - 2)) for k in range(3, DEG + 1)], dtype=Q)
-def _child_mats():
+def mats():
     from math import comb
-    mats = {}
-    for sg in (-1, 1):
-        T = np.zeros((DEG + 1, DEG + 1), dtype=Q)
-        for j in range(DEG + 1):
-            for k in range(j, DEG + 1):
-                T[j, k] = Q(comb(k, j)) * Q(sg) ** (k - j) / Q(2) ** k
-        mats[sg] = T
-    return mats
-CHILD = _child_mats()
+    M = {}
+    for s in (-1, 1):
+        A = np.zeros((P + 1, P + 1), dtype=Ld)
+        for j in range(P + 1):
+            for i in range(j + 1):
+                A[i, j] = Ld(comb(j, i)) * Ld(s) ** (j - i) / Ld(2) ** j
+        M[s] = A
+    return M
 
-def _powers(u):
-    P = np.empty((len(u), DEG + 1), dtype=Q)
-    P[:, 0] = 1
-    for k in range(1, DEG + 1):
-        P[:, k] = P[:, k - 1] * u
-    return P
 
-def absorb(poly, m, h, e, a, z, w):
-    """Add the degree-DEG Taylor expansion in y=(x-m)/h of sum a G(x-e) - sum w log|x-z| (all |m-site|>4h)
-    to poly; return a rigorous bound on the omitted tails for |y|<=1."""
-    err = Q(0)
-    if len(e):
-        d = m - e; ld = np.log(np.abs(d)); u = h / d
-        P = _powers(u)
-        poly[0] += np.sum(a * d * d * (ld / 2 - Q(3) / 4))
-        poly[1] += np.sum(a * (d * ld - d)) * h
-        poly[2] += np.sum(a * ld) * h * h / 2
-        sgn = np.array([Q((-1) ** (k - 1)) for k in range(DEG + 1)], dtype=Q)
-        poly[3:] += (sgn[3:] / _KK[3:]) * np.sum((a * d * d)[:, None] * P[:, 3:], axis=0)
-        au = np.abs(u)
-        err += np.sum(np.abs(a) * d * d * au ** (DEG + 1) / ((DEG + 1) * DEG * (DEG - 1) * (1 - au)))
-    if len(z):
-        d = m - z; u = h / d
-        P = _powers(-u)
-        poly[0] -= np.sum(w * np.log(np.abs(d)))
-        poly[1:] += np.sum(w[:, None] * P[:, 1:], axis=0) / _ks[1:].astype(Q)
-        au = np.abs(u)
-        err += np.sum(w * au ** (DEG + 1) / ((DEG + 1) * (1 - au)))
-    return err
+KK = np.arange(P + 1, dtype=Ld)
+KK3 = np.array([0, 0, 0] + [k * (k - 1) * (k - 2) for k in range(3, P + 1)], dtype=Ld)
+SGN = np.array([(-1) ** (k - 1) for k in range(P + 1)], dtype=Ld)
+G_ = {}
 
-def leaf_lower(poly, err, m, h, e, a, z, w):
-    """Lower bound of F on [m-h,m+h], plus an estimate of F(m) with its error radius (for counterexamples)."""
-    c0, c1, c2 = poly[0], poly[1], poly[2]
-    const_debit = Q(0)
-    if len(e):
-        d = m - e; ad = np.abs(d)
-        nz = ad > 0
-        ld = np.zeros_like(d); ld[nz] = np.log(ad[nz])
-        c0 = c0 + np.sum(np.where(nz, a * d * d * (ld / 2 - Q(3) / 4), Q(0)))
-        c1 = c1 + np.sum(np.where(nz, a * (d * ld - d), Q(0))) * h
-        if 5 * h >= 1:
-            return None, None
-        neg = a < 0
-        c2 = c2 + np.sum(a[neg]) * np.log(5 * h) * h * h / 2          # >= 0 contribution
-        c2 = c2 + np.sum(a[~neg]) * np.log(h) * h * h / 2             # <= 0 contribution
-        const_debit += 2 * np.sum(a[~neg]) * h * h
-    fm_est = c0
-    if len(z):
-        d = np.abs(m - z)
-        const_debit += np.sum(w * np.log(d + h))                        # -w log|x-z| >= -w log(|d|+h)
-        fm_est = fm_est - np.sum(w * np.log(d)) if np.all(d > 0) else Q("inf")
-    if c2 > 0 and abs(c1) <= 2 * c2:
-        qmin = -c1 * c1 / (4 * c2)
-    else:
-        qmin = min(-c1 + c2, c1 + c2)
-    hi = np.sum(np.abs(poly[3:]))
-    return c0 + qmin - hi - err - const_debit - SLACK, (fm_est, err)
 
-def _cover(args):
-    M, a0, b0, target, minh = args
-    target = Q(target)
-    E, A = M["e"], -2 * M["c"]
-    Z, W = M["rr"], M["rw"]
-    assert np.all(M["ri"] == 0), "nonreal roots: not supported by this cover"
-    m0 = (a0 + b0) / 2; h0 = (b0 - a0) / 2
-    poly = np.zeros(DEG + 1, dtype=Q)
-    poly[0] = m0 + M["C"] + M["const"]; poly[1] = h0
-    ne = np.abs(m0 - E) <= 4 * h0; nz = np.abs(m0 - Z) <= 4 * h0
-    err = absorb(poly, m0, h0, E[~ne], A[~ne], Z[~nz], W[~nz])
-    stack = [(m0, h0, poly, err, E[ne], A[ne], Z[nz], W[nz])]
-    leaves = 0; minmargin = None; minpt = None; maxerr = Q(0)
+def init_worker(state):
+    G_.update(state); G_["M"] = mats()
+
+
+def run_subtree(task):
+    zL, wL, eK, cK, T = G_["zL"], G_["wL"], G_["eK"], G_["cK"], G_["T"]
+    M = G_["M"]
+    stack = [task]; leaves = 0; minmarg = None; minx = None; minpt = None
     while stack:
-        m, h, poly, err, e, a, z, w = stack.pop()
-        lb, est = leaf_lower(poly, err, m, h, e, a, z, w)
-        if lb is not None and lb > target:
-            leaves += 1; maxerr = max(maxerr, err)
-            mg = lb - target
-            if minmargin is None or mg < minmargin:
-                minmargin, minpt = mg, m
-            continue
-        if est is not None and est[0] + est[1] + SLACK < target:
-            return ("FAIL_POINT", float(m), float(est[0] - target), leaves)
-        if h < minh:
-            return ("FAIL_UNRESOLVED", float(m), float(h), leaves)
-        for sg in (-1, 1):
-            mc, hc = m + sg * h / 2, h / 2
-            pc = CHILD[sg] @ poly
-            ke = np.abs(mc - e) <= 4 * hc; kz = np.abs(mc - z) <= 4 * hc
-            ec = err + absorb(pc, mc, hc, e[~ke], a[~ke], z[~kz], w[~kz])
-            stack.append((mc, hc, pc, ec, e[ke], a[ke], z[kz], w[kz]))
-    return ("OK", leaves, minmargin, minpt, maxerr)
+        m, h, a, E, A, aL, aK, lvl = stack.pop()
+        a = a.copy()
+        # ---- expand newly-far sources
+        dL = m - zL[aL]; far = np.abs(dL) > KFAR * h
+        if far.any():
+            d = dL[far]; w = wL[aL][far]; u = h / d
+            U = np.cumprod(np.concatenate([np.ones((len(u), 1), Ld), np.repeat((-u)[:, None], P, 1)], 1), 1)
+            contrib = np.zeros((len(u), P + 1), Ld)
+            contrib[:, 0] = -w * np.log(np.abs(d))
+            contrib[:, 1:] = w[:, None] * U[:, 1:] / KK[1:]
+            a += contrib.sum(0); A += np.abs(contrib).sum()
+            au = np.abs(u); E += np.sum(np.abs(w) * au ** (P + 1) / ((P + 1) * (1 - au)))
+            aL = aL[~far]
+        dK = m - eK[aK]; far = np.abs(dK) > KFAR * h
+        if far.any():
+            d = dK[far]; c = cK[aK][far]; u = h / d
+            U = np.cumprod(np.concatenate([np.ones((len(u), 1), Ld), np.repeat(u[:, None], P, 1)], 1), 1)
+            contrib = np.zeros((len(u), P + 1), Ld)
+            contrib[:, 0] = G(d); contrib[:, 1] = G1(d) * h; contrib[:, 2] = np.log(np.abs(d)) * h * h / 2
+            contrib[:, 3:] = (SGN[3:] * (d * d)[:, None]) * U[:, 3:] / KK3[3:]
+            contrib *= (-2 * c)[:, None]
+            a += contrib.sum(0); A += np.abs(contrib).sum()
+            au = np.abs(u)
+            E += np.sum(2 * np.abs(c) * d * d * au ** (P + 1) / ((P + 1) * P * (P - 1) * (1 - au)))
+            aK = aK[~far]
+        # ---- leaf test
+        if len(aL) + len(aK) < NEARLIM and h <= 1:
+            b = a.copy(); low = Ld(0); err = E; An = A
+            if len(aL):
+                d = m - zL[aL]; w = wL[aL]
+                t = -w * np.log(np.abs(d) + h + Ld(1e-30)); low += t.sum(); An += np.abs(t).sum()
+            if len(aK):
+                d = m - eK[aK]; c = cK[aK]; ad = np.abs(d)
+                g0 = -2 * c * G(d); g1 = -2 * c * G1(d) * h
+                b[0] += g0.sum(); b[1] += g1.sum(); An += np.abs(g0).sum() + np.abs(g1).sum()
+                big = ad > h
+                if big.any():
+                    g2 = -2 * c[big] * np.log(ad[big]) * h * h / 2
+                    b[2] += g2.sum(); An += np.abs(g2).sum()
+                    err += np.sum(2 * np.abs(c[big]) * h ** 3 / (6 * (ad[big] - h)))
+                sm = ~big
+                if sm.any():
+                    cs = c[sm]; Rhi = h * h / 2 * np.maximum(Ld(0), np.log(ad[sm] + h))
+                    Rlo = h * h * min(Ld(0), np.log(h / 2) - 1)
+                    t = np.where(cs > 0, -2 * cs * Rhi, -2 * cs * Rlo); low += t.sum(); An += np.abs(t).sum()
+            b0, b1, b2 = b[0], b[1], b[2]
+            cand = [b0 - abs(b1) + b2] if True else []
+            cand = [b0 + b1 + b2, b0 - b1 + b2]
+            if b2 > 0 and abs(b1) <= 2 * b2: cand.append(b0 - b1 * b1 / (4 * b2))
+            qmin = min(cand) - np.sum(np.abs(b[3:]))
+            slack = SLACK_REL * (An + np.sum(np.abs(b)) + 10)
+            marg = qmin + low - err - slack - T
+            if marg > 0:
+                leaves += 1
+                if minmarg is None or marg < minmarg: minmarg, minx = marg, m
+                continue
+            if h < HMIN:
+                return dict(ok=False, x=float(m), h=float(h), marg=float(marg), pointlow=float(b0 + low - T))
+        if h < HMIN:
+            return dict(ok=False, x=float(m), h=float(h), marg=None, pointlow=None)
+        for s in (-1, 1):
+            stack.append((m + s * h / 2, h / 2, M[s] @ a, E, A, aL, aK, lvl + 1))
+    return dict(ok=True, leaves=leaves, minmarg=float(minmarg) if minmarg is not None else None, minx=float(minx) if minx is not None else None)
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("cert"); ap.add_argument("spec")
-    ap.add_argument("--target", default=None)
-    ap.add_argument("--window", default=None, help="a,b : cover only [a,b] (local control)")
-    ap.add_argument("--points", default=None, help="comma list of x: point evaluations only")
-    ap.add_argument("--pieces", type=int, default=32)
-    args = ap.parse_args()
+
+def main(cp, jp, nworkers=4, lo=None, hi=None):
     t0 = time.time()
-    log = lambda s: print(f"[{time.time()-t0:6.1f}s] {s}", flush=True)
-    polys, nodes, masses, decl, target = parse(args.cert, args.spec)
-    if args.target: target = Fr(args.target)
-    log(f"target {target} = {float(target):.12f}; SOTA {float(SOTA):.12f}; diff {float(target-SOTA):.3e}")
-    ok = static_checks(polys, nodes, masses, decl, target, log)
-    if not ok:
-        print("RESULT: REJECT (static)"); return 1
-    log(f"static OK: {len(polys)} polys, {len(nodes)} nodes, s={float(sum(masses)):.12f}")
-    M = build(polys, nodes, masses)
-    log(f"roots computed: {len(M['rr'])} (max acb radius {M['maxrad']:.2e}); nonreal: {int(np.sum(M['ri']!=0))}; knots {len(M['e'])}")
-    with Pool(4) as pool:
-        I, Iabs = energy(M, pool)
-        s = qfr(M["s"])
-        M["C"] = I / s
-        log(f"I(g) = {I:.25e}; I/s = {M['C']:.25e}; sum|terms| = {float(Iabs):.3e} (binary128 rounding bound ~ 1e3*eps*sum|terms| < 1e-18)")
-        # tail x >= 8: |x - z| <= x for real roots z in [0,8]; general roots: |x-z| <= x (1 + |z|/8)
-        beta = M["beta"]
-        assert beta < 8, "beta >= 8"
-        off = Q(0)
-        for re, im, w in zip(M["rr"], M["ri"], M["rw"]):
-            if not (im == 0 and Q(0) <= re <= Q(8)):
-                off += w * np.log(1 + np.hypot(re, im) / 8)
-        # U_g(x) <= s log x for x >= 8 >= supp (g >= 0, supp g subset [0,8])
-        tail = Q(8) - qfr(beta) * np.log(Q(8)) + M["C"] + M["const"] - off - q(target)
-        log(f"tail: beta={float(beta):.6f} < 8, F(x)-target >= {float(tail):.6f} for x>=8 (x - beta log x increasing)")
-        if not tail > 0:
-            print("RESULT: REJECT (tail)"); return 1
-        if args.points:
-            pts = [Q(p) for p in args.points.split(",")]
-            bad = 0
-            for p in pts:
-                v = Fpoint(M, p) - q(target)
-                log(f"F({p}) - target = {float(v):.6e}")
-                bad += v < 0
-            print("RESULT:", "REJECT (point below target)" if bad else "points OK (not a proof)"); return 1 if bad else 0
-        a, b = (Q(0), Q(8)) if not args.window else tuple(Q(v) for v in args.window.split(","))
-        P = args.pieces
-        jobs = [(M, a + (b - a) * i / P, a + (b - a) * (i + 1) / P, target, Q(2) ** -60) for i in range(P)]
-        tot = 0; mm = None; mp = None; failed = None
-        for r in pool.imap_unordered(_cover, jobs):
-            if r[0] != "OK":
-                failed = r; pool.terminate(); break
-            tot += r[1]
-            if mm is None or r[2] < mm: mm, mp = r[2], r[3]
-            log(f"piece done: {r[1]} panels, min margin {float(r[2]):.3e} at {float(r[3]):.9f}, max tail err {float(r[4]):.1e}")
-    if failed:
-        log(f"FAILED: {failed}")
-        print("RESULT: REJECT"); return 1
-    log(f"covered [{float(a)},{float(b)}] with {tot} panels; min certified margin {float(mm):.4e} near x={float(mp):.9f}")
-    print("RESULT: PASS" if not args.window else "RESULT: WINDOW PASS"); return 0
+    base, extras, nodes, masses, declared, T = parse(cp, jp)
+    # ---- static exact checks
+    for co, w in base:
+        if not (all(type(x) is int for x in co) and co[0] == 1 and w > 0): fail("base poly not monic integer / weight<=0: %s" % co)
+    for co, w in extras:
+        if not (all(type(x) is int for x in co) and len(co) >= 2 and co[0] != 0 and w > 0): fail("extra poly invalid / weight<=0: %s" % co)
+    if not all(b > a for a, b in zip(nodes, nodes[1:])) or nodes[0] < 0 or nodes[-1] > 8: fail("nodes")
+    if min(masses) < 0: fail("negative mass")
+    s = sum(masses)
+    if s != declared: fail("declared mass sum mismatch")
+    if not T > SOTA: fail("target %s does not beat SOTA" % T)
+    n = len(nodes)
+    H = [Fr(0)] + [2 * masses[j - 1] / (nodes[j + 1] - nodes[j - 1]) for j in range(1, n - 1)] + [Fr(0)]
+    sl = [Fr(0)] + [(H[j + 1] - H[j]) / (nodes[j + 1] - nodes[j]) for j in range(n - 1)] + [Fr(0)]
+    jumps = [(nodes[j], sl[j + 1] - sl[j]) for j in range(n) if sl[j + 1] != sl[j]]
+    S0 = sum(c for e, c in jumps); S1 = sum(c * e for e, c in jumps); S2 = sum(c * e * e for e, c in jumps)
+    if not (S0 == 0 and S1 == 0 and S2 == 2 * s): fail("moment identities")
+    print(f"static OK: {len(base)} base, {len(extras)} extras, {n} nodes, s={float(s):.15f}, T={T}={float(T):.12f}, T-SOTA={float(T-SOTA):.4e}", flush=True)
+    # ---- roots
+    zl, wl = [], []; const = Fr(0); beta = 2 * s
+    for co, w in base + extras:
+        rr = real_roots(co)
+        if rr is None: fail("roots not all real/simple: %s" % co)
+        rr = [(Fr(0), Fr(0), Fr(0)) if (r[0] < 0 <= r[1] and co[-1] == 0) else r for r in rr]
+        if not all(r[0] >= 0 and r[1] < 8 for r in rr): fail("root outside [0,8): %s" % co)
+        for lo_, hi_, x in rr: zl.append(x); wl.append(w)
+        beta += w * (len(co) - 1)
+    for co, w in extras:
+        const += w * Fr(0)  # placeholder; log|lead| added in float below
+    print(f"roots OK: {len(zl)} roots all real, simple, in [0,8)", flush=True)
+    # ---- energy in binary128
+    eK = np.array([q128(e) for e, c in jumps], dtype=Ld); cK = np.array([q128(c) for e, c in jumps], dtype=Ld)
+    import hashlib, os, pickle
+    key = hashlib.sha256(repr(jumps).encode()).hexdigest()[:16]; cf = f"energy_cache_{key}.pkl"
+    if os.path.exists(cf):
+        I, Sabs = pickle.load(open(cf, "rb")); I = Ld(I); Sabs = Ld(Sabs); rng = []
+        print("energy: loaded cache for identical knot data", key, flush=True)
+    else:
+        I = Ld(0); Sabs = Ld(0); rng = range(1, len(eK))
+    for i in rng:
+        d = eK[i] - eK[:i]
+        Hd = d ** 4 * (np.log(d) - Ld(25) / 12) / 24
+        t = cK[:i] * Hd
+        I += cK[i] * t.sum(); Sabs += abs(cK[i]) * np.abs(t).sum()
+    if rng:
+        I *= 2; Sabs *= 2; pickle.dump((I, Sabs), open(cf, "wb"))
+    C = I / q128(s); Cerr = Ld(1e-30) * Sabs / q128(s) + abs(C) * Ld(1e-32)
+    print(f"I(g)/s = {C!r}  (rounding err <= {float(Cerr):.2e}, sum|terms|={float(Sabs):.3e}); {len(jumps)} knots", flush=True)
+    lead = Ld(0)
+    for co, w in extras: lead += q128(w) * np.log(Ld(abs(co[0])))
+    # ---- tail x >= 8
+    if not beta < 8: fail("beta>=8")
+    tail = 8 - q128(beta) * np.log(Ld(8)) + C - Cerr - lead - q128(T)
+    if not tail > 0: fail("tail")
+    print(f"tail x>=8: beta={float(beta):.6f}, margin {float(tail):.6f}", flush=True)
+    # ---- cover
+    state = dict(zL=np.array([q128(z) for z in zl], Ld), wL=np.array([q128(w) for w in wl], Ld), eK=eK, cK=cK, T=q128(T))
+    init_worker(state)
+    a0 = np.zeros(P + 1, Ld); a0[0] = 4 + C - lead; a0[1] = 4
+    root = (Ld(4), Ld(4), a0, Cerr, abs(C) + abs(lead) + 8, np.arange(len(zl)), np.arange(len(eK)), 0)
+    # descend 6 levels -> 64 tasks (no leaf tests needed at h>=1/16 but harmless)
+    tasks = [root]
+    for _ in range(6):
+        nt = []
+        for (m, h, a, E, A, aL, aK, lvl) in tasks:
+            for sgn in (-1, 1): nt.append((m + sgn * h / 2, h / 2, G_["M"][sgn] @ a, E, A, aL, aK, lvl + 1))
+        tasks = nt
+    if lo is not None:
+        tasks = [t for t in tasks if t[0] + t[1] > lo and t[0] - t[1] < hi]
+    # Order: middle-first not needed; imap_unordered with early abort
+    leaves = 0; mm = None; mx = None
+    with Pool(nworkers, initializer=init_worker, initargs=(state,)) as pool:
+        for r in pool.imap_unordered(run_subtree, tasks):
+            if not r["ok"]:
+                pool.terminate()
+                fail(f"cover could not certify panel at x~{r['x']:.12f} (h={r['h']:.2e}); bound-T={r['marg']}, quadratic-model point value F(x)-T ~ {r['pointlow']}")
+            leaves += r["leaves"]
+            if r["minmarg"] is not None and (mm is None or r["minmarg"] < mm): mm, mx = r["minmarg"], r["minx"]
+    scope = "[0,8]" if lo is None else f"subrange [{lo},{hi}] ONLY"
+    print(f"COVER PASS on {scope}: {leaves} leaves, min certified margin {mm:.4e} at x~{mx:.9f}; {time.time()-t0:.1f}s", flush=True)
+    if lo is None:
+        print(f"RESULT: PASS  F >= {T} on (0,inf)", flush=True)
+
 
 if __name__ == "__main__":
-    sys.exit(main())
+    a = sys.argv
+    lo = float(a[3]) if len(a) > 4 else None; hi = float(a[4]) if len(a) > 4 else None
+    import os; main(a[1], a[2], int(os.environ.get("NW", "4")), lo, hi)

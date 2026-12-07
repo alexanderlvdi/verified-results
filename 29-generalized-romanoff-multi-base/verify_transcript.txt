@@ -1,0 +1,82 @@
+=== Independent Self-Tests (Brute-Force Toys for b in {2,3,5,6,7,10}) ===
+All self-tests PASSED (28.8s)
+
+=== Rigorous Verification of All Six Bases ===
+  [b=2 | 26.4s] primes=10524 bins=1500762 merged=33474 dropped=52123282 E=76536 | S<=0.489354729022 < 0.48935474 < 1/2 (0.500000)
+  -> PROVED b=2 (cert_b2_sota.json): S <= 489354729021775e-15 < 0.48935474 < 1/2 (margin=1.064526e-02, primes=10524)
+  [b=2 | 11.8s] primes=1520 bins=11640 merged=46435 dropped=2687900 E=7763 | S<=0.492341305929 < 0.4923420 < 1/2 (0.500000)
+  -> PROVED b=2 (cert_b2_sc.json): S <= 492341305929005e-15 < 0.4923420 < 1/2 (margin=7.658000e-03, primes=1520)
+  [b=3 | 5.0s] primes=1518 bins=10949 merged=49602 dropped=2696155 E=7734 | S<=0.333248495721 < 0.3332490 < 1/3 (0.333333)
+  -> PROVED b=3 (cert_b3.json): S <= 333248495720900e-15 < 0.3332490 < 1/3 (margin=8.433333e-05, primes=1518)
+  [b=5 | 17.0s] primes=1523 bins=11641 merged=50640 dropped=2910424 E=7782 | S<=0.373516829074 < 0.3735175 < 2/5 (0.400000)
+  -> PROVED b=5 (cert_b5.json): S <= 373516829073913e-15 < 0.3735175 < 2/5 (margin=2.648250e-02, primes=1523)
+  [b=6 | 24.1s] primes=1522 bins=11593 merged=51979 dropped=3007320 E=7614 | S<=0.262468253529 < 0.2624690 < 4/15 (0.266667)
+  -> PROVED b=6 (cert_b6.json): S <= 262468253528824e-15 < 0.2624690 < 4/15 (margin=4.197667e-03, primes=1522)
+  [b=7 | 8.7s] primes=1523 bins=10588 merged=48435 dropped=2363277 E=7662 | S<=0.284771698846 < 0.2847725 < 2/7 (0.285714)
+  -> PROVED b=7 (cert_b7.json): S <= 284771698845962e-15 < 0.2847725 < 2/7 (margin=9.417857e-04, primes=1523)
+  [b=10 | 9.2s] primes=1520 bins=2028 merged=51490 dropped=2787415 E=7651 | S<=0.257055770662 < 0.2570565 < 4/15 (0.266667)
+  -> PROVED b=10 (cert_b10.json): S <= 257055770661865e-15 < 0.2570565 < 4/15 (margin=9.610167e-03, primes=1520)
+
+=== Running Planted Negative Controls for ALL 6 Bases ===
+  [REJECTED OK] b=2 overclaimed bound (S floored at 12 digits): claimed bound 0.489354729021 not > S (0.489354729022)
+  [REJECTED OK] b=2 sub-baseline elementary bound 1/2: claimed bound 0.500000000000 not > S (0.500000000000)
+  [REJECTED OK] b=2 orbit-averaging ablation (frac_mgroups dissolved to singletons): claimed bound 0.489354740000 not > S (0.489354930890)
+  [REJECTED OK] b=2 prime q=2 dividing W=2 injected: non-(prime coprime to W=2): 2
+  [REJECTED OK] b=2 composite 91 inside frac_mgroup: bad mixed group prime 91
+  [REJECTED OK] b=2 wrong order claimed for unit 9257 (4629 vs 4628): ord_9257(2) != 4629
+  [REJECTED OK] b=2 duplicate unit 9257: duplicate prime across certificate
+  [REJECTED OK] b=2 overclaimed bound (S floored at 12 digits): claimed bound 0.492341305929 not > S (0.492341305929)
+  [REJECTED OK] b=2 sub-baseline elementary bound 1/2: claimed bound 0.500000000000 not > S (0.500000000000)
+  [REJECTED OK] b=2 orbit-averaging ablation (frac_mgroups dissolved to singletons): claimed bound 0.492342000000 not > S (0.492344547110)
+  [REJECTED OK] b=2 prime q=2 dividing W=2 injected: non-(prime coprime to W=2): 2
+  [REJECTED OK] b=2 composite 91 inside frac_mgroup: bad mixed group prime 91
+  [REJECTED OK] b=2 wrong order claimed for unit 1543 (772 vs 771): ord_1543(2) != 772
+  [REJECTED OK] b=2 duplicate unit 1543: duplicate prime across certificate
+  [REJECTED OK] b=2 histogram mass +1 tamper: histogram mass != M0
+  [REJECTED OK] b=3 overclaimed bound (S floored at 12 digits): claimed bound 0.333248495720 not > S (0.333248495721)
+  [REJECTED OK] b=3 sub-baseline elementary bound 1/3: claimed bound 0.333333333333 not > S (0.333333333333)
+  [REJECTED OK] b=3 orbit-averaging ablation (frac_mgroups dissolved to singletons): claimed bound 0.333249000000 not > S (0.333249798783)
+  [REJECTED OK] b=3 prime q=2 dividing W=6 injected: non-(prime coprime to W=6): 2
+  [REJECTED OK] b=3 composite 91 inside frac_mgroup: bad mixed group prime 91
+  [REJECTED OK] b=3 wrong order claimed for unit 719 (360 vs 359): ord_719(3) != 360
+  [REJECTED OK] b=3 duplicate unit 719: duplicate prime across certificate
+  [REJECTED OK] b=3 parity modulus dropped (W=3 instead of 6): parity modulus W mismatch: got 3, expected 6
+  [REJECTED OK] b=3 histogram mass +1 tamper: histogram mass != M0
+  [REJECTED OK] b=5 overclaimed bound (S floored at 12 digits): claimed bound 0.373516829073 not > S (0.373516829074)
+  [REJECTED OK] b=5 sub-baseline elementary bound 2/5: claimed bound 0.400000000000 not > S (0.400000000000)
+  [REJECTED OK] b=5 orbit-averaging ablation (frac_mgroups dissolved to singletons): claimed bound 0.373517500000 not > S (0.373523041833)
+  [REJECTED OK] b=5 prime q=2 dividing W=10 injected: non-(prime coprime to W=10): 2
+  [REJECTED OK] b=5 composite 91 inside frac_mgroup: bad mixed group prime 91
+  [REJECTED OK] b=5 wrong order claimed for unit 719 (360 vs 359): ord_719(5) != 360
+  [REJECTED OK] b=5 duplicate unit 719: duplicate prime across certificate
+  [REJECTED OK] b=5 parity modulus dropped (W=5 instead of 10): parity modulus W mismatch: got 5, expected 10
+  [REJECTED OK] b=5 histogram mass +1 tamper: histogram mass != M0
+  [REJECTED OK] b=6 overclaimed bound (S floored at 12 digits): claimed bound 0.262468253528 not > S (0.262468253529)
+  [REJECTED OK] b=6 sub-baseline elementary bound 4/15: claimed bound 0.266666666667 not > S (0.266666666667)
+  [REJECTED OK] b=6 orbit-averaging ablation (frac_mgroups dissolved to singletons): claimed bound 0.262469000000 not > S (0.262469996612)
+  [REJECTED OK] b=6 prime q=3 dividing W=6 injected: non-(prime coprime to W=6): 3
+  [REJECTED OK] b=6 composite 91 inside frac_mgroup: bad mixed group prime 91
+  [REJECTED OK] b=6 wrong order claimed for unit 719 (360 vs 359): ord_719(6) != 360
+  [REJECTED OK] b=6 duplicate unit 719: duplicate prime across certificate
+  [REJECTED OK] b=6 histogram mass +1 tamper: histogram mass != M0
+  [REJECTED OK] b=7 overclaimed bound (S floored at 12 digits): claimed bound 0.284771698845 not > S (0.284771698846)
+  [REJECTED OK] b=7 sub-baseline elementary bound 2/7: claimed bound 0.285714285714 not > S (0.285714285714)
+  [REJECTED OK] b=7 orbit-averaging ablation (frac_mgroups dissolved to singletons): claimed bound 0.284772500000 not > S (0.284773649061)
+  [REJECTED OK] b=7 prime q=2 dividing W=14 injected: non-(prime coprime to W=14): 2
+  [REJECTED OK] b=7 composite 91 inside frac_mgroup: bad mixed group prime 91
+  [REJECTED OK] b=7 wrong order claimed for unit 1543 (258 vs 257): ord_1543(7) != 258
+  [REJECTED OK] b=7 duplicate unit 1543: duplicate prime across certificate
+  [REJECTED OK] b=7 parity modulus dropped (W=7 instead of 14): parity modulus W mismatch: got 7, expected 14
+  [REJECTED OK] b=7 histogram mass +1 tamper: histogram mass != M0
+  [REJECTED OK] b=10 overclaimed bound (S floored at 12 digits): claimed bound 0.257055770661 not > S (0.257055770662)
+  [REJECTED OK] b=10 sub-baseline elementary bound 4/15: claimed bound 0.266666666667 not > S (0.266666666667)
+  [REJECTED OK] b=10 orbit-averaging ablation (frac_mgroups dissolved to singletons): claimed bound 0.257056500000 not > S (0.257058634300)
+  [REJECTED OK] b=10 prime q=5 dividing W=10 injected: non-(prime coprime to W=10): 5
+  [REJECTED OK] b=10 composite 91 inside frac_mgroup: bad mixed group prime 91
+  [REJECTED OK] b=10 wrong order claimed for unit 2039 (1020 vs 1019): ord_2039(10) != 1020
+  [REJECTED OK] b=10 duplicate unit 2039: duplicate prime across certificate
+  [REJECTED OK] b=10 histogram mass +1 tamper: histogram mass != M0
+
+Negative controls summary: 58/58 rejected.
+
+ALL CHECKS PASSED in 209.9s

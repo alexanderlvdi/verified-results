@@ -1,0 +1,23 @@
+=== MAIN certificate (90.4s) exit=0
+[exact] 5 polys primitive, lead>0; budget B = 5102057637441273/10000000000000000 = 0.5102057637441273 < 1
+[exact] target 249832329/1000000000 = 0.249832329000 > SOTA 999329/4000000 = 0.249832250000
+[eval] grid N=786432, h=3.995e-06; Horner allowances eps_p=1.20e-13, eps_D=4.88e-12  (33.0s)
+[energy] E in [6.968073e-07, 6.968131e-07]  (Simpson remainder 1.18e-12 at r=6/K, float err 3.83e-13)  (33.2s)
+[floor] pass-1 panels=786432, to refine=50486  (34.2s)
+[floor] refined 50486 panels into 1615552 subpanels  (90.2s)
+[floor] worst panel t in [0.484010886,0.484014881]; node eps 2.51e-13; chord loss per panel <= 7.21e-10 (smooth part)
+[floor] certified inf F >= 0.249832329891682
+[result] floor_lo - target = 8.917e-10; target = 0.249832329000; SOTA = 0.249832250000
+[time] 90.2s
+PASS: C_82a >= 249832329/1000000000 = 0.249832329000 > SOTA 0.249832250000
+--- control target_plus_1e-6     exit=1 FAIL: sampled F(e^it) at t=0.484010886 is 0.249832329903 < target (counterexample point) (33.7s) -> REJECTED
+--- control w5_times_1.5         exit=1 FAIL: sampled F(e^it) at t=3.141588659 is 0.246744444797 < target (counterexample point) (33.2s) -> REJECTED
+--- control Q5_coeff_changed     exit=1 FAIL: sampled F(e^it) at t=0.535151568 is 0.246450380761 < target (counterexample point) (31.7s) -> REJECTED
+--- control a10_plus_1e-4        exit=1 FAIL: sampled F(e^it) at t=2.826894897 is 0.249820374091 < target (counterexample point) (32.2s) -> REJECTED
+--- control a0_budget_ge_1       exit=1 FAIL: budget B = 1.4235282243295240 >= 1 (0.2s) -> REJECTED
+--- control Q4_nonprimitive      exit=1 FAIL: poly 3: not primitive (content 2) (0.2s) -> REJECTED
+--- control target_equals_SOTA   exit=1 FAIL: target 999329/4000000 = 0.249832250000 does not strictly exceed SOTA 999329/4000000 = 0.249832250000 (0.2s) -> REJECTED
+--- control Q2_dropped           exit=1 FAIL: sampled F(e^it) at t=1.047193556 is -0.000000745326 < target (counterexample point) (28.7s) -> REJECTED
+controls rejected: 8/8
+TOTAL TIME 94.0s
+ALL CHECKS PASS

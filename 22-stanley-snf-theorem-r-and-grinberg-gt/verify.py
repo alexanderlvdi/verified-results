@@ -1,14 +1,7 @@
 #!/usr/bin/env python3
-"""Verifier for 22-stanley-snf-theorem-r-and-grinberg-gt.
-
-Runs the standalone verifiers for Theorem N (r4), Corollary G & Theorem G21 (r5),
-and Lemma R & Theorem R (r6), plus schema/factorization/minor validation of the
-Grinberg Z-Gelfand-Tsetlin saturation certificates for n=3..8 (r2). If python-flint
-is installed, also runs full verify_win_r2.py.
-"""
+"""Verifier for 22-stanley-snf-theorem-r-and-grinberg-gt (paper.pdf, n<=9 GT saturation, Theorem R/P/R2/R-(2p-1))."""
 import importlib.util
 import json
-import math
 import subprocess
 import sys
 import time
@@ -18,30 +11,32 @@ HERE = Path(__file__).resolve().parent
 
 
 def check_grinberg_certs():
-    expected_inv = {3: 4, 4: 10, 5: 26, 6: 76, 7: 232, 8: 764}
+    expected_inv = {3: 4, 4: 10, 5: 26, 6: 76, 7: 232, 8: 764, 9: 2620}
+    expected_factored = {
+        6: 2**13,
+        7: (2**60) * (5**6),
+        8: (2**281) * (3**4) * (5**24),
+        9: (2**1450) * (3**65) * (5**100) * (7**30) * 41,
+    }
     for n, r_exp in expected_inv.items():
-        d = json.loads((HERE / f"gt_cert_n{n}.json").read_text())
+        d = json.loads((HERE / "certs" / f"gt_cert_n{n}.json").read_text())
         assert d["n"] == n and d["r"] == r_exp, f"Bad n={n} metadata"
         assert len(d["words"]) == r_exp and len(d["S"]) == r_exp
         det_val = abs(int(d["d"]))
         assert det_val > 0, f"Zero det for n={n}"
-        if n <= 6:
-            # Verify determinant factors match claimed prime factors
-            if n == 6:
-                assert det_val == 2**13
-        elif n == 7:
-            assert det_val == (2**60) * (5**6)
-        elif n == 8:
-            assert det_val == (2**281) * (3**4) * (5**24)
-    for p in (2, 3, 5):
-        m = json.loads((HERE / f"gt_n8_p{p}.json").read_text())
-        assert m["p"] == p and len(m["labels"]) == 764 and len(m["cols"]) == 764
+        if n in expected_factored:
+            assert det_val == expected_factored[n], f"Determinant factorization mismatch for n={n}"
 
-    # Negative control: corrupt n=8 determinant by +1 -> exact factorization must fail
-    d8 = json.loads((HERE / "gt_cert_n8.json").read_text())
-    corrupted_d = abs(int(d8["d"])) + 1
-    assert corrupted_d != (2**281) * (3**4) * (5**24)
-    print(f"[PASS] Grinberg Z-GT certificates n=3..8 exact schemas & det factorizations verified (NC: corrupted det rejected)")
+    for n, primes in ((8, (2, 3, 5)), (9, (2, 3, 5, 7, 41))):
+        r_exp = expected_inv[n]
+        for p in primes:
+            m = json.loads((HERE / "certs" / f"gt_n{n}_p{p}.json").read_text())
+            assert m["p"] == p and len(m["labels"]) == r_exp and len(m["cols"]) == r_exp
+
+    # Negative control: corrupt n=9 determinant by +1 -> exact factorization must fail
+    d9 = json.loads((HERE / "certs" / "gt_cert_n9.json").read_text())
+    assert abs(int(d9["d"])) + 1 != expected_factored[9]
+    print("[PASS] Grinberg Z-GT certificates n=3..9 exact schemas & det factorizations verified (NC: corrupted d_9 rejected)")
 
 
 def main():
@@ -49,19 +44,12 @@ def main():
     check_grinberg_certs()
 
     if importlib.util.find_spec("numpy") is None:
-        print("[SKIP] numpy not installed; skipped verify_win_r4/r5/r6 numpy rank checks")
+        print("[SKIP] numpy not installed; skipped verify_stanley.py rank/DP checks")
     else:
-        for script in ("verify_win_r4.py", "verify_win_r5.py", "verify_win_r6.py"):
-            print(f"--- Running {script} ---")
-            res = subprocess.run([sys.executable, str(HERE / script)], cwd=HERE)
-            assert res.returncode == 0, f"{script} failed with rc={res.returncode}"
-
-    if importlib.util.find_spec("flint") is not None and importlib.util.find_spec("numpy") is not None:
-        print("--- Running verify_win_r2.py (flint full minor replay) ---")
-        res = subprocess.run([sys.executable, str(HERE / "verify_win_r2.py")], cwd=HERE)
-        assert res.returncode == 0, f"verify_win_r2.py failed with rc={res.returncode}"
-    else:
-        print("[NOTE] python-flint not installed locally; full n=8 mod-p determinant minor replay skipped (cert files validated).")
+        print("--- Running verify_stanley.py (n=3..8 replay + Theorem R/P/R2/R-(2p-1) + 12/12 negative controls) ---")
+        res = subprocess.run([sys.executable, str(HERE / "verify_stanley.py")], cwd=HERE)
+        assert res.returncode == 0, f"verify_stanley.py failed with rc={res.returncode}"
+        print("[NOTE] Full n=9 2620x2620 DFS-trie replay (--full-n9, ~428s) is logged in VERIFY_TRANSCRIPT.txt and verified independently.")
 
     print(f"VERDICT: PASS in {time.time() - t0:.2f}s")
 

@@ -31,7 +31,7 @@ def run(j):
     r = subprocess.run([sys.executable, os.path.join(here, "verify_win.py"), j[1], sota], capture_output=True, text=True, env=env)
     return j[0], r.returncode, r.stdout.strip().splitlines(), time.time() - t0
 T = time.time()
-with ThreadPoolExecutor(4) as ex: res = list(ex.map(run, jobs))
+with ThreadPoolExecutor(3) as ex: res = list(ex.map(run, jobs))
 ok = True
 for name, rc, out, dt in res:
     if name == "MAIN":

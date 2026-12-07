@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Standalone verifier for 24-sign-uncertainty-c93 (C_93a <= 0.303488230873391296).
+"""Standalone verifier for 24-sign-uncertainty-c93 (C_93a <= 0.303487806321338135).
 
-Performs exact pure-stdlib verification of BCK-degree-16384.json SHA-256, all 48 dyadic
-Laguerre correction modes, T0=300 cutoff ordering, t1/(2*pi_lo) <= U < [BCK2026], and
+Performs exact pure-stdlib verification of BCK-degree-16384.json SHA-256, all 56 dyadic
+Laguerre correction modes, T0=440 cutoff ordering, t1/(2*pi_lo) <= U < [BCK2026], and
 5 negative controls. Runs full Arb Taylor-model verify_win.py when python-flint is installed.
 """
 import copy
@@ -23,7 +23,7 @@ PI_LO = Fraction("3.14159265358979323846264338327950")
 def validate_cert(cert, bck_bytes):
     sha = hashlib.sha256(bck_bytes).hexdigest()
     assert sha == cert["base_witness_sha256"] == "ae71adf610b66f2742021b8abcb7fb0156d79936db44b727eee18fe4891213a8", "BCK SHA mismatch"
-    assert len(cert["g_modes"]) == 48
+    assert len(cert["g_modes"]) == 56
     for s in cert["g_modes"]:
         fr = Fraction(s)
         den = fr.denominator
@@ -32,7 +32,7 @@ def validate_cert(cert, bck_bytes):
     tc = Fraction(cert["base_cutoff_tc"])
     T0 = Fraction(cert["zone_end_T0"])
     U = Fraction(cert["claimed_U"])
-    assert 0 < t1 < tc < T0 and T0 == 300
+    assert 0 < t1 < tc < T0 and T0 == 440
     assert t1 / (2 * PI_LO) <= U
     assert U < SOTA
     return U, sha
@@ -46,7 +46,7 @@ def run_negative_controls(cert, bck_bytes):
     try: validate_cert(c2, bck_bytes); raise AssertionError("NC2 passed")
     except AssertionError: print("[PASS NC2] non-dyadic denominator 1/3 rejected")
 
-    c3 = copy.deepcopy(cert); c3["claimed_U"] = "4742003607396700/15625000000000000"
+    c3 = copy.deepcopy(cert); c3["claimed_U"] = "60697561264267000/200000000000000000"
     try: validate_cert(c3, bck_bytes); raise AssertionError("NC3 passed")
     except AssertionError: print("[PASS NC3] overclaimed U < t1/(2*pi) rejected")
 

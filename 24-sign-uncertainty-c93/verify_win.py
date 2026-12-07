@@ -203,7 +203,7 @@ def _shift_group_worker(args):
     level-1 cells of width w: local expansion e (compose), re-truncation at degree J2 with tail
     sum_{j>J2}|e_j| w^j; level-2 bisection with first-order bound
     F(x0+u) >= e0 - tails + r*min(0, e1 - sum_{j>=2}|e_j| r^{j-1}),  u in [0,r]."""
-    W, ivs, J, nsub, J2 = args
+    W, ivs, J0, nsub, J2 = args
     import flint, math
     from flint import arb, arb_poly
     global PREC
@@ -220,6 +220,7 @@ def _shift_group_worker(args):
     for lo, hi in ivs:
         flint.ctx.prec = prec
         c = (lo + hi) / 2; h = (hi - lo) / 2
+        J = J0 if hi <= 310 else max(J0, 440)   # round 7: wider far intervals need a higher Taylor degree (tail is summed rigorously either way)
         # degree truncation: F = F_K + R_K with |R_K(t)| <= sum_{n>K} |m_n| hi^n for 0 <= t <= hi
         # (rigorous arb sum over ALL dropped coefficients); K = last index with |m_n| hi^n > 2^-700
         ahi = _A(hi); lim = arb(2) ** (-700); K = NF; RK = arb(0); pw_ = ahi ** NF
@@ -237,7 +238,7 @@ def _shift_group_worker(args):
         hh = _A(h); p = hh ** (J + 1); tail = RK + 0
         for j in range(J + 1, N + 1):
             tail += abs(q[j]) * p; p *= hh
-        flint.ctx.prec = LOWPREC   # balls stay rigorous at any working precision; the local
+        flint.ctx.prec = LOWPREC if hi <= 310 else 520  # balls stay rigorous at any working precision; the local
         q = [x + 0 for x in q[:J + 1]]   # coefficients q_j h^j carry no large cancellation
         T = arb_poly(q[:J + 1])
         w = 2 * h / nsub; aw = _A(w)
@@ -267,7 +268,7 @@ def _shift_group_worker(args):
 
 ZONE_BREAKS = [Fr(33, 10), Fr(5), Fr(73, 10), Fr(105, 10), Fr(145, 10), Fr(19), Fr(24), Fr(29),
                Fr(345, 10), Fr(405, 10), Fr(47), Fr(54), Fr(615, 10), Fr(70), Fr(79),
-               Fr(88), Fr(98), Fr(109), Fr(121), Fr(134), Fr(148), Fr(163), Fr(179), Fr(196), Fr(214), Fr(235), Fr(258), Fr(283), Fr(310)]
+               Fr(88), Fr(98), Fr(109), Fr(121), Fr(134), Fr(148), Fr(163), Fr(179), Fr(196), Fr(214), Fr(235), Fr(258), Fr(283), Fr(310), Fr(345), Fr(382), Fr(420), Fr(440)]
 def shift_zone_positive(W, lo, hi, log, J=300, nsub=48, J2=40, nproc=4):
     import multiprocessing as mp
     t0 = time.time()
@@ -277,7 +278,8 @@ def shift_zone_positive(W, lo, hi, log, J=300, nsub=48, J2=40, nproc=4):
     # precision is set by its highest interval (cost model ~ prec^1.6 per shift)
     import math
     pr = lambda x: 1.4427 * 2 * math.sqrt((len(W) - 1) * float(x)) + 150
-    if pr(hi) > 4200: nproc = min(nproc, 3)     # memory: cgroup cap ~4 GB; >4200-bit workers ~1 GB each
+    if pr(hi) > 4200: nproc = min(nproc, 3)
+    if pr(hi) > 7000: nproc = min(nproc, 2)     # round 7: >7000-bit workers, keep peak memory under the cap     # memory: cgroup cap ~4 GB; >4200-bit workers ~1 GB each
 
     groups = [[] for _ in range(nproc)]; load = [0.0] * nproc
     for iv in sorted(ivs, key=lambda v: -v[1]):
@@ -328,7 +330,7 @@ def check(cert, coeffs=None, check_sha=True, log=print, stop_on_fail=True):
     req(tc == TC, "base cutoff equals BCK Lean cutoff tc")
     req(all(x.denominator & (x.denominator - 1) == 0 for x in g) and 0 < len(g) <= 64,
         f"correction: K={len(g)} dyadic even-Laguerre modes (self-Fourier)")
-    req(tc <= T0 <= 310, f"tc <= T0 <= 310 (T0={float(T0)})")
+    req(tc <= T0 <= 440, f"tc <= T0 <= 440 (T0={float(T0)})")
     req(D_nonneg_after(g, T0, log), "D > 0 on [T0, inf) (FLINT root isolation: no real root >= T0, D(T0)>0, lead>0)")
     W = full_weights(c, g)
     P0 = lag_eval_exact(full_weights(c, []), 0); F0 = lag_eval_exact(W, 0)

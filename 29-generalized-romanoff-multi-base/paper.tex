@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.9in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dbar}{\overline{d}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Certified Upper-Density Bounds for Generalized Romanoff Sets $\{p + b^k\}$ via Generalized Fractional-Prime and Translation-Orbit Joint Jensen Averaging}
+\author{Baku Research Group}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an integer base $b \ge 2$, let $A_b = \{p + b^k : p \text{ prime},\; k \ge 0\}$ denote the generalized Romanoff set. When $b=2$, the upper asymptotic density $\dbar(A_2)$ (often referred to as Romanoff's upper-density constant $C_{45}$) has been bounded below $1/2$ by finite-obstruction methods, most recently $0.489439341500339$ by Salavatov~[S2026b] using $60$ primes. In contrast, explicit nontrivial numerical upper-density bounds for $b \neq 2$ have remained largely uncomputed in the literature, where only the elementary parity and single-prime congruence bounds ($1/3$ for $b=3$, $2/5$ for $b=5$, $4/15$ for $b=6,10$, and $2/7$ for $b=7$) are immediate.
+
+We unify and generalize two recent advances---the \emph{Generalized Fractional-Prime Jensen Lemma} (admitting primes of arbitrary order $d = \ord_q(b) \ge 2$ independent of the base period $T_0$) and the \emph{Translation-Orbit Joint Jensen Lemma} (partitioning joint prime configurations into simultaneous translation orbits in $\Z/D\Z$)---together with an exact parity-modulus obstruction inequality ($W=b$ for even $b$, $W=2b$ for odd $b$) and a two-half Chinese Remainder Theorem (CRT) base histogram construction. Using a standalone, exact-rational verifier (\texttt{verify\_all\_bases.py}, depending only on Python stdlib and \texttt{numpy}), we establish certified, independently reproducible upper-density bounds beating the elementary sieve bound across all six bases $b \in \{2, 3, 5, 6, 7, 10\}$:
+\begin{align*}
+\dbar(A_2) &< 0.48935474 && (\text{beating [S2026b] } 0.489439341500339 \text{ by } 8.46 \times 10^{-5};\; 10{,}524 \text{ primes}), \\
+\dbar(A_3) &< 0.3332490  && (\text{beating } 1/3 \text{ by } 8.43 \times 10^{-5};\; 1{,}518 \text{ primes}), \\
+\dbar(A_5) &< 0.3735175  && (\text{beating } 2/5 \text{ by } 2.65 \times 10^{-2};\; 1{,}523 \text{ primes}), \\
+\dbar(A_6) &< 0.2624690  && (\text{beating } 4/15 \text{ by } 4.20 \times 10^{-3};\; 1{,}522 \text{ primes}), \\
+\dbar(A_7) &< 0.2847725  && (\text{beating } 2/7 \text{ by } 9.42 \times 10^{-4};\; 1{,}523 \text{ primes}), \\
+\dbar(A_{10}) &< 0.2570565 && (\text{beating } 4/15 \text{ by } 9.61 \times 10^{-3};\; 1{,}520 \text{ primes}),
+\end{align*}
+plus a fully self-contained $1{,}520$-prime certificate for $b=2$ yielding $\dbar(A_2) < 0.4923420$ with zero external histogram files. All certificates pass independent CRT recomputation, exact moment checks, brute-force toy inequality tests, and $58/58$ planted negative controls.
+\end{abstract}
+
+\section{Introduction}
+
+In 1934, N.~P.~Romanoff~\cite{R1934} proved that the set $A_2 = \{p + 2^k : p \text{ prime},\; k \ge 0\}$ has positive lower asymptotic density, and Erd\H{o}s~\cite{E1950} subsequently showed via covering systems that its upper asymptotic density $\dbar(A_2)$ is strictly less than $1/2$. Following a series of analytic and computational refinements~\cite{HR2006,CDL2024,G2026,Y2026,P2026,S2026,P2026b,P2026c,S2026b}, the current published record on the Optimization Problems repository~\cite{Teorth45a} for $b=2$ is $\dbar(A_2) \le 0.489439341500339$ [S2026b], achieved by a $60$-prime finite obstruction certificate combining a $35$-prime exact base ($T_0 = 12{,}252{,}240$, $1{,}500{,}762$ histogram bins) with $25$ prime-order clusters.
+
+Every prime $q$ included directly in a finite obstruction base multiplies the computational cost of exact histogram enumeration unless its multiplicative order divides a small common period $T_0$. Consequently, classical certificates were restricted to tens of primes. The purpose of this paper is twofold:
+\begin{enumerate}
+\item To formulate and prove a unified, base-generalized finite obstruction framework combining \emph{Generalized Fractional-Prime Jensen Averaging} (which admits arbitrary-order primes $q$ without enlarging $T_0$) and the \emph{Translation-Orbit Joint Jensen Lemma} (which retains joint coincidence structure among fractional primes of distinct or equal orders via simultaneous translation orbits in $\Z/D\Z$).
+\item To compute and rigorously certify nontrivial upper-density bounds for $A_b = \{p + b^k : p \text{ prime},\; k \ge 0\}$ across six representative bases $b \in \{2, 3, 5, 6, 7, 10\}$---covering even bases ($b=2,6,10$) and odd bases ($b=3,5,7$), as well as bases with order-$1$ prime obstructions ($b=6,7,10$) and without ($b=2,3,5$).
+\end{enumerate}
+
+\section{General-Base Finite Obstruction Inequality}
+
+For any integer $b \ge 2$, define the \emph{parity modulus}
+\begin{equation}
+W(b) := \begin{cases} b & \text{if } b \text{ is even}, \\ 2b & \text{if } b \text{ is odd}. \end{cases}
+\end{equation}
+Let $P$ be any finite set of primes $q$ satisfying $\gcd(q, W(b)) = 1$. Set $M = \prod_{q \in P} q$, let $T$ be any common multiple of $\{\ord_q(b) : q \in P\}$, and for each residue class $a \pmod M$, define the survival count
+\begin{equation}
+\nu_P(a) := \#\{r \bmod T : \gcd(a - b^r, M) = 1\}.
+\end{equation}
+
+\begin{theorem}[General-Base Finite Obstruction Inequality]\label{thm:obstruction}
+For every integer $b \ge 2$ and every finite set of primes $P$ coprime to $W(b)$, the upper asymptotic density of $A_b = \{p + b^k : p \text{ prime},\; k \ge 0\}$ satisfies
+\begin{equation}\label{eq:main-obs}
+\dbar(A_b) \le \E_{a \bmod M}\!\left[\min\!\left(\frac{\varphi(W(b))}{W(b)},\; \frac{\nu_P(a)}{T}\cdot \frac{M}{\varphi(M)\log b}\right)\right],
+\end{equation}
+where $\E_{a \bmod M}$ denotes the uniform average $\frac{1}{M}\sum_{a \bmod M}$.
+\end{theorem}
+
+\begin{proof}
+First, the contributions to $A_b \cap [1, x]$ from $k = 0$ (i.e., $n = p + 1$, at most $\pi(x) = o(x)$ integers) and from primes $p \mid W(b)$ (at most $O(\log x)$ integers per prime) have asymptotic density $0$ and may be discarded.
+
+For all remaining $n = p + b^k \le x$ with $k \ge 1$ and $p \nmid W(b)$:
+\begin{itemize}
+\item If $b$ is even, then $n \equiv p \pmod b$ satisfies $\gcd(n, b) = 1$. Thus $n \bmod W(b)$ lies in one of $\varphi(b) = \varphi(W(b))$ reduced residue classes $s \bmod W(b)$.
+\item If $b$ is odd, then $p$ is odd (since $p \nmid 2b$) and $b^k$ is odd, so $n = p + b^k$ is even; simultaneously $n \equiv p \pmod b$ is coprime to $b$. By CRT, there are exactly $\varphi(b) = \varphi(2b) = \varphi(W(b))$ admissible residue classes $s \bmod 2b$ (namely the even residues $s \bmod 2b$ coprime to $b$). Moreover, for each such $s$ and any $k \ge 1$, the residue $p \equiv s - b^k \pmod{2b}$ is odd (even minus odd) and coprime to $b$, hence lies in a single reduced residue class modulo $W(b) = 2b$.
+\end{itemize}
+In both cases, $\gcd(W(b), M) = 1$, and there are $\varphi(W(b))$ admissible classes $s \bmod W(b)$. Fix any pair $(a \bmod M, s \bmod W(b))$ with $s$ admissible. This residue class modulo $W(b)M$ contains at most $x/(W(b)M) + 1$ integers in $[1, x]$.
+
+On the other hand, any representation $n = p + b^k \le x$ ($k \ge 1, p \nmid W(b)$) in this class forces $p \equiv a - b^k \pmod M$ and $p \equiv s - b^k \pmod{W(b)}$. If $\gcd(a - b^k, M) > 1$, then $p \mid M$, which contributes $O(\log x)$ elements in total. Otherwise $p$ lies in a single reduced residue class modulo $W(b)M$. Since $\varphi(W(b)M) = \varphi(W(b))\varphi(M)$ (for odd $b$, $\varphi(2b) = \varphi(b)$), the Prime Number Theorem in arithmetic progressions (fixed modulus $W(b)M$) gives at most $(1 + o(1)) \frac{x}{\varphi(W(b))\varphi(M)\log x}$ such primes $p \le x$ for each admissible $k$. Because $\gcd(a - b^k, M) = 1$ depends only on $k \bmod T$, the number of admissible exponents $k \le \frac{\log x}{\log b}$ is $\frac{\nu_P(a)}{T}\frac{\log x}{\log b} + O(T)$. Hence the number of elements of $A_b \cap [1, x]$ in the class $(a, s)$ is bounded above by
+\[
+\min\!\left(\frac{x}{W(b)M},\; \frac{(1+o(1))\,x\,\nu_P(a)}{T\,\varphi(W(b))\,\varphi(M)\,\log b}\right) + O(\log x).
+\]
+Summing over the $\varphi(W(b))$ admissible classes $s \bmod W(b)$ and over all $a \bmod M$, and dividing by $x$ as $x \to \infty$, yields~\eqref{eq:main-obs}.
+\end{proof}
+
+\begin{corollary}[Elementary Sieve Comparators]\label{cor:elem}
+Applying Theorem~\ref{thm:obstruction} with $P = \emptyset$ (for $b=2,3,5$) and $P = \{q_1\}$ where $\ord_{q_1}(b) = 1$ (specifically $q_1=5$ for $b=6$, and $q_1=3$ for $b=7,10$, for which $\nu_{\{q_1\}}(1) = 0$ and $\nu_{\{q_1\}}(a) = 1$ for $a \not\equiv 1 \pmod{q_1}$) gives the elementary upper bounds:
+\[
+\dbar(A_2) \le \frac{1}{2},\quad
+\dbar(A_3) \le \frac{1}{3},\quad
+\dbar(A_5) \le \frac{2}{5},\quad
+\dbar(A_6) \le \frac{4}{15},\quad
+\dbar(A_7) \le \frac{2}{7},\quad
+\dbar(A_{10}) \le \frac{4}{15}.
+\]
+\end{corollary}
+
+\section{Exact Two-Half CRT Base Histogram}
+
+To evaluate a large base $P_0$ exactly without enumerating all $M_0 = \prod_{q \in P_0} q$ residue classes, we partition $P_0 = \bigsqcup_{j=1}^m G_j$ into groups $G_j$ with periods $L_j = G \cdot m_j$, where $G \in \{4, 8\}$, $\gcd(m_j, G) = 1$, the $m_j$ are pairwise coprime (not necessarily prime, e.g., $m_1 = 9$ captures order-$9$, $18$, and $36$ primes), and $\ord_q(b) \mid L_j$ for every $q \in G_j$. Then $T_0 = G \prod_{j=1}^m m_j$.
+
+By CRT, $r \bmod T_0$ corresponds bijectively to $(s, t_1, \dots, t_m)$ with $s = r \bmod G$ and $t_j = r \bmod m_j$. Since $\ord_q(b) \mid G m_j$ for $q \in G_j$, survival modulo $G_j$ depends only on $(s, t_j)$. Hence
+\begin{equation}
+\nu_0(a) = \sum_{s \bmod G} \prod_{j=1}^m u_j(a_j, s),
+\end{equation}
+where $u_j(a_j, s) = \#\{t_j \bmod m_j : \gcd(a_j - b^{r(s, t_j)}, \prod_{q \in G_j} q) = 1\}$ is computed by exact bitmask DP over killed subsets of $\Z/L_j\Z$. Splitting the groups into two halves $H_1 = \{1,\dots,k\}$ and $H_2 = \{k+1,\dots,m\}$ gives $\nu_0(a) = \langle \mathbf{u}^{(1)}, \mathbf{u}^{(2)} \rangle$ with weight $c_1 c_2$. The verifier reconstructs the full histogram of $\nu_0$ modulo eight $31$-bit primes $p_1,\dots,p_8$ (with $\prod p_i > M_0$) via CRT, and additionally verifies the exact zeroth, first, and second moments directly from the residue conditions:
+\begin{align}
+\sum_{k=0}^{T_0} h(k) &= M_0, \\
+\sum_{k=0}^{T_0} k\, h(k) &= T_0 \prod_{q \in P_0} (q - 1), \\
+\sum_{k=0}^{T_0} k^2\, h(k) &= T_0 \sum_{\delta \bmod T_0} \prod_{q \in P_0} \bigl(q - 2 + [\ord_q(b) \mid \delta]\bigr).
+\end{align}
+
+\section{Generalized Fractional-Prime and Translation-Orbit Joint Jensen Lemmas}
+
+To incorporate thousands of additional primes $q \notin P_0$ ($\gcd(q, W(b)) = 1$, $\ord_q(b) = d \ge 2$) without enlarging $T_0$, we replace subsets of primes by concave-envelope upper-bounding distributions.
+
+\subsection{Generalized Fractional-Prime Jensen Lemma}
+
+\begin{lemma}[Generalized Fractional-Prime Jensen]\label{lem:frac-jensen}
+Let $P = P' \sqcup \{q\}$ with $\gcd(q, W(b)) = 1$ and $d = \ord_q(b) \ge 2$ (no divisibility relation between $d$ and $\lcm_{r \in P'} \ord_r(b)$ is required). Lift the period to any common multiple $T$ of $d$ and all orders in $P'$. Let $\nu_{P'}(a') = \sum_{r \bmod T} g(a', r)$ where $g(a', r) \in [0, 1]$ is any indicator-product function independent of $a \bmod q$. Then for every $C \ge 0$ and $\alpha \ge 0$,
+\begin{equation}
+\E_{a \bmod q}\!\left[\min\!\left(C,\; \alpha \frac{\nu_P(a', a)}{T}\right)\right]
+\le \frac{q-d}{q}\min\!\left(C,\; \alpha \frac{\nu_{P'}(a')}{T}\right)
++ \frac{d}{q}\min\!\left(C,\; \alpha \left(1 - \frac{1}{d}\right)\frac{\nu_{P'}(a')}{T}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the $q - d$ residues $a \notin \langle b \rangle \pmod q$, the prime $q$ eliminates no exponents $r$, so $\nu_P(a', a) = \nu_{P'}(a')$. The remaining $d$ residues take the form $a \equiv b^{e} \pmod q$ ($e \in \Z/d\Z$), for which $q$ eliminates precisely $r \equiv e \pmod d$. Thus $\nu_P(a', b^e) = \sum_{r \bmod T} [r \not\equiv e \pmod d]\, g(a', r)$. Averaging over $e \in \Z/d\Z$, each $r$ survives for $d-1$ of the $d$ choices of $e$, so $\frac{1}{d}\sum_{e \bmod d} \nu_P(a', b^e) = (1 - \frac{1}{d})\nu_{P'}(a')$. Since $t \mapsto \min(C, \alpha t)$ is concave on $[0, \infty)$, Jensen's inequality gives
+\[
+\frac{1}{d}\sum_{e \bmod d} \min\!\left(C,\; \alpha\frac{\nu_P(a', b^e)}{T}\right) \le \min\!\left(C,\; \alpha\left(1 - \frac{1}{d}\right)\frac{\nu_{P'}(a')}{T}\right).
+\]
+Combining with the $q - d$ non-hit residues yields the stated two-point distribution. Since the remaining expression preserves the product form over $r \bmod T$ up to a constant scalar factor, the lemma iterates across arbitrarily many primes.
+\end{proof}
+
+\subsection{Prime-Order and Coupled Clusters}
+If a prime $\ell$ is coprime to $T_0$ and to all other cluster moduli, a \emph{cluster} of pure primes ($\ord_q(b) = \ell$) and \emph{coupled} primes ($\ord_q(b) = d \cdot \ell$ with $\gcd(d, \ell) = 1$, $d > 1$) is evaluated exactly modulo $\ell$, while each coupled prime is Jensen-averaged over its $d$-component, replacing $[r \not\equiv e \pmod{d\ell}]$ by $[r \not\equiv e \pmod{\ell}] + \frac{d-1}{d}[r \equiv e \pmod{\ell}]$.
+
+\subsection{Translation-Orbit Joint Jensen Lemma}
+
+Single-prime Jensen averaging (Lemma~\ref{lem:frac-jensen}) replaces each hit prime independently by $1 - 1/d_i$, discarding correlations when $\gcd(d_i, d_j) > 1$. The Translation-Orbit Joint Jensen Lemma recovers this correlation rigorously.
+
+\begin{theorem}[Translation-Orbit Joint Jensen Lemma]\label{thm:orbit-jensen}
+Let $Q = \{q_1, \dots, q_k\}$ be disjoint primes coprime to $W(b)$ and to $P'$, with orders $d_i = \ord_{q_i}(b) \ge 2$, and set $D = \lcm(d_1, \dots, d_k)$. Partition the $\prod_{i=1}^k q_i$ residue tuples $\mathbf{a} = (a_1,\dots,a_k) \in \prod_{i=1}^k (\Z/q_i\Z)$ as follows:
+\begin{enumerate}
+\item For each subset $H \subseteq \{1,\dots,k\}$ of ``hit'' coordinates, select $a_i \notin \langle b \rangle \pmod{q_i}$ for $i \notin H$ ($q_i - d_i$ choices) and $a_i \equiv b^{e_i} \pmod{q_i}$ with $e_i \in \Z/d_i\Z$ for $i \in H$.
+\item Let $K(\mathbf{e}) := \bigcup_{i \in H} (e_i + d_i\Z) \subseteq \Z/D\Z$ be the union of killed cosets, and partition the hit tuples $\mathbf{e} \in \prod_{i \in H} (\Z/d_i\Z)$ into orbits under the simultaneous translation action $t \cdot \mathbf{e} = (e_i + t \bmod d_i)_{i \in H}$ for $t \in \Z/D\Z$.
+\end{enumerate}
+Then $|K(t \cdot \mathbf{e})| = |K(\mathbf{e})|$ is constant on each orbit, and for every $C \ge 0$, $\alpha \ge 0$, and outer configuration $a'$,
+\begin{equation}\label{eq:orbit-jensen}
+\E_{\mathbf{a}}\!\left[\min\!\left(C,\; \alpha\frac{\nu_{P' \cup Q}(a', \mathbf{a})}{T}\right)\right]
+\le \sum_{\text{orbits } \mathcal{O}} \frac{|\mathcal{O}|}{\prod_{i=1}^k q_i}\, \min\!\left(C,\; \alpha\left(1 - \frac{|K(\mathcal{O})|}{D}\right)\frac{\nu_{P'}(a')}{T}\right).
+\end{equation}
+Furthermore, this bound is strictly finer than (i.e., always $\le$) the single-prime Jensen bound of Lemma~\ref{lem:frac-jensen} applied to $q_1,\dots,q_k$, with identical expectation $\E[1 - |K|/D] = \prod_{i=1}^k (1 - 1/q_i)$.
+\end{theorem}
+
+\begin{proof}
+Lift $T$ to a common multiple of $D$ and all orders in $P'$. Fix any hit set $H$, any orbit $\mathcal{O}$ under $\Z/D\Z$, and any representative $\mathbf{e} \in \mathcal{O}$. Because translation by $t \in \Z/D\Z$ is an automorphism of $\Z/D\Z$ mapping $K(\mathbf{e})$ to $K(\mathbf{e}) + t$, we have $|K(t \cdot \mathbf{e})| = |K(\mathbf{e})|$. Moreover, for any fixed $r \in \Z/T\Z$, as $t$ runs uniformly over $\Z/D\Z$, $r - t \bmod D$ is uniform on $\Z/D\Z$, so
+\[
+\frac{1}{D}\sum_{t \in \Z/D\Z} [r \bmod D \notin K(\mathbf{e}) + t] = 1 - \frac{|K(\mathbf{e})|}{D},
+\]
+which is completely independent of $r$. Since the orbit $\mathcal{O}$ is a transitive $\Z/D\Z$-set, averaging over $\mathbf{e}' \in \mathcal{O}$ gives the exact orbit mean
+\[
+\E_{\mathbf{e}' \in \mathcal{O}}\!\left[\nu_{P' \cup Q}(a', \mathbf{e}')\right]
+= \sum_{r \bmod T} g(a', r)\, \E_{\mathbf{e}' \in \mathcal{O}}\bigl[[r \bmod D \notin K(\mathbf{e}')]\bigr]
+= \left(1 - \frac{|K(\mathcal{O})|}{D}\right)\nu_{P'}(a').
+\]
+Applying Jensen's inequality on each orbit $\mathcal{O}$ to the concave function $t \mapsto \min(C, \alpha t)$ yields~\eqref{eq:orbit-jensen}. Finally, because single-prime averaging (Lemma~\ref{lem:frac-jensen}) further averages the concave functional over the coarser partition $\{H\text{-tuples}\}$ into independent coordinates,~\eqref{eq:orbit-jensen} is always bounded above by the product of single-prime factors while preserving the mean $\prod_{i=1}^k (1 - 1/q_i)$.
+\end{proof}
+
+\begin{proposition}[Inclusion--Exclusion and Closed-Form Mixed Pairs]\label{prop:ie}
+For any hit subset $H$, $|K(\mathbf{e})| = \sum_{\emptyset \neq J \subseteq H} (-1)^{|J|-1} \frac{D}{\lcm_{j \in J} d_j} \prod_{x < y \in J} [e_x \equiv e_y \pmod{\gcd(d_x, d_y)}]$, which depends on $e_i$ only modulo $m_i = \lcm_{j \in H \setminus \{i\}} \gcd(d_i, d_j)$. In particular, for a mixed pair $(q_1, q_2)$ of orders $(d_1, d_2)$ with $g = \gcd(d_1, d_2)$, when both primes hit ($d_1 d_2$ configurations), the orbit factor takes exact value $1 - \frac{1}{d_1} - \frac{1}{d_2} + \frac{g}{d_1 d_2}$ on $d_1 d_2 / g$ configurations and $1 - \frac{1}{d_1} - \frac{1}{d_2}$ on $d_1 d_2 (g-1)/g$ configurations.
+\end{proposition}
+
+\section{Rigorous Evaluation and Error Accounting}
+
+To assemble the distribution over hundreds of orbit groups and units with zero unsoundness:
+\begin{enumerate}
+\item \textbf{Per-unit Jensen pre-merge:} Within a single unit/group table, atoms whose ratios $v/l$ fall in the same log-bucket of width $\delta_u = 3\times 10^{-5}$ are replaced by their exact rational total count and exact conditional mean; by concavity and independence of the unit, this strictly increases or preserves the bound.
+\item \textbf{Fixed-grid \texttt{bincount} merge:} Between units, atoms whose cumulative ratio $U/P$ falls in the same log-bucket $\lfloor \log(U/P)/\delta \rfloor$ ($\delta = 3\times 10^{-5}$) are merged by summing $(P, U)$; by concavity of $\min(C P, U)$ in $U$ for fixed $P$, merging is sound in any order.
+\item \textbf{IEEE-754 rounding inflation:} Every step uses nonnegative float64 arithmetic with counted operations $E = \sum (2 + \text{mult}_{\max})$. Provided $E \cdot 2^{-53} < 1/4$, the true exact sum is inflated by at most $(1 - 2^{-53})^{-E} \le 1 + 2E \cdot 2^{-53}$. Any dropped atoms ($P < 10^{-30}$ or $U < 10^{-280}$) have their probability mass summed explicitly and charged the full trivial cap $\varphi(W)/W$.
+\item \textbf{Exact rational assembly:} Lower bounds $\lambda < \log b$ are certified to $10^{-40}$ accuracy using pure \texttt{Fraction} partial sums of $2\operatorname{atanh}(u)$, and the final sum $S$ over the exact base histogram is computed in exact \texttt{Fraction} arithmetic.
+\end{enumerate}
+
+\section{Certified Bounds Across $b \in \{2, 3, 5, 6, 7, 10\}$}
+
+Table~\ref{tab:main-results} summarizes all certified upper-density bounds verified by \texttt{verify\_all\_bases.py --controls}, and Table~\ref{tab:bases} lists the exact CRT base groups and certificate SHA-256 digests.
+
+\begin{table}[htbp]
+\centering
+\caption{Certified upper-density bounds for $A_b = \{p + b^k\}$ across $b \in \{2,3,5,6,7,10\}$.}
+\label{tab:main-results}
+\small
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$b$ & $W$ & Primes & Orbit Grps & Elem. Bound & Rigorous Upper Sum $S$ & Certified Claim ($S < \text{Claim}$) \\
+\midrule
+$2$ (SOTA) & $2$ & $10{,}524$ & $999$ ($2{,}047$p) & $1/2 = 0.500000$ & $0.489354729021775$ & $< \mathbf{0.48935474}$ (vs [S2026b] $0.48943934$) \\
+$2$ (SC)   & $2$ & $1{,}520$  & $582$ ($1{,}242$p) & $1/2 = 0.500000$ & $0.492341305929005$ & $< \mathbf{0.4923420}$ (self-contained CRT) \\
+$3$        & $6$ & $1{,}518$  & $560$ ($1{,}199$p) & $1/3 \approx 0.333333$ & $0.333248495720900$ & $< \mathbf{0.3332490}$ (margin $8.43 \times 10^{-5}$) \\
+$5$        & $10$& $1{,}523$  & $570$ ($1{,}214$p) & $2/5 = 0.400000$ & $0.373516829073913$ & $< \mathbf{0.3735175}$ (margin $2.65 \times 10^{-2}$) \\
+$6$        & $6$ & $1{,}522$  & $541$ ($1{,}147$p) & $4/15 \approx 0.266667$& $0.262468253528824$ & $< \mathbf{0.2624690}$ (margin $4.20 \times 10^{-3}$) \\
+$7$        & $14$& $1{,}523$  & $540$ ($1{,}149$p) & $2/7 \approx 0.285714$ & $0.284771698845962$ & $< \mathbf{0.2847725}$ (margin $9.42 \times 10^{-4}$) \\
+$10$       & $10$& $1{,}520$  & $549$ ($1{,}175$p) & $4/15 \approx 0.266667$& $0.257055770661865$ & $< \mathbf{0.2570565}$ (margin $9.61 \times 10^{-3}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Base CRT parameters, histogram sizes, and certificate SHA-256 digests.}
+\label{tab:bases}
+\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Certificate & $(G, T_0)$ & Base Primes & Hist. Bins & SHA-256 (prefix) \\
+\midrule
+\texttt{cert\_b2\_sota.json} & $T_0=12{,}252{,}240$ & $35$ & $1{,}500{,}762+\text{agg}$ & \texttt{f86235d93a2edcd2...} \\
+\texttt{cert\_b2\_sc.json}   & $(4, 13{,}860)$      & $20$ & $11{,}640$ & \texttt{bc78d4afe8f15002...} \\
+\texttt{cert\_b3.json}       & $(4, 13{,}860)$      & $18$ & $10{,}949$ & \texttt{6b80e0e4d12cdfa5...} \\
+\texttt{cert\_b5.json}       & $(4, 13{,}860)$      & $23$ & $11{,}641$ & \texttt{23bd390a79004445...} \\
+\texttt{cert\_b6.json}       & $(4, 13{,}860)$      & $22$ & $11{,}593$ & \texttt{0f9063ace273f90c...} \\
+\texttt{cert\_b7.json}       & $(4, 13{,}860)$      & $23$ & $10{,}588$ & \texttt{aac7cf7c8acb392b...} \\
+\texttt{cert\_b10.json}      & $(8, 2{,}520)$       & $20$ & $2{,}028$  & \texttt{f7902c31537f7f45...} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Explicit Base Groups for $b=7$ (New).}
+With $G=4$ and $T_0 = 4 \cdot 9 \cdot 5 \cdot 7 \cdot 11 = 13{,}860$:
+\begin{itemize}
+\item $L=36$: $\{3\,(1),\, 5\,(4),\, 13\,(12),\, 19\,(3),\, 37\,(9),\, 43\,(6),\, 181\,(12),\, 1063\,(9),\, 117307\,(18)\}$;
+\item $L=20$: $\{11\,(10),\, 191\,(10),\, 281\,(20),\, 2801\,(5),\, 4021\,(20)\}$;
+\item $L=28$: $\{29\,(7),\, 113\,(14),\, 911\,(14),\, 4733\,(7)\}$;
+\item $L=44$: $\{23\,(22),\, 661\,(44),\, 1123\,(11),\, 1409\,(44),\, 293459\,(11)\}$.
+\end{itemize}
+The order-$1$ prime $3$ ($7 \equiv 1 \pmod 3$) is absorbed directly into the $L=36$ base group, capturing the elementary $2/7$ obstruction exactly and yielding $0.28492075$ from the base alone before applying $1{,}500$ fractional primes ($351$ singletons and $540$ translation-orbit groups).
+
+\section{Adversarial Verification and Negative Controls}
+
+The standalone verifier \texttt{verify\_all\_bases.py} executes:
+\begin{enumerate}
+\item \textbf{Brute-force toy verification across all six bases:} Direct enumeration of $\nu(a)/T$ across all $a \bmod M$ verifying exact inequality dominance ($\text{exact} \le \text{orbit-averaged model} \le \text{single-prime Jensen model}$) for $12$ caps per base, plus exact agreement between Inclusion--Exclusion tables, bitmask enumeration, and closed-form mixed-pair formulas.
+\item \textbf{Independent CRT base histogram recomputation:} For every self-contained certificate ($b=2\text{ SC}, 3, 5, 6, 7, 10$), the verifier recomputes the entire histogram from scratch via bitmask DP and $8$-prime CRT and checks bin-for-bin equality plus exact mass, first moment, and second moment. For \texttt{cert\_b2\_sota.json}, it verifies the SHA-256 digest of \texttt{hist60.txt.gz} (\texttt{faeb3840...c046}) alongside exact mass and both moments.
+\item \textbf{Planted negative controls for every base:} Testing overclaimed bounds, sub-baseline elementary certificates, orbit-averaging ablation (dissolving \texttt{frac\_mgroups} back to singleton \texttt{frac\_units}---proving Theorem~\ref{thm:orbit-jensen} is strictly load-bearing on every tight certificate), primes dividing $W(b)$ (including $q=2$ for odd $b$), composite $91$, wrong multiplicative orders, duplicate primes, parity-modulus tampering ($W=b$ for odd $b$), and histogram mass tampering.
+\end{enumerate}
+
+\paragraph{Acknowledgments.}
+This work was prepared with AI assistance; all mathematical proofs, rational bounds, certificate digests, and standalone verification runs were independently checked.
+
+\begin{thebibliography}{99}
+\bibitem{R1934} N. P. Romanoff, ``\"Uber einige S\"atze der additiven Zahlentheorie,'' \emph{Math. Ann.} \textbf{109} (1934), 668--678.
+\bibitem{E1950} P. Erd\H{o}s, ``On integers of the form $2^k + p$ and some related problems,'' \emph{Summa Brasil. Math.} \textbf{2} (1950), 113--123.
+\bibitem{HR2006} L. Habsieger and X. Roblot, ``On integers of the form $p + 2^k$,'' \emph{Acta Arith.} \textbf{122} (2006), 45--50.
+\bibitem{CDL2024} Y. Chen, X. Dai, and H. Li, ``Some results on a conjecture of de Polignac about numbers of the form $p + 2^k$,'' arXiv:2402.06644, 2024.
+\bibitem{G2026} S. Griego, ``36-prime obstruction certificate for Romanoff's constant,'' 2026.
+\bibitem{Y2026} A. Yoo, ``An improved upper bound on Romanoff's constant,'' 2026.
+\bibitem{P2026} V. Patankar, ``A 21-prime-base obstruction certificate for Romanoff's constant,'' 2026.
+\bibitem{S2026} R. Salavatov, ``A 29-prime-base obstruction certificate for Romanoff's constant,'' 2026.
+\bibitem{P2026b} V. Patankar, ``A 32-prime-base obstruction certificate for Romanoff's constant,'' 2026.
+\bibitem{P2026c} V. Patankar, ``A 34-prime-base obstruction certificate for Romanoff's constant,'' 2026.
+\bibitem{S2026b} R. Salavatov, ``A 60-prime obstruction certificate for Romanoff's constant: $C_{45} < 0.489439341500339$,'' 2026.
+\bibitem{Teorth45a} T. Tao et al., \emph{Optimization Problems: Constant 45a (Romanoff's Constant)}, \url{https://github.com/teorth/optimizationproblems}.
+\end{thebibliography}
+
+\end{document}

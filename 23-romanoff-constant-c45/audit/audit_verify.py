@@ -1,247 +1,263 @@
 #!/usr/bin/env python3
-"""Independent auditor verifier for the Romanoff upper-bound certificate (45a).
+"""Round-8 AUDITOR verifier for 45a (Romanoff upper bound). Written from scratch this round,
+no code shared with ../verify_win.py or earlier auditors.
 
-Math (derived from scratch):
-  S = E_{a mod M} min(1/2, K * nu(a)/T),  K = prod_{q in P} q/(q-1) / lam,  lam < log 2.
-For a prime q of order d: a = 0 mod q or a outside <2> (prob 1 - d/q): no constraint;
-otherwise s_q uniform mod d, constraint r != s_q (mod d).
-  base primes (d | T0): exact histogram of nu0 over a mod M0.
-  cluster modulus l (coprime to T0, pairwise coprime): pure primes with ord = l are exact;
-    coupled primes with ord = d*l, gcd(d,l)=1, d>1: average over s mod d (Jensen, nu affine in
-    that indicator, min concave) -> residue weight (1-1/d) at s mod l, hit prob d/q per residue.
-  fractional unit (q,d): fully averaged -> factor (1-1/d) w.p. d/q, else 1.
-Then nu/T <= (nu0/T0) * prod_c Y_c * prod_u F_u with independent factors (CRT).
-Any merging of atoms of an independent factor's partial product into its conditional mean
-is a Jensen upper bound (z -> E h(z R) concave for concave h, R >= 0 independent).
+Bound: dbar(A) <= S = E_{a mod M} min(1/2, Kc * nu(a)/T),  Kc = prod_q q/(q-1) / lambda, lambda < log 2.
+Jensen reductions (each is a conditional expectation of an independent CRT coordinate taken inside
+the concave map u -> min(1/2, Kc*u), so each can only raise S):
+ * frac unit q (d=ord_q 2 > 1): factor 1 w.p. 1-d/q, 1-1/d w.p. d/q.
+ * orbit group g: average over common shift a -> a*2^t (mod prod g): factor 1-|U|/D, U = union of
+   progressions s_q mod d_q over active q, D = lcm d_q.
+ * cluster modulus l (coprime to T0 and to every other modulus): exact
+   Y = (1/l) sum_{x mod l} prod_q w_q(x); pure prime (ord=l) kills residue s w.p. 1/q per residue;
+   coupled (ord=d*l, gcd(d,l)=1, d>1) multiplies residue s by (1-1/d) w.p. d/q per residue.
+ * base: exact histogram of nu0 (mod T0).
+Then S <= E min(1/2, Kc*(nu0/T0)*Z), Z = product of independent factors; Z's law is built on a
+log grid merging each bucket to its conditional mean (Jensen, upper bound).
 """
-import sys, json, gzip, hashlib, math, time, argparse
+import sys, json, gzip, hashlib, math, time, os
 from math import gcd
 from fractions import Fraction
+from itertools import combinations
 import numpy as np
 from sympy import isprime, n_order, divisors, totient
 
-T_START = time.time()
-def log(*a):
-    print(f"[{time.time()-T_START:6.1f}s]", *a, flush=True)
+T0_ = time.time()
+def log(*a): print(f"[{time.time()-T0_:6.1f}s]", *a, flush=True)
+class Reject(Exception): pass
+def need(c, m):
+    if not c: raise Reject(m)
 
-class Reject(Exception):
-    pass
+_ord = {}
+def order2(q):
+    if q not in _ord: _ord[q] = int(n_order(2, q))
+    return _ord[q]
 
-def need(c, msg):
-    if not c:
-        raise Reject(msg)
-
-def lcm(a, b):
-    return a // gcd(a, b) * b
-
-def check_structure(c):
-    base = [int(x) for x in c['base']]
-    T0 = int(c['T0'])
-    clusters = {int(k): [int(q) for q in v] for k, v in c['clusters'].items()}
-    coupled = {int(k): [(int(q), int(d)) for q, d in v] for k, v in c.get('coupled', {}).items()}
-    frac = [(int(q), int(d)) for q, d in c.get('frac_units', [])]
-    need(not c.get('superclusters'), "superclusters not supported by auditor")
-    allp = list(base) + [q for v in clusters.values() for q in v] + \
-        [q for v in coupled.values() for q, _ in v] + [q for q, _ in frac]
+def structure(c):
+    base = [int(x) for x in c['base']]; T0 = int(c['T0'])
+    cl = {int(k): [int(q) for q in v] for k, v in c['clusters'].items()}
+    cp = {int(k): [(int(q), int(d)) for q, d in v] for k, v in c.get('coupled', {}).items()}
+    fr = [(int(q), int(d)) for q, d in c.get('frac_units', [])]
+    gr = [[int(q) for q in g] for g in c.get('frac_mgroups', [])]
+    need(not c.get('superclusters'), "superclusters unsupported")
+    allp = base + [q for v in cl.values() for q in v] + [q for v in cp.values() for q, _ in v] \
+        + [q for q, _ in fr] + [q for g in gr for q in g]
     need(len(allp) == len(set(allp)), "duplicate prime")
-    for q in allp:
-        need(q > 2 and isprime(q), f"not an odd prime: {q}")
+    for q in allp: need(q > 2 and isprime(q), f"not odd prime {q}")
     L = 1
     for q in base:
-        d = n_order(2, q)
-        need(T0 % d == 0, f"base prime {q} order {d} does not divide T0")
-        L = lcm(L, d)
-    need(L == T0, f"T0 mismatch: lcm={L} claimed {T0}")
-    mods = sorted(set(clusters) | set(coupled))
+        L = math.lcm(L, order2(q))
+    need(L == T0, f"T0 != lcm of base orders ({L})")
+    mods = sorted(set(cl) | set(cp))
+    for l in mods: need(l > 1 and gcd(l, T0) == 1, f"modulus {l} not coprime to T0")
+    P = 1
     for l in mods:
-        need(l > 1 and gcd(l, T0) == 1, f"modulus {l} not coprime to T0")
-    for i in range(len(mods)):
-        for j in range(i + 1, len(mods)):
-            need(gcd(mods[i], mods[j]) == 1, f"moduli {mods[i]},{mods[j]} not coprime")
-    for l, qs in clusters.items():
-        for q in qs:
-            need(n_order(2, q) == l, f"pure prime {q}: ord != {l}")
-    for l, lst in coupled.items():
-        for q, d in lst:
-            need(d > 1 and gcd(d, l) == 1, f"coupled {q}: bad d={d} for l={l}")
-            need(n_order(2, q) == d * l, f"coupled {q}: ord != {d}*{l}")
-    for q, d in frac:
-        need(d >= 1 and n_order(2, q) == d, f"frac {q}: ord != {d}")
-    return base, T0, clusters, coupled, frac, allp
+        need(gcd(P, l) == 1, f"modulus {l} not coprime to other moduli"); P *= l
+    for l, qs in cl.items():
+        for q in qs: need(order2(q) == l, f"pure {q} order != {l}")
+    for l, v in cp.items():
+        for q, d in v:
+            need(d > 1 and gcd(d, l) == 1 and order2(q) == d * l, f"coupled {q} bad (d={d}, l={l})")
+    for q, d in fr: need(d > 1 and order2(q) == d, f"frac {q}: ord != {d}")
+    for g in gr:
+        need(len(g) >= 2, "group size < 2")
+        for q in g: need(order2(q) > 1, "group prime order 1")
+    return base, T0, cl, cp, fr, gr, allp
 
-def check_hist(path, sha, base, T0):
+def histogram(path, sha, base, T0):
     raw = gzip.open(path, 'rb').read()
     need(hashlib.sha256(raw).hexdigest() == sha, "histogram sha256 mismatch")
-    vs, cs = [], []
-    agg = None
-    m0 = m1 = m2 = 0
-    for line in raw.decode().splitlines():
-        if not line.strip():
-            continue
-        if line.startswith('#'):
-            parts = line.split()
-            need(agg is None and parts[1] == 'above', "bad aggregate line")
-            cut = int(parts[2]); n, s1, s2 = int(parts[3]), int(parts[4]), int(parts[5])
-            need(s1 > cut * n or n == 0, "aggregate inconsistent with cut")
-            agg = (cut, n, s1, s2)
-            m0 += n; m1 += s1; m2 += s2
-            continue
-        v, n = line.split()
-        v = int(v); n = int(n)
-        need(0 <= v <= T0 and n >= 0, "bad bin")
-        vs.append(v); cs.append(n)
-        m0 += n; m1 += n * v; m2 += n * v * v
-    M0 = 1
-    for q in base:
-        M0 *= q
+    vs = []; ns = []; aggn = 0; aggs1 = 0; m0 = m1 = m2 = 0; seen = set()
+    for line in raw.decode().split('\n'):
+        if not line: continue
+        if line[0] == '#':
+            t = line.split(); need(t[1] == 'above' and aggn == 0, "bad agg")
+            cut, n, s1, s2 = map(int, t[2:6])
+            need(n >= 0 and s1 >= (cut + 1) * n and s2 >= (cut + 1) * s1, "agg inconsistent")
+            aggn = n; aggs1 = s1; m0 += n; m1 += s1; m2 += s2; continue
+        a, b = line.split(); v = int(a); n = int(b)
+        need(0 <= v <= T0 and n >= 0 and v not in seen, "bad bin"); seen.add(v)
+        vs.append(v); ns.append(n); m0 += n; m1 += n * v; m2 += n * v * v
+    M0 = math.prod(base)
     need(m0 == M0, "histogram mass != M0")
-    P1 = 1
-    for q in base:
-        P1 *= (q - 1)
-    need(m1 == T0 * P1, "first moment mismatch")
-    # second moment: sum_a nu^2 = T0 * sum_{t mod T0} prod_q (q-2 + [d_q | t])
-    ords = [n_order(2, q) for q in base]
-    tot = 0
+    need(m1 == T0 * math.prod(q - 1 for q in base), "first moment mismatch")
+    # sum_a nu^2 = sum_{r,r'} #{a: ok at r and r'} = T0 * sum_{t mod T0} prod_q (q - 2 + [ord_q | t])
+    ords = [order2(q) for q in base]; tot = 0
     for g in divisors(T0):
-        pr = 1
-        for q, d in zip(base, ords):
-            pr *= (q - 2 + (1 if g % d == 0 else 0))
-        tot += int(totient(T0 // g)) * pr
+        tot += int(totient(T0 // g)) * math.prod(q - 2 + (g % d == 0) for q, d in zip(base, ords))
     need(m2 == T0 * tot, "second moment mismatch")
-    need(len(set(vs)) == len(vs), "duplicate bin")
-    return np.array(vs, dtype=np.float64), cs, agg, M0
+    # aggregate classes (nu0 > cut): by concavity in nu0 (Jensen over these classes, Z independent of them)
+    # sum_agg min(1/2, c nu0 Z) <= n_agg * min(1/2, c * (s1/n_agg) * Z): treat as one bin at the mean nu0.
+    if aggn:
+        vs.append(aggs1 / aggn); ns.append(aggn)
+    return np.array(vs, dtype=np.float64), np.array([n / M0 for n in ns]), 0.0
 
-def cluster_dist(l, pures, coups):
-    """Exact distribution of Y = (1/l) sum_x prod_q g_q(x), symmetric DP over occupied weights."""
-    # state: tuple sorted of weights (<1) of occupied residues -> prob (Fraction-free float, exact-ish)
-    st = {(): 1.0}
-    events = [(q, 1.0, 0.0) for q in pures] + [(q, float(d), 1.0 - 1.0 / d) for q, d in coups]
-    for q, dd, f in events:
-        hitp = dd / q  # prob of hitting one specific residue x mod l (pure: 1/q, coupled: d/q)
+def cluster_law(l, pures, coups):
+    st = {(): Fraction(1)}
+    ev = [(Fraction(1, q), Fraction(0)) for q in pures] + [(Fraction(d, q), Fraction(d - 1, d)) for q, d in coups]
+    for hp, f in ev:
         new = {}
         for s, p in st.items():
-            n = len(s)
-            # no hit
-            p0 = p * (1.0 - hitp * l)
-            new[s] = new.get(s, 0.0) + p0
-            # hit a free residue
-            if l - n > 0:
-                t = tuple(sorted(s + (f,)))
-                new[t] = new.get(t, 0.0) + p * hitp * (l - n)
-            for i in range(n):
-                t = tuple(sorted(s[:i] + (s[i] * f,) + s[i + 1:]))
-                new[t] = new.get(t, 0.0) + p * hitp
+            k = len(s)
+            new[s] = new.get(s, 0) + p * (1 - hp * l)
+            if k < l:
+                t = tuple(sorted(s + (f,))); new[t] = new.get(t, 0) + p * hp * (l - k)
+            for i in range(k):
+                t = tuple(sorted(s[:i] + (s[i] * f,) + s[i + 1:])); new[t] = new.get(t, 0) + p * hp
         st = new
-    vals = {}
+    law = {}
     for s, p in st.items():
-        y = (l - len(s) + sum(s)) / l
-        vals[y] = vals.get(y, 0.0) + p
-    ys = np.array(list(vals.keys())); ps = np.array(list(vals.values()))
-    return ys, ps
+        y = (Fraction(l - len(s)) + sum(s)) / l; law[y] = law.get(y, 0) + p
+    need(sum(law.values()) == 1, f"cluster {l} mass")
+    mean = math.prod(Fraction(q - 1, q) for q in pures + [q for q, _ in coups])
+    need(sum(y * p for y, p in law.items()) == mean, f"cluster {l} mean")
+    return law
 
-def merge(z, p, h, lmin):
-    # atoms with z < e^lmin go to one bucket: there every final term a*z*R (R<=1) is in the linear
-    # part of min(1/2, .), so this merge is lossless (and is a valid Jensen merge anyway)
-    lz = np.log(np.maximum(z, 1e-300))
-    idx = np.floor(np.maximum(lz, lmin) / h).astype(np.int64)
-    idx -= idx.min()
-    P = np.bincount(idx, weights=p)
-    PZ = np.bincount(idx, weights=p * z)
-    m = P > 0
-    return PZ[m] / P[m], P[m]
+def count_compat(ds, edges):
+    """# tuples (s_i mod d_i) with s_i = s_j mod gcd(d_i,d_j) for all edges (brute force on reduced residues)."""
+    n = len(ds)
+    # forest: each edge constraint independent -> prod d / prod g
+    par = list(range(n))
+    def f(x):
+        while par[x] != x: x = par[x]
+        return x
+    forest = True
+    for i, j in edges:
+        a, b = f(i), f(j)
+        if a == b: forest = False; break
+        par[a] = b
+    if forest:
+        return math.prod(ds) // math.prod(gcd(ds[i], ds[j]) for i, j in edges)
+    G = [1] * n
+    for i, j in edges:
+        g = gcd(ds[i], ds[j]); G[i] = math.lcm(G[i], g); G[j] = math.lcm(G[j], g)
+    mult = math.prod(ds[i] // G[i] for i in range(n))
+    need(math.prod(G) <= 3 * 10 ** 7, "group too large for brute force")
+    grids = np.meshgrid(*[np.arange(Gi, dtype=np.int64) for Gi in G], indexing='ij', sparse=True)
+    ok = np.ones([Gi for Gi in G], dtype=bool)
+    for i, j in edges:
+        g = gcd(ds[i], ds[j]); ok &= (grids[i] % g) == (grids[j] % g)
+    return mult * int(ok.sum())
 
-NW = 4
+def group_law(g):
+    ds = [order2(q) for q in g]; n = len(g); D = math.lcm(*ds)
+    law = {}
+    for mask in range(1, 1 << n):
+        A = [i for i in range(n) if mask >> i & 1]
+        pA = math.prod(Fraction(ds[i], g[i]) if i in A else 1 - Fraction(ds[i], g[i]) for i in range(n))
+        E = list(combinations(range(len(A)), 2)); dA = [ds[i] for i in A]
+        N = {}
+        for em in range(1 << len(E)):
+            N[em] = count_compat(dA, [E[k] for k in range(len(E)) if em >> k & 1])
+        tot = math.prod(dA)
+        for em in range(1 << len(E)):   # exact pattern prob via Moebius over supersets
+            c = 0
+            for sup in range(1 << len(E)):
+                if sup & em == em: c += (-1) ** bin(sup ^ em).count('1') * N[sup]
+            if c == 0: continue
+            comp = {(E[k][0], E[k][1]) for k in range(len(E)) if em >> k & 1}
+            U = 0
+            for r in range(1, len(A) + 1):
+                for S in combinations(range(len(A)), r):
+                    if all((a, b) in comp for a, b in combinations(S, 2)):
+                        U += (-1) ** (r + 1) * (D // math.lcm(*[dA[i] for i in S]))
+            y = 1 - Fraction(U, D); law[y] = law.get(y, 0) + pA * Fraction(c, tot)
+    p0 = math.prod(1 - Fraction(d, q) for q, d in zip(g, ds)); law[Fraction(1)] = law.get(Fraction(1), 0) + p0
+    need(sum(law.values()) == 1, f"group {g} mass")
+    need(sum(y * p for y, p in law.items()) == math.prod(Fraction(q - 1, q) for q in g), f"group {g} mean")
+    return law
 
-def group_product(factors, h, lmin):
-    z = np.array([1.0]); p = np.array([1.0])
-    for ys, ps in factors:
-        z = (z[:, None] * ys[None, :]).ravel(); p = (p[:, None] * ps[None, :]).ravel()
-        if len(z) > 4000:
-            z, p = merge(z, p, h, lmin)
-    return merge(z, p, h, lmin)
+class Grid:
+    """Law of Z (0 < Z <= 1) on a dense log grid: slot u <-> index i = top - u (i.e. log z ~ i*h),
+    slot holds mass P and first moment PZ of all atoms merged into it (merge = Jensen, any partition is valid).
+    Indices below `floor` are merged into the floor slot (linear region of the final map: lossless)."""
+    def __init__(s, h, lmin):
+        s.h = h; s.floor = math.floor(lmin / h)
+        s.P = np.array([1.0]); s.PZ = np.array([1.0]); s.base = 0   # slot k <-> index base + k
+    def _regrid(s, P, PZ, base):
+        m = P > 0
+        k = np.nonzero(m)[0]
+        z = PZ[m] / P[m]
+        i = np.floor(np.log(np.maximum(z, 1e-300)) / s.h).astype(np.int64)
+        i = np.maximum(i, s.floor)
+        nb = int(i.min()); i -= nb
+        s.P = np.bincount(i, weights=P[m]); s.PZ = np.bincount(i, weights=PZ[m]); s.base = nb
+    def mul(s, ys, ps):
+        ys = np.asarray(ys, dtype=np.float64); ps = np.asarray(ps, dtype=np.float64)
+        keep = ps > 0; ys = ys[keep]; ps = ps[keep]
+        ly = np.log(np.maximum(ys, 1e-300))
+        j = np.maximum(np.floor(ly / s.h).astype(np.int64), s.floor)
+        jb = int(j.min()); jj = j - jb
+        Q = np.bincount(jj, weights=ps); QY = np.bincount(jj, weights=ps * ys)   # factor pre-merged (Jensen)
+        nz = np.nonzero(Q)[0]
+        if len(nz) <= 64:
+            L = len(s.P) + len(Q) - 1
+            P = np.zeros(L); PZ = np.zeros(L)
+            for t in nz:
+                P[t:t + len(s.P)] += s.P * Q[t]; PZ[t:t + len(s.P)] += s.PZ * QY[t]
+        else:
+            P = np.convolve(s.P, Q); PZ = np.convolve(s.PZ, QY)
+        s._regrid(P, PZ, s.base + jb)
+    def regrid(s, h):
+        s.h = h; s.floor = math.floor(s.lmin_ / h) if hasattr(s, 'lmin_') else s.floor
+        s._regrid(s.P, s.PZ, s.base)
+    def atoms(s):
+        m = s.P > 0
+        return s.PZ[m] / s.P[m], s.P[m]
 
-def outer_merge(z1, p1, z2, p2, h, lmin):
-    # exact outer product, accumulated chunkwise into one fixed log grid (= one Jensen merge)
-    base_idx = math.floor(lmin / h)
-    nb = -base_idx + 2
-    P = np.zeros(nb); PZ = np.zeros(nb)
-    for i in range(0, len(z1), 500):
-        z = (z1[i:i+500, None] * z2[None, :]).ravel(); p = (p1[i:i+500, None] * p2[None, :]).ravel()
-        lz = np.log(np.maximum(z, 1e-300))
-        idx = np.floor(np.maximum(lz, lmin) / h).astype(np.int64) - base_idx
-        P += np.bincount(idx, weights=p, minlength=nb); PZ += np.bincount(idx, weights=p * z, minlength=nb)
-    m = P > 0
-    return PZ[m] / P[m], P[m]
-
-def evaluate(c, h=1e-4, infl=1e-10):
-    base, T0, clusters, coupled, frac, allp = check_structure(c)
-    log(f"structure OK: {len(allp)} primes, base {len(base)}, moduli {len(set(clusters)|set(coupled))}, "
-        f"pure {sum(map(len,clusters.values()))}, coupled {sum(map(len,coupled.values()))}, frac {len(frac)}")
-    vs, cs, agg, M0 = check_hist(c['hist_path'], c['hist_sha256'], base, T0)
-    log(f"histogram OK: {len(vs)} bins, mass/moments exact")
-    factors = []
-    meanerr = 0.0
-    for l in sorted(set(clusters) | set(coupled)):
-        ys, ps = cluster_dist(l, clusters.get(l, []), coupled.get(l, []))
-        expm = 1.0
-        for q in clusters.get(l, []) + [q for q, _ in coupled.get(l, [])]:
-            expm *= (1 - 1 / q)
-        meanerr = max(meanerr, abs(ps.sum() - 1), abs((ys * ps).sum() - expm))
-        factors.append((ys, ps))
-    for q, d in frac:
-        factors.append((np.array([1.0, 1.0 - 1.0 / d]), np.array([1.0 - d / q, d / q])))
-    log(f"factor distributions built ({len(factors)}); max mass/mean deviation {meanerr:.2e}")
-    need(meanerr < 1e-12, "cluster DP mass/mean check failed")
+def evaluate(c, histdir, hf=3e-6, hc=2e-5, infl=1e-9, quick_struct=None, ftail=0.03):
+    base, T0, cl, cp, fr, gr, allp = quick_struct or structure(c)
+    log(f"structure OK: {len(allp)} primes; base {len(base)}, moduli {len(set(cl)|set(cp))}, "
+        f"pure {sum(map(len, cl.values()))}, coupled {sum(map(len, cp.values()))}, frac {len(fr)}, groups {len(gr)}")
+    vs, w, wagg = histogram(os.path.join(histdir, c['hist']), c['hist_sha256'], base, T0)
+    log(f"histogram OK: {len(vs)} bins, sha/mass/moment1/moment2 exact")
     lam = np.nextafter(np.nextafter(math.log(2), 0), 0)
-    K = 1.0
-    for q in allp:
-        K *= q / (q - 1)
-    K /= lam
-    amax = K * vs.max() / T0
-    lmin = math.log(0.5 / amax) - 1e-6
-    log(f"K={K:.6f}, linear-region cutoff log z < {lmin:.4f}")
-    groups = [factors[i::NW] for i in range(NW)]
-    from multiprocessing import Pool
-    with Pool(NW) as pool:
-        parts = pool.starmap(group_product, [(g, h, lmin) for g in groups])
-    z, p = parts[0]
-    for z2, p2 in parts[1:]:
-        z, p = outer_merge(z, p, z2, p2, h, lmin)
-    log(f"product distribution: {len(z)} atoms, mass {p.sum():.15f}")
-    # final sum
+    Kc = math.prod(Fraction(q, q - 1) for q in allp)
+    Kc = float(Kc) * (1 + 1e-15) / lam
+    amax = Kc * vs.max() / T0
+    lmin = math.log(0.5 / amax) - 1e-9   # below this every final term is linear -> merging lossless
+    # frac/group phase: tail far below the bulk is merged into one floor slot (a valid Jensen merge)
+    mlog = sum(d / q * math.log1p(-1.0 / d) for q, d in fr)
+    G = Grid(hf, max(lmin, mlog - ftail)); G.lmin_ = lmin
+    for q, d in fr:
+        G.mul([1.0, 1.0 - 1.0 / d], [1.0 - d / q, d / q])
+    log(f"frac units done: {len(G.P)} atoms, mass {G.P.sum():.16f}; mass merged into tail floor slot {G.P[0]:.3e}")
+    G.regrid(hc)
+    for g in gr:
+        law = group_law(g); ks = sorted(law)
+        G.mul([float(k) for k in ks], [float(law[k]) for k in ks])
+    log(f"orbit groups done (exact laws, mass/mean checked): {len(G.P)} atoms")
+    for l in sorted(set(cl) | set(cp)):
+        law = cluster_law(l, cl.get(l, []), cp.get(l, [])); ks = sorted(law)
+        G.mul([float(k) for k in ks], [float(law[k]) for k in ks])
+    z, p = G.atoms()
+    log(f"clusters done: {len(z)} atoms, mass {p.sum():.16f}")
+    lost = max(0.0, 1.0 - p.sum())
     o = np.argsort(z); z = z[o]; p = p[o]
-    cpz = np.concatenate([[0.0], np.cumsum(p * z)])
-    cp = np.concatenate([[0.0], np.cumsum(p)])
-    a = K * vs / T0                 # min(1/2, a z)
-    zstar = np.where(a > 0, 0.5 / np.where(a > 0, a, 1), np.inf)
-    j = np.searchsorted(z, zstar, side='left')
-    termv = a * cpz[j] + 0.5 * (cp[-1] - cp[j])
-    S = 0.0
-    w = np.array([float(Fraction(n, M0)) for n in cs])
-    S = math.fsum((w * termv).tolist())
-    if agg is not None:
-        S += float(Fraction(agg[1], M0)) * 0.5
+    cpz = np.concatenate([[0.0], np.cumsum(p * z)]); cpm = np.concatenate([[0.0], np.cumsum(p)])
+    a = Kc * vs / T0
+    zs = np.where(a > 0, 0.5 / np.maximum(a, 1e-300), np.inf)
+    j = np.searchsorted(z, zs, side='left')
+    term = a * cpz[j] + 0.5 * (cpm[-1] - cpm[j])
+    S = math.fsum((w * term).tolist()) + 0.5 * wagg + 0.5 * lost
     S *= (1 + infl)
-    log(f"rigorous-ish upper sum S <= {S:.13f} (h={h}, inflation {infl})")
+    log(f"S <= {S:.13f}  (hf={hf}, hc={hc}, relative inflation {infl}, lost mass {lost:.2e})")
     return S
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('cert'); ap.add_argument('--h', type=float, default=1e-4)
-    ap.add_argument('--histdir', default='..')
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument('cert'); ap.add_argument('--histdir', default='..')
+    ap.add_argument('--hf', type=float, default=3e-6); ap.add_argument('--hc', type=float, default=2e-5)
     ap.add_argument('--claim', default=None)
     a = ap.parse_args()
     c = json.load(open(a.cert))
-    import os
-    c['hist_path'] = os.path.join(a.histdir, c['hist'])
     try:
-        S = evaluate(c, a.h)
-        claim = float(a.claim or c['claimed_bound'])
-        need(S < claim, f"claimed bound {claim} not > S={S:.13f}")
-        print(f"ACCEPT: S <= {S:.13f} < claim {claim}; SOTA 0.489439341500339 margin {0.489439341500339-S:.6e}", flush=True)
+        S = evaluate(c, a.histdir, a.hf, a.hc)
+        claim = Fraction(a.claim or c['claimed_bound'])
+        need(Fraction(S) < claim, f"claimed bound {float(claim)} not > S={S:.13f}")
+        print(f"ACCEPT: S <= {S:.13f} < claim {float(claim)}; SOTA 0.489439341500339 margin {0.489439341500339 - S:.6e}", flush=True)
     except Reject as e:
-        print(f"REJECT: {e}", flush=True)
-        sys.exit(1)
+        print(f"REJECT: {e}", flush=True); sys.exit(1)
 
 if __name__ == '__main__':
     main()

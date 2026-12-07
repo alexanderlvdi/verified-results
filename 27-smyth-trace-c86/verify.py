@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone pure-stdlib verifier for 27-smyth-trace-c86 (C_86 >= 450556169/250000000 = 1.802224676).
+"""Standalone pure-stdlib verifier for 27-smyth-trace-c86 (C_86 >= 3604449361/2000000000 = 1.8022246805).
 
 Runs exact Fraction Layer-A checks on cert/final.cert & cert/final.json (14 base + 5 extra
 polys, 8,680 strictly increasing nodes, 8,678 nonnegative masses, tail exponent B < 8,
@@ -73,7 +73,7 @@ def layer_a_exact(base_text, spec):
     assert min(masses) >= 0 and sum(masses) == s and s > 0
 
     target = Fr(spec["target"])
-    assert target > SOTA and target == Fr(450556169, 250000000)
+    assert target > SOTA and target == Fr(3604449361, 2000000000)
     seen = {co for _w, co in polys}
     for q in spec["added"]:
         co = list(q["coefficients"])
