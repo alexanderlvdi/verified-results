@@ -91,7 +91,7 @@ def main():
 
     mm_specs = [
         ("schemes/4x11x16_m477_Z.json", (4, 11, 16), 477, 480),
-        ("schemes/4x11x13_m400_Z.json", (4, 11, 13), 400, 401),
+        ("schemes/4x11x13_m399_Z.json", (4, 11, 13), 399, 401),
     ]
     loaded_mm = {}
     for rel, dims, exp_r, sota_r in mm_specs:
@@ -111,6 +111,7 @@ def main():
         ("schemes/Z_gt6_6_r107.txt", 6, 6, 107),
         ("schemes/Z_gt6_7_r125.txt", 6, 7, 125),
         ("schemes/Z_gt6_8_r142.txt", 6, 8, 142),
+        ("schemes/Z_gt7_2_r48.txt", 7, 2, 48),
         ("schemes/Z_gt7_3_r71.txt", 7, 3, 71),
     ]
     loaded_gt = {}
