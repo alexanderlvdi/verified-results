@@ -480,7 +480,16 @@ a3cc57093d45001efe3b2b5a5834a47731815e6b3bb6279bf6eff4747141804c  ./44-quantum-a
 44c457af86cc270961902f4f6b8cee59e498299eae35e2f9ed62930de07daa18  ./44-quantum-atq-suite-gf210/summary.json
 1c7546fe733a8908eca5b0490a9d52ab40bd13ea017b8057f8b154925e180c71  ./44-quantum-atq-suite-gf210/verify.py
 cae55b62f2d080e08f87b481c54e81fb483f487decef36a769538ba8f514b5f2  ./44-quantum-atq-suite-gf210/VERIFY_TRANSCRIPT.txt
+81895be4f35eeda5ce73955590e195d05118297c5fa69868b7d6364e7f37f555  ./45-prefixgpt-exact-sat-refutation/adders/sol_16_5_31.json
+209b90fecc826b02a237c0b00c2ad2b8ad6490f8728882d6904cdb36a51d4897  ./45-prefixgpt-exact-sat-refutation/adders/sol_24_6_45.json
+881d1cd8ed06a1f49fc554d991494de6be6ea8151228e394d1ffd183785ace49  ./45-prefixgpt-exact-sat-refutation/adders/sol_48_7_102.json
+5fd40a20e6c961abb9dfb8cd3cd4dbbb419d9798f3b17a8a443bae2ae3254307  ./45-prefixgpt-exact-sat-refutation/paper.pdf
+8b19ad86747834a47ebb32f3d62f745642f41caa88ee56558f9616c35629a537  ./45-prefixgpt-exact-sat-refutation/paper.tex
+dd304de99e85346e6d472909015d9556efe46ce1a785016686c2725ef5bece13  ./45-prefixgpt-exact-sat-refutation/README.md
+a01773ba3f72eb1ec1703bea9a9cf772b0ecd67fababbf2ce42f665b812fa9c4  ./45-prefixgpt-exact-sat-refutation/SHA256SUMS
+b1e750d8d6215565bd2afdb054058797ade4250f5df4129be4aabfb0408cf7e6  ./45-prefixgpt-exact-sat-refutation/verify.py
+05c2676d597cc0e07e4f35cf7f4e70b30591bbad44de3e55399c914cc68332ad  ./45-prefixgpt-exact-sat-refutation/VERIFY_TRANSCRIPT.txt
 e0a227f71f02b6d830dc60424e31d641ba7f07ecfe25919a09270e0be676c583  ./.gitignore
-d7e354c94a7d7180ac7a3961fc340253302536f99efa132f3fe4aa87bc1c277f  ./README.md
+e6b0680a58629aa30333f372659dc9b462b7a48e9250334334669dc0eaf6d384  ./README.md
 8cbda80601f91e3d8da7e8bc94b83ea509ecc5c928066f30d956bed09de4a0ab  ./requirements.txt
 c8872030355e18c8db0acd9c0b4ae3182a41e0fda3d7baa3b439dcdc7da919f5  ./verify_all.sh

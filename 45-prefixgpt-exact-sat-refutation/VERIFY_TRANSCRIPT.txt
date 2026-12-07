@@ -1,0 +1,14 @@
+SHA256SUMS: OK
+PASS WITNESS adders/sol_16_5_31.json: n=16 size=31 depth=5 SAT_miter=UNSAT(2^32)
+PASS WITNESS adders/sol_24_6_45.json: n=24 size=45 depth=6 SAT_miter=UNSAT(2^48)
+PASS WITNESS adders/sol_48_7_102.json: n=48 size=102 depth=7 SAT_miter=UNSAT(2^96)
+PASS NEGATIVE NC1_drop_col0: rejected (Missing col-0 cell (47,0))
+PASS NEGATIVE NC2_illegal_partner: rejected (Illegal missing right partner)
+PASS NEGATIVE NC3_depth_over_5: rejected (Depth exceeded bound 5: ok=True d=16)
+PASS NEGATIVE NC4_overlap16_31_is_SAT: rejected (Expected UNSAT for overlap_dag(16,5,31))
+PASS NEGATIVE NC5_broken_miter: rejected ((46, 0))
+PASS NEGATIVE NC6_missing_diag: rejected (Missing diagonal cell (15,15))
+PASS UNSAT overlap_dag(16, d<=5, s<=30): UNSAT in 0.30s
+PASS UNSAT overlap_dag(24, d<=6, s<=44): UNSAT in 3.80s
+PASS UNSAT cell_map(48, d<=7, s<=101): UNSAT in 25.45s
+ALL_PASS elapsed=30.25s

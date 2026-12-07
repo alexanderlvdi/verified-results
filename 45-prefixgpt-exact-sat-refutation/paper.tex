@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\title{\textbf{Exact SAT Refutation of PrefixGPT Table~1 $(48,7)$ and Unconditional Overlapping-DAG Optimality Certificates}}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+
+\begin{abstract}
+We present two exact Boolean satisfiability (SAT) results for parallel prefix adder circuits. First, under the exact \texttt{cell\_map} legality specification and 1-indexed depth rules of \texttt{PrefixGPT} (Ding et al., AAAI 2026, \texttt{arXiv:2511.19472v2}), we prove via \texttt{Cadical195} that $\mathrm{cell\_map}(48, d \le 7, \mathrm{size} \le 101)$ is unsatisfiable (UNSAT) and exhibit a verified minimum-size witness of $\mathrm{size} = 102$ (\texttt{sol\_48\_7\_102.json}). This strictly refutes the $(48\text{-bit}, d=7)$ Table~1 entries $94$ (\texttt{Ko.}) and $98$ (\texttt{Br.}) reported in~\cite{ding2025}, establishing $102$ as the exact minimum within \texttt{PrefixGPT}'s circuit model. Second, we generalize exact SAT bounds from the restricted non-overlapping \texttt{cell\_map} grammar to arbitrary overlapping idempotent associative prefix DAGs (\texttt{overlap\_dag}), proving that $\mathrm{overlap\_dag}(16, d \le 5, \mathrm{size} \le 30)$ and $\mathrm{overlap\_dag}(24, d \le 6, \mathrm{size} \le 44)$ are UNSAT. Together with verified witnesses of sizes $31$ and $45$, this certifies $31$ and $45$ as unconditional global minima across all overlapping idempotent prefix topologies.
+\end{abstract}
+
+\noindent\textit{Disclosure:} Prepared with AI assistance and independently verified.
+
+\section{Summary of Exact Bounds and Refutations}
+In parallel prefix addition on $n$ bits, each internal prefix node $(x, y)$ ($0 \le y < x < n$) computes the associative group generate-propagate prefix across indices $[y, x]$ starting from diagonal leaves $(x, x)$ at level $1$. Standard ML/RL benchmarks such as \texttt{PrefixGPT}~\cite{ding2025} and \texttt{ArithTree}~\cite{lai2024} encode designs as lower-triangular Boolean matrices $C \in \{0,1\}^{n \times n}$ (\texttt{cell\_map}) obeying non-overlapping right-split legality: if $(x, y)$ is active ($C_{x,y}=1$) with right-most predecessor $k = \min\{m > y : C_{x,m}=1\}$, then $C_{k-1,y}=1$ is required, restricting every node to a unique partition $[y, x] = [y, k-1] \sqcup [k, x]$.
+
+We also study the strictly larger class \texttt{overlap\_dag} of arbitrary overlapping idempotent associative DAGs, where an active interval $(x, y)$ may be formed from any overlapping pair $(x, k)$ and $(m, y)$ satisfying $y < k \le m + 1 \le x$, with depth $L(x, y) = \max(L(x, k), L(m, y)) + 1$. Table~\ref{tab:bounds} summarizes all three SAT-certified optimality results.
+
+\begin{table}[h]
+\centering
+\caption{Exact SAT optimality bounds and refutation certificates.}
+\label{tab:bounds}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrlcll@{}}
+\toprule
+Bits $n$ & Depth $d$ & Model Class & Min Size & Prior Literature Status & SAT Certificate \\
+\midrule
+16 & 5 & Arbitrary Overlapping DAG & \textbf{31} & \texttt{PrefixGPT} / \texttt{ArithTree} ($31$ in \texttt{cell\_map}) & \texttt{overlap\_dag(16,5,30)} UNSAT \\
+24 & 6 & Arbitrary Overlapping DAG & \textbf{45} & \texttt{PrefixGPT} / \texttt{ArithTree} ($45$ in \texttt{cell\_map}) & \texttt{overlap\_dag(24,6,44)} UNSAT \\
+48 & 7 & \texttt{cell\_map} (\texttt{PrefixGPT} spec) & \textbf{102} & \texttt{PrefixGPT} Table~1 reports $94$ (\texttt{Ko.}), $98$ (\texttt{Br.}) & \texttt{cell\_map(48,7,101)} UNSAT (refutes $94,98$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{SAT Formulations}
+\subsection{Exact \texttt{cell\_map} Encoding ($n=48, d=7$)}
+To verify \texttt{PrefixGPT}~\cite{ding2025} Table~1 directly against its released validation rules (\texttt{check\_legal} and \texttt{count\_level} in \texttt{Mightlaus/PrefixGPT-AAAI26}), we introduce Boolean existence variables $C_{x,y}$ and monotone depth indicator variables $L_{x,y,\ell}$ meaning $\mathrm{level}(x,y) \le \ell$ for $0 \le y \le x < n$ and $1 \le \ell \le d$:
+\begin{itemize}
+  \item Boundary and monotonicity constraints: $C_{x,x} = 1$, $L_{x,x,1} = 1$, $C_{x,0} = 1$, $L_{x,y,\ell} \to L_{x,y,\ell+1}$, and $C_{x,y} \to L_{x,y,d}$.
+  \item Non-overlapping right-most predecessor selection: for each off-diagonal $(x,y)$ and split point $k \in \{y+1,\dots,x\}$, auxiliary literal $p_{x,y,k}$ enforces $C_{x,k} = 1$ and $\bigwedge_{m=y+1}^{k-1} \neg C_{x,m}$, together with $C_{x,y} \to \bigvee_{k=y+1}^x p_{x,y,k}$ and
+  \[
+  (C_{x,y} \wedge p_{x,y,k}) \implies C_{k-1,y}, \qquad (C_{x,y} \wedge p_{x,y,k} \wedge L_{x,y,\ell}) \implies \bigl(L_{x,k,\ell-1} \wedge L_{k-1,y,\ell-1}\bigr).
+  \]
+  \item Cardinality bound: a Totalizer cardinality network constrains $\sum_{0 \le y < x < n} C_{x,y} \le S$.
+\end{itemize}
+For $n=48$, $d=7$, and $S=101$, \texttt{Kissat404} (cross-checked identically with \texttt{Cadical195}) returns UNSAT, proving that no valid \texttt{cell\_map} of depth at most $7$ exists with size $\le 101$ (in particular refuting both $94$ and $98$). Witness \texttt{sol\_48\_7\_102.json} attains size $102$ at depth $7$.
+
+\subsection{Overlapping Idempotent DAG Encoding (\texttt{overlap\_dag})}
+Replacing $p_{x,y,k}$ with overlap variables $s_{x,y,k,m}$ for all pairs $(k, m)$ satisfying $y < k \le m+1 \le x$ removes the non-overlapping partition restriction:
+\begin{gather*}
+s_{x,y,k,m} \implies \bigl(C_{x,k} \wedge C_{m,y}\bigr), \qquad C_{x,y} \implies \bigvee_{y < k \le m+1 \le x} s_{x,y,k,m}, \\
+\bigl(s_{x,y,k,m} \wedge L_{x,y,\ell}\bigr) \implies \bigl(L_{x,k,\ell-1} \wedge L_{m,y,\ell-1}\bigr).
+\end{gather*}
+Because any valid idempotent prefix operator on $[y,x]$ combines two prefix intervals whose union covers $[y,x]$ without gaps, any optimal idempotent prefix DAG (even allowing arbitrary overlap) is captured by this encoding. UNSAT certificates for $(16,5,30)$ and $(24,6,44)$ confirm that allowing overlaps cannot reduce sizes below $31$ and $45$.
+
+\section{Standalone Verification}
+The Python~3 verifier (\texttt{verify.py}, using \texttt{python-sat}) checks:
+\begin{enumerate}
+  \item \texttt{SHA256SUMS} integrity across all package files;
+  \item Exact \texttt{cell\_map} legality and depth $(sz, d)$ on \texttt{sol\_16\_5\_31.json}, \texttt{sol\_24\_6\_45.json}, and \texttt{sol\_48\_7\_102.json}, plus full $2^{2n}$-input \texttt{Cadical195} bit-blasted SAT equivalence miters against ripple-carry addition (including carry-out);
+  \item Exact \texttt{Kissat404} UNSAT proofs for \texttt{overlap\_dag(16,5,30)}, \texttt{overlap\_dag(24,6,44)}, and \texttt{cell\_map(48,7,101)};
+  \item Rejection of $6/6$ planted negative controls (dropped column-0 cell, illegal partner, depth $>5$, SAT threshold $31$ for $(16,5)$, broken miter, and missing diagonal cell).
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{ding2025}
+R.~Ding, X.~Ning, U.~Schlichtmann, and W.~Qian,
+``PrefixGPT: Prefix Adder Optimization by a Generative Pre-trained Transformer,''
+\href{https://arxiv.org/abs/2511.19472}{arXiv:2511.19472v2} (2025).
+
+\bibitem{lai2024}
+Y.~Lai, J.~Liu, D.~Z.~Pan, and P.~Luo,
+``Scalable and Effective Arithmetic Tree Generation for Adder and Multiplier Designs,''
+\href{https://arxiv.org/abs/2405.06758}{arXiv:2405.06758v1} (2024).
+\end{thebibliography}
+
+\end{document}
