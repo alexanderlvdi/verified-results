@@ -3,6 +3,8 @@
 > **Preprint:** [paper.tex](paper.tex), [paper.pdf](paper.pdf)
 >
 > **Companion Multi-CCZ Factories:** See [`60-magic-distill-ccz-d6`](../60-magic-distill-ccz-d6/) for our $`d_Z = 6`$ $\mathrm{CCZ}^{\otimes 3}$ (`[[346, 9, 6]]`, $115.33\,T/\mathrm{CCZ}$) and $\mathrm{CCZ}^{\otimes 4}$ (`[[446, 12, 6]]`, $111.50\,T/\mathrm{CCZ}$) factories (`59` remains smallest for $k=6, N=29$ and $`d_Z \in \{7, 8\}`$).
+>
+> **Companion Distance-7 Pure-$T$ Factories:** See [`63-magic-distill-d7-t3-t4`](../63-magic-distill-d7-t3-t4/) for $`d_Z = 7`$ pure-$T^{\otimes 3}$ (`[[207, 3, 7]]`, `N=39`, `69.00 T/state`) and $T^{\otimes 4}$ (`[[248, 4, 7]]`, `N=38`, `62.00 T/state`).
 
 **Author:** Alexander LaVerdi
 

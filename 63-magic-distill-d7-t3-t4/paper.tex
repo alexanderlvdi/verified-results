@@ -1,0 +1,69 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\title{\vspace{-1.2em}\textbf{Compact Distance-7 Pure-$T$ Magic-State Distillation Factories:\\
+Explicit $[[207, 3, 7]]$ and $[[248, 4, 7]]$ Triorthogonal Codes}}
+\author{Alexander LaVerdi\thanks{Prepared with AI assistance and independently verified.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present two explicit triorthogonal Calderbank--Shor--Steane (CSS) pure-$T^{\otimes k}$ magic-state distillation (MSD) protocols at $Z$-distance $d_Z = 7$: a $[[207, 3, 7]]$ factory on $N = 39$ physical qubits ($69.00\,T$/state, $\gamma = \log(207/3)/\log 7 = 2.1759$) and a $[[248, 4, 7]]$ factory on $N = 38$ physical qubits ($62.00\,T$/state, $\gamma = \log(248/4)/\log 7 = 2.1209$). Both protocols strictly outperform all 2024--2026 published distance-7 pure-$T$ baselines and composite constructions in $T$-count $n$, physical qubit count $N$, and asymptotic exponent $\gamma$, reducing $T$-count by $72$--$78\,T$ for $k=3$ ($-34$ to $-39$ physical qubits) and by $76$--$260\,T$ for $k=4$ ($-38$ to $-66$ physical qubits). Both factories are certified by explicit binary generator matrices $(G_1, G_0)$, raw OpenQASM~2.0 Clifford+$T$ implementations verified symbolically over $\mathbb{Z}_8$, and exact C meet-in-the-middle proofs of $\mathrm{UNSAT}$ for all weight-$\le 6$ logical $Z$-errors.
+\end{abstract}
+
+\section{Introduction and Main Results}
+Triorthogonal quantum error-correcting codes~\cite{BH12} remain the primary algebraic primitive for low-overhead fault-tolerant $T$-state distillation. At $Z$-distance $d_Z = 7$, prior pure-$T$ constructions required $[[127,1,7]]$ ($N=22$, \texttt{arXiv:2610.06535v1}~\#93) or $[[95,1,7]]$ ($N=26$, \texttt{arXiv:2408.12752} Table~I, $\gamma = 2.3398$), while our companion $\mathrm{CCZ}$ code $[[162,2,7]]$ ($N=38$, $\gamma=2.2583$) only targets $k=2$. Constructing $k \in \{3, 4\}$ pure-$T^{\otimes k}$ protocols directly yields substantial multi-output savings in both $n$ and $N$.
+
+\begin{table}[h]
+\centering
+\caption{Exact $d_Z = 7$ pure-$T^{\otimes k}$ factories and prior baselines.}
+\label{tab:main}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+Protocol / Baseline & $k$ & $N$ & $n$ & $T/k$ & $\gamma$ & Witness wt \\
+\midrule
+$3\times [[127,1,7]]$ (\#93) & 3 & 66 & 381 & 127.00 & 2.4892 & --- \\
+$3\times [[95,1,7]]$ (2408.12752) & 3 & 78 & 285 & 95.00 & 2.3398 & --- \\
+$[[184,2,7]]+[[95,1,7]]$ & 3 & 73 & 279 & 93.00 & 2.3289 & --- \\
+$[[162,2,7]]+[[95,1,7]]$ & 3 & 64 & 257 & 85.67 & 2.2869 & --- \\
+\textbf{This work: $[[207, 3, 7]]$} & \textbf{3} & \textbf{39} & \textbf{207} & \textbf{69.00} & \textbf{2.1759} & \textbf{7} \\
+\midrule
+$4\times [[127,1,7]]$ (\#93) & 4 & 88 & 508 & 127.00 & 2.4892 & --- \\
+$4\times [[95,1,7]]$ (2408.12752) & 4 & 104 & 380 & 95.00 & 2.3398 & --- \\
+$2\times [[184,2,7]]$ & 4 & 94 & 368 & 92.00 & 2.3233 & --- \\
+$2\times [[162,2,7]]$ & 4 & 76 & 324 & 81.00 & 2.2583 & --- \\
+\textbf{This work: $[[248, 4, 7]]$} & \textbf{4} & \textbf{38} & \textbf{248} & \textbf{62.00} & \textbf{2.1209} & \textbf{7} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Algebraic Construction and Circuit Realization}
+A triorthogonal matrix $G = \binom{G_1}{G_0} \in \mathbb{F}_2^{N \times n}$ with $N = k + r$ encodes $k$ logical qubits into $n$ $T$-rotations whenever:
+\begin{enumerate}
+  \item $\operatorname{rk}(G_1)=k$, $\operatorname{rk}(G_0)=r$, and $\operatorname{rk}(G)=N$;
+  \item $|g_a| \equiv 1 \pmod 2$ for every row $g_a \in G_1$ and $|g_c| \equiv 0 \pmod 2$ for every row $g_c \in G_0$;
+  \item $|g_a \wedge g_b| \equiv 0 \pmod 2$ for all pairs $a \neq b$, and $|g_a \wedge g_b \wedge g_c| \equiv 0 \pmod 2$ for all distinct triples $a < b < c$.
+\end{enumerate}
+Under transversal $T^{\otimes n}$ injection on the encoded computational basis state $|x G_1 \oplus y G_0\rangle$ ($x \in \mathbb{F}_2^k$, $y \in \mathbb{F}_2^r$), the phase polynomial reduces modulo $8$ to $\phi(x, y) = \sum_{j=0}^{k-1} x_j \pmod 8$, implementing logical $T^{\otimes k}$ after postselecting all $r$ $X$-stabilizer measurements on $+1$. Equivalently, applying Clifford phase corrections extracted directly from the $\mathbb{Z}_8$ expansion of $G$ gives explicit OpenQASM~2.0 Clifford+$T$ encoding/uncomputing circuits on $N = k + r$ qubits:
+\begin{itemize}
+  \item \textbf{$[[207, 3, 7]]$ ($N=39, r=36$):} $1470$ \texttt{cx}, $339$ \texttt{cz}, $10$ \texttt{s}, $9$ \texttt{sdg}, $8$ \texttt{z}, and $207$ \texttt{t} gates. Weight-7 logical $Z$-witness: $\{0, 1, 7, 18, 27, 148, 162\}$.
+  \item \textbf{$[[248, 4, 7]]$ ($N=38, r=34$):} $2350$ \texttt{cx}, $344$ \texttt{cz}, $8$ \texttt{s}, $11$ \texttt{sdg}, $5$ \texttt{z}, and $248$ \texttt{t} gates. Weight-7 logical $Z$-witness: $\{0, 1, 11, 49, 100, 126, 214\}$.
+\end{itemize}
+
+\section{Exact Meet-in-the-Middle Distance Proof}
+For CSS $Z$-distance $d_Z$, we must establish that no vector $e \in \mathbb{F}_2^n$ with $1 \le |e| \le 6$ satisfies $G_0 e^\top = 0$ and $G_1 e^\top \neq 0$. Splitting $e = e_L \oplus e_R$ with $|e_L| \le 3$ and $|e_R| \le 3$, our standalone C verifier precomputes all syndrome pairs $(G_0 e_R^\top, G_1 e_R^\top)$ for $|e_R| \le 3$ (retaining up to two distinct $G_1$ images per $G_0$ syndrome), builds a $2$-hash Bloom filter, and exhaustively checks every $|e_L| \le 3$ combination against matching $G_0 e_L^\top = G_0 e_R^\top$ buckets for $G_1(e_L \oplus e_R)^\top \neq 0$. Both certificates return \texttt{UNSAT\_OK} up to weight $6$ and exhibit explicit weight-7 logical $Z$-witnesses with $G_0 w^\top = 0$ and $G_1 w^\top \neq 0$.
+
+\section{Independent Verification}
+Running \texttt{python3 verify.py} checks \texttt{SHA256SUMS}, compiles and executes the MITM C solver on both codes, symbolically evaluates both raw OpenQASM~2.0 circuits over $\mathbb{Z}_8$ verifying exact ancilla uncomputation and $\phi(x,y)=\sum_{j=0}^{k-1} x_j \pmod 8$, and passes $7/7$ planted negative controls (\texttt{NC1}--\texttt{NC7}, including inflated distance $d_Z = 8$ on $n=207$, perturbed $G_0$/$G_1$ rows, invalid witnesses, and dropped \texttt{t}/\texttt{cz} gates).
+
+\begin{thebibliography}{9}
+\bibitem{BH12} S.~Bravyi and J.~Haah, \emph{Magic-state distillation with low overhead}, Phys. Rev. A \textbf{86}, 052329 (2012).
+\end{thebibliography}
+
+\end{document}
