@@ -1,0 +1,13 @@
+SHA256SUMS: OK (5 files)
+rows 189 distinct 189 nonzero True
+MAIN gf2_12_T189.txt vs prior 195             T=189 P=0x1053 ACCEPT T=189 < sota 195; signature exact; residual S/CZ Clifford (+65536 sampled states) [PASS] 0.8s
+MAIN gf2_12_T189.txt vs published 243         T=189 P=0x1053 ACCEPT T=189 < sota 243; signature exact; residual S/CZ Clifford (+65536 sampled states) [PASS] 0.6s
+NC1 parity bitflip                            T=189 P=0x1053 REJECT signature mismatch (deg1) [PASS] 0.0s
+NC2 dropped T row                             T=188 P=0x1053 REJECT signature mismatch (deg1) [PASS] 0.0s
+NC3 duplicated row                            T=190 P=0x1053 REJECT signature mismatch (deg1) [PASS] 0.0s
+NC4 wrong irreducible 0x1009                  T=189 P=0x1009 REJECT signature mismatch (deg3) [PASS] 0.0s
+NC5 reducible P 0x1001                        T=189 P=0x1001 REJECT P reducible [PASS] 0.0s
+NC6 x0<->z0 swap                              T=189 P=0x1053 REJECT signature mismatch (deg3) [PASS] 0.0s
+NC7 replaced row                              T=189 P=0x1053 REJECT signature mismatch (deg1) [PASS] 0.0s
+NC8 sub-SOTA threshold: T vs 189              T=189 P=0x1053 REJECT T=189 not < sota 189 [PASS] 0.6s
+ALL_CONTROLS_AS_EXPECTED total 2.0s

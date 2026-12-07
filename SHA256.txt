@@ -321,8 +321,8 @@ ae56df3097c51b90445ecdce1c211a5fd565553ef087b2005029cb6adeaebb7e  ./30-quantum-g
 a846deef460dd093fe34b0846173662cecea46980db2b990a6cdabb34e9b99b9  ./30-quantum-gf2m-tcount/circuits/gf2_8_T113.qasm
 26bbbe0a4789f6de9de7e96533cc09be5f6e43c18b7ba69ad144a2dc934bdcf2  ./30-quantum-gf2m-tcount/paper.pdf
 03dfeac5c71a763b8c4b2f9873d7959b32d348a249cfdd46634ee3484b4460da  ./30-quantum-gf2m-tcount/paper.tex
-008da239fb7a685416ed7381e513561ae33c19f880311d60765af6277abd3c16  ./30-quantum-gf2m-tcount/README.md
-ba1508e766391e0c21677d3513beaa8bb963f55bef78028a98ebf6cb835b2a77  ./30-quantum-gf2m-tcount/SHA256SUMS
+489d74f6e47975b62c697c6a1a746b5040eb94a5f0ad2ed8e3cc76d8ceed54da  ./30-quantum-gf2m-tcount/README.md
+479e0b139542660cadd5b648c56977c0d89e44d3417cc0232714f4ef82c3b160  ./30-quantum-gf2m-tcount/SHA256SUMS
 d8647015e718856d541c0594e6171ff943f1a628b18a61c4ada3f293eabc3caa  ./30-quantum-gf2m-tcount/VARTODD_ISSUE_DRAFT.md
 7c4cf89adc7f5d3dddfa3ec00976927ee32f3961290227f554411e8bba3cb6d3  ./30-quantum-gf2m-tcount/verify.py
 6e0559abc810225a3dda09b138ef5ca59b477b01807235cb3dddbcd003c0ecfa  ./30-quantum-gf2m-tcount/verify_transcript.txt
@@ -724,7 +724,14 @@ ef1c1f962cf90db7917fb0fb38b2d3fbaa0885de258681e065c37a34e87ecfb5  ./61-magic-dis
 082e445cf60d262f6644790c8f3191f753a436d95ce1b181907dfda3e5386916  ./61-magic-distill-non-triply-even/SHA256SUMS
 41efc048b2dcc5263f1f51f7d5d73760d5b2fca170791f02d1d7af243b80bc15  ./61-magic-distill-non-triply-even/verify.py
 07dd2714f7ceea42f17676ebb19438232b337d77c0baab7df7f53f904a04564e  ./61-magic-distill-non-triply-even/VERIFY_TRANSCRIPT.txt
+9900c56bef5db3d5b11f14b144b606ebc266570685d4be2a68e41a69bda47661  ./62-quantum-gf212-t189/gf2_12_T189.txt
+bb03ceafbbf26567d9ceea03d76b1a43fc66b64c43a46fc543583662a1f84582  ./62-quantum-gf212-t189/paper.pdf
+605aabcdbfa10b5e4683e5288f9eb4daa0479ad72115d5534fd182885d6c6be0  ./62-quantum-gf212-t189/paper.tex
+760addca0d7e603ed4b76830c6f9af3a99a66de3240af71c6c579ef414d88573  ./62-quantum-gf212-t189/README.md
+37512cb91859206480f041dba5e5adf2d4164d585c5f74f3e30827b2be22b431  ./62-quantum-gf212-t189/SHA256SUMS
+dd99073f7bd8bd27188a32b2cbb01ad2a248829e5e8c6ffef94975b8d3c1d424  ./62-quantum-gf212-t189/verify.py
+d0a32da4031887bba27d29003905c49b9a37ccca9f39e13ba4fd7d56ad951891  ./62-quantum-gf212-t189/VERIFY_TRANSCRIPT.txt
 e0a227f71f02b6d830dc60424e31d641ba7f07ecfe25919a09270e0be676c583  ./.gitignore
-3e917dbba109ebab0a0da93792a8070f83852d47e603181c7a7aa84480364d9b  ./README.md
+c94e2c682b6320f6a02accca2d64788b6a74b737f7e48478c12fb3d8aeca5de5  ./README.md
 8cbda80601f91e3d8da7e8bc94b83ea509ecc5c928066f30d956bed09de4a0ab  ./requirements.txt
 c8872030355e18c8db0acd9c0b4ae3182a41e0fda3d7baa3b439dcdc7da919f5  ./verify_all.sh

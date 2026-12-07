@@ -1,0 +1,58 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=0.8in}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Ancilla-Free Multiplication in $\mathrm{GF}(2^{12})$ with $189$ $T$-Gates}
+\author{Alexander LaVerdi}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+
+\begin{abstract}
+We construct an ancilla-free ($36$-qubit) Clifford+$T$ phase-polynomial certificate for finite-field multiplication $|x, y, z\rangle \mapsto (-1)^{z \cdot (xy \bmod P)} |x, y, z\rangle$ in $\mathrm{GF}(2^{12})$ ($P(t) = t^{12} + t^6 + t^4 + t + 1$, \texttt{0x1053}) with **`T = 189`**. Seeding global kicked TODD optimization from the $195$-$T$ $\mathbb{F}_{16}^3$ Toom--Cook tower multiplier of folder~30 drops the $T$-count to $189$, strictly improving upon our prior $195$-$T$ record by $-6\,T$ ($-3.1\%$), upon the best published baseline ($243$ in \href{https://arxiv.org/abs/2603.29894}{arXiv:2603.29894v2} Table~1) by $-54\,T$ ($-22.2\%$), and upon \texttt{FastTODD} ($281$) by $-92\,T$ ($-32.7\%$). An independent verifier checks exact $\F_2$ degree-$1,2,3$ signatures across all $7{,}140$ cubic entries, $65{,}536$ sampled mod-$8$ states, and rejects $8/8$ negative controls.
+\end{abstract}
+
+\noindent\textit{Disclosure:} Prepared with AI assistance and independently verified.
+
+\section{Main Result and Literature Comparison}
+Because any two irreducible degree-$12$ polynomials over $\F_2$ are related by a CNOT-only basis change on each $12$-qubit register, the ancilla-free $T$-count is invariant across moduli. Table~\ref{tab:gf212} benchmarks \texttt{gf2\_12\_T189.txt} against published and prior baselines.
+
+\begin{table}[h]
+\centering
+\caption{Ancilla-free ($36$-qubit) $T$-counts for $\mathrm{GF}(2^{12})$ multiplication (\texttt{0x1053}).}
+\label{tab:gf212}
+\begin{tabular}{@{}lcrl@{}}
+\toprule
+Method / Source & $T$-Count & Margin of $189$ & Reference / File \\
+\midrule
+\texttt{FastTODD}~\cite{vandaele2025,fisher2026} & $281$ & $-92\,T$ ($-32.7\%$) & \texttt{VarTodd gf\_comparison.csv} \\
+\texttt{VarTODD + GigaEvo V}~\cite{fisher2026} & $243$ & $-54\,T$ ($-22.2\%$) & \cite{fisher2026} Table~1 \\
+Prior repo \texttt{30-quantum-gf2m-tcount} ($\mathbb{F}_{16}^3$ tower) & $195$ & $-6\,T$ ($-3.1\%$) & \texttt{gf2\_12\_T195.qasm} \\
+\textbf{Kicked TODD from $195$ (this work, \texttt{0x1053})} & \textbf{189} & \textbf{New global record} & \texttt{gf2\_12\_T189.txt} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Method and Exact Algebraic Verification}
+Evaluations of $\mathbb{F}_{16}$-coefficient polynomials over five points in $\mathbb{F}_{16} \cup \{\infty\}$ yield the $195$-row Toom--Cook multiplier ($5 \times 39$). Applying global kicked TODD optimization (\texttt{KICK=1}) directly to this $195$-row parity matrix over $\F_2^{36}$ finds multiple distinct $189$-row minima (\texttt{gf2\_12\_T189.txt}, $189$ distinct nonzero rows).
+
+Because $e^{i\pi(\sum_i (v \cdot r_i \bmod 2) - 4[z\cdot(xy \bmod P)])/4}$ is a diagonal $S/\mathrm{CZ}$ Clifford with $+1$ global phase if and only if the parity count tensor $N_S = \#\{r : S \subseteq r\}$ satisfies $N_a \equiv 0 \pmod 2$, $N_{ab} \equiv 0 \pmod 2$, and $N_{abc} \equiv f_{abc} \pmod 2$ for all $1 \le a < b < c \le 36$, the standalone verifier \texttt{verify.py} checks \texttt{SHA256SUMS}, irreducibility of \texttt{0x1053}, all $36 + \binom{36}{2} + \binom{36}{3} = 7{,}806$ exact signature equations, plus $65{,}536$ direct mod-$8$ computational basis evaluations confirming the predicted $S/\mathrm{CZ}$ residual and $+1$ global phase, and rejects $8/8$ planted negative controls.
+
+\begin{thebibliography}{9}
+\bibitem{vandaele2025} V.~Vandaele, ``Lower T-count with faster algorithms,'' \emph{Quantum} \textbf{9}, 1860 (2025), \href{https://arxiv.org/abs/2407.08695}{arXiv:2407.08695v2}.
+\bibitem{fisher2026} D.~Fisher, V.~Khrulkov, M.~Saygin, I.~Oseledets, and S.~Straupe, ``LLM-Guided Evolutionary Search for Algebraic T-Count Optimization,'' \href{https://arxiv.org/abs/2603.29894}{arXiv:2603.29894v2} (2026), Table~1.
+\end{thebibliography}
+
+\end{document}

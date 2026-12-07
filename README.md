@@ -1,6 +1,6 @@
 # Verified Math & Quantum Compilation Results
 
-Sixty-one self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`, `41`, `42`, `43`, `47`, `51`, `52`, `55`, `56`, `57`; `python-sat` for `32`, `35`, `37`, `40`, `42`, `45`, `46`, `47`, `49`, `50`, `54`, `56`, `57`, `58`, `61`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`, `42`, `47`, `48`, `49`, `53`, `55`, `56`, `57`, `59`, `60`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
+Sixty-two self-contained folders of explicit constructions, counterexamples, infinite theorems, preprints, and certificates with standalone exact verifiers. Core verifiers run locally with Python 3 standard library (`numpy` for `22`, `31`, `32`, `35`, `40`, `41`, `42`, `43`, `47`, `51`, `52`, `55`, `56`, `57`, `62`; `python-sat` for `32`, `35`, `37`, `40`, `42`, `45`, `46`, `47`, `49`, `50`, `54`, `56`, `57`, `58`, `61`; `gcc`/`g++` for `06`, `07`, `11`, `16`, `18`, `31`, `34`, `36`, `39`, `40`, `42`, `47`, `48`, `49`, `53`, `55`, `56`, `57`, `59`, `60`; optional `python-flint` unlocks full Arb interval replay on `22`, `24`–`27`).
 
 ## Results
 
@@ -67,6 +67,7 @@ Sixty-one self-contained folders of explicit constructions, counterexamples, inf
 | 59 | $`d_Z = 7`$ $T^{\otimes 2}$ & $`d_Z \in \{6, 8\}`$ $\mathrm{CCZ}$ MSD factories | `[[190,2,7]]`/`[[184,2,7]]` ($T^{\otimes 2}$); `[[256,6,6]]` & `[[255,3,7]]` (`CCZ`) | **`[[162,2,7]]`** (`-22..-92T`), **`[[242,6,6]]`** (`-14T`), **`[[256,3,8]]`** (`+1d, -10q`) | 2-page PDF preprint, OpenQASM 2.0, C MITM UNSAT & `7/7` controls | `59-magic-distill-d7-ccz/` |
 | 60 | Compact $`d_Z = 6`$ $\mathrm{CCZ}^{\otimes 3}$ & $\mathrm{CCZ}^{\otimes 4}$ MSD factories | $3\times[[128,3,6]]$ (`384`), $2\times[[256,6,6]]$ (`512`, `arXiv:2610.06535v1` Table VI) | **`[[346,9,6]]`** ($N=35$, `115.3 T/CCZ`), **`[[446,12,6]]`** ($N=39$, `111.5 T/CCZ`) | 2-page PDF preprint, OpenQASM 2.0, C MITM UNSAT & `7/7` controls | `60-magic-distill-ccz-d6/` |
 | 61 | Non-triply-even pure-$T$ MSD factories ($`d_Z \in \{3, 4, 5\}`$) | `[[249,39,4]]`, `[[208,16,5]]`, `[[188,36,3]]`, `[[157,29,3]]` | **`[[338,54,4]]`** ($`\gamma=1.3230`$), **`[[286,24,5]]`** (`1.5396`), `[[276,22,5]]`, `[[365,29,5]]`, `[[349,27,5]]`, `[[187,37,3]]`, `[[157,31,3]]` | 2-page PDF preprint, 7 JSON certs, MITM + `Cadical153` & `16/16` controls | `61-magic-distill-non-triply-even/` |
+| 62 | $`\mathrm{GF}(2^{12})`$ ancilla-free multiplication at $T = 189$ (`0x1053`) | `243` (`arXiv:2603.29894v2`), `195` (`30`) | **`189`** (`-54` vs `243`; `-6` vs `195`) | 1-page PDF preprint, exact $`\mathbb{F}_2`$ signatures, $2^{16}$ mod-8 checks & `8/8` controls | `62-quantum-gf212-t189/` |
 
 ## Usage
 
