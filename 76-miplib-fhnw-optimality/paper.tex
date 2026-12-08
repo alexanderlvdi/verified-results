@@ -1,0 +1,57 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\title{\vspace{-1.2em}\textbf{Exact Global Optimality Closure of Five Open MIPLIB 2017 \texttt{fhnw-schedule-pair} Instances via Jackson's ERD Reformulation}}
+\author{Alexander LaVerdi\thanks{Prepared with AI assistance and independently verified.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove exact global optimality ($0.00\%$ primal--dual gap) for five open MIPLIB~2017 instances~\cite{miplib2017}: \texttt{fhnw-schedule-paira400}, \texttt{pairb400}, \texttt{paira200}, \texttt{pairb200}, and \texttt{paira100}. Algebraic certification of all rows and columns of the raw \texttt{.mps.gz} files shows that each instance models single-machine job selection with release times $r_i$, processing times $p_i$, and an exact common due date $d_i + p_i = 1.0$ ($\max |d_i + p_i - 1.0| \le 5.68 \times 10^{-14}$). By Jackson's Earliest-Release-Date (ERD) exchange theorem, the quadratic big-$M$ disjunctive formulation admits an exact $O(N)$-variable zero-big-$M$ ERD-MIP relaxation. Solving this relaxation with HiGHS to $0.00\%$ gap---including under a conservative $+10^{-7}$ due-date relaxation---yields proven global optima matching exact lifted full-MPS primal schedules with row violation $\le 2.84 \times 10^{-14}$ and zero integrality violation. For \texttt{paira100}, we additionally show that the official \texttt{v38} incumbent ($-15.1131226682367$) owes its $-6.156 \times 10^{-6}$ shift below the true integer optimum ($-15.113116512593402$) to an $8.064 \times 10^{-6}$ integrality violation within the $10^{-5}$ checker tolerance.
+\end{abstract}
+
+\section{Exact ERD Reformulation}
+Each \texttt{fhnw-schedule-pair} instance specifies $N \in \{100, 200, 400\}$ jobs, of which $m$ are eligible (the remainder fixed to $x_i = 0$ by equality rows). Every eligible job $i$ has objective weight $c_i$, release time $r_i$, processing time $p_i$, and latest start time $d_i$ satisfying $d_i + p_i = 1.0$ to machine precision. The raw MPS enforces non-overlap among selected jobs via $O(N^2)$ big-$M$ disjunctive variables (\texttt{paira}) or $2\binom{N}{2}$ ordering/activation binaries (\texttt{pairb}), producing up to $160{,}400$ variables and $399{,}096$ rows.
+
+\paragraph{Theorem (Jackson ERD Exchange).}
+Let $S$ be any subset of eligible jobs admitting a non-overlapping single-machine schedule with $s_i \ge r_i$ and $s_i + p_i \le D$ for all $i \in S$. Ordering $S$ by non-decreasing release time $r_{(1)} \le \dots \le r_{(|S|)}$ and setting $C_{(k)} = \max(C_{(k-1)}, r_{(k)}) + p_{(k)}$ ($C_{(0)} = 0$) yields a feasible schedule with $C_{(|S|)} \le D$.
+
+\noindent Indexing all $m$ eligible jobs in ERD order $r_0 \le r_1 \le \dots \le r_{m-1}$, the $2m$-variable zero-big-$M$ MIP
+\begin{align}
+\min \sum_{k=0}^{m-1} c_k x_k \quad \text{s.t.}\quad
+& C_k \ge (r_k + p_k) x_k,\;\; C_k \le D, \\
+& C_k \ge C_{k-1} + p_k x_k \;\;(k \ge 1), \nonumber \\
+& x_k \in \{0,1\},\;\; C_k \ge 0, \nonumber
+\end{align}
+is an exact global relaxation of the raw MPS for every $D \ge \max_i(d_i + p_i)$.
+
+\begin{table}[h]
+\centering
+\caption{Proven global optima for five open MIPLIB~2017 instances.}
+\label{tab:miplib}
+\scriptsize
+\begin{tabular}{@{}l@{\;\;}r@{\;\;}r@{\;\;}r@{\;\;}r@{}}
+\toprule
+Instance & Vars / Rows & $|S|$ & Proven Optimum & MPS Viol. \\
+\midrule
+\texttt{paira400} & 80.6k / 160k & 60 & \textbf{$-$36.276966742369} & $2.8{\times}10^{-14}$ \\
+\texttt{pairb400} & 160.4k / 399k & 60 & \textbf{$-$36.276966742369} & $2.2{\times}10^{-16}$ \\
+\texttt{paira200} & 20.3k / 40k & 30 & \textbf{$-$19.369961204645} & $1.4{\times}10^{-14}$ \\
+\texttt{pairb200} & 40.2k / 99.6k & 30 & \textbf{$-$19.369961204645} & $2.2{\times}10^{-16}$ \\
+\texttt{paira100} & 5.15k / 10k & 23 & \textbf{$-$15.113116512593} & $6.7{\times}10^{-15}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results and Independent Verification}
+Table~\ref{tab:miplib} summarizes all five closures. Compact JSON certificates storing the extracted job parameters, raw \texttt{.mps.gz} SHA-256 digests, and optimal ERD schedules are archived in \texttt{certs/}. Running \texttt{python3 verify.py} checks \texttt{SHA256SUMS}, verifies $\max |d_i + p_i - 1.0| \le 10^{-12}$, checks primal schedule feasibility, re-solves the ERD-MIP via HiGHS (\texttt{scipy.optimize.milp}, \texttt{mip\_rel\_gap=0.0}) at both exact $D$ and $D + 10^{-7}$ to confirm identical primal and dual bounds, and rejects $6/6$ planted negative controls. On \texttt{paira100}, the official \texttt{v3.sol} incumbent ($-15.1131226682367$) has an $8.064 \times 10^{-6}$ integrality violation (\texttt{C4}, \texttt{C10} $= 5.406 \times 10^{-6}$), explaining its $-6.156 \times 10^{-6}$ offset from the exact integer optimum $-15.113116512593402$.
+
+\begin{thebibliography}{9}
+\bibitem{miplib2017} A.~Gleixner et al., ``MIPLIB 2017: Data-driven compilation of the 6th Mixed-Integer Programming Library,'' \emph{Math.\ Program.\ Comput.} \textbf{13}, 443--490 (2021).
+\end{thebibliography}
+
+\end{document}

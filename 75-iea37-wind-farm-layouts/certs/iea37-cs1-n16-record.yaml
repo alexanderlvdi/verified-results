@@ -1,0 +1,40 @@
+input_format_version: 0
+title: IEA Wind Task 37 Combined Case Study 16 Turbine Farm (Optimized Record)
+description: Pure-scratch optimized 16-turbine layout for IEA Wind Task 37 Case Study 1 (R=1300m, D=130m, min_spacing>=260m)
+
+definitions:
+  wind_plant:
+    type: object
+    description: specific plant design including turbine selection and placement
+    properties:
+      layout:
+        type: array
+        items:
+          - $ref: "#/definitions/position"
+          - $ref: "iea37-335mw.yaml"
+
+  position:
+    type: array
+    items:
+      xc: [-801.61660121, -615.75619337, -263.6506085, 82.3864728, -84.96054119, 263.9029525, 617.02499625, 1158.32576057, 456.56507906, 800.13931126, -460.78708495, -1158.84009696, -967.3043279, 415.97402833, -418.54865815, 970.07521668]
+      yc: [531.77286382, -352.01767094, 176.57333392, 704.35260984, -704.82732332, -178.151982, 349.03378441, -9.06908686, -1065.5511429, -535.04096101, 1062.05962983, 4.60820151, -868.51432759, 1231.64946627, -1230.77691554, 865.41832312]
+    additionalItems: false
+    description: an array of x-coordinates and y-coordinates of wind turbine positions in cartesian coordinates
+    units: m
+
+  plant_energy:
+    type: object
+    description: energy production from simplified Bastankhah Gaussian wake model
+    properties:
+      wake_model_selection:
+        type: algorithm
+        description: wake model used to calculate AEP
+        items:
+          - $ref: "iea37-aepcalc.py"
+      wind_resource_selection:
+        type: object
+        description: specific wind resource used to calculate AEP
+        properties:
+          type: array
+          items:
+            - $ref: "iea37-windrose.yaml"

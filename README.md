@@ -6,6 +6,9 @@ Explicit constructions, counterexamples, proofs, and certificates across combina
 
 | Area | Record / Result | Prior Baseline | Package & Preprint |
 |---|---|---|---|
+| Integer Programming (MIPLIB 2017) | **5 open MIPLIB 2017 instances proven optimal** (`fhnw-schedule-paira400/b400/a200/b200/a100`, 0.00% gap) | Open (`=best=` in `miplib2017-v38.solu` & `miplib.zib.de`) | [`76-miplib-fhnw-optimality/`](76-miplib-fhnw-optimality/) · [paper.pdf](76-miplib-fhnw-optimality/paper.pdf) |
+| Wind Farm Optimization (IEA37) | **CS4 Borssele `2,914.908 GWh`** (`15.425%` wake loss) + **CS1 `1,560.165 / 885.182 / 423.170 GWh`** | CS4 `2,913.221 GWh` (DEBO, WES 2023); CS1 `1,526.475 / 882.383 / 421.562 GWh` | [`75-iea37-wind-farm-layouts/`](75-iea37-wind-farm-layouts/) · [paper.pdf](75-iea37-wind-farm-layouts/paper.pdf) |
+| Thomson Problem ($S^2$) | **$N = 548$ minimum `E = 143,066.965006674698`** ($`\Delta E = -0.041456`$, 1,093 positive Hessian modes) | `143,067.0064628` (Amore & Wales Oct 2026 / Cambridge Wales DB) | [`74-thomson-sphere-n548/`](74-thomson-sphere-n548/) · [paper.pdf](74-thomson-sphere-n548/paper.pdf) |
 | Quantum LDPC (`w=6`) | `[[360, 20, 20]]` ($`kd^2/n = 22.22`$, exact `CaDiCaL` $`d=20`$) | `[[372, 14, 20]]` (`15.05`), IBM `[[288, 12, 18]]` (`13.50`) | [`57-qldpc-weight6-360-20-20/`](57-qldpc-weight6-360-20-20/) · [paper.pdf](57-qldpc-weight6-360-20-20/paper.pdf) |
 | Quantum LDPC (`k >= 24`) | `[[448, 24, 20]]` ($`kd^2/n = 21.43`$, exact `CaDiCaL` $`d=20`$) | `[[372, 14, 20]]` (`PRX Quantum` '25) | [`65-qldpc-weight6-448-24-20/`](65-qldpc-weight6-448-24-20/) · [paper.pdf](65-qldpc-weight6-448-24-20/paper.pdf) |
 | Magic-State Distillation | `[[371, 41, 5]]` ($`\gamma = 1.3686`$) + `[[839, 131, 5]]` ($`\gamma = 1.1538`$) | `[[208, 16, 5]]` (`1.5937`), `[[838, 122, 5]]` (`1.1973`) | [`71-magic-distill-371-41-5/`](71-magic-distill-371-41-5/) · [`72-magic-distill-839-131-5/`](72-magic-distill-839-131-5/) |
@@ -94,6 +97,9 @@ Explicit constructions, counterexamples, proofs, and certificates across combina
 | 71 | Compact $`d_Z = 5`$ pure-$T$ MSD code `[[371, 41, 5]]` + 8 $`d_Z \in \{4, 5\}`$ factories | `[[388,40,5]]` (`66`, $`\gamma=1.4118`$), `[[285,23,5]]`, `[[338,54,4]]`, `[[407,73,4]]` | **`[[371, 41, 5]]`** ($`\gamma=1.3686`$, `9.05 T/st.`), `[[273,23,5]]`, `[[262,22,5]]`, + 6 more | 1-page PDF preprint, 9 JSON certs, MITM + `Cadical153` & `12/12` controls | `71-magic-distill-371-41-5/` |
 | 72 | Compact $`d_Z = 5`$ pure-$T$ MSD codes `[[839, 131, 5]]` & `[[838, 130, 5]]` | `[[838, 122, 5]]` (`arXiv:2610.06535v1`, $`\gamma = 1.1973`$) | **`[[839, 131, 5]]`** ($`\gamma=1.1538`$, `6.40 T/st.`), **`[[838, 130, 5]]`** ($`\gamma=1.1578`$) | 1-page PDF preprint, 2 JSON certs, MITM + `CaDiCaL` cube-and-conquer SAT & `21/21` controls | `72-magic-distill-839-131-5/` |
 | 73 | Cayley graph degree–diameter lower bounds ($`D \in \{2, 3, 4\}`$, 16 graphs) | CombinatoricsWiki Cayley table (`200..21,333`) | **`208, 216, 216`** (`D=2, d=18..20`), **`1200..2016`** (`D=3, d=16..20`), **`3924..21336`** (`D=4, d=12,14..20`) | 1-page PDF preprint, 16 compact group+`S` JSONs (< 1 KB each), BFS rebuild & `10/10` controls | `73-cayley-degree-diameter/` |
+| 74 | Thomson problem on $S^2$ at $N = 548$ | `143,067.0064628` (Amore & Wales Oct 2026 `arXiv:2610.08122` / Cambridge Wales DB) | **`143,066.965006674698`** ($`\Delta E = -0.041456`$, $`\|\nabla_{S^2} E\|_2 = 4.28\times 10^{-12}`$, $`\lambda_{\min,\mathrm{vib}} = +2.4276`$) | 1-page PDF preprint, exact `.xyz`, $1096\times 1096$ Riemannian Hessian & `6/6` controls | `74-thomson-sphere-n548/` |
+| 75 | IEA Wind Task 37 wind farm layouts (CS4 Borssele $N=81$ & CS1 $N=64,36,16$) | CS4 `2,913.221 GWh` (`15.474%` DEBO, WES 2023); CS1 `1,526.475 / 882.383 / 421.562 GWh` | **CS4 `2,914.908120 GWh`** (`15.425%`), **CS1 `1,560.165 / 885.182 / 423.170 GWh`** (`9.875%` at $N=16$) | 1-page PDF preprint, offline YAML layouts+specs, dual ray-cast+winding checks & `12/12` controls | `75-iea37-wind-farm-layouts/` |
+| 76 | Exact global optimality closure of 5 open MIPLIB 2017 `fhnw-schedule-pair*` instances | Open (`=best=` in `miplib2017-v38.solu` & `miplib.zib.de`) | **`paira400/b400 = -36.276966742368863`**, **`paira200/b200 = -19.369961204645207`**, **`paira100 = -15.113116512593402`** (`0.00%` gap) | 1-page PDF preprint, 5 JSON certs, HiGHS ERD-MIP + $`+10^{-7}`$ relaxation & `6/6` controls | `76-miplib-fhnw-optimality/` |
 
 ## Usage
 
@@ -113,7 +119,7 @@ sha256sum -c SHA256.txt
 ## Verification Notes
 
 - All verifiers use relative paths and require zero network access.
-- Folders `04` through `73` include negative controls (corrupted witnesses or claims that must fail verification).
+- Folders `04` through `76` include negative controls (corrupted witnesses or claims that must fail verification).
 - Folders `23` and `29` omit the 44 MB third-party `[S2026b]` base histogram (`hist60.txt.gz`, SHA-256 `faeb3840...`) from git; `verify.py` verifies all primes, exact multiplicative orders, and negative controls offline, and automatically triggers full histogram replay if `dl/hist60.txt.gz` + `numpy` are present.
 - Folders `22` and `24`–`27` run exact rational/`Fraction`/schema/rank checks + negative controls cleanly without `python-flint`, and automatically run full Arb/FLINT interval verification (`verify_win.py`) when `python-flint` is installed.
 - Note: results, proofs, and verification scripts were developed with AI assistance.

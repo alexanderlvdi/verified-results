@@ -1,0 +1,61 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\title{\vspace{-1.2em}\textbf{Improved Layouts for the IEA Wind Task 37 Wind Farm Layout Optimization Benchmarks (Case Studies 1 and 4)}}
+\author{Alexander LaVerdi\thanks{Prepared with AI assistance and independently verified.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present four strictly feasible wind farm layouts that improve the annual energy production (AEP) benchmarks of IEA Wind Task~37 under the official Bastankhah--Port\'e-Agel Gaussian wake model. For Case Study~4 (Borssele III \& IV, $N = 81$ turbines of $10\,\mathrm{MW}$ across five concave offshore polygons with a $360$-direction wind rose), our layout achieves $\mathrm{AEP} = 2{,}914.908120\,\mathrm{GWh}$ ($15.424978\%$ wake loss), exceeding the published DEBO benchmark of $2{,}913.220604\,\mathrm{GWh}$ ($15.47394\%$ wake loss) in Thomas et al.~\cite{thomas2023} by $+1.687516\,\mathrm{GWh}$. For Case Study~1 (circular farms of $3.35\,\mathrm{MW}$ turbines with a $16$-direction wind rose), our layouts achieve $1{,}560.164675\,\mathrm{GWh}$ ($N=64$, $R=3000\,\mathrm{m}$), $885.182464\,\mathrm{GWh}$ ($N=36$, $R=2000\,\mathrm{m}$), and $423.170107\,\mathrm{GWh}$ ($N=16$, $R=1300\,\mathrm{m}$, $9.87483\%$ wake loss), each strictly exceeding all prior IEA37 CS1 submissions while strictly satisfying all boundary and $2D$ spacing constraints. All layouts and benchmark YAML specifications are bundled for fully offline verification alongside $12/12$ planted negative controls.
+\end{abstract}
+
+\section{Benchmarks and Results}
+Under IEA Wind Task~37~\cite{baker2019,thomas2023}, each turbine pair $(i,j)$ with positive downwind separation $\Delta x_{ij} > 0$ and crosswind offset $\Delta y_{ij}$ incurs a Gaussian velocity deficit
+\begin{equation}
+\delta_{ij} = \left(1 - \sqrt{1 - \frac{C_T}{8(\sigma_{ij}/D)^2}}\right)\exp\!\left(-\frac{\Delta y_{ij}^2}{2\sigma_{ij}^2}\right),
+\end{equation}
+with $C_T = 8/9$, wake expansion $k = 0.0324555$, and $\sigma_{ij} = k\Delta x_{ij} + D/\sqrt{8}$. Deficits combine by root-sum-of-squares into an effective wind speed feeding the cubic power curve between cut-in and rated speeds. Table~\ref{tab:iea37} summarizes our four verified layouts.
+
+\begin{table}[h]
+\centering
+\caption{Verified IEA Wind Task~37 layouts (CS4 and CS1).}
+\label{tab:iea37}
+\scriptsize
+\begin{tabular}{@{}l@{\;\;}r@{\;\;}r@{\;\;}r@{\;\;}r@{}}
+\toprule
+Case & $N$ & Prior (GWh) & New (GWh) & Wake Loss \\
+\midrule
+CS4 Borssele & 81 & 2,913.221\textsuperscript{a} & \textbf{2,914.908} & 15.425\% \\
+\midrule
+CS1 ($R{=}3000$\,m) & 64 & 1,526.475\textsuperscript{b} & \textbf{1,560.165} & 16.931\% \\
+CS1 ($R{=}2000$\,m) & 36 & 882.383\textsuperscript{b} & \textbf{885.182} & 16.212\% \\
+CS1 ($R{=}1300$\,m) & 16 & 421.562\textsuperscript{b} & \textbf{423.170} & 9.875\% \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\raggedright\scriptsize
+\textsuperscript{a}DEBO in Thomas et al.~\cite{thomas2023} ($15.474\%$ wake loss).\\
+\textsuperscript{b}Best submission in official IEA37 CS1 repository (strictly feasible prior bests are $1{,}480.851$, $851.632$, and $414.141\,\mathrm{GWh}$).
+\end{table}
+
+\subsection{Case Study 4 (Borssele III \& IV)}
+The $81$ turbines ($D = 198\,\mathrm{m}$, required spacing $\ge 396.0\,\mathrm{m}$) are allocated across the five concave site polygons as $(\mathrm{IIIa}, \mathrm{IIIb}, \mathrm{IVa}, \mathrm{IVb}, \mathrm{IVc}) = (29, 10, 16, 12, 14)$. Minimum pairwise spacing is $431.693\,\mathrm{m} \ge 396.0\,\mathrm{m}$, and every turbine lies strictly inside its polygon with minimum inward edge margin $+0.000788\,\mathrm{m}$ (confirmed identically by both even-odd ray-casting and winding-number algorithms). Ideal no-wake AEP is $3{,}446.535\,\mathrm{GWh}$, giving $15.424978\%$ wake loss.
+
+\subsection{Case Study 1 (Circular Farms)}
+For $D = 130\,\mathrm{m}$ (required spacing $\ge 260.0\,\mathrm{m}$), all three layouts satisfy $\max_i \|x_i\|_2 = R - 0.002\,\mathrm{m} < R$, with minimum pairwise spacings of $581.61\,\mathrm{m}$ ($N=64$), $601.12\,\mathrm{m}$ ($N=36$), and $622.82\,\mathrm{m}$ ($N=16$).
+
+\section{Independent Offline Verification}
+All four candidate YAML files and the five official IEA37 turbine, wind-rose, and boundary YAML specifications are stored in \texttt{certs/}. Running \texttt{python3 verify.py} checks \texttt{SHA256SUMS}, computes exact Bastankhah--Port\'e-Agel AEP from scratch (matching the official IEA37 \texttt{iea37-aepcalc.py} CLI to relative difference $< 3 \times 10^{-12}$), verifies concave polygon membership via dual ray-casting and winding-number checks, verifies circular boundaries and $2D$ pairwise spacing, and rejects $12/12$ planted negative controls ($6$ for CS4 and $6$ for CS1).
+
+\begin{thebibliography}{9}
+\bibitem{baker2019} N.~F.~Baker et al., ``Best practices for wake model and optimization algorithm selection in wind farm layout optimization,'' \emph{AIAA Scitech 2019 Forum}, AIAA 2019-0540 (2019).
+\bibitem{thomas2023} J.~J.~Thomas et al., ``A comparison of eight optimization methods applied to a wind farm layout optimization problem,'' \emph{Wind Energy Science} \textbf{8}, 865--891 (2023).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,40 @@
+input_format_version: 0
+title: IEA Wind Task 37 Combined Case Study 36 Turbine Farm (Optimized Record)
+description: Pure-scratch optimized 36-turbine layout for IEA Wind Task 37 Case Study 1 (R=2000m, D=130m, min_spacing>=260m)
+
+definitions:
+  wind_plant:
+    type: object
+    description: specific plant design including turbine selection and placement
+    properties:
+      layout:
+        type: array
+        items:
+          - $ref: "#/definitions/position"
+          - $ref: "iea37-335mw.yaml"
+
+  position:
+    type: array
+    items:
+      xc: [-694.72128034, 193.55366741, -1927.4475106, 888.34837122, -536.34832492, 5.51369432, -189.50286427, -342.28753863, 697.47726208, 549.22354277, 347.45341238, -881.89786303, -1586.97747483, 1426.58129416, 376.045998, 1783.07673598, 1243.1352898, -1050.98530034, -159.59408822, 726.33232309, -376.34950648, -1416.12279161, 1589.51088072, 1053.20091198, -1064.62233255, 158.08145186, -721.23453058, -1234.38534927, -1775.83931849, 1929.56099933, 1237.92326801, -502.90878953, 492.81711174, 1598.0766777, -1226.92537638, -1587.62190866]
+      yc: [-1045.23815009, -877.51213506, 533.79592907, 155.32683641, 359.33941841, -1.16718986, 880.94520994, -522.71263214, 1039.36710958, -361.0167415, 514.17748763, -165.70018725, 1061.8214142, -196.92493074, -1766.54023968, 328.41438025, 682.55357456, -1579.79316936, -1406.92765482, -1232.72824252, 1768.23753631, 190.62599654, -1052.42271183, 1572.41632221, 714.07973858, 1407.54012134, 1241.85605847, -695.32934808, -342.55758922, -526.10486433, -1570.83989716, -1935.73622659, 1938.33002721, 1202.55683118, 1579.44487742, -1216.32589183]
+    additionalItems: false
+    description: an array of x-coordinates and y-coordinates of wind turbine positions in cartesian coordinates
+    units: m
+
+  plant_energy:
+    type: object
+    description: energy production from simplified Bastankhah Gaussian wake model
+    properties:
+      wake_model_selection:
+        type: algorithm
+        description: wake model used to calculate AEP
+        items:
+          - $ref: "iea37-aepcalc.py"
+      wind_resource_selection:
+        type: object
+        description: specific wind resource used to calculate AEP
+        properties:
+          type: array
+          items:
+            - $ref: "iea37-windrose.yaml"

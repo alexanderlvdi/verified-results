@@ -1,0 +1,9 @@
+d2c0d26ed89a0ec107f5144c472e2d8e2b64ddfb620698819d137193119bc800  ./README.md
+abe0067448b19b0a459e4f603b46614cc8d080e9661e9db67d21c6aefc266747  ./certs/fhnw-schedule-paira100.json
+be7079988f9d5c02b32b51d7cedc6526f978fda6648fb5effd957c73dd850207  ./certs/fhnw-schedule-paira200.json
+cc53abfc54dd55b982bf9d5e9f67cdba682d963a40cc3bd82fd39120a434b29a  ./certs/fhnw-schedule-paira400.json
+f204f78cef33dd3237bd0515ea7ee47bab1aa0e2c9522f468cae9b878fabf043  ./certs/fhnw-schedule-pairb200.json
+5c63b323ce64aec7c64f6e9bb5967fbe4173bd987699ffed8c76088ee19fed26  ./certs/fhnw-schedule-pairb400.json
+00301d68ff71f24a693a5f72f947c283f99d583bafc0c02588e86366f84c6a04  ./paper.pdf
+ac1483294c1b6dd710a5bfebea12a7fd8e1ac68f8f0746c4f59ee50fe942ead4  ./paper.tex
+3e90b670d0005a2cd6d0279cb6228d23970aa03e4522f01f8778fe1e1d1b0712  ./verify.py
